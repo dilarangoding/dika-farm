@@ -84,3 +84,6 @@ Not tokenized (kept unresolved): focus ring (**E**, Forest 2 px from open dropdo
 
 ## Font loading
 Plus Jakarta Sans is loaded by `laravel-vite-plugin`'s `fonts` option (Bunny Fonts provider, injected by `@fonts` in `resources/views/app.blade.php`), weights 400/500/600/700/800 (Regular, Medium, SemiBold, Bold, ExtraBold; Medium added after C-01 and used only for the unselected Chip, Estimated). Limitation: depends on an external provider (fonts.bunny.net) unless the plugin self-hosts at build — not verified; the system fallback stack renders if loading fails. Bunny's Plus Jakarta Sans availability/weights were not runtime-verified.
+
+## Phase 8 addendum (admin mobile)
+No token was added or changed. Responsive conventions used: mobile = below `lg` (1024), `AdminCard` padding 16 → 24, page side padding 16 → 40, mobile headings use the existing `text-section-mobile` (module/task titles, 16 px bold) and `text-title-mobile` (Ringkasan greeting). Estimated, read from the mobile finals: compact Rupiah formatting rule (`formatRupiahCompact`), chart plot height 150 px on mobile, bar widths 8/14 px by group count, 44 px touch targets for header actions and chips.

@@ -330,5 +330,30 @@ Local environment only. Refresh Wayfinder first (`php artisan wayfinder:generate
 | AD-22 | Laporan Mingguan | Segment "Mingguan" is enabled: 7 day groups, tooltip on Kamis, recap total Rp11.100.000, daily table with negative balances and total Rp6.650.000. | Not checked |
 | AD-06 | Console | No console errors or React warnings. | Not checked |
 
+## Phase 8 — Admin mobile checklist (all `Not checked`; static review only)
+Inspect at 320, 360, 375, 390, 768 (provisional), 1024 and 1440 px, local environment, base `/admin`. Also run the usual lint/type-check/build yourself (not run in this phase).
+| ID | Area | Check | Status |
+|---|---|---|---|
+| AM-01 | Shell | Below 1024 px: no sidebar, sticky white header per page, bottom nav fixed with Ringkasan / Buku kas / Konten / Akun; content never hidden behind it (scroll to the end of every page); Akun inert. | Not checked |
+| AM-02 | Active section | `/admin` → Ringkasan; sales/transaksi/pengeluaran/laporan → Buku kas; katalog (incl. `/ubah`), artikel (incl. `/baru`), galeri, kontak → Konten; sidebar active item unchanged at ≥ 1024. | Not checked |
+| AM-03 | Dashboard | `/admin`: brand bar, greeting, 2×2 stats (third Forest), two buttons, three cards; tapping a "Belum lunas" row opens the Tandai lunas sheet (save disabled, Batal/X/Escape close, focus returns). | Not checked |
+| AM-04 | Catat penjualan | `/admin/penjualan/baru`: back header, no bottom nav, three cards (Pembeli, Bibit, Penerimaan+Pembayaran), per-item editors, add/remove, Ambil/Kirim, DP field only for DP, sticky total/sisa/Simpan (disabled) never covering fields; resize 1440 ↔ 390 keeps entered values. | Not checked |
+| AM-05 | Riwayat | `/admin/transaksi`: tabs, search, scrolling chips, cards with badges, filters/pagination work; unpaid/DP cards open the sheet, paid cards do not. | Not checked |
+| AM-06 | Pengeluaran | `/admin/pengeluaran`: summary with stacked bar and vertical legend, "Catat pengeluaran" opens a bottom sheet (provisional) sharing values with the desktop panel; list of six records. | Not checked |
+| AM-07 | Laporan | `/admin/laporan-keuangan`: five segments (Hari … Kustom), date text, filters, 2×2 stats with compact amounts, chart readable at 320 px for each period (12 months!), recap list, disabled CSV/PDF; Kustom shows Dari/Sampai pickers and "3 bulan · 91 hari". | Not checked |
+| AM-08 | Katalog | `/admin/katalog-bibit`: Konten header + tabs, search, chips, six cards, switches, pencil opens the edit page, Sky note. | Not checked |
+| AM-09 | Ubah bibit + sheet | `/admin/katalog-bibit/aren/ubah`: order Foto → Info dasar → Harga → Tampilan; "Hapus" opens the delete sheet; sticky Batal/Simpan; photo chooser previews. | Not checked |
+| AM-10 | Artikel | `/admin/artikel`: cards, chips, search; `/admin/artikel/baru`: cover with "Ganti sampul", editor toolbar usable at 320 px, publish card, sticky Simpan draf/Terbitkan (disabled). | Not checked |
+| AM-11 | Galeri, Kontak | `/admin/galeri` and `/admin/pengaturan-kontak`: layouts as the finals; long values wrap, no horizontal page scroll; save disabled. | Not checked |
+| AM-12 | Login | `/admin/masuk`: composition as the final; Enter or click does nothing; "Masuk" disabled; no network request; "Kembali ke website" opens `/`. | Not checked |
+| AM-13 | Desktop regression | At 1440 px every admin page looks as before Phase 8 (AD-01–AD-22), except 16 px card padding below 1024 only and the pickup state unchanged. | Not checked |
+| AM-14 | Overflow | No horizontal scroll of the page at 320–1024 px (chips and toolbars scroll locally only). | Not checked |
+| AM-15 | Safe area / keyboard | On a device or emulator with a notch/keyboard: bottom nav and action bars respect the safe area; focused inputs are not hidden by the sticky bars. | Not checked |
+| AM-16 | Popovers | Date pickers open inside the viewport at 320 px, also inside sheets. | Not checked |
+| AM-17 | Keyboard | Tab order, focus rings and Escape work in headers, tabs, chips, sheets. | Not checked |
+| AM-18 | Non-local | With `APP_ENV=production` (scratch copy) `/admin/masuk` and all admin URLs return 404. | Not checked |
+| AM-19 | Playground | `/dev/components`: "Admin mobile headers…" example renders at 375 px. | Not checked |
+| AM-20 | Console | No console errors or React warnings (notably duplicate ids and `aria-*` on hidden markup). | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

@@ -12,9 +12,11 @@ Mandatory sequence. Never advance automatically; each phase (and each page) need
 | 5 | Public Desktop Slicing | One public page per prompt/approval. |
 | 6 | Public Mobile Slicing | Adapt each implemented public page to mobile design; reuse components/layouts. One page per approval. |
 | 7 | Admin Desktop Slicing | One admin page per prompt/approval. |
-| 8 | Admin Mobile Slicing | Adapt each implemented admin page; one page per approval. |
+| 8 | Admin Mobile Slicing | Adapt each implemented admin page; one page per approval. **Implemented in one authorized session by static review (all 18 references, incl. login preview); awaiting manual verification (AM-01–AM-20).** |
 | 9 | Backend Discovery | Confirm business requirements, data models, authorization, workflows. |
 | 10 | Backend Implementation & Integration | Implement approved backend and integrate with frontend. |
+
+Phase 8 status: administrative mobile and the final frontend reconciliation are implemented by static review (`ARCHITECTURE.md` § Phase 8, with the consolidated Phase 9 handoff). Phase 9 — Backend Discovery is **not authorized**.
 
 Phase 4 status: the playground and the verification checklist (`COMPONENT_VERIFICATION.md`) are implemented. The user gave a general confirmation that the components work satisfactorily; individual checks are not recorded as passed. Phase 4C (component corrections and stabilization) is implemented and awaits manual reinspection (`COMPONENT_VERIFICATION.md` § Phase 4C). Phase 5 requires explicit authorization.
 

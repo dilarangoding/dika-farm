@@ -94,6 +94,9 @@ Implemented: Dashboard (`/admin`), Catat Penjualan (`/admin/penjualan/baru`), Ri
 ## Phase 7C — Admin desktop complete (implemented by static review, awaiting manual verification)
 All 18 admin desktop references are addressed except `Panel Foto.png` (login visual, no login design): see the reconciliation table in `ARCHITECTURE.md` § "Admin desktop reconciliation". `Utama.png` is the Mingguan report (identified by content; file name unconfirmed with the owner). The "missing Laporan Mingguan" and "ambiguous Utama.png" entries below are therefore resolved on that basis. Still missing/undrawn: Detail Transaksi, create/edit forms for several record types, desktop login, "Akun" destination.
 
+## Phase 8 — Admin mobile (implemented by static review, awaiting manual verification)
+All 18 admin mobile finals are addressed in the existing pages (`ARCHITECTURE.md` § Phase 8 holds the per-reference table). New route: `/admin/masuk` (login presentation, local only, submits nothing). Resolved from mobile references: the Laporan Mingguan figures (corroborating `Utama.png`), the pickup state of Catat penjualan (mobile only). Still undrawn: Detail Transaksi, create forms, article edit, the Akun destination, a desktop login, a mobile expense form (provisional sheet used).
+
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
 
@@ -107,7 +110,8 @@ Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Hom
 ## Missing or conflicting references
 - Admin desktop: no Login form; no Laporan Mingguan (unless `Utama.png`, which is also 1192 px wide vs 1440 for all others and has a non-descriptive name).
 - `Panel Foto.png` and `Utama.png` use no `Admin ·` naming; purpose unconfirmed.
-- Admin mobile "Akun" tab destination has no design.
+- Admin mobile "Akun" tab destination has no design (kept inert in `AdminBottomNav`).
+- Admin mobile: the Pengeluaran form, the Tandai lunas trigger and the pickup state on desktop have no approved composition (provisional or mobile-only implementations are listed in `ARCHITECTURE.md` § Phase 8).
 - No tablet (768–1023) designs for any page, though DS defines a tablet grid.
 - No empty/loading/error/validation states in finals (E: none seen).
 - Public nav label "Galeri" (header/menu) vs "Galeri & Testimoni" (footer/page title).
