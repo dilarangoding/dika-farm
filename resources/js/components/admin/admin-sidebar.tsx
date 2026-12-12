@@ -116,7 +116,6 @@ export function AdminSidebar({
                                         </li>
                                     );
                                 })}
-                                ))}
                             </ul>
                         </div>
                     );
