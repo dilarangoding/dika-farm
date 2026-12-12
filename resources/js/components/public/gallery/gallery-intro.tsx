@@ -16,9 +16,9 @@ export function GalleryIntro({
         <section aria-labelledby="gallery-title" className="bg-surface-alt">
             <div className="layout-container pt-6 pb-5">
                 <Breadcrumb items={[{ label: 'Beranda', href: home().url }, { label: 'Galeri & Testimoni' }]} />
-                <h1 id="gallery-title" className="mt-4 text-h1 text-forest">Galeri &amp; Testimoni</h1>
+                <h1 id="gallery-title" className="mt-4 text-h2 text-forest lg:text-h1">Galeri &amp; Testimoni</h1>
                 <p className="mt-2 text-body text-content-muted">Dokumentasi kegiatan kebun dan kondisi bibit terbaru, langsung dari Cilongok.</p>
-                <div role="group" aria-label="Kategori galeri" className="mt-2 flex gap-x-2">
+                <div role="group" aria-label="Kategori galeri" className="mt-2 flex flex-wrap gap-x-2">
                     {galleryFilters.map((name) => (
                         <Chip key={name} selected={name === filter} onClick={() => onFilterChange(name)}>
                             {name}

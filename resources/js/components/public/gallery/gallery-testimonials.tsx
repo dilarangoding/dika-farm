@@ -8,7 +8,7 @@ export function GalleryTestimonials() {
         <div className="bg-surface-soft">
             <section aria-labelledby="gallery-testimonials-title" className="layout-container pt-8 pb-10">
                 <SectionHeading id="gallery-testimonials-title" number="02" overline="Kata pembeli" title="Kata mereka yang sudah menanam" />
-                <ul className="mt-5 grid grid-cols-3 gap-3">
+                <ul className="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-3">
                     {sampleTestimonials.map((testimonial) => (
                         <li key={testimonial.quote} className="flex">
                             <TestimonialCard className="flex-1 bg-surface" rating={5} {...testimonial} />

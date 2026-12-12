@@ -8,16 +8,16 @@ export function ContactFulfilment() {
     return (
         <div className="bg-surface-alt">
             <section aria-labelledby="contact-fulfilment-title" className="layout-container pt-8 pb-10">
-                <h2 id="contact-fulfilment-title" className="text-h2 text-content">{contactCopy.fulfilmentTitle}</h2>
-                <ul className="mt-4 grid grid-cols-2 gap-3">
+                <h2 id="contact-fulfilment-title" className="text-h3 text-content lg:text-h2">{contactCopy.fulfilmentTitle}</h2>
+                <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
                     {fulfilmentOptions.map((option) => {
                         const Icon = icons[option.icon];
 
                         return (
                             <li key={option.title} className="rounded-card bg-surface p-5">
                                 <Icon aria-hidden="true" className="size-5" />
-                                <h3 className="mt-3 text-h3 text-content">{option.title}</h3>
-                                <p className="mt-3 text-body text-content-muted">{option.text}</p>
+                                <h3 className="mt-3 text-label text-content lg:text-h3">{option.title}</h3>
+                                <p className="mt-3 text-caption text-content-muted lg:text-body">{option.text}</p>
                             </li>
                         );
                     })}

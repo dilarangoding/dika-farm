@@ -85,8 +85,8 @@ export function ContactCards({ site }: { site: PublicSiteContent }) {
 
     return (
         <section aria-labelledby="contact-cards-title" className="layout-container pt-8 pb-8">
-            <h2 id="contact-cards-title" className="text-h2 text-content">{contactCopy.contactsTitle}</h2>
-            <ul className="mt-4 grid grid-cols-3 gap-3">
+            <h2 id="contact-cards-title" className="text-h3 text-content lg:text-h2">{contactCopy.contactsTitle}</h2>
+            <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
                 {[...whatsAppCards, instagramCard].map(({ key, ...card }) => (
                     <li key={key}>
                         <ContactCard {...card} />
