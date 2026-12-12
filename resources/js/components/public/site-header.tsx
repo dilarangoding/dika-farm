@@ -3,7 +3,6 @@ import { Logo } from '@/components/shared/logo';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { MobileMenu } from '@/components/public/mobile-menu';
 import type { NavigationItem } from '@/components/public/navigation';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
 
 export type SiteHeaderProps = {
@@ -13,7 +12,7 @@ export type SiteHeaderProps = {
     tagline?: string;
     /** When set, the logo links here. */
     homeHref?: string;
-    /** WhatsApp action ("Chat WhatsApp"); omitted when missing or invalid (see lib/whatsapp.ts). */
+    /** WhatsApp action ("Chat WhatsApp"); shown disabled when the phone is missing or invalid (see lib/whatsapp.ts). */
     whatsAppPhone?: string;
     whatsAppMessage?: string;
     whatsAppLabel?: string;
@@ -38,9 +37,6 @@ export function SiteHeader({
     className,
 }: SiteHeaderProps) {
     const logo = <Logo tagline={tagline} />;
-    const showWhatsApp =
-        whatsAppPhone !== undefined &&
-        buildWhatsAppUrl(whatsAppPhone) !== undefined;
 
     return (
         <header className={cn('border-b border-line bg-surface', className)}>
@@ -84,14 +80,12 @@ export function SiteHeader({
                             ))}
                         </ul>
                     </nav>
-                    {showWhatsApp ? (
-                        <WhatsAppButton
-                            phone={whatsAppPhone}
-                            message={whatsAppMessage}
-                        >
-                            {whatsAppLabel}
-                        </WhatsAppButton>
-                    ) : null}
+                    <WhatsAppButton
+                        phone={whatsAppPhone}
+                        message={whatsAppMessage}
+                    >
+                        {whatsAppLabel}
+                    </WhatsAppButton>
                 </div>
             </div>
         </header>

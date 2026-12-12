@@ -9,6 +9,7 @@ The single editable manual verification record for Phase 4. `docs/PROGRESS.md` l
 | Phase 4C manual reinspection | The user manually reinspected the Phase 4C corrections and confirmed they work satisfactorily. Recorded as a general confirmation; the 4C rows below were not individually marked `Passed`. |
 | Phase 5A manual inspection | The user manually inspected PublicLayout and confirmed it works satisfactorily (general confirmation; rows L-01–L-08 remain `Not checked`). |
 | Phase 5B manual inspection | The user manually inspected the Homepage and confirmed it works satisfactorily (general confirmation; rows H-01–H-13 remain `Not checked`). |
+| Phase 5C manual inspection | The user manually inspected the Katalog Bibit page and accepted it (general confirmation; rows K-01–K-14 remain `Not checked`). |
 | Individually verified procedures | **None recorded.** All 45 numbered checks below remain `Not checked` (the table statuses were deliberately not changed by the overall confirmation). Mark a row `Passed` only after performing its procedure. |
 | Previously known defects, now corrected in Phase 4C | B-04 Badge height, B-06 Chip touch target, S-01 Select chevron, S-06 preset-chip target, H-02/P-02/P-04 WhatsApp invalid input. **Corrected, awaiting manual reinspection** (section "Phase 4C corrections" below). Phase 4C changes were made by static review only. |
 | Accepted visual deviations | DateRangePopover native date-field format differs from the PDF's "1 Sep 2026" (see below). Other documented deviations stay as listed in `COMPONENTS.md`. |
@@ -86,7 +87,7 @@ Playground section: *C-04*.
 | ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
 |---|---|---|---|---|---|---|---|---|
 | H-01 | Logo rendering | Komponen Halaman Publik / Admin | View sizes and the inverse tone; zoom 200%. | Circular crop of the approved JPEG, 36/40 px marks, readable name/tagline, no distortion. | Desktop | Not checked | Raster 1024 px JPEG; inverse tone Estimated |  |
-| H-02 | WhatsAppButton and URL | Sistem Visual §04 | Read the printed URLs; try the guarded click. | `https://wa.me/<digits>?text=<encoded>`; invalid/missing destinations render nothing (4C-06); new-tab attributes present (DevTools). | Desktop | Not checked | URL format not re-checked against WhatsApp docs; icon size Estimated |  |
+| H-02 | WhatsAppButton and URL | Sistem Visual §04 | Read the printed URLs; try the guarded click. | `https://wa.me/<digits>?text=<encoded>`; invalid/missing destinations render the same button disabled (Phase 5C.1; was "nothing" in 4C-06); new-tab attributes present (DevTools). | Desktop | Not checked | URL format not re-checked against WhatsApp docs; icon size Estimated |  |
 | H-03 | StatusBadge mappings | Sistem Visual §04; admin finals | Compare each label's color with the references; check the unknown example. | All 11 labels map as documented; unknown renders neutral. | Desktop | Not checked | Draf (one reference); Katalog badge inconsistency resolved in favor of DS |  |
 
 ## 5. C-05 Public components
@@ -178,6 +179,18 @@ Open `/katalog-bibit` at 1440 px beside `Katalog · Desktop.png`. If the page fa
 | K-12 | Homepage regression | `/` still matches the accepted layout; the four product cards are unchanged (all "Tersedia" Leaf). | Not checked |
 | K-13 | Overflow, console | No horizontal scrollbar at 1440/1280/1024; no console errors; title "Katalog Bibit - …". | Not checked |
 | K-14 | Existing Selects | Playground Selects still show their chevron (`showChevron` default). | Not checked |
+
+## Phase 5C.1 inline WhatsApp actions (implemented by static review, **awaiting manual verification**)
+Supersedes the "WhatsApp absent" expectations in H-09, H-11 and K-10 (no contact is configured).
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| W-01 | Header (≥1024) and MobileMenu (open it below 1024) | "Chat WhatsApp" green button visible, 187 × 48, slightly dimmed; cursor not-allowed; not reachable with Tab; click does nothing. | Not checked |
+| W-02 | Homepage hero and CTA | "Tanya via WhatsApp" (white outline, no icon) and "Chat WhatsApp" (green, icon) present at their design positions, dimmed ≈ 80 %; clicking opens nothing. | Not checked |
+| W-03 | Catalog callout | "Tanya harga partai besar" green button with icon below the text, dimmed, inert. | Not checked |
+| W-04 | Floating button | Still absent without a contact. | Not checked |
+| W-05 | Playground, WhatsAppButton and MobileMenu examples | Valid rows still produce links; missing/invalid rows and the "phone missing" examples show the disabled button; no navigation, no new tab. | Not checked |
+| W-06 | Accessibility | A disabled button is announced with "belum tersedia" (spot check with a screen reader, optional). | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

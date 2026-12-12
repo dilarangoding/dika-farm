@@ -1,7 +1,7 @@
 import { Check, Sprout, Truck } from 'lucide-react';
 import { HomeAction } from '@/components/public/home/home-action';
 import { heroHighlights } from '@/components/public/home/home-content';
-import { buttonClassName } from '@/components/ui/button-styles';
+import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 
 const highlightIcons = {
     sprout: Sprout,
@@ -19,12 +19,14 @@ const highlightIcons = {
 export function HomeHero({
     imageSrc,
     catalogHref,
-    whatsAppHref,
+    whatsAppPhone,
+    whatsAppMessage,
 }: {
     imageSrc?: string;
     catalogHref?: string;
-    /** Chat URL, or undefined when no valid contact is configured (the button is then omitted). */
-    whatsAppHref?: string;
+    /** Contact for "Tanya via WhatsApp"; without a valid one the button is shown disabled. */
+    whatsAppPhone?: string;
+    whatsAppMessage?: string;
 }) {
     return (
         <section
@@ -48,16 +50,15 @@ export function HomeHero({
                 </p>
                 <div className="mt-6 flex gap-3">
                     <HomeAction href={catalogHref} variant="accent">Lihat Katalog</HomeAction>
-                    {whatsAppHref ? (
-                        <a
-                            href={whatsAppHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={buttonClassName('outline', 'border-white bg-transparent text-white focus-visible:outline-white')}
-                        >
-                            Tanya via WhatsApp
-                        </a>
-                    ) : null}
+                    <WhatsAppButton
+                        phone={whatsAppPhone}
+                        message={whatsAppMessage}
+                        variant="outline"
+                        icon={false}
+                        className="border-white bg-transparent text-white focus-visible:outline-white"
+                    >
+                        Tanya via WhatsApp
+                    </WhatsAppButton>
                 </div>
                 <ul className="mt-5 flex border-t border-white/20 pt-5">
                     {heroHighlights.map((item) => {

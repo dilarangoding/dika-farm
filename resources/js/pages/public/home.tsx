@@ -11,7 +11,6 @@ import { HomeTestimonials } from '@/components/public/home/home-testimonials';
 import { samplePhoto } from '@/components/public/sample-products';
 import { primaryWhatsAppPhone, publicSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 /**
  * Homepage (route `home`, `/`), desktop first. Sections in the order of
@@ -20,15 +19,12 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
  */
 export default function Home() {
     const whatsAppPhone = primaryWhatsAppPhone(publicSite);
-    const whatsAppHref = whatsAppPhone
-        ? buildWhatsAppUrl(whatsAppPhone, publicSite.whatsAppMessage)
-        : undefined;
     const { catalog, orderForm } = homeDestinations;
 
     return (
         <>
             <Head title="Beranda" />
-            <HomeHero imageSrc={samplePhoto} catalogHref={catalog} whatsAppHref={whatsAppHref} />
+            <HomeHero imageSrc={samplePhoto} catalogHref={catalog} whatsAppPhone={whatsAppPhone} whatsAppMessage={publicSite.whatsAppMessage} />
             <HomeCategories catalogHref={catalog} />
             <HomeFeaturedProducts catalogHref={catalog} />
             <HomeProcess />

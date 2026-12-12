@@ -1,7 +1,7 @@
 import { HomeAction } from '@/components/public/home/home-action';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 
-/** Forest Deep call-to-action band (24 px radius, 24 px padding). The WhatsApp button is omitted when no valid contact is configured. */
+/** Forest Deep call-to-action band (24 px radius, 24 px padding). The WhatsApp button is shown disabled when no valid contact is configured. */
 export function HomeCta({
     orderFormHref,
     whatsAppPhone,
@@ -20,9 +20,7 @@ export function HomeCta({
                 </p>
                 <div className="mt-4 flex gap-3">
                     <HomeAction href={orderFormHref} variant="accent">Isi Formulir Pemesanan</HomeAction>
-                    {whatsAppPhone ? (
-                        <WhatsAppButton phone={whatsAppPhone} message={whatsAppMessage}>Chat WhatsApp</WhatsAppButton>
-                    ) : null}
+                    <WhatsAppButton phone={whatsAppPhone} message={whatsAppMessage}>Chat WhatsApp</WhatsAppButton>
                 </div>
             </div>
         </section>

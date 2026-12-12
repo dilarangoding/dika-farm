@@ -72,6 +72,9 @@ Source `pages/public/catalog.tsx`, route `catalog` (`/katalog-bibit`), reference
 - **Unavailable destinations:** product detail (cards are plain blocks).
 - **Deviations:** photographs; badge tones; WhatsApp button and floating button absent without a configured contact; "Status" option list, empty-state message and category/status behavior are provisional; the callout is a local panel, not `Callout`.
 
+## Phase 5C.1 update
+Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
+
 ## Phase 5A shell findings (desktop finals, 1440 px)
 - Header (81 px, Logo + tagline, six links, green "Chat WhatsApp" button), footer (Cream with 4 columns + Forest Deep band) and 1200 px content edges are identical on all 10 finals; the active item is underlined and Forest-colored.
 - Floating WhatsApp (56 px circle, 32 px from the right edge) is present on Baca Artikel, Beranda, Daftar Artikel, Detail Produk, Galeri & Testimoni, Katalog, Lokasi & Kontak, Profil & Alur; **absent on both Formulir Pemesanan finals**.

@@ -5,13 +5,12 @@ import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { Logo } from '@/components/shared/logo';
 import { DialogClose, DialogCloseButton, DialogTitle } from '@/components/ui/dialog';
 import type { NavigationItem } from '@/components/public/navigation';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
 
 export type MobileMenuProps = {
     items: readonly NavigationItem[];
     tagline?: string;
-    /** WhatsApp action at the bottom of the menu; omitted when the phone is missing or invalid (see lib/whatsapp.ts). */
+    /** WhatsApp action at the bottom of the menu; shown disabled when the phone is missing or invalid (see lib/whatsapp.ts). */
     whatsAppPhone?: string;
     whatsAppMessage?: string;
     whatsAppLabel?: string;
@@ -41,10 +40,6 @@ export function MobileMenu({
     title = 'Menu',
     className,
 }: MobileMenuProps) {
-    const showWhatsApp =
-        whatsAppPhone !== undefined &&
-        buildWhatsAppUrl(whatsAppPhone) !== undefined;
-
     return (
         <DialogPrimitive.Root>
             <DialogPrimitive.Trigger asChild>
@@ -94,17 +89,15 @@ export function MobileMenu({
                             ))}
                         </ul>
                     </nav>
-                    {showWhatsApp ? (
-                        <div className="layout-container w-full py-6">
-                            <WhatsAppButton
-                                phone={whatsAppPhone}
-                                message={whatsAppMessage}
-                                className="w-full"
-                            >
-                                {whatsAppLabel}
-                            </WhatsAppButton>
-                        </div>
-                    ) : null}
+                    <div className="layout-container w-full py-6">
+                        <WhatsAppButton
+                            phone={whatsAppPhone}
+                            message={whatsAppMessage}
+                            className="w-full"
+                        >
+                            {whatsAppLabel}
+                        </WhatsAppButton>
+                    </div>
                 </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
         </DialogPrimitive.Root>

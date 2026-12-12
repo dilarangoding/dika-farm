@@ -85,13 +85,13 @@ export function PublicShowcase() {
             </Example>
             <Example
                 title="MobileMenu — standalone (full-screen dialog)"
-                notes="Opens a full-screen modal dialog over the playground. Also check the 'no valid WhatsApp number' variant: the bottom button must be absent."
+                notes="Opens a full-screen modal dialog over the playground. Also check the 'no valid WhatsApp number' variant: the bottom button stays visible but disabled (not focusable)."
                 code={`<MobileMenu items={items} tagline="…" whatsAppPhone={phone} />`}
             >
                 <NavigationGuard>
                     <div className="flex items-center gap-6">
                         <div className="flex items-center gap-2"><MobileMenu items={publicNavItems} tagline="Pembibitan Cilongok sejak 2007" whatsAppPhone={devPhoneA} /><span className="text-caption">with WhatsApp</span></div>
-                        <div className="flex items-center gap-2"><MobileMenu items={publicNavItems} whatsAppPhone="abc" /><span className="text-caption">invalid phone (no button)</span></div>
+                        <div className="flex items-center gap-2"><MobileMenu items={publicNavItems} whatsAppPhone="abc" /><span className="text-caption">invalid phone (disabled button)</span></div>
                     </div>
                 </NavigationGuard>
             </Example>

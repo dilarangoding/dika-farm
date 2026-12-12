@@ -57,7 +57,7 @@ export function SharedShowcase() {
             </Example>
             <Example
                 title="WhatsAppButton and URL generation"
-                notes="FICTIONAL numbers only. Clicks are blocked by the playground guard and the target URL is reported (nothing is opened or sent). Contract (lib/whatsapp.ts): optional leading +, 8–15 digits, first digit 1–9, separators space . - ( ) allowed. A missing/invalid destination renders NOTHING (no dead anchor), like SiteHeader, MobileMenu and FloatingWhatsApp; its row below then shows only the explanation and 'undefined'. Expected for valid ones: https://wa.me/<digits>?text=<URL-encoded message>. Syntax check only: a valid number is not proven to be registered with WhatsApp."
+                notes="FICTIONAL numbers only. Clicks are blocked by the playground guard and the target URL is reported (nothing is opened or sent). Contract (lib/whatsapp.ts): optional leading +, 8–15 digits, first digit 1–9, separators space . - ( ) allowed. A missing/invalid destination renders the SAME button as a native disabled <button> (80 % opacity, not focusable, no href, sr-only "belum tersedia"), so inline actions (SiteHeader, MobileMenu, Homepage, Catalog) keep their composition; FloatingWhatsApp is different and renders nothing. Its row then shows 'undefined'. Expected for valid ones: https://wa.me/<digits>?text=<URL-encoded message>. Syntax check only: a valid number is not proven to be registered with WhatsApp."
                 code={`<WhatsAppButton phone={contact.phone} message="Halo…">Pesan via WhatsApp</WhatsAppButton>`}
             >
                 <NavigationGuard>
@@ -72,6 +72,11 @@ export function SharedShowcase() {
                             </div>
                         ))}
                         <WhatsAppButton phone={devPhoneA} newTab={false} className="w-full max-w-xs">Same tab, full width</WhatsAppButton>
+                        <div className="flex flex-wrap items-center gap-3 rounded-control bg-forest-deep p-4">
+                            <WhatsAppButton phone={devPhoneA} variant="outline" icon={false} className="border-white bg-transparent text-white">Outline, no icon (valid)</WhatsAppButton>
+                            <WhatsAppButton variant="outline" icon={false} className="border-white bg-transparent text-white">Outline, no icon (phone missing)</WhatsAppButton>
+                            <WhatsAppButton>Phone missing (disabled)</WhatsAppButton>
+                        </div>
                     </div>
                 </NavigationGuard>
             </Example>
