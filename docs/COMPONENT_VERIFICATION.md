@@ -316,6 +316,7 @@ Local environment only. Refresh Wayfinder first (`php artisan wayfinder:generate
 | AD-08 | Riwayat transaksi | Header, tabs (second/third unavailable), search 300 px, chips "Semua · 10 / Belum Dibayar · 2 / DP · 4 / Lunas · 4", month select, table with 8 rows on page 1 and 2 on page 2 (pagination 1–2), badges and "Dibayar …" captions, disabled edit icons; search "darto" → 1 row; chip filters; empty message. | Not checked |
 | AD-09 | Navigation flow | Dashboard ↔ Riwayat ↔ Catat penjualan links work; no link leads to a 404; unavailable items are inert; no "Detail Transaksi" exists (no design). | Not checked |
 | AD-10 | Non-local environment | With `APP_ENV=production` (scratch copy) the three admin URLs return 404 (do not cache routes in this working copy). | Not checked |
+| AD-11 | Pengeluaran | `/admin/pengeluaran`: sidebar item active; tabs (middle active, Laporan inert until the reports commit); summary card with a six-segment bar and legend; six table rows with colored category dots; right panel with seven chips (Polybag selected), date "6 Desember 2026", nominal "Rp" placeholder; save disabled; edit icons disabled. | Not checked |
 | AD-06 | Console | No console errors or React warnings. | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)

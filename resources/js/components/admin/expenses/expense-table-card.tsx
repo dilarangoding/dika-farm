@@ -1,0 +1,50 @@
+import { Pencil } from 'lucide-react';
+import { AdminCard } from '@/components/admin/admin-card';
+import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
+import { expenseCategoryTone, sampleExpenses } from '@/components/admin/sample-expenses';
+import { formatRupiah, formatShortDate } from '@/components/admin/sample-transactions';
+import { cn } from '@/lib/utils';
+
+/**
+ * Expense rows of the final (Tanggal, Kategori with its color dot, Keterangan,
+ * Nominal right-aligned, edit icon). The final shows no search, filter or
+ * pagination, so none exist. Edit is unavailable (no edit screen is drawn), so
+ * the icon is a disabled button.
+ */
+export function ExpenseTableCard() {
+    return (
+        <AdminCard aria-label="Catatan pengeluaran">
+            <AdminTable aria-label="Catatan pengeluaran">
+                <thead>
+                    <tr>
+                        <AdminTh>Tanggal</AdminTh>
+                        <AdminTh>Kategori</AdminTh>
+                        <AdminTh>Keterangan</AdminTh>
+                        <AdminTh align="right">Nominal</AdminTh>
+                        <AdminTh><span className="sr-only">Aksi</span></AdminTh>
+                    </tr>
+                </thead>
+                <tbody>
+                    {sampleExpenses.map((item) => (
+                        <tr key={item.id}>
+                            <AdminTd className="whitespace-nowrap">{formatShortDate(item.date)}</AdminTd>
+                            <AdminTd className="whitespace-nowrap">
+                                <span className="flex items-center gap-3 text-label text-content">
+                                    <span aria-hidden="true" className={cn('size-2 rounded-full', expenseCategoryTone[item.category])} />
+                                    {item.category}
+                                </span>
+                            </AdminTd>
+                            <AdminTd className="text-content-muted">{item.description}</AdminTd>
+                            <AdminTd align="right" className="text-label whitespace-nowrap">{formatRupiah(item.amount)}</AdminTd>
+                            <AdminTd className="pr-0">
+                                <button type="button" disabled aria-label={`Ubah pengeluaran ${item.description} (belum tersedia)`} className="grid size-10 cursor-not-allowed place-items-center rounded-full text-content">
+                                    <Pencil aria-hidden="true" className="size-5" />
+                                </button>
+                            </AdminTd>
+                        </tr>
+                    ))}
+                </tbody>
+            </AdminTable>
+        </AdminCard>
+    );
+}

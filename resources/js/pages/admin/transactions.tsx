@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { AdminCard } from '@/components/admin/admin-card';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
-import { AdminTabNav } from '@/components/admin/admin-tab-nav';
+import { BukuKasTabs } from '@/components/admin/buku-kas-tabs';
 import { sampleTransactions } from '@/components/admin/sample-transactions';
 import { filterHistory, historyPageSize } from '@/components/admin/transactions/history-content';
 import type { StatusChip } from '@/components/admin/transactions/history-content';
@@ -12,7 +12,7 @@ import { HistoryTable } from '@/components/admin/transactions/history-table';
 import { HistoryToolbar } from '@/components/admin/transactions/history-toolbar';
 import { LinkAction } from '@/components/public/link-action';
 import { AdminLayout } from '@/layouts/admin-layout';
-import { sales, transactions } from '@/routes/admin';
+import { sales } from '@/routes/admin';
 
 /**
  * Riwayat transaksi (route `admin.transactions`, `/admin/transaksi`, local
@@ -41,14 +41,7 @@ export default function Transactions() {
                 description="Semua penjualan yang dicatat dari WhatsApp atau pembeli yang datang langsung."
                 actions={<LinkAction href={sales().url} variant="primary">Catat penjualan baru</LinkAction>}
             />
-            <AdminTabNav
-                label="Buku kas usaha"
-                items={[
-                    { label: 'Riwayat transaksi', href: transactions().url, active: true },
-                    { label: 'Pengeluaran operasional' },
-                    { label: 'Laporan keuangan' },
-                ]}
-            />
+            <div className="mt-5"><BukuKasTabs active="transactions" /></div>
             <HistoryToolbar
                 all={sampleTransactions}
                 query={query}

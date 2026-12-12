@@ -36,7 +36,7 @@ export default function Dashboard() {
                 description={dashboardGreeting.description}
                 actions={
                     <>
-                        <LinkAction variant="outline">Catat pengeluaran</LinkAction>
+                        <LinkAction href={dashboardDestinations.expenses} variant="outline">Catat pengeluaran</LinkAction>
                         <LinkAction href={dashboardDestinations.sales} variant="primary">Catat penjualan baru</LinkAction>
                     </>
                 }

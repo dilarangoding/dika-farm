@@ -1,4 +1,6 @@
-import { sales, transactions } from '@/routes/admin';
+import { expenseSummary } from '@/components/admin/sample-expenses';
+import { formatRupiah } from '@/lib/currency';
+import { expenses, sales, transactions } from '@/routes/admin';
 
 /**
  * TEMPORARY PRESENTATION DATA for the Dashboard (Admin · Dashboard.png).
@@ -14,7 +16,7 @@ export const dashboardGreeting = {
 
 export const dashboardStats = [
     { icon: 'income', label: 'Pemasukan bulan ini', value: 'Rp18.450.000', description: 'Naik 12% dari November' },
-    { icon: 'expense', label: 'Pengeluaran bulan ini', value: 'Rp6.120.000', description: '14 catatan · terbesar: polybag' },
+    { icon: 'expense', label: 'Pengeluaran bulan ini', value: formatRupiah(expenseSummary.total), description: '14 catatan · terbesar: polybag' },
     { icon: 'profit', label: 'Laba bersih', value: 'Rp12.330.000', description: 'Pemasukan dikurangi pengeluaran' },
     { icon: 'count', label: 'Transaksi tercatat', value: '32', description: '4 belum lunas' },
 ] as const;
@@ -33,4 +35,8 @@ export const stockAttention = [
 ] as const;
 
 /** Destinations of the Dashboard actions; set when the page exists. */
-export const dashboardDestinations: { sales?: string; transactions?: string } = { sales: sales().url, transactions: transactions().url };
+export const dashboardDestinations: { sales?: string; transactions?: string; expenses?: string } = {
+    sales: sales().url,
+    transactions: transactions().url,
+    expenses: expenses().url,
+};
