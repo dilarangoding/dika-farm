@@ -11,7 +11,7 @@ import { StatusBadge } from '@/components/shared/status-badge';
  */
 export function HistoryTable({ transactions }: { transactions: readonly SampleTransaction[] }) {
     return (
-        <AdminTable aria-label="Riwayat transaksi">
+        <AdminTable aria-label="Riwayat transaksi" className="max-lg:hidden">
             <thead>
                 <tr>
                     <AdminTh>Tanggal</AdminTh>

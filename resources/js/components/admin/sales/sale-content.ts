@@ -23,6 +23,18 @@ export const paymentOptions: readonly { value: PaymentStatus; label: string }[] 
     { value: 'Lunas', label: 'Lunas' },
 ];
 
+/** Mobile wording and order of the same options (Admin Mobile · Catat Penjualan.png): Lunas / DP / Belum and Ambil / Kirim. */
+export const mobilePaymentOptions: readonly { value: PaymentStatus; label: string }[] = [
+    { value: 'Lunas', label: 'Lunas' },
+    { value: 'DP', label: 'DP' },
+    { value: 'Belum Dibayar', label: 'Belum' },
+];
+
+export const mobileReceivingOptions: readonly { value: SaleReceiving; label: string }[] = [
+    { value: 'pickup', label: 'Ambil' },
+    { value: 'delivery', label: 'Kirim' },
+];
+
 export const orderOptions: readonly { value: OrderStatus; label: string }[] = [
     { value: 'Disiapkan', label: 'Disiapkan' },
     { value: 'Selesai', label: 'Selesai' },

@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { BuyerCard, ItemsCard, PaymentCard, ReceivingCard } from '@/components/admin/sales/sale-cards';
+import { BuyerCard, ItemsCard, PaymentCard, ReceivingCard, ReceivingPaymentMobileCard } from '@/components/admin/sales/sale-cards';
 import { initialSale, saleTotal, salePaid } from '@/components/admin/sales/sale-content';
 import type { SaleItem } from '@/components/admin/sales/sale-content';
-import { SaleSummary } from '@/components/admin/sales/sale-summary';
+import { SaleMobileBar, SaleSummary } from '@/components/admin/sales/sale-summary';
 import { findSampleProduct } from '@/components/public/sample-products';
 
 /**
  * Local state of "Catat penjualan baru": every field of the four cards plus the
  * summary live here, so switching receiving or payment states never resets
- * entered values. Totals are recomputed on each render (provisional display
+ * entered values. The desktop cards and the mobile cards (ReceivingPaymentMobileCard,
+ * SaleMobileBar) read and write this same state, so a viewport change never
+ * resets anything. Totals are recomputed on each render (provisional display
  * arithmetic). Nothing is submitted or stored.
  */
 export function SaleForm({ cancelHref }: { cancelHref?: string }) {
@@ -49,8 +51,8 @@ export function SaleForm({ cancelHref }: { cancelHref?: string }) {
     };
 
     return (
-        <form onSubmit={(event) => event.preventDefault()} className="mt-6 flex flex-col items-start gap-4 lg:flex-row">
-            <div className="flex w-full min-w-0 flex-1 flex-col gap-4">
+        <form onSubmit={(event) => event.preventDefault()} className="mt-4 flex flex-col gap-4 lg:mt-6 lg:flex-row lg:items-start">
+            <div className="flex w-full min-w-0 flex-1 flex-col gap-4 max-lg:mb-0">
                 <BuyerCard date={date} onDateChange={setDate} buyer={buyer} onBuyerChange={setBuyer} whatsApp={whatsApp} onWhatsAppChange={setWhatsApp} />
                 <ItemsCard
                     items={items}
@@ -62,8 +64,13 @@ export function SaleForm({ cancelHref }: { cancelHref?: string }) {
                 />
                 <ReceivingCard receiving={receiving} onReceivingChange={setReceiving} address={address} onAddressChange={setAddress} deliveryDate={deliveryDate} onDeliveryDateChange={setDeliveryDate} />
                 <PaymentCard payment={payment} onPaymentChange={setPayment} order={order} onOrderChange={setOrder} deposit={deposit} onDepositChange={setDeposit} note={note} onNoteChange={setNote} />
+                <ReceivingPaymentMobileCard
+                    receiving={receiving} onReceivingChange={setReceiving} address={address} onAddressChange={setAddress} deliveryDate={deliveryDate} onDeliveryDateChange={setDeliveryDate}
+                    payment={payment} onPaymentChange={setPayment} order={order} onOrderChange={setOrder} deposit={deposit} onDepositChange={setDeposit} note={note} onNoteChange={setNote}
+                />
             </div>
             <SaleSummary items={items} shipping={shipping} total={total} payment={payment} paid={paid} cancelHref={cancelHref} />
+            <SaleMobileBar total={total} payment={payment} paid={paid} />
         </form>
     );
 }

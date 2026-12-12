@@ -34,6 +34,32 @@ export const stockAttention = [
     { name: 'Bibit Mangklid', note: 'Disembunyikan dari tombol pesan', status: 'Habis' },
 ] as const;
 
+/**
+ * TEMPORARY PRESENTATION DATA for the mobile Dashboard (Admin Mobile ·
+ * Ringkasan.png). Same sample figures as the desktop where they exist
+ * (income, profit, the December expense total), but the mobile final draws a
+ * different fourth card ("Belum dibayar" instead of "Transaksi tercatat") and
+ * says "9 catatan" where the desktop says "14 catatan"; the two were not
+ * reconciled. The mobile stock note of Aren is cut off in the final
+ * ("…konfirmasi jum"); the completion below ("…jumlah") is taken from the
+ * catalog availability help text. Replace with page props in the backend phase.
+ */
+export const dashboardMobile = {
+    period: 'Ringkasan Desember 2026',
+    stats: [
+        { label: 'Pemasukan', amount: 18450000, note: '32 transaksi' },
+        { label: 'Pengeluaran', amount: expenseSummary.total, note: '9 catatan' },
+        { label: 'Laba bersih', amount: 12330000, note: 'Bulan berjalan', tone: 'highlight' },
+        { label: 'Belum dibayar', amount: 9250000, note: '4 pembeli' },
+    ],
+    stockCheck: [
+        { name: 'Aren', note: 'Pengunjung diminta konfirmasi jumlah', status: 'Terbatas' },
+        { name: 'Mangklid', note: 'Tidak bisa dipesan sementara', status: 'Habis' },
+    ],
+    topSeedlingsMonth: 'November',
+    unpaidLimit: 4,
+} as const;
+
 /** Destinations of the Dashboard actions; set when the page exists. */
 export const dashboardDestinations: { sales?: string; transactions?: string; expenses?: string; catalog?: string } = {
     sales: sales().url,

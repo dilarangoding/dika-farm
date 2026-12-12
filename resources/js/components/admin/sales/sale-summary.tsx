@@ -1,4 +1,5 @@
 import { AdminCard } from '@/components/admin/admin-card';
+import { AdminMobileActionBar } from '@/components/admin/admin-mobile-header';
 import { findSampleProduct } from '@/components/public/sample-products';
 import { saleSubtotal } from '@/components/admin/sales/sale-content';
 import type { SaleItem } from '@/components/admin/sales/sale-content';
@@ -31,7 +32,7 @@ export function SaleSummary({
     cancelHref?: string;
 }) {
     return (
-        <AdminCard aria-labelledby="sale-summary-title" className="w-full shrink-0 lg:w-90">
+        <AdminCard aria-labelledby="sale-summary-title" className="hidden w-full shrink-0 lg:block lg:w-90">
             <h2 id="sale-summary-title" className="text-h3 text-content">Ringkasan</h2>
             <ul className="mt-3 flex flex-col gap-2 border-b border-line pb-4 text-body text-content-muted">
                 {items.map((item) => (
@@ -60,5 +61,32 @@ export function SaleSummary({
             </div>
             <p className="mt-2 text-center text-caption text-content-muted">Transaksi masih bisa diubah dari Riwayat transaksi.</p>
         </AdminCard>
+    );
+}
+
+/**
+ * Mobile summary and submit bar of "Catat penjualan" (final: "Total",
+ * "Sisa setelah DP", full-width "Simpan transaksi"): sticks to the viewport
+ * bottom in place of the bottom navigation. The outstanding line is shown
+ * unless the sale is paid in full (it reads "Sisa tagihan" when nothing was
+ * paid). **Nothing is saved**: the save button is disabled.
+ */
+export function SaleMobileBar({ total, payment, paid }: { total: number; payment: PaymentStatus; paid: number }) {
+    return (
+        <AdminMobileActionBar>
+            <dl className="flex flex-col gap-0.5">
+                <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-body text-content-muted">Total</dt>
+                    <dd className="text-h3 text-content">{formatRupiah(total)}</dd>
+                </div>
+                {payment !== 'Lunas' ? (
+                    <div className="flex items-baseline justify-between gap-3">
+                        <dt className="text-caption text-content-muted">{payment === 'DP' ? 'Sisa setelah DP' : 'Sisa tagihan'}</dt>
+                        <dd className="text-label text-harvest-ink">{formatRupiah(Math.max(0, total - paid))}</dd>
+                    </div>
+                ) : null}
+            </dl>
+            <Button className="mt-3 w-full" disabled>Simpan transaksi</Button>
+        </AdminMobileActionBar>
     );
 }

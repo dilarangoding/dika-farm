@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { AdminMobileTaskHeader } from '@/components/admin/admin-mobile-header';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { SaleForm } from '@/components/admin/sales/sale-form';
 import { AdminLayout } from '@/layouts/admin-layout';
@@ -12,12 +13,15 @@ const destinations: { transactions?: string } = { transactions: transactions().u
  * Catat penjualan baru (route `admin.sales`, `/admin/penjualan/baru`, local
  * development preview only), following Admin · Catat Penjualan Baru.png: four
  * numbered cards (Pembeli, Bibit yang dibeli, Penerimaan, Pembayaran & status
- * pesanan) and the Ringkasan card. Local React state only; nothing is saved.
+ * pesanan) and the Ringkasan card. Below `lg` it is the mobile task screen
+ * (Admin Mobile · Catat Penjualan.png): back header, no bottom navigation, a
+ * sticky total / submit bar. Local React state only; nothing is saved.
  */
 export default function SalesCreate() {
     return (
         <>
             <Head title="Catat penjualan baru" />
+            {destinations.transactions ? <AdminMobileTaskHeader title="Catat penjualan" backHref={destinations.transactions} backLabel="Kembali ke Riwayat transaksi" /> : null}
             <AdminPageHeader
                 eyebrow={
                     <nav aria-label="Breadcrumb">
@@ -37,4 +41,4 @@ export default function SalesCreate() {
     );
 }
 
-SalesCreate.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;
+SalesCreate.layout = (page: ReactNode) => <AdminLayout mobileNavigation={false}>{page}</AdminLayout>;

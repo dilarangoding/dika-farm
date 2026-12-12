@@ -1,6 +1,11 @@
 import { cn } from '@/lib/utils';
 
-/** "Menampilkan x dari y transaksi" and numbered page buttons (36 px squares, current page Forest). Local presentation only. */
+/**
+ * "Menampilkan x dari y transaksi" and numbered page buttons (36 px squares,
+ * current page Forest). Local presentation only. The mobile final shows the
+ * count with "geser ke bawah untuk memuat" (infinite loading); no loading
+ * mechanism is approved, so the same numbered pages are kept, centered below.
+ */
 export function HistoryPagination({
     shown,
     total,
@@ -15,11 +20,11 @@ export function HistoryPagination({
     onPageChange: (page: number) => void;
 }) {
     return (
-        <div className="mt-4 flex items-center justify-between gap-4">
+        <div className="mt-4 flex flex-col items-center gap-3 lg:flex-row lg:justify-between lg:gap-4">
             <p className="text-caption text-content-muted">Menampilkan {shown} dari {total} transaksi</p>
             {pageCount > 1 ? (
                 <nav aria-label="Halaman riwayat">
-                    <ul className="flex gap-2">
+                    <ul className="flex flex-wrap justify-center gap-2">
                         {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
                             <li key={number}>
                                 <button
