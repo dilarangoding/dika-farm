@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { KontenMobileHeader } from '@/components/admin/konten-tabs';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ContactSettingsForm } from '@/components/admin/contact/contact-settings-form';
 import { Button } from '@/components/ui/button';
@@ -15,6 +16,7 @@ export default function ContactSettings() {
     return (
         <>
             <Head title="Pengaturan kontak" />
+            <KontenMobileHeader active="contact" />
             <AdminPageHeader
                 eyebrow="Konten website"
                 title="Pengaturan kontak"

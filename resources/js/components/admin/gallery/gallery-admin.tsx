@@ -1,25 +1,29 @@
 import { useState } from 'react';
 import { AdminCard } from '@/components/admin/admin-card';
+import { ResponsiveText } from '@/components/admin/responsive-text';
 import { adminGalleryPhotos, adminTestimonials } from '@/components/admin/gallery/gallery-content';
 import { samplePhoto } from '@/components/public/sample-products';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 
+/** Disabled action: the outline button from `lg`, a text action ("Unggah", "+ Tambah") on mobile, as in the final. */
+const mobileTextAction = 'disabled:opacity-80 max-lg:h-11 max-lg:border-0 max-lg:bg-transparent max-lg:px-2 max-lg:text-forest';
+
 /** "Galeri foto" card: 3-column grid of photos with captions. Reordering (the final says "seret untuk mengubah urutan") and uploading are not implemented: they need drag-and-drop and file storage, so "Unggah foto" is disabled. */
 export function GalleryPhotosCard() {
     return (
-        <AdminCard aria-labelledby="gallery-photos-title" className="min-w-0 flex-1">
+        <AdminCard aria-labelledby="gallery-photos-title" className="min-w-0 flex-1 w-full">
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <h2 id="gallery-photos-title" className="text-h3 text-content">Galeri foto</h2>
-                    <p className="mt-1 text-caption text-content-muted">{adminGalleryPhotos.length} foto · seret untuk mengubah urutan</p>
+                    <p className="mt-1 text-caption text-content-muted">{adminGalleryPhotos.length} foto · <ResponsiveText mobile="geser untuk mengurutkan" desktop="seret untuk mengubah urutan" /></p>
                 </div>
-                <Button variant="outline" disabled className="disabled:opacity-80">Unggah foto</Button>
+                <Button variant="outline" disabled className={mobileTextAction}><ResponsiveText mobile="Unggah" desktop="Unggah foto" /></Button>
             </div>
             <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3">
                 {adminGalleryPhotos.map((caption) => (
                     <li key={caption}>
-                        <img src={samplePhoto} alt="" className="h-30 w-full rounded-card object-cover" />
+                        <img src={samplePhoto} alt="" className="h-23 w-full rounded-card object-cover lg:h-30" />
                         <p className="mt-2 text-caption text-content">{caption}</p>
                     </li>
                 ))}
@@ -40,7 +44,7 @@ export function TestimonialsCard() {
                     <h2 id="testimonials-title" className="text-h3 text-content">Testimoni</h2>
                     <p className="mt-1 text-caption text-content-muted">{shown} dari {adminTestimonials.length} tampil</p>
                 </div>
-                <Button variant="outline" disabled className="disabled:opacity-80">Tambah</Button>
+                <Button variant="outline" disabled className={mobileTextAction}><ResponsiveText mobile="+ Tambah" desktop="Tambah" /></Button>
             </div>
             <ul className="mt-4 divide-y divide-line">
                 {adminTestimonials.map((item) => (
