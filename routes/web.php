@@ -48,5 +48,7 @@ if (app()->environment('local')) {
             Route::inertia('/laporan-keuangan', 'admin/reports')->name('reports');
             Route::inertia('/katalog-bibit', 'admin/catalog')->name('catalog');
             Route::get('/katalog-bibit/{slug}/ubah', AdminProductEditController::class)->name('catalogEdit');
+            Route::inertia('/artikel', 'admin/articles')->name('articles');
+            Route::inertia('/artikel/baru', 'admin/article-create')->name('articleCreate');
         });
 }

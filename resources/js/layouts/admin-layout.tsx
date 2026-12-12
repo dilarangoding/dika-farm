@@ -34,7 +34,7 @@ function pathOf(url: string): string {
     return path === '' ? '/' : path;
 }
 
-/** Active when the current path is the item's path or lies below it, so nested pages keep their module active. */
+/** True when the current path is the item's path or lies below it, so nested pages keep their module active. */
 function isActive(href: string, currentPath: string): boolean {
     const hrefPath = pathOf(href);
     const path = pathOf(currentPath);
@@ -64,13 +64,19 @@ export function AdminLayout({
 }) {
     const { url } = usePage();
     const path = currentPath ?? url;
+    // Several items can match as prefixes (`/admin` matches every page): only the most specific one is active.
+    const activeHref = adminNavigation
+        .flatMap((group) => group.items)
+        .map((item) => item.href)
+        .filter((href): href is string => href !== undefined && isActive(href, path))
+        .sort((a, b) => b.length - a.length)[0];
     const groups: AdminNavigationGroup[] = adminNavigation.map((group) => ({
         title: group.title,
         items: group.items.map((item) => ({
             label: item.label,
             href: item.href,
             icon: icons[item.icon],
-            active: item.href !== undefined && isActive(item.href, path),
+            active: item.href !== undefined && item.href === activeHref,
         })),
     }));
 
