@@ -1,3 +1,5 @@
+import { sales } from '@/routes/admin';
+
 /**
  * TEMPORARY PRESENTATION DATA for the Dashboard (Admin · Dashboard.png).
  * The figures are the final's sample values (revenue, expenses, profit,
@@ -31,4 +33,4 @@ export const stockAttention = [
 ] as const;
 
 /** Destinations of the Dashboard actions; set when the page exists. */
-export const dashboardDestinations: { sales?: string; transactions?: string } = {};
+export const dashboardDestinations: { sales?: string; transactions?: string } = { sales: sales().url };
