@@ -7,10 +7,10 @@ Single place for discovery status, the decision inventory, database-design block
 | Item | State |
 |---|---|
 | Phase 9A (audit and requirements discovery) | **Complete** (static inspection only; nothing run; the design PNGs/PDFs were not re-opened, see Audit §9) |
-| Phase 9B (stakeholder decisions) | Authorized together with 9C–9F. Consolidated into `DECISION_REGISTER.md` (28 business decisions, 6 technical decisions resolved). **Waiting for the stakeholder's single approval/exceptions reply**; 9C–9F not started. Original design images could not be opened (see register §0) |
-| Database schema / ERD | **Not started and not yet possible**: P0 decisions below are unanswered |
+| Phase 9B–9F | **Complete.** Business baseline approved with amendments (`DECISION_REGISTER.md`); design set: `DATABASE_DESIGN.md`, `FINANCIAL_SPECIFICATION.md`, `SECURITY_DESIGN.md`, `BACKEND_ARCHITECTURE.md`, `INERTIA_CONTRACTS.md`, `IMPLEMENTATION_ROADMAP.md`, `PHASE_10_IMPLEMENTATION_PROMPT.md`. Original design images still not inspected (register §0) |
+| Database schema / ERD | **Designed** (documents only; no migration exists) |
 | Backend code, migrations, auth, storage, validation | None created; `User` model and starter migrations only |
-| Decisions confirmed by a stakeholder | **0 of 48** stakeholder questions below (plus six technical decisions, §4). Section 3 recommendations are not decisions. |
+| Decisions confirmed by a stakeholder | The consolidated register (28 decisions) is approved with 12 amendments; sections 3–5 below are the historical question inventory, superseded by `DECISION_REGISTER.md` where they differ. Blockers B1–B7 are cleared. |
 
 Phase 8.1 manual verification: the user confirmed overall that the Phase 8.1 corrections are acceptable; individual checks (PC-01–PC-14) are not recorded as passed.
 
@@ -151,3 +151,7 @@ P1 decisions (PS-04, PS-05, PS-06, TX-04–TX-06, ER-01, ER-02, CM-01–CM-05, M
 - Do not add dependencies (editor, charts, PDF, media library) without separate approval.
 - Keep `docs/PROJECT.md` stale rows (Audit §2.5) on the documentation backlog.
 - Commit discovery updates separately from any later implementation; no AI attribution; do not push without authorization.
+
+## 8. Resume guide for Phase 10 (supersedes §6–§7 above)
+
+Everything needed to implement is in `docs/requirements/`: start from `PHASE_10_IMPLEMENTATION_PROMPT.md` (authoritative entry point), which lists the reading order and the six batches of `IMPLEMENTATION_ROADMAP.md`. Phase 10 requires explicit user authorization and the dependency approvals A-1 (PDF library), A-2 (TipTap), A-3 (MySQL test schema); fallbacks are documented. Open production inputs (not blockers): real contact numbers, address, hours, social accounts, product/content data, first administrator. Discovery must not be repeated; update the register only if a new business decision is made.

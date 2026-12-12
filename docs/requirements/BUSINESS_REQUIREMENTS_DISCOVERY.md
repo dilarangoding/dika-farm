@@ -189,3 +189,56 @@ Frontend completeness is not backend readiness: every sliced screen is complete 
 | O-25, O-26–O-28, X-05 | `js/c/admin/sample-expenses.ts:13,36,45`; `js/c/admin/reports/report-fixtures.ts:84,131,247`; `js/c/admin/dashboard/dashboard-content.ts:17,47` | `docs/ARCHITECTURE.md` Phase 7B |
 | O-33, O-34, C-04, P-16 | `js/pages/admin/login.tsx:38,51`; `js/config/admin-navigation.ts:91`; `routes/web.php:28`; `app/Http/Middleware/EnsureLocalEnvironment.php` | `docs/PAGE_INVENTORY.md` |
 | P-15, AR-2 | `app/Http/Controllers/ProductDetailController.php:18`, `ArticleDetailController.php:18`, `AdminProductEditController.php` | – |
+
+---
+
+## 9. Confirmed baseline (Phase 9B approval; supersedes the "open/proposed" status above)
+
+On approval of `DECISION_REGISTER.md` (amendments A-1…A-12), the recommended proposals PR-01…PR-13 became **CONFIRMED** except where amended (PR-07 amended by A-7: five metrics; PR-08 by A-6; PR-09 by A-9; PR-11 by A-10; PR-12/13 as designed). Items O-/P-/X- above are re-classified as follows: P-01 (10–200 stepper) is **not** a rule (A-1); X-01 resolved by A-2; X-02 by D-06; X-03 and X-08 by A-9 (single source, normalized numbers); X-04 by A-1; X-05 resolved by computing from records; X-06 by the article document design; X-07 by D-24 (email login). Requirements the approved baseline adds or changes:
+
+| ID | Confirmed requirement | Decision |
+|---|---|---|
+| C-09 | WhatsApp hand-off only; no public persistence, no account, no order entity, reservation or tracking; admin records sales manually | D-01 |
+| C-10 | Public quantity rules are global settings (default 1 / unlimited / step 1), public form only | A-1 |
+| C-11 | Availability is manual with the four statuses; behavior per A-2; no stock system | D-04, A-2 |
+| C-12 | Visibility flags (`is_listed`, `is_featured`) are independent of availability; products are archived, never deleted | D-06, A-5 |
+| C-13 | A transaction has items with historical snapshots; buyer data on the transaction; delivery charge in the total; no customer table or numbering; whole Rupiah | D-09, D-10 |
+| C-14 | Order status `disiapkan/selesai/dibatalkan`; never deleted; protected edit and correction workflow; cancellation with reason/actor/time | A-3 |
+| C-15 | Payments are positive records; status derived; overpayment rejected; void ≠ refund; no deletion | D-12, A-4 |
+| C-16 | Expenses: fixed categories, soft delete with reason, no approvals/receipts | A-6 |
+| C-17 | Five distinct metrics; "Selisih operasional" = Omzet − Pengeluaran; as-of receivables; shared Dashboard/report calculation | A-7 |
+| C-18 | CSV and PDF exports are in the initial scope | A-8 |
+| C-19 | Single source for business settings; contacts with stable ids and normalized numbers; inactive until valid; real values entered later | A-9 |
+| C-20 | Media rules: JPEG/PNG/WebP, 5 MB, ≤ 5 photos, safe storage and cleanup | A-10 |
+| C-21 | Articles as validated structured documents, fixed categories, publish date, no view counter; gallery and testimonials with visibility and order | D-19…D-21 |
+| C-22 | Session login by email, no registration, no roles, rate-limited, admin routes always authenticated; password change; recovery deferred | D-24, D-25, D-27 |
+| C-23 | Minimal actor/timestamp auditing where designed; no activity log | A-11 |
+
+### 9.1 Business workflows
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disiapkan: sale recorded
+    Disiapkan --> Selesai: fulfilled
+    Selesai --> Disiapkan: reopened (edit)
+    Disiapkan --> Dibatalkan: cancel (reason, payments voided or refunded)
+    Selesai --> Dibatalkan: cancel (same rules)
+    Dibatalkan --> [*]
+```
+
+```mermaid
+flowchart TD
+    S[Sale recorded] --> PS{Payments}
+    PS -->|none| U[Belum dibayar]
+    PS -->|0 < paid < total| P[DP / sebagian]
+    PS -->|paid = total| L[Lunas]
+    U -->|record payment| P
+    P -->|record remainder| L
+    P -->|record payment| P
+    L -->|void wrong payment| P
+    L -->|refund received money| P
+    P -->|void or refund| U
+    L & P & U -->|cancel after void/refund = 0| C[Dibatalkan]
+```
+
+Product: draft-free; `listed/unlisted` and `featured/not featured` toggles; `tersedia ⇄ terbatas ⇄ masa_semai ⇄ habis` set manually; `archive` removes from the app (history kept). Article: `draft → published` (publish date ≤ today makes it visible), back to draft allowed. Contact: created inactive; activated only with a valid normalized number. Public ordering: product → form → WhatsApp message (no server write) → owner and buyer agree → admin records the sale → payments/settlement → reports.
