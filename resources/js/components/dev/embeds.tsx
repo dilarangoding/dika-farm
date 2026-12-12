@@ -19,11 +19,11 @@ export function renderEmbed(id: string): ReactNode {
         case 'cards':
             return <NavigationGuard><CardsFixture /></NavigationGuard>;
         case 'floating-single':
-            return <div className="h-[200vh] p-4 text-caption text-content-muted">Scroll: the button stays fixed.{floating.single}</div>;
+            return <NavigationGuard placement="before"><div className="h-[200vh] p-4 text-caption text-content-muted">Scroll: the button stays fixed.{floating.single}</div></NavigationGuard>;
         case 'floating-multi':
-            return <div className="h-[200vh] p-4 text-caption text-content-muted">Tap the button to open the chooser.{floating.multi}</div>;
+            return <NavigationGuard placement="before"><div className="h-[200vh] p-4 text-caption text-content-muted">Tap the button to open the chooser.{floating.multi}</div></NavigationGuard>;
         case 'floating-none':
-            return <div className="p-4 text-caption text-content-muted">No valid contact: nothing should render.{floating.none}</div>;
+            return <NavigationGuard placement="before"><div className="p-4 text-caption text-content-muted">No valid contact: nothing should render.{floating.none}</div></NavigationGuard>;
         case 'admin-nav':
             return <NavigationGuard><div className="h-48 p-4 text-caption text-content-muted">Placeholder content</div><AdminBottomNav items={bottomItems} /></NavigationGuard>;
         case 'stat-cards':

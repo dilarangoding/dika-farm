@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, SyntheticEvent } from 'react';
 import { Chip } from '@/components/ui/chip';
 import { cn } from '@/lib/utils';
 
@@ -104,6 +104,7 @@ export function ViewportFrame({
             <div className="overflow-x-auto rounded-control border border-line bg-surface-alt p-3">
                 <iframe
                     title={`Preview ${embedId} at ${width}px`}
+                    sandbox="allow-scripts allow-same-origin"
                     src={`/dev/components?only=${embedId}`}
                     style={{ width, height }}
                     className="block shrink-0 border border-line bg-surface"
@@ -113,27 +114,59 @@ export function ViewportFrame({
     );
 }
 
-/** Blocks link navigation inside previews (links and WhatsApp anchors) and reports it. */
-export function NavigationGuard({ children }: { children: ReactNode }) {
+/**
+ * Blocks link navigation inside previews (links and WhatsApp anchors) and
+ * reports the destination. Development showcase code only: production
+ * components are never wrapped by or aware of it.
+ *
+ * It cancels `click` (mouse, Enter on a focused link, Ctrl/Cmd/Shift-click)
+ * and `auxclick` (middle-click "open in new tab") in the capture phase.
+ * React events cross portals, so Popover/Dialog content rendered outside the
+ * wrapper's DOM subtree is covered too. Only `preventDefault` is used, so
+ * component handlers (menu closing, popover state) still run. The browser's
+ * right-click context menu cannot be intercepted; inside the iframe previews
+ * the `sandbox` attribute (no popups, no top navigation) is the backstop.
+ * `placement="before"` shows the report above the content (use it where the
+ * content is tall or fixed, e.g. the floating button previews).
+ */
+export function NavigationGuard({
+    children,
+    placement = 'after',
+}: {
+    children: ReactNode;
+    placement?: 'before' | 'after';
+}) {
     const [blocked, setBlocked] = useState<string | null>(null);
 
-    return (
-        <div
-            onClickCapture={(event) => {
-                const anchor = (event.target as Element).closest('a');
+    const block = (event: SyntheticEvent) => {
+        const anchor = (event.target as Element).closest('a');
 
-                if (anchor) {
-                    event.preventDefault();
-                    setBlocked(anchor.href);
-                }
-            }}
+        if (anchor) {
+            event.preventDefault();
+            setBlocked(anchor.href || '(anchor without href)');
+        }
+    };
+
+    const report = (
+        <p
+            className={cn(
+                'text-caption text-content-muted',
+                placement === 'before'
+                    ? 'sticky top-0 z-10 border-b border-line bg-surface-alt p-2'
+                    : 'mt-2',
+            )}
         >
+            {blocked
+                ? `Navigation blocked in the playground: ${blocked}`
+                : 'Links in previews are blocked here and reported here.'}
+        </p>
+    );
+
+    return (
+        <div onClickCapture={block} onAuxClickCapture={block}>
+            {placement === 'before' ? report : null}
             {children}
-            <p className="mt-2 text-caption text-content-muted">
-                {blocked
-                    ? `Navigation blocked in the playground: ${blocked}`
-                    : 'Links in previews are blocked here and reported below.'}
-            </p>
+            {placement === 'after' ? report : null}
         </div>
     );
 }
