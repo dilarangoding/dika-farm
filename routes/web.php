@@ -1,20 +1,24 @@
 <?php
 
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\ArticleController;
+use App\Http\Controllers\Admin\ArticleImageController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContactSettingsController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExpenseController;
+use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\TransactionController;
-use App\Http\Controllers\ArticleDetailController;
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
+use App\Http\Controllers\Public\ArticleController as PublicArticleController;
 use App\Http\Controllers\Public\CatalogController as PublicCatalogController;
+use App\Http\Controllers\Public\GalleryController as PublicGalleryController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\OrderPageController;
 use App\Http\Controllers\Public\ProductController as PublicProductController;
@@ -26,10 +30,10 @@ Route::get('/katalog-bibit', PublicCatalogController::class)->name('catalog');
 Route::get('/katalog-bibit/{product:slug}', [PublicProductController::class, 'show'])->name('product');
 Route::get('/pemesanan', OrderPageController::class)->name('order');
 Route::inertia('/tentang-kami', 'public/about')->name('about');
-Route::inertia('/galeri', 'public/gallery')->name('gallery');
+Route::get('/galeri', PublicGalleryController::class)->name('gallery');
 Route::inertia('/kontak', 'public/contact')->name('contact');
-Route::inertia('/artikel', 'public/articles')->name('articles');
-Route::get('/artikel/{slug}', ArticleDetailController::class)->name('article');
+Route::get('/artikel', [PublicArticleController::class, 'index'])->name('articles');
+Route::get('/artikel/{article:slug}', [PublicArticleController::class, 'show'])->name('article');
 
 /*
  * Development-only component playground. Guarded twice: the route is only
@@ -91,9 +95,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/katalog-bibit/{product}/foto', [ProductImageController::class, 'store'])->name('catalog.images.store');
         Route::patch('/katalog-bibit/{product}/foto/urutan', [ProductImageController::class, 'reorder'])->name('catalog.images.reorder');
         Route::delete('/foto-bibit/{image}', [ProductImageController::class, 'destroy'])->name('catalog.images.destroy');
-        Route::inertia('/artikel', 'admin/articles')->name('articles');
-        Route::inertia('/artikel/baru', 'admin/article-create')->name('articleCreate');
-        Route::inertia('/galeri', 'admin/gallery')->name('gallery');
+        Route::get('/artikel', [ArticleController::class, 'index'])->name('articles');
+        Route::get('/artikel/baru', [ArticleController::class, 'create'])->name('articleCreate');
+        Route::post('/artikel', [ArticleController::class, 'store'])->name('articles.store');
+        Route::post('/artikel/gambar', [ArticleImageController::class, 'store'])->name('articles.images.store');
+        Route::get('/artikel/{article}/ubah', [ArticleController::class, 'edit'])->name('articles.edit');
+        Route::put('/artikel/{article}', [ArticleController::class, 'update'])->name('articles.update');
+        Route::delete('/artikel/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+
+        Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery');
+        Route::post('/galeri/foto', [GalleryController::class, 'storePhoto'])->name('gallery.photos.store');
+        Route::patch('/galeri/foto/urutan', [GalleryController::class, 'reorderPhotos'])->name('gallery.photos.reorder');
+        Route::put('/galeri/foto/{photo}', [GalleryController::class, 'updatePhoto'])->name('gallery.photos.update');
+        Route::delete('/galeri/foto/{photo}', [GalleryController::class, 'destroyPhoto'])->name('gallery.photos.destroy');
+        Route::post('/testimoni', [GalleryController::class, 'storeTestimonial'])->name('testimonials.store');
+        Route::patch('/testimoni/urutan', [GalleryController::class, 'reorderTestimonials'])->name('testimonials.reorder');
+        Route::put('/testimoni/{testimonial}', [GalleryController::class, 'updateTestimonial'])->name('testimonials.update');
+        Route::delete('/testimoni/{testimonial}', [GalleryController::class, 'destroyTestimonial'])->name('testimonials.destroy');
 
         Route::get('/pengaturan-kontak', [ContactSettingsController::class, 'show'])->name('contactSettings');
         Route::put('/pengaturan-kontak', [ContactSettingsController::class, 'update'])->name('contactSettings.update');
