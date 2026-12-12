@@ -1,13 +1,13 @@
 # Progress
 
-**Current phase:** Phase 3 — Reusable Components. C-01 (+ corrections) and C-02 implemented, **not runtime-verified**; C-03 pending authorization.
+**Current phase:** Phase 3 — Reusable Components. C-01 (+ corrections), C-02 and C-03 implemented, **not runtime-verified**; C-04 pending authorization.
 
 | Phase | Status |
 |---|---|
 | 0 Project Initialization | Complete |
 | 1 Design System Discovery | Complete |
 | 2 Design Tokens | Complete (not runtime-verified) |
-| 3 Reusable Components | In progress: C-01 and C-02 implemented, **not runtime-verified**; C-03–C-06 pending authorization |
+| 3 Reusable Components | In progress: C-01–C-03 implemented, **not runtime-verified**; C-04–C-06 pending authorization |
 
 ## Completed
 - Phase 0: repository inspected; `AGENTS.md` project rules, `CLAUDE.md`, `docs/*`, `docs/ui/README.md`, skill `dikafarm-design-system` (`.agents/skills/` + `.claude/skills/`).
@@ -19,6 +19,7 @@
 
 - C-01 corrections: font weight 500 loaded; Chip 44 px hit area; icon inventory reconciled (29 Lucide + 2 official brand glyphs in `ui/brand-icons.tsx`, provenance in `COMPONENTS.md`).
 - C-02 (interactive controls): `Switch`, `RadioCard`, `QuantityStepper`, `SegmentedControl`, `Tabs` in `resources/js/components/ui/`; dependency `@radix-ui/react-tabs` (Tabs only). Details in `COMPONENTS.md` §C-02.
+- C-03 (selection and overlays): `Select`, `Popover`, `Calendar`, `DatePicker`, `DateRangePopover`, shared Dialog parts, `Modal`, `BottomSheet` + `lib/date.ts`; dependencies `@radix-ui/react-select|popover|dialog`, `react-day-picker`. Details in `COMPONENTS.md` §C-03.
 - Infrastructure: local MySQL 8.4 via Docker Compose; `.env` switched to MySQL; existing migrations applied to the new database and the Laravel connection confirmed (`php artisan db:show`). Independent of the UI roadmap.
 
 ## Not verified
@@ -28,7 +29,7 @@ No build, dev server, lint, format, type check, test or browser check has been r
 - Manual verification of C-01; then remaining Phase 3 batches (proposed; batch 1 = C-01 done):
   1. (C-01, done) Dependencies (Lucide, Radix packages needed per batch) + icon mapping, Button, Badge, Input/Textarea, Chip
   2. (C-02, done) Switch, RadioCard, QuantityStepper, SegmentedControl, Tabs
-  3. Dropdown, DatePicker (DayPicker), DateRangePopover, Modal/BottomSheet
+  3. (C-03, done) Dropdown, DatePicker (DayPicker), DateRangePopover, Modal/BottomSheet
   4. shared: Logo, WhatsAppButton, StatusBadge
   5. public: SiteHeader, MobileMenu, SiteFooter, FloatingWhatsApp, ProductCard, ArticleCard, TestimonialCard, StepItem, SectionMarker
   6. admin: AdminSidebar, AdminBottomNav, StatCard
@@ -37,6 +38,7 @@ No build, dev server, lint, format, type check, test or browser check has been r
 `@radix-ui/*`, `lucide-react`, `react-day-picker`, `recharts` — install only with the authorizing task.
 
 ## Blockers / open items
+- C-03: Select chevron does not flip when open; DateRangePopover has no calendar grid (not in reference) and uses native date inputs; scrim is Estimated; disabled-date rules and the calendar's navigation are consumer configuration.
 - Stepper: typing a quantity directly is Unspecified (field is read-only); min-1 vs 10–200 conflict still open (page-level business decision).
 - Owner to confirm brand-icon color use (Ink vs official black) and check WhatsApp's guideline text on whatsappbrand.com.
 - Unresolved specs remain as classified in `DESIGN_SYSTEM.md` / `INTERACTIONS.md` (hover/focus/disabled, modal scrim, badge colors for Disiapkan/Selesai, desktop page margin, overline tracking unit, shadow color, tablet behavior, stepper min conflict, calendar disabled-date rule).

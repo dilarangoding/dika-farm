@@ -129,6 +129,55 @@ Static review only (no type check, lint, build, browser, screen-reader or visual
 - Provisional: trigger height 44 and 2 px underline (Estimated from the render), unselected uses `text-body` regular; mobile overflow/scroll Unspecified.
 - Dependency: `@radix-ui/react-tabs` 1.2.4 — keyboard model, ARIA wiring and focus management are non-trivial to hand-build.
 
+## C-03 — Selection and overlay components (implemented, **not runtime-verified**)
+Static review only: no type check, lint, build, browser, screen-reader or visual check. Dimensions were read from the PDFs' vector data. Hover/animation: none (Unspecified). Highlighted option (hover/keyboard) in Select = Cream background (provisional). Focus-visible = 2 px Forest outline/border (provisional). Disabled = 50% opacity (provisional). No animations anywhere.
+
+**Distinctions.** *Select vs action menu:* the Dropdown references all pick one value from a list (trigger shows the selection, checkmark on the selected row), so they are a **Select** (Radix Select). No document shows an action/command menu, so no Dropdown Menu component was built. *Popover vs modal:* Popover is non-modal and anchored to a trigger (Select list, calendar, range filter); Modal/BottomSheet are modal Radix Dialogs with a backdrop and focus trap. *Single date vs range:* DatePicker = one date via Calendar; DateRangePopover = a filter panel with from/to fields (no calendar grid in its reference). *Modal vs BottomSheet:* same Dialog state and parts, different presentation; no automatic viewport switching.
+
+### Select — `ui/select.tsx`, `ui/trigger-styles.ts`
+- Refs: Dropdown · Bulan / Filter Bibit / Jenis Bibit. **Verified:** trigger 48 px high, Line border, 12 radius, chevron-down (24 px icon box), optional leading calendar icon (Bulan only); open = Forest border + panel below (6 px gap, same width, Line border, white); options 42 px high, 2 px apart, 6 px panel padding, selected = Light Leaf fill + checkmark right; Jenis Bibit list fades at the bottom (scrollable list, Estimated).
+- API: `SelectProps`: `options: {value,label,disabled?}[]`, `value`/`defaultValue`, `onValueChange`, `placeholder`, `icon`, `name`, `required`, `disabled`, `id`, `aria-*`, `className`. Option values must be non-empty.
+- Behavior/a11y (Radix Select): Enter/Space/arrows open, arrows + typeahead move, Enter selects, Escape closes, outside click dismisses, focus returns to the trigger, panel is portaled and collision-aware (`collisionPadding` 16, height capped to available space), hidden native select for form submission.
+- Example: `<Select aria-label="Bulan" icon={<Calendar />} options={months} value={month} onValueChange={setMonth} />`.
+- Provisional: highlighted-row color, option left padding 12, radius 8 (Estimated), chevron does not flip when open (the PDF shows an up chevron when open — **not implemented**; limitation).
+
+### Popover — `ui/popover.tsx`
+- Refs: Kalender, Popover · Rentang Kustom (panel look). Exports `Popover`, `PopoverTrigger`, `PopoverClose` (Radix) and `PopoverContent` (portal; default `align="start"`, `sideOffset` 6, `collisionPadding` 16; white, Line border, 12 radius, `shadow-card`).
+- Behavior/a11y (Radix): controlled/uncontrolled, Escape and outside click close, focus moves in and returns to the trigger. No content, no configuration object.
+- Provisional: panel radius and `shadow-card` (the references show a very faint shadow; Estimated).
+- Example: `<Popover><PopoverTrigger asChild><Button>…</Button></PopoverTrigger><PopoverContent>…</PopoverContent></Popover>`.
+
+### Calendar — `ui/calendar.tsx` (React DayPicker)
+- Ref: Kalender · Tanggal Ambil. **Verified:** panel 320 wide; month heading "Desember 2026" left-aligned; weekday row Sen–Min (Monday first); day cells 40 × 34 with 6 px row gap; selected day = Forest fill + white text, rounded; disabled days use Line-colored text; no outside days; no navigation controls.
+- API: `CalendarProps = DayPickerProps & { showNavigation?: boolean }`. Defaults: Indonesian locale (`react-day-picker/locale` `id`), `weekStartsOn` 1, `showOutsideDays` false, navigation hidden **and disabled** (keyboard month change too) unless `showNavigation`. Disabled dates, mode (single/range/multiple), selection, displayed month (`month`/`defaultMonth`/`onMonthChange`), locale and `timeZone` are plain DayPicker props. No date restriction is built in; the disabled 1–6 in the reference are not interpreted.
+- a11y: DayPicker's grid, day labels and arrow/Page/Home/End keys (not audited); focus ring on day buttons (provisional).
+- Provisional/unspecified: today marker (none), range-middle color (Light Leaf), navigation button styling, weekday label size (`text-caption`), radius 8 on days (Estimated).
+- Example: `<Calendar mode="single" required selected={date} onSelect={setDate} disabled={{ before: minDate }} />`.
+
+### DatePicker — `ui/date-picker.tsx`
+- Ref: Kalender · Tanggal Ambil (trigger h 48, 320 wide in the PDF; here full width of its container; three trigger states: placeholder, selected "Senin, 7 Desember 2026", open).
+- API: `value?: Date`, `onChange(date: Date)`, `placeholder` ("Pilih tanggal"), `disabled`, `formatDate` (default Indonesian long date via `Intl`), `calendarProps` (everything except mode/selection), `id`, `aria-*`, `className`. Controlled.
+- Behavior: Popover + single-mode Calendar (`required`, so a chosen date cannot be unselected); picking a day calls `onChange` and closes; focus returns to the trigger. Dates are local calendar dates; no UTC conversion, no API/database format. The PDF's "Pilih tanggal ambil" text is page copy (pass as `placeholder`).
+- Example: `<DatePicker aria-label="Tanggal ambil" value={date} onChange={setDate} placeholder="Pilih tanggal ambil" calendarProps={{ disabled: { before: minDate } }} />`.
+- Limitations: no clear action; no text entry; restrictions entirely from the consumer.
+
+### DateRangePopover — `ui/date-range-popover.tsx`, `lib/date.ts`
+- Ref: Popover · Rentang Kustom. **Verified:** trigger 44 px high, "1 Sep – 30 Nov 2026" semibold with calendar and chevron; panel 380 wide, 8 px below, 18 px padding; title "Rentang tanggal"; preset chips 32 px high (selected = Forest); "Dari"/"Sampai" fields 40 px high, side by side; "Batal" (outline) and "Terapkan" (primary) 40 px high, side by side. **The reference contains no calendar grid, month count, range highlighting or reset control**, so none were implemented.
+- API: `value?: {from,to}`, `onApply(range)`, `presets?: {label, range}[]` (consumer-computed), `min?`, `max?`, labels (`title`, `fromLabel`, `toLabel`, `cancelLabel`, `applyLabel`, `placeholder`, defaults Indonesian), `formatRange`, `disabled`, `id`, `aria-*`, `className`.
+- Behavior: draft state is separate from the committed `value`; the draft resets to `value` each time the panel opens; `onApply` fires only on Apply and only for a complete range with from ≤ to (Apply is disabled otherwise); Cancel, Escape and outside click discard the draft; a preset chip is selected when the draft equals its range. Fields are native `<input type="date">` (local dates; `min`/`max` limits only; arbitrary disabled dates are not supported). Its display format follows the browser locale, unlike the PDF's "1 Sep 2026" text — **provisional deviation**; how the fields choose dates is Unspecified.
+- Reuses Chip (h 32 override, so its 44 px hit-area extension shrinks to ~40 px), Input, Button, Popover.
+- Example: `<DateRangePopover aria-label="Periode" value={range} onApply={setRange} presets={[{ label: '7 hari', range: last7Days }]} />`.
+
+### Dialog parts, Modal and BottomSheet — `ui/dialog.tsx`, `ui/modal.tsx`, `ui/bottom-sheet.tsx`
+- Refs: `final-desain/admin/desktop/` Tandai Lunas (modal) and Konfirmasi Hapus (modal); `admin/mobile/` Tandai Lunas (sheet) and Katalog · Konfirmasi Hapus (sheet), viewed at full size.
+- Architecture: Radix Dialog once. `dialog.tsx` has the shared, presentation-neutral parts: `Dialog` (root, owns open state), `DialogTrigger`, `DialogClose`, `DialogOverlay`, `DialogTitle` (`text-h2`), `DialogDescription`, `DialogHeader`, `DialogFooter` (right-aligned), `DialogCloseButton` (X, label "Tutup"). `modal.tsx` adds `Modal`/`ModalTrigger` (aliases) and `ModalContent`; `bottom-sheet.tsx` adds `BottomSheet`/`BottomSheetTrigger` and `BottomSheetContent`. A consumer holds one `open` state and renders either content; viewport switching is not implemented.
+- **Modal (verified from the PNGs):** width 480, white, radius ≈ 24, padding ≈ 24, title (H2) + muted description, footer buttons right-aligned, optional X at top right (present in Tandai Lunas, absent in Konfirmasi Hapus). Implemented: `w-[calc(100%-2rem)] max-w-120`, `max-h-[calc(100dvh-2rem)]` with scrolling, `rounded-hero`, `p-6`, `shadow-floating` (shadow Estimated).
+- **BottomSheet (verified):** full width at the bottom, top corners ≈ 24, 20 px side padding, centered 40 × 4 Line-colored handle near the top, title/description, full-width footer buttons side by side. Implemented with `rounded-t-hero`, `px-5`, `max-h-[90dvh]` (provisional), bottom padding `max(1.25rem, env(safe-area-inset-bottom))`. The handle is decorative: no drag/swipe (Unspecified).
+- **Scrim:** sampled pixels of the final designs fit **Forest Deep (#0F3523) at 70%** exactly on all channels over both white and cream backgrounds → **Estimated**, applied as `bg-forest-deep/70`; not added as a design token.
+- Behavior/a11y (Radix Dialog): focus trap, focus restoration to the trigger, Escape, outside-click close, scroll lock, `aria-labelledby`/`describedby` from `DialogTitle`/`DialogDescription` (a title is required; give a description or `aria-describedby={undefined}`). Dismissal is configurable via `onEscapeKeyDown` / `onInteractOutside` (`preventDefault()`).
+- Example: `<Modal><ModalTrigger asChild><Button>Tandai lunas</Button></ModalTrigger><ModalContent><DialogHeader><DialogTitle>Tandai lunas</DialogTitle><DialogDescription>…</DialogDescription></DialogHeader>…<DialogFooter><DialogClose asChild><Button variant="outline">Batal</Button></DialogClose><Button>Simpan sebagai lunas</Button></DialogFooter></ModalContent></Modal>`.
+- Not built (out of scope): confirmation/deletion dialog wrappers, the pink trash icon tile and info callout seen in Konfirmasi Hapus (page content), responsive switching.
+
 ### C-01 corrections (post-C-01)
 1. Font weight 500 added to the Plus Jakarta Sans config in `vite.config.ts` (Bunny serves `plus-jakarta-sans` 500 — checked in the Bunny CSS API); used only by the unselected Chip.
 2. Chip hit area extended to 44 px without changing its 36 px visual height.
@@ -142,15 +191,15 @@ Static review only (no type check, lint, build, browser, screen-reader or visual
 | Icon set *(C-01 mapping done)* | 31 icons, 24 px/1.75 stroke | `name`, `size` | decision #2 | Sistem Visual §05 | P1 |
 | Input / Textarea *(C-01 done)* | default, focus E, error (Clay text), helper text, placeholder, label above | `label`, `helper`, `error`, standard input props | – | Sistem Visual §04; finals | P1 |
 | Chip *(C-01 done)* | selected (Forest fill, white text), default (outline Line); full radius | `selected`, `onClick` | – | Chip · Interaktif | P1 |
-| Dropdown (select) | closed, open (Forest border, chevron up, panel), item selected (Light Leaf + check); optional leading icon | `options`, `value`, `onChange`, `icon`, `placeholder` | Icon, Popover behavior | Dropdown · Bulan / Filter Bibit / Jenis Bibit | P1 |
+| Dropdown / Select *(C-03 done)* | closed, open (Forest border, chevron up, panel), item selected (Light Leaf + check); optional leading icon | `options`, `value`, `onChange`, `icon`, `placeholder` | Icon, Popover behavior | Dropdown · Bulan / Filter Bibit / Jenis Bibit | P1 |
 | Switch *(C-02 done)* | on (Forest), off (light grey-green), white knob | `checked`, `onChange`, `label` | – | Sakelar · Interaktif | P2 |
 | RadioCard *(C-02 done)* | selected (Light Leaf bg + Forest border + dot), unselected (Line border); title + caption | `value`, `title`, `description` in a `RadioGroup` | – | Radio · Cara Terima | P2 |
 | QuantityStepper *(C-02 done)* | −/+ round buttons (Light Leaf), centered value in bordered field, disabled at min/max; label + helper below | `value`, `min`, `max`, `step`, `onChange`, `label`, `helper` | – | Stepper · Jumlah Bibit | P2 |
 | SegmentedControl *(C-02 done)* | container Light Leaf, selected Forest fill white text | `options`, `value` | – | Segmen · Periode Laporan | P2 |
 | Tabs *(C-02 done)* | underline tabs: selected Forest semibold + Forest underline, others Muted, base Line | `tabs`, `value` | – | Tab · Buku Kas | P2 |
-| DatePicker (calendar dropdown) | trigger placeholder/selected; month grid Mon–Sun; selected day Forest fill; unavailable days grey | `value`, `onChange`, `minDate`, `placeholder` | Dropdown trigger, Icon | Kalender · Tanggal Ambil | P2 |
-| DateRangePopover | title, preset Chips, Dari/Sampai fields, Batal/Terapkan | `value`, `onApply`, `presets` | Chip, Input, Button | Popover · Rentang Kustom | P3 |
-| Modal / BottomSheet | desktop centered modal, mobile bottom sheet with grab handle & close; dark scrim | `open`, `onClose`, title, children | Button | finals only (Tandai Lunas, Hapus) — U | P2 |
+| DatePicker + Calendar *(C-03 done)* | trigger placeholder/selected; month grid Mon–Sun; selected day Forest fill; unavailable days grey | `value`, `onChange`, `minDate`, `placeholder` | Dropdown trigger, Icon | Kalender · Tanggal Ambil | P2 |
+| DateRangePopover *(C-03 done)* | title, preset Chips, Dari/Sampai fields, Batal/Terapkan | `value`, `onApply`, `presets` | Chip, Input, Button | Popover · Rentang Kustom | P3 |
+| Modal / BottomSheet *(C-03 done)* | desktop centered modal, mobile bottom sheet with grab handle & close; dark scrim | `open`, `onClose`, title, children | Button | finals only (Tandai Lunas, Hapus) — U | P2 |
 | Table, Pagination, Checkbox, Rich-text toolbar, Progress/stacked bar, Chart, Toast | seen in finals, no DS spec | – | – | finals — U | P3 (decide in Phase 3 scope) |
 
 ## shared/

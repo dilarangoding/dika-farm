@@ -54,6 +54,11 @@ Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`
 - SegmentedControl is a radio group (value selection) and Tabs are content tabs: deliberately separate components.
 - No new tokens or tailwind-merge entries were needed.
 
+## C-03 notes
+- Dependencies added (npm): `@radix-ui/react-select` 2.4.4 (value selection), `@radix-ui/react-popover` 1.3.4 (anchored non-modal panels), `@radix-ui/react-dialog` 1.3.4 (Modal and BottomSheet), `react-day-picker` 10.0.2 (Calendar). react-day-picker pulls its own `date-fns` ^4.1 and `@date-fns/tz` ^1.4 as dependencies; nothing was installed separately. `@radix-ui/react-dropdown-menu` was **not** installed: no action menu exists in the references. Note: the installed DayPicker is v10 (API checked against its type definitions, not the v9 docs).
+- Shared style/helpers outside component files: `ui/trigger-styles.ts` (Select/DatePicker/DateRangePopover trigger look), `lib/date.ts` (local-date parsing/formatting; no UTC).
+- No new design tokens or tailwind-merge entries; C-01/C-02 components unchanged. The `.lucide` stroke rule applies to the Lucide icons in triggers and dialogs.
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

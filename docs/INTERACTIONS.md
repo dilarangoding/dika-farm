@@ -22,4 +22,6 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 
 **Implemented in C-02 (provisional where noted; not runtime-verified):** Switch = native `role=switch` checkbox (Space). Radio cards = native radios (arrows within a `name`). Stepper: buttons disabled at min/max, ArrowUp/Down on the read-only field; typing unsupported. Segmented control = radio group (arrows). Tabs = Radix (arrows/Home/End, automatic activation). Focus ring and disabled opacity are provisional. The stepper's min-1 vs 10–200 conflict is untouched.
 
+**Implemented in C-03 (provisional where noted; not runtime-verified):** Select = Radix Select (open/close, typeahead, Escape, outside click, focus return); chevron does not flip when open. DatePicker = trigger + Popover + Calendar, selecting closes and returns focus; no clearing. Calendar: Monday-first, Indonesian, navigation off by default; disabled-date rule supplied by the consumer (reference reason Unspecified). DateRangePopover: draft/commit with Apply, Cancel/Escape/outside discard, no calendar grid (none in reference). Modal/BottomSheet: Radix Dialog behavior; sheet handle decorative, no drag. Scrim Forest Deep 70% is Estimated.
+
 Global: no animation/transition specs exist; hover specs are absent from all sheets. Disabled styling is only shown for the stepper and calendar days.
