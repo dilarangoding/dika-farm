@@ -107,3 +107,45 @@ test('demo seeding leaves non-local environments untouched', function (string $s
     expect(BusinessSettings::current()->tagline)->toBeNull();
     expect(Storage::disk('public')->allFiles())->toBeEmpty();
 })->with([DatabaseSeeder::class, LocalSampleSeeder::class]);
+
+test('previously seeded labels and slugs are upgraded without duplicating records or resetting prices', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-12 10:00:00', 'Asia/Jakarta'));
+    $this->app->instance('env', 'local');
+    Storage::fake('public');
+    $admin = User::factory()->create();
+    $product = Product::factory()->create(['slug' => 'demo-kopi-arabika', 'name' => 'Kopi Arabika (DEMO)', 'base_price' => 99000]);
+    $article = Article::factory()->create([
+        'slug' => 'demo-menyiapkan-media-tanam-bibit-di-polybag',
+        'title' => '[DEMO] Menyiapkan media tanam bibit di polybag',
+        'author_name' => 'Tim DikaFarm (DEMO)',
+        'body' => ['type' => 'doc', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => '[DEMO] Perawatan bibit.']]]]],
+    ]);
+    $contact = Contact::factory()->create(['name' => 'Admin Penjualan (DEMO)']);
+    $transaction = Transaction::factory()->withLines([[$product, 10, 5000]])->create([
+        'submission_token' => 'd1caf000-0000-4000-8000-000000000001',
+        'buyer_name' => 'Pak Budi (DEMO)', 'note' => '[DEMO] Penjualan 001', 'created_by' => $admin->id,
+    ]);
+
+    $payment = Payment::factory()->create([
+        'transaction_id' => $transaction->id, 'amount' => 1000, 'created_by' => $admin->id,
+        'voided_at' => now(), 'voided_by' => $admin->id, 'void_reason' => '[DEMO] Salah pencatatan.',
+    ]);
+
+    $this->seed(DatabaseSeeder::class);
+
+    expect($product->fresh()->name)->toBe('Kopi Arabika');
+    expect($product->fresh()->slug)->toBe('kopi-arabika');
+    expect($product->fresh()->base_price)->toBe(99000);
+    expect($article->fresh()->title)->toBe('Menyiapkan media tanam bibit di polybag');
+    expect(json_encode($article->fresh()->body))->not->toContain('DEMO');
+    expect($contact->fresh()->name)->toBe('Admin Penjualan');
+    expect($article->fresh()->author_name)->toBe('Tim DikaFarm');
+    expect($payment->fresh()->void_reason)->toBe('Salah pencatatan.');
+    expect($transaction->fresh()->buyer_name)->toBe('Pak Budi');
+    expect($transaction->fresh()->total_amount)->toBe(50000);
+    $this->assertDatabaseCount('products', 12);
+    $this->assertDatabaseCount('articles', 8);
+    $this->assertDatabaseCount('contacts', 3);
+    $this->assertDatabaseCount('transactions', 36);
+    Storage::disk('public')->assertExists('products/demo-bibit-0.jpg');
+});
