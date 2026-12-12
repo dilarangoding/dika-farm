@@ -1,0 +1,97 @@
+import { ArrowRight } from 'lucide-react';
+import { contactCopy, unavailableText } from '@/components/public/contact/contact-content';
+import { InstagramIcon, WhatsAppIcon } from '@/components/ui/brand-icons';
+import type { PublicSiteContent } from '@/config/public-site';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { cn } from '@/lib/utils';
+
+type ContactCardData = {
+    key: string;
+    kind: 'whatsapp' | 'instagram';
+    title: string;
+    description?: string;
+    /** Destination; cards without one are plain, non-interactive blocks. */
+    href?: string;
+};
+
+function ContactCard({ kind, title, description, href }: ContactCardData) {
+    const classes = 'flex items-center gap-3 rounded-card border border-line bg-surface p-4';
+    const content = (
+        <>
+            <span
+                aria-hidden="true"
+                className={cn(
+                    'grid size-11 shrink-0 place-items-center rounded-full',
+                    kind === 'whatsapp' ? 'bg-whatsapp text-white' : 'bg-surface-soft text-forest',
+                )}
+            >
+                {kind === 'whatsapp' ? <WhatsAppIcon className="size-6" /> : <InstagramIcon className="size-5" />}
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-label text-content">{title}</span>
+                {description ? <span className="text-caption text-content-muted">{description}</span> : null}
+            </span>
+            <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-content" />
+        </>
+    );
+
+    return href ? (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(classes, 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest')}
+        >
+            {content}
+        </a>
+    ) : (
+        <div className={classes}>{content}</div>
+    );
+}
+
+/**
+ * "Hubungi kami": WhatsApp contacts then Instagram, from the public-site
+ * configuration. Missing entries keep their card as neutral, non-interactive
+ * slots (two WhatsApp + one Instagram, the final's composition); a WhatsApp
+ * link is generated only for a valid number.
+ */
+export function ContactCards({ site }: { site: PublicSiteContent }) {
+    const instagram = site.socialLinks.find((link) => link.platform === 'instagram');
+    const whatsAppCards: ContactCardData[] =
+        site.contacts.length > 0
+            ? site.contacts.map((contact) => ({
+                  key: contact.phone,
+                  kind: 'whatsapp',
+                  title: `WhatsApp ${contact.label}`,
+                  description: contact.description,
+                  href: buildWhatsAppUrl(contact.phone, site.whatsAppMessage),
+              }))
+            : [0, 1].map((slot) => ({
+                  key: `wa-${slot}`,
+                  kind: 'whatsapp',
+                  title: unavailableText.whatsAppTitle,
+                  description: unavailableText.whatsAppDescription,
+              }));
+    const instagramCard: ContactCardData = instagram
+        ? {
+              key: 'instagram',
+              kind: 'instagram',
+              title: `Instagram ${instagram.handle ?? ''}`.trim(),
+              description: instagram.description,
+              href: instagram.href,
+          }
+        : { key: 'instagram', kind: 'instagram', title: unavailableText.instagramTitle, description: unavailableText.instagramDescription };
+
+    return (
+        <section aria-labelledby="contact-cards-title" className="layout-container pt-8 pb-8">
+            <h2 id="contact-cards-title" className="text-h2 text-content">{contactCopy.contactsTitle}</h2>
+            <ul className="mt-4 grid grid-cols-3 gap-3">
+                {[...whatsAppCards, instagramCard].map((card) => (
+                    <li key={card.key}>
+                        <ContactCard {...card} />
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}

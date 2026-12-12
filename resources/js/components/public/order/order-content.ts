@@ -21,16 +21,6 @@ export const receivingMethods: readonly { value: ReceivingMethod; title: string;
     { value: 'delivery', title: 'Kirim ke Alamat', description: 'Se-Pulau Jawa' },
 ];
 
-/**
- * Illustrative pickup location copied from the final (NOT confirmed business
- * data). `mapsUrl` is intentionally missing: no Google Maps URL is confirmed,
- * so the "Buka di Google Maps" action renders disabled.
- */
-export const pickupLocation: { name: string; address: string; mapsUrl?: string } = {
-    name: 'Kebun DikaFarm',
-    address: 'Desa Pernasidi RT 2 RW 4, Kec. Cilongok, Kab. Banyumas',
-};
-
 /** Static copy of the final. The "Rp500.000" example of the final is not copied: the estimate is computed from the sample price. */
 export const orderCopy = {
     intro: 'Isi data di bawah, lalu pesan terbuka otomatis di WhatsApp DikaFarm. Tanpa daftar akun, data tidak disimpan di website.',

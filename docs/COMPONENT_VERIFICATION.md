@@ -220,7 +220,7 @@ Open `/pemesanan?produk=kopi-arabika` at 1440 px beside both Formulir finals. Re
 | F-04 | Product handoff | From `/katalog-bibit/aren` → Pesan Sekarang: the select shows Aren, breadcrumb "Aren"; `/pemesanan` alone shows Kopi Arabika; changing the select updates estimate and breadcrumb. | Not checked |
 | F-05 | Stepper | − / + move by 10 between 10 and 200 (provisional), disabled at the ends; helper recalculates (stepper buttons are 44 px round: known conflict with the final's 48 px squares). | Not checked |
 | F-06 | Method cards | Stacked cards (radio top-left, store/truck icon top-right, title, description); selected = Light Leaf; arrow keys switch. | Not checked |
-| F-07 | Pickup panel | Cream panel: pin, "Kebun DikaFarm", address, disabled "Buka di Google Maps", date field with calendar icon at the right, one-line Sky callout. | Not checked |
+| F-07 | Pickup panel | Cream panel: pin, "Lokasi kebun", "Alamat belum tersedia" (from `publicSite`), disabled "Buka di Google Maps", date field with calendar icon at the right, one-line Sky callout. | Not checked |
 | F-08 | Delivery panel | Cream panel: "Alamat lengkap pengiriman" 96 px textarea, two-line Sky callout. | Not checked |
 | F-09 | State kept | Type an address and pick a date; switch methods back and forth: both values and all other fields are preserved. | Not checked |
 | F-10 | Notes, recipients, submit | Notes textarea 96 px; without contacts: "Kirim pesan ke" with two disabled, unselected cards ("Kontak WhatsApp / Belum tersedia") and a disabled green button + footnote; with contacts: two recipient cards (first selected) and a working link whose `wa.me` text contains the filled fields. | Not checked |
@@ -237,7 +237,7 @@ Open `/tentang-kami` at 1440 px beside `Profil & Alur Pembibitan · Desktop.png`
 | A-02 | Intro band | Cream 81–357; text column vertically centered against the 588 × 220 photo; breadcrumb, marker 01, h1, three-line text. | Not checked |
 | A-03 | Highlights | Three columns with a Forest left rule: 2007 / 3 tahap / Pulau Jawa. | Not checked |
 | A-04 | Process | Marker 02, h2, subtitle, three 120 px labelled slots (no photos), a Line rule and a step under each (16 px circle gap). | Not checked |
-| A-05 | Hours panel | Cream 88 px panel: clock, "Jam layanan", "Jam layanan belum tersedia" (no config), disabled "Lihat lokasi kebun" until Kontak exists. | Not checked |
+| A-05 | Hours panel | Cream 88 px panel: clock, "Jam layanan", "Jam layanan belum tersedia" (no config), "Lihat lokasi kebun" opens `/kontak` (connected in the Kontak commit). | Not checked |
 | A-06 | Overflow, console, title | No horizontal scroll; no console errors; title "Profil & Alur Pembibitan - …". | Not checked |
 
 ## Phase 5G Galeri & Testimoni desktop (implemented by static review, **awaiting manual verification**)
@@ -253,6 +253,19 @@ Open `/galeri` at 1440 px beside `Galeri & Testimoni · Desktop.png`.
 | G-06 | Homepage regression | `/` testimonials unchanged (first two records). | Not checked |
 | G-07 | Playground | GalleryCard example renders (with/without photo, long caption). | Not checked |
 | G-08 | Overflow, console, title | No horizontal scroll; no console errors; title "Galeri & Testimoni - …". | Not checked |
+
+## Phase 5J Lokasi & Kontak desktop (implemented by static review, **awaiting manual verification**)
+Open `/kontak` at 1440 px beside `Lokasi & Kontak · Desktop.png`. To see populated cards, temporarily fill `publicSite` (contacts, a `socialLinks` Instagram entry with `handle`/`href`, `locationName`, `address`, `hours`, `directionsUrl`) without committing real values.
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| C-01 | Header, nav, footer | "Lokasi & Kontak" underlined; footer Menu link works; all other entries except Artikel are links. | Not checked |
+| C-02 | Intro and location row | Cream 81–221; map placeholder 592 × 220 with pin and label; Cream card with name, address and hours fallbacks and a disabled "Petunjuk Arah". | Not checked |
+| C-03 | Contact cards | Three 78 px cards (WhatsApp ×2, Instagram), arrows, not clickable and showing "belum tersedia" without config. | Not checked |
+| C-04 | With config | Cards become links (`wa.me` / Instagram URL, new tab); "Petunjuk Arah" links to `directionsUrl`; floating button appears with a valid contact. | Not checked |
+| C-05 | Fulfilment band | Cream band, two white 594 px cards with icon, title, two-line text. | Not checked |
+| C-06 | Cross-links | About "Lihat lokasi kebun" opens `/kontak`; order form pickup panel shows "Lokasi kebun / Alamat belum tersedia". | Not checked |
+| C-07 | Overflow, console, title | No horizontal scroll; no console errors; title "Lokasi & Kontak - …". | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

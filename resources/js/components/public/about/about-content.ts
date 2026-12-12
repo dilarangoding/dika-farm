@@ -1,3 +1,5 @@
+import { contact } from '@/routes';
+
 /**
  * TEMPORARY PRESENTATION DATA for "Tentang Kami" (Profil & Alur Pembibitan.png,
  * Phase 5F). The copy, the three highlight figures ("2007", "3 tahap",
@@ -29,4 +31,4 @@ export const aboutProcess = {
 } as const;
 
 /** Destinations of this page's actions; "Lihat lokasi kebun" opens the contact page. */
-export const aboutDestinations: { location?: string } = {};
+export const aboutDestinations: { location?: string } = { location: contact().url };

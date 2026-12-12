@@ -1,5 +1,7 @@
 import { ArrowRight, MapPin } from 'lucide-react';
-import { orderCopy, pickupLocation } from '@/components/public/order/order-content';
+import { orderCopy } from '@/components/public/order/order-content';
+import { unavailableText } from '@/components/public/contact/contact-content';
+import { publicSite } from '@/config/public-site';
 import { Button } from '@/components/ui/button';
 import { Callout } from '@/components/ui/callout';
 import { DatePicker } from '@/components/ui/date-picker';
@@ -18,11 +20,11 @@ export function PickupPanel({
             <div className="flex gap-4">
                 <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
                 <div className="flex flex-col">
-                    <p className="text-label text-content">{pickupLocation.name}</p>
-                    <p className="text-caption text-content-muted">{pickupLocation.address}</p>
-                    {pickupLocation.mapsUrl ? (
+                    <p className="text-label text-content">{publicSite.locationName ?? unavailableText.location}</p>
+                    <p className="text-caption text-content-muted">{publicSite.address ?? unavailableText.address}</p>
+                    {publicSite.directionsUrl ? (
                         <a
-                            href={pickupLocation.mapsUrl}
+                            href={publicSite.directionsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-2 inline-flex items-center gap-2 text-label text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
