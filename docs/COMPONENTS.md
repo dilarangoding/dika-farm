@@ -334,10 +334,18 @@ Classification of every component documented in the design-system PDFs and the i
 | PriceDisplay / date formatting (shared) | Not applicable as a component: `lib/date.ts` has date helpers; price strings are formatted by the consumer until repeated use justifies a utility |
 | Admin page header, filter bar, form sections, photo upload (admin) | Deferred to page slicing (finals only, composed from existing primitives) |
 | Data table / list rows, pagination, checkbox, progress/stacked bar, charts, rich-text toolbar/editor, toast | Blocked by missing design-system specifications (finals only); charts also by the deferred Recharts decision. Decide per feature at Phase 7/8 |
-| Info/alert callout (sky box on Konfirmasi Hapus, Katalog "Butuh rekomendasi?", Ubah Bibit) | **Genuine gap candidate:** recurring in public and admin finals, no design-system spec; needs an authorization decision |
+| Info/alert callout (sky box on Konfirmasi Hapus, Katalog "Butuh rekomendasi?", Ubah Bibit) | **Implemented as `Callout` (Phase 3 follow-up)**; originally a gap candidate: recurring in public and admin finals, no design-system spec; needs an authorization decision |
 | Desktop login form, weekly report, account page | Blocked by missing designs (not components; page-level) |
 
 **Phase 3 completion status:** implementation-complete for every component documented in the design-system PDFs and this inventory; finals-only patterns above are deferred or blocked as classified. **Not runtime-verified**; verification is Phase 4.
+
+## Callout (Phase 3 follow-up; implemented, **not runtime-verified**) — `ui/callout.tsx`
+- Refs (no standalone specification exists; everything below is read from finals at full size): `public/desktop/Formulir Pemesanan · Kirim ke Alamat · Desktop.png` (and the mobile order-form variants; icon + text), `admin/desktop/Admin · Katalog Bibit · Konfirmasi Hapus (modal).png` and `admin/mobile/Admin Mobile · Katalog · Konfirmasi Hapus (sheet).png` (title + text, no icon), `public/desktop/Katalog · Desktop.png` ("Butuh rekomendasi?" box: the same Sky panel with a title, body and a button — the button/section layout is page content, not part of the component).
+- API: `CalloutProps = Omit<ComponentProps<'div'>, 'title'> & { title?: string; showIcon?: boolean; children: ReactNode }`. No variants: only the Sky (info) tone appears in the references.
+- Look: `bg-info-soft` (Sky Light #E1ECF5), text Sky (#2B6491), radius 12 (`rounded-control`), padding 16, 12 px gap, Lucide `Info` (documented "Info" icon, 20 px), title `text-label` (semibold), body `text-caption` (12/18). **Estimated** (read from renders, not specified): padding, radius, icon size, type sizes, `gap`. **Provisional:** body color equals the title color (the Katalog box uses Ink body text in a page-level variant not implemented).
+- Semantics: static informational content gets no role. For content that appears dynamically pass `role="status"` or `role="alert"` as a normal div attribute; the component never adds `aria-live` itself. It is not a toast or notification system and holds no business message.
+- Example: `<Callout showIcon>Ongkos kirim dihitung dan disepakati lewat WhatsApp.</Callout>`; `<Callout title="Cuma ingin menyembunyikan sementara?">Matikan "Tampil di katalog"…</Callout>`.
+- Limitations: no warning/success/error tones exist in the designs and none were invented; no close button; long unbroken text wraps (`min-w-0`) but overflow was not inspected.
 
 ### C-01 corrections (post-C-01)
 1. Font weight 500 added to the Plus Jakarta Sans config in `vite.config.ts` (Bunny serves `plus-jakarta-sans` 500 — checked in the Bunny CSS API); used only by the unselected Chip.
