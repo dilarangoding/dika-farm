@@ -27,3 +27,5 @@ Status note: Phase 3 component implementation is complete for the design-system-
 Open decisions to resolve before the phase that needs them: `ARCHITECTURE.md` § Decisions required.
 
 Phase 8.1 (final frontend corrections: public header/footer/floating presentation, design-system calendars in `DateRangePopover`, date-selection audit, new permanent rules) is implemented by static review and awaiting manual verification (`COMPONENT_VERIFICATION.md` § Phase 8.1). It is the last frontend checkpoint; Phase 9 — Backend Discovery was later authorized by the user; Phase 9A (audit) is complete (`docs/requirements/DISCOVERY_CHECKPOINT.md`). The user manually verified Phase 8.1 and confirmed overall that its corrections are acceptable (general confirmation; individual checks not recorded as passed). Phase 9B, database design and Phase 10 are not authorized.
+
+Phase 10 (backend implementation, six batches) is implemented and committed locally; runtime verification and production data entry are pending (`docs/requirements/PHASE_10_CHECKPOINT.md`).

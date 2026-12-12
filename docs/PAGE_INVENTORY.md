@@ -115,3 +115,8 @@ Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Hom
 - No tablet (768–1023) designs for any page, though DS defines a tablet grid.
 - No empty/loading/error/validation states in finals (E: none seen).
 - Public nav label "Galeri" (header/menu) vs "Galeri & Testimoni" (footer/page title).
+
+
+## Phase 10 update
+
+All listed public and administrative pages now receive Inertia props from controllers (see `docs/requirements/INERTIA_CONTRACTS.md` and `PHASE_10_CHECKPOINT.md`). New pages: Detail Transaksi (`admin/transaction-detail`), Ubah Transaksi (`admin/transaction-edit`), Akun (`admin/account`), error page (`error`). Presentation fixtures were removed; only the playground keeps `components/dev/fixtures.ts`. Remaining: manual verification (`COMPONENT_VERIFICATION.md` § Phase 10).

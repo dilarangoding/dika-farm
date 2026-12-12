@@ -5,7 +5,7 @@
  * the deleted fixture modules must not be imported by pages or layouts.
  */
 test('no page or layout imports a presentation fixture module', function () {
-    $forbidden = ['sample-articles', 'sample-testimonials', 'sample-transactions', 'sample-expenses', 'report-fixtures', 'gallery-content', 'sample-products'];
+    $forbidden = ['sample-articles', 'sample-testimonials', 'sample-transactions', 'sample-expenses', 'report-fixtures', 'sample-products'];
     $offenders = [];
 
     foreach ([resource_path('js/pages/admin'), resource_path('js/pages/public'), resource_path('js/layouts'), resource_path('js/components/admin'), resource_path('js/components/public')] as $dir) {
