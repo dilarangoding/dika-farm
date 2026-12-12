@@ -43,11 +43,22 @@ Static review only: no type check, lint, build, browser or visual check was run.
 | Keluar | `LogOut` | close |
 | Buah | `Apple` | close |
 | Pohon | `TreePine` | close |
-| **WhatsApp** | – (provisional `MessageCircle`) | **no equivalent**: Lucide v1 has no brand icons; the design glyph is a phone-in-bubble |
-| **Instagram** | – | **no equivalent** (no brand icons) |
+| **WhatsApp** | custom `WhatsAppIcon` (`ui/brand-icons.tsx`) | official glyph, see Brand icons |
+| **Instagram** | custom `InstagramIcon` (`ui/brand-icons.tsx`) | official glyph, see Brand icons |
 | Chevron Atas (dropdown open state, not in icon set) | `ChevronUp` | Estimated |
 
-"Close" = same concept and outline style judged from the icon sheet; no side-by-side visual comparison was done. Decision needed for WhatsApp/Instagram: approve custom local SVGs matching the 24 px/1.75 stroke, or another source.
+**Reconciled inventory (C-01 correction):** 31 documented icons = 29 Lucide mappings (Lokasi, Jam, Cari, Filter, Menu, Tutup, Panah Kanan, Kembali, Chevron Bawah, Bibit, Kirim, Ambil di Lokasi, Kalender, Bintang, Galeri, Artikel, Dashboard, Buku Kas, Laporan, Tambah, Ubah, Hapus, Unduh, Centang, Info, Pengaturan, Keluar, Buah, Pohon) + 2 official brand glyphs (WhatsApp, Instagram). The earlier "28 of 31 mapped, 2 unmatched" was a miscount (28 ≠ 31 − 2); the correct split is 29 + 2.
+
+"Close" = same concept and outline style judged from the icon sheet; no side-by-side visual comparison was done.
+
+### Brand icons — `ui/brand-icons.tsx`
+- Exports `WhatsAppIcon` and `InstagramIcon`: filled SVGs (`fill="currentColor"`, no stroke, so the `.lucide` stroke rule does not apply), 24 × 24 by default, `aria-hidden`, standard `svg` props (override size with `className`, e.g. `size-5`). Path data is unmodified from the official files. No icon library was added.
+- **Provenance** (downloaded 2026-12-12 from the official pages):
+  - WhatsApp: WhatsApp Brand Resource Center (`https://whatsappbrand.com/`), pack `WhatsApp-Brand-Resource-Center.zip`, file `01_Glyph/01_Digital RGB/03_SVG/Digital_Glyph_Black_RGB_2026.svg` (viewBox 720, two paths). White/Green variants exist in the same pack.
+  - Instagram: Instagram brand resources (`https://about.meta.com/brand/resources/instagram/`), pack `IG_brand_asset_pack_2023.zip`, file `01 Static Glyph/03 Black Glyph/Instagram_Glyph_Black.svg` (viewBox 1000, one path with the original `translate(-2.5 -2.5)`).
+- **Restrictions to respect** (from the Instagram resources page; the WhatsApp page's guideline text could not be extracted as plain text, so its rules must be checked by the owner on the site): Meta owns these trademarks and they may be used only as the guidelines allow; do not alter, recolor beyond the provided variants, combine with other marks, or imply partnership/sponsorship/endorsement; permission is only required for broadcast, out-of-home or print above A4 (not for website use). The glyphs are used only to link to DikaFarm's own WhatsApp/Instagram presence.
+- **Deviation to confirm:** the packs ship black/white (WhatsApp also green) variants; the design system's rule is Ink (#20312A) on light and White on dark backgrounds, so `currentColor` can render Ink instead of the official black (#111B21 for WhatsApp). Owner to accept or restrict usage to white/black.
+- **Style note:** the design sheet draws these two as thin line icons; the official glyphs are filled shapes of the same outline concept. Not visually compared.
 
 ### Button — `ui/button.tsx`, `ui/button-styles.ts`
 - Reference: Sistem Visual §04 "Tombol · tinggi 48 · sudut 12".
@@ -73,10 +84,15 @@ Static review only: no type check, lint, build, browser or visual check was run.
 
 ### Chip — `ui/chip.tsx`
 - Reference: Chip · Interaktif.pdf (measured from the PDF vector data: h 36, full radius).
-- Variants/states: unselected (white, Line border, Ink) and selected (Forest fill/border, white text), `selected` prop; focus-visible outline and disabled are provisional. Label weight is `text-label` (600) for both states; the PDF's unselected weight looks lighter (500 is not loaded) — minor, unresolved.
+- Variants/states: unselected (white, Line border, Ink, `font-medium` 500) and selected (Forest fill/border, white text, 600), `selected` prop; focus-visible outline and disabled are provisional. **Weight 500 for the unselected state is Estimated**: the PDF's glyphs are Type 3 outlines, so weight cannot be read from font data; the 300 dpi render shows a medium-looking weight. Weight 500 is now loaded (see C-01 corrections).
 - API: `ChipProps = ComponentProps<'button'> & { selected?: boolean }`; renders a native `<button type="button" aria-pressed>`. Selection/single-vs-multi logic belongs to the consumer.
 - Example: `<Chip selected={category === 'all'} onClick={() => setCategory('all')}>Semua</Chip>`.
-- Limitation: documented height 36 px is below the 44 px touch-target guideline in the same document; implemented as documented, flagged for review.
+- Hit area: visual height stays 36 px; a `before` pseudo-element extends the interactive area to 44 px vertically (no horizontal change). It overlaps neighbors only if another interactive element is within 4 px above/below; keep ≥ 8 px vertical clearance. Not runtime-verified.
+
+### C-01 corrections (post-C-01)
+1. Font weight 500 added to the Plus Jakarta Sans config in `vite.config.ts` (Bunny serves `plus-jakarta-sans` 500 — checked in the Bunny CSS API); used only by the unselected Chip.
+2. Chip hit area extended to 44 px without changing its 36 px visual height.
+3. Icon inventory reconciled (29 Lucide + 2 brand glyphs) and brand icons added from official assets.
 
 ## ui/ (primitives)
 | Component | Variants / states | Key props | Deps | Source | Pri |

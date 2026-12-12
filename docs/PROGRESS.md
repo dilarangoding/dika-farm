@@ -17,6 +17,7 @@
 
 - C-01 (foundational UI): `lucide-react` installed; icon mapping documented; `Button`, `Badge`, `Input`, `Textarea`, `Chip` in `resources/js/components/ui/`; lint/fmt exclusion for `components/ui/*` removed; `cn()` taught the custom tokens; global 1.75 icon stroke. Details in `COMPONENTS.md` §C-01.
 
+- C-01 corrections: font weight 500 loaded; Chip 44 px hit area; icon inventory reconciled (29 Lucide + 2 official brand glyphs in `ui/brand-icons.tsx`, provenance in `COMPONENTS.md`).
 - Infrastructure: local MySQL 8.4 via Docker Compose; `.env` switched to MySQL; existing migrations applied to the new database and the Laravel connection confirmed (`php artisan db:show`). Independent of the UI roadmap.
 
 ## Not verified
@@ -35,8 +36,7 @@ No build, dev server, lint, format, type check, test or browser check has been r
 `@radix-ui/*`, `lucide-react`, `react-day-picker`, `recharts` — install only with the authorizing task.
 
 ## Blockers / open items
-- WhatsApp and Instagram icons have no Lucide equivalent (decision needed before the WhatsApp button/footer/FloatingWhatsApp work).
-- Chip height 36 px vs 44 px touch-target guideline.
+- Owner to confirm brand-icon color use (Ink vs official black) and check WhatsApp's guideline text on whatsappbrand.com.
 - Unresolved specs remain as classified in `DESIGN_SYSTEM.md` / `INTERACTIONS.md` (hover/focus/disabled, modal scrim, badge colors for Disiapkan/Selesai, desktop page margin, overline tracking unit, shadow color, tablet behavior, stepper min conflict, calendar disabled-date rule).
 - Missing/ambiguous page references: `PAGE_INVENTORY.md`.
 - Finals were reviewed at contact-sheet scale; re-read per page at slicing.
