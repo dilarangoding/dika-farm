@@ -20,7 +20,7 @@ Source: `ui/design-system/Sistem Visual — DikaFarm.pdf` (v1.0, Desember 2026) 
 | clay / clay-light | | #A4452F / #F6E1DA | Habis, Belum Dibayar, error |
 | whatsapp | WhatsApp | #177E46 | WhatsApp button only |
 
-Status colors are for badges and messages only (V). Dark overlay behind modals (final designs, dark green scrim): color/opacity **U**. Chart colors (green/gold bars): **U** in system, seen in finals. Badge colors for Disiapkan, Selesai: **U**.
+Status colors are for badges and messages only (V). Dark overlay behind modals (final designs, dark green scrim): color/opacity **U**. Chart colors (green/gold bars): **U** in system, seen in finals. Badge colors (read from the rendered sheet in C-01): Disiapkan = Sky Light/Sky, Selesai = Cream with Line border/Muted; all badges have a leading dot.
 
 ## Typography (V)
 Font: **Plus Jakarta Sans**, single family; minimum size 12 px.
@@ -75,7 +75,10 @@ Single stylesheet, Tailwind v4 `@theme`; no JS config. Naming: colors `--color-<
 | Grid | `--grid-columns/--grid-margin/--grid-gutter` on `:root` (4/16/12 → 8/32/16 → 12/–/24); utilities `layout-container`, `layout-grid` | columns/margin/gutter **V**; desktop page margin **U** (provisional 32, inherited from tablet) |
 | Base | `body` background `surface`, color `content` | **V** (white page background, Ink text) |
 
-Not tokenized (kept unresolved): focus ring (**E**, Forest 2 px from open dropdown), hover/pressed colors (**U**), disabled styling (**U**), modal scrim (**U**), chart colors (**U**), dark mode (**U**; no dark tokens), badge text colors for Tersedia/Disiapkan/Selesai (**U**), logo asset (**U**), transition/animation (**U**).
+Not tokenized (kept unresolved): focus ring (**E**, Forest 2 px from open dropdown), hover/pressed colors (**U**), disabled styling (**U**), modal scrim (**U**), chart colors (**U**), dark mode (**U**; no dark tokens), badge tone names stay component-level (`leaf/harvest/sky/clay/neutral`), not tokens, logo asset (**U**), transition/animation (**U**).
+
+## Icon stroke
+`.lucide { stroke-width: 1.75 }` in the base layer enforces the documented stroke for Lucide icons (added in C-01).
 
 ## Font loading
 Plus Jakarta Sans is loaded by `laravel-vite-plugin`'s `fonts` option (Bunny Fonts provider, injected by `@fonts` in `resources/views/app.blade.php`), weights 400/600/700/800 (Regular, SemiBold, Bold, ExtraBold). Limitation: depends on an external provider (fonts.bunny.net) unless the plugin self-hosts at build — not verified; the system fallback stack renders if loading fails. Bunny's Plus Jakarta Sans availability/weights were not runtime-verified.

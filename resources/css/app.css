@@ -136,6 +136,11 @@
 }
 
 @layer base {
+    /* Icons: 24px (Lucide default) with the documented 1.75px stroke (Sistem Visual §05). */
+    .lucide {
+        stroke-width: 1.75;
+    }
+
     body {
         background-color: var(--color-surface);
         color: var(--color-content);

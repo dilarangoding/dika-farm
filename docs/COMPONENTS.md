@@ -7,14 +7,85 @@ Status legend: V/E/U/C as in `DESIGN_SYSTEM.md`. Priority: P1 = needed by most p
 - Variants via plain TS maps + `cn()`; styling only via tokens in `resources/css/app.css` (see `DESIGN_SYSTEM.md` §Implemented tokens).
 - Generic props only: QuantityStepper takes `min`/`max`/`step` (the 10–200 step 10 in the PDF is page data, not a default); DatePicker takes configurable disabled-date matchers; no prices, quantities or availability rules inside `components/ui`.
 
+## C-01 — Foundational components (implemented, **not runtime-verified**)
+Static review only: no type check, lint, build, browser or visual check was run. Files in `resources/js/components/ui/` (named exports, kebab-case files, `@/` imports). Styling uses tokens only; all hover/pressed states are intentionally omitted (Unspecified). Provisional = implemented for accessibility/function but not in the design references.
+
+### Icons (no wrapper; import directly from `lucide-react`)
+`lucide-react@1.90.0` installed. Size 24 px is the Lucide default; the documented 1.75 px stroke is applied globally by `.lucide { stroke-width: 1.75 }` in `resources/css/app.css` (so an explicit `strokeWidth` prop has no effect). Color follows `currentColor` (Ink by default, `text-white` on dark buttons). Do not add a generic Icon wrapper.
+
+| Design icon | Lucide export | Match |
+|---|---|---|
+| Lokasi | `MapPin` | close |
+| Jam | `Clock` | close |
+| Cari | `Search` | close |
+| Filter | `Funnel` | close |
+| Menu | `Menu` | close |
+| Tutup | `X` | close |
+| Panah Kanan / Kembali | `ArrowRight` / `ArrowLeft` | close |
+| Chevron Bawah | `ChevronDown` | close |
+| Bibit | `Sprout` | close |
+| Kirim | `Truck` | close |
+| Ambil di Lokasi | `Store` | close |
+| Kalender | `Calendar` | close |
+| Bintang | `Star` | close |
+| Galeri | `ImageIcon` (`Image`) | close |
+| Artikel | `BookOpen` | close |
+| Dashboard | `LayoutDashboard` | close |
+| Buku Kas | `Wallet` | close |
+| Laporan | `ChartNoAxesColumn` | close |
+| Tambah | `Plus` | close |
+| Ubah | `Pencil` | close |
+| Hapus | `Trash2` | close |
+| Unduh | `Download` | close |
+| Centang | `Check` | close |
+| Info | `Info` | close |
+| Pengaturan | `SlidersHorizontal` | close |
+| Keluar | `LogOut` | close |
+| Buah | `Apple` | close |
+| Pohon | `TreePine` | close |
+| **WhatsApp** | – (provisional `MessageCircle`) | **no equivalent**: Lucide v1 has no brand icons; the design glyph is a phone-in-bubble |
+| **Instagram** | – | **no equivalent** (no brand icons) |
+| Chevron Atas (dropdown open state, not in icon set) | `ChevronUp` | Estimated |
+
+"Close" = same concept and outline style judged from the icon sheet; no side-by-side visual comparison was done. Decision needed for WhatsApp/Instagram: approve custom local SVGs matching the 24 px/1.75 stroke, or another source.
+
+### Button — `ui/button.tsx`, `ui/button-styles.ts`
+- Reference: Sistem Visual §04 "Tombol · tinggi 48 · sudut 12".
+- Variants: `primary` (Forest fill, white text), `outline` (2 px Forest border, white fill, Forest text — border width Estimated), `accent` (Harvest fill, Forest Deep text — text color Estimated), `whatsapp` (#177E46, white text), `link` (text-only, no padding, Forest). One size: h 48, radius 12, px 24, `text-label`, gap 8.
+- States: default, `focus-visible` (2 px outline in the variant color, offset 2 — provisional), `disabled` (50% opacity, not-allowed — provisional). Hover/pressed: Unspecified, none implemented.
+- API: `ButtonProps = ComponentProps<'button'> & { variant?: ButtonVariant }`; `type` defaults to `"button"` (provisional safety default). Icons are children, before or after the label. `buttonClassName(variant, className?)` gives the same look to a link element (e.g. Inertia `<Link>`) without changing semantics.
+- Example: `<Button variant="whatsapp"><MessageCircle />Pesan via WhatsApp</Button>`; `<Link href="/katalog" className={buttonClassName('primary')}>Lihat Katalog</Link>`.
+- Limitations: no loading state, no other sizes (none documented); `link` variant keeps a 48 px height for the touch target.
+
+### Badge — `ui/badge.tsx`
+- Reference: Sistem Visual §04 "Badge status" (rendered at full size).
+- Anatomy: colored dot + text (dot shown on every documented badge), full radius, `text-badge`, px 12 / py 4 (padding Estimated).
+- Tones (generic, not statuses): `leaf` (Light Leaf/Forest), `harvest` (Harvest Light/Harvest Ink), `sky` (Sky Light/Sky), `clay` (Clay Light/Clay), `neutral` (Cream, Line border, Muted). Documented mapping for the future StatusBadge: Tersedia/Lunas→leaf, Terbatas/DP→harvest, Masa Semai/Disiapkan→sky, Habis/Belum Dibayar→clay, Selesai→neutral (Disiapkan and Selesai read from the rendered sheet; previously Unspecified).
+- API: `children: string` (required visible text), `tone?`, plus span attributes. The dot is `aria-hidden`.
+- Example: `<Badge tone="clay">Habis</Badge>`.
+
+### Input / Textarea — `ui/input.tsx`, `ui/textarea.tsx`, `ui/field-styles.ts`
+- Reference: Sistem Visual §04 "Input formulir" (default and error examples).
+- Input: h 48, radius 12, 1 px Line border, px 16, white, `text-body` (size Estimated from rendering), placeholder Muted. Textarea: same look, `py-3`, vertical resize, height from `rows` (min height Unspecified).
+- States: default; focus-visible = Forest 2 px (Estimated from open dropdown); invalid = native `aria-invalid` → Clay 2 px border (matches the error example); disabled = Cream background, Muted text, not-allowed (provisional).
+- API: `ComponentProps<'input'>` / `ComponentProps<'textarea'>` only; works controlled or uncontrolled and with native forms/Inertia `useForm` (`name`, `value`, `onChange`, `aria-invalid={Boolean(errors.x)}`).
+- Field composition (documented pattern, no wrapper component): label `text-label text-content` above (semibold, 14/20); helper `text-caption text-content-muted` below; error `text-caption text-error` replacing helper (e.g. "Isi jumlah bibit minimal 1." is page copy, not a component rule). Link label with `htmlFor`/`id` and helper/error with `aria-describedby`.
+
+### Chip — `ui/chip.tsx`
+- Reference: Chip · Interaktif.pdf (measured from the PDF vector data: h 36, full radius).
+- Variants/states: unselected (white, Line border, Ink) and selected (Forest fill/border, white text), `selected` prop; focus-visible outline and disabled are provisional. Label weight is `text-label` (600) for both states; the PDF's unselected weight looks lighter (500 is not loaded) — minor, unresolved.
+- API: `ChipProps = ComponentProps<'button'> & { selected?: boolean }`; renders a native `<button type="button" aria-pressed>`. Selection/single-vs-multi logic belongs to the consumer.
+- Example: `<Chip selected={category === 'all'} onClick={() => setCategory('all')}>Semua</Chip>`.
+- Limitation: documented height 36 px is below the 44 px touch-target guideline in the same document; implemented as documented, flagged for review.
+
 ## ui/ (primitives)
 | Component | Variants / states | Key props | Deps | Source | Pri |
 |---|---|---|---|---|---|
-| Button | primary (Forest), outline, accent (Harvest, dark bg), whatsapp (#177E46, icon), text-link ("Selengkapnya →"); h48 r12; disabled U; destructive "Hapus bibit" (Clay, finals) | `variant`, `iconStart`, `iconEnd`, `asChild/href`, `disabled` | Icon | Sistem Visual §04 | P1 |
-| Badge | Tersedia, Terbatas, Masa Semai, Habis, Lunas, DP, Belum Dibayar, Disiapkan, Selesai; always text | `tone`, children | – | Sistem Visual §04 | P1 |
-| Icon set | 31 icons, 24 px/1.75 stroke | `name`, `size` | decision #2 | Sistem Visual §05 | P1 |
-| Input / Textarea | default, focus E, error (Clay text), helper text, placeholder, label above | `label`, `helper`, `error`, standard input props | – | Sistem Visual §04; finals | P1 |
-| Chip | selected (Forest fill, white text), default (outline Line); full radius | `selected`, `onClick` | – | Chip · Interaktif | P1 |
+| Button *(C-01 done)* | primary (Forest), outline, accent (Harvest, dark bg), whatsapp (#177E46, icon), text-link ("Selengkapnya →"); h48 r12; disabled U; destructive "Hapus bibit" (Clay, finals) | `variant`, `iconStart`, `iconEnd`, `asChild/href`, `disabled` | Icon | Sistem Visual §04 | P1 |
+| Badge *(C-01 done)* | Tersedia, Terbatas, Masa Semai, Habis, Lunas, DP, Belum Dibayar, Disiapkan, Selesai; always text | `tone`, children | – | Sistem Visual §04 | P1 |
+| Icon set *(C-01 mapping done)* | 31 icons, 24 px/1.75 stroke | `name`, `size` | decision #2 | Sistem Visual §05 | P1 |
+| Input / Textarea *(C-01 done)* | default, focus E, error (Clay text), helper text, placeholder, label above | `label`, `helper`, `error`, standard input props | – | Sistem Visual §04; finals | P1 |
+| Chip *(C-01 done)* | selected (Forest fill, white text), default (outline Line); full radius | `selected`, `onClick` | – | Chip · Interaktif | P1 |
 | Dropdown (select) | closed, open (Forest border, chevron up, panel), item selected (Light Leaf + check); optional leading icon | `options`, `value`, `onChange`, `icon`, `placeholder` | Icon, Popover behavior | Dropdown · Bulan / Filter Bibit / Jenis Bibit | P1 |
 | Switch | on (Forest), off (light grey-green), white knob | `checked`, `onChange`, `label` | – | Sakelar · Interaktif | P2 |
 | RadioCard | selected (Light Leaf bg + Forest border + dot), unselected (Line border); title + caption | `value`, `title`, `description` in a `RadioGroup` | – | Radio · Cara Terima | P2 |

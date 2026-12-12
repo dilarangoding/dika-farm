@@ -37,6 +37,12 @@ Proposed, not yet created: mock data location (suggest `resources/js/mocks/`, de
 
 Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`, `react-day-picker` (+ a date utility if DayPicker requires one), `recharts`.
 
+## C-01 implementation notes
+- `vite.config.ts`: removed the `resources/js/components/ui/*` entries from `lint.ignorePatterns` and `fmt.ignorePatterns` (components are project-owned, so they follow the same checks). No separate lint/format config added.
+- `resources/js/lib/utils.ts`: `cn()` now uses `extendTailwindMerge` with the DikaFarm `text`, `radius` and `shadow` theme keys; otherwise `text-label` + `text-white` would be merged as two text colors and the font size dropped. Add new custom size/radius/shadow tokens to that list when extending the `@theme` block.
+- Style helpers that are not components (`button-styles.ts`, `field-styles.ts`) live in separate files from the `.tsx` components, to keep component files exporting only components (React Fast Refresh convention). Lint was not run, so this is precautionary.
+- Dependency added: `lucide-react` 1.90.0 (npm; `package.json` and `package-lock.json`). Radix not installed (no C-01 component needs it).
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

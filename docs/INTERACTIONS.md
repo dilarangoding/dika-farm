@@ -4,7 +4,7 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 
 | Component (source) | Verified (shown) | Unspecified |
 |---|---|---|
-| **Chip** (Chip · Interaktif) | Two states: selected "Semua" (Forest fill, white text), unselected "Perkebunan" (white, Line border). Pill shape. | Single vs multi select (filter usage suggests single), hover, focus, disabled |
+| **Chip** (Chip · Interaktif) | Two states: selected "Semua" (Forest fill, white text), unselected "Perkebunan" (white, Line border). Pill shape. | Single vs multi select (consumer decides; C-01 Chip only exposes `selected`/`aria-pressed`), hover. Focus/disabled implemented provisionally in C-01 |
 | **Dropdown · Bulan** | Closed: calendar icon + "Desember 2026" + chevron down. Open: Forest 2 px border, chevron up, panel below with 4 months (Desember, November, Oktober, September 2026); selected row = Light Leaf bg + check at right. 4 variants each with a different selection. | Open/close trigger, outside-click, Esc, keyboard, hover row, panel width (matches trigger, V visually), animation |
 | **Dropdown · Filter Bibit** | Same pattern, no leading icon; options Semua bibit, Kopi Arabika, Aren, Mahoni, Dukuh, Sengon, Mangklid; 7 selected variants | As above |
 | **Dropdown · Jenis Bibit** | Same pattern; options "Bibit X · RpN/polybag" for Kopi Arabika 5.000, Aren 8.000, Mahoni 3.000, Dukuh 15.000, Sengon 2.500, Mangklid 3.500; last row fades out at panel bottom | Scroll behavior (fade implies scrollable list, E); Mangklid selected state not shown (U) |
