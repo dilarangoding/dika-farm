@@ -26,7 +26,7 @@ export function PopoverContent({
                 sideOffset={sideOffset}
                 collisionPadding={collisionPadding}
                 className={cn(
-                    'z-50 rounded-control border border-line bg-surface shadow-card outline-none',
+                    'z-50 max-w-(--radix-popover-content-available-width) rounded-control border border-line bg-surface shadow-card outline-none',
                     className,
                 )}
                 {...props}

@@ -19,7 +19,7 @@ export function SectionHeading({
         <div className="flex items-center justify-between gap-6">
             <div>
                 <SectionMarker number={number}>{overline}</SectionMarker>
-                <h2 id={id} className="mt-2 text-h2 text-content">
+                <h2 id={id} className="mt-2 text-h3 text-content lg:text-h2">
                     {title}
                 </h2>
             </div>
