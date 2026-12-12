@@ -349,6 +349,8 @@ Katalog.layout = (page: ReactNode) => <PublicLayout>{page}</PublicLayout>;
 ```
 Full description, limitations and deferred decisions: `ARCHITECTURE.md` § Phase 5A.
 
+**Phase 7C additions (admin, justified by repeated use in the catalog, articles, gallery and contact-settings pages):** `admin/admin-field.tsx` (`AdminField` label + control + helper; `AdminToggleRow` title/description + `Switch`), `admin/admin-list-toolbar.tsx` (search + chips with counts + trailing control), `admin/admin-edit-action.tsx` (edit pencil as link or disabled button). Feature components live in `admin/catalog|articles|gallery|contact/`. Not abstracted: photo pickers (two different behaviors), confirmation dialogs (one use), pagination (one use). No playground examples were added for these three feature-bound helpers.
+
 **Phase 7A adjustment:** `QuantityStepper` gained `variant?: 'round' | 'square'` (default `round`, unchanged). `square` = 48 px rounded-square buttons, 48 px field, 8 px gap, as drawn in both Formulir Pemesanan finals (verified on the desktop and mobile references); behavior and constraints are identical. The order form uses it; a playground example was added.
 
 **Phase 5E adjustments (additive; defaults unchanged):** `RadioCard` `layout?: 'inline' | 'stacked'` (stacked = radio and icon in a top row, text below; selection styling uses `group-has-checked` so it works with the nested radio visual). `DatePicker` `iconPosition?: 'start' | 'end'` (`end` = calendar icon on the right, no chevron). `PublicLayout` `showFloatingWhatsApp` (default true). Playground examples were added for the first two.

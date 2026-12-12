@@ -11,8 +11,10 @@ import { formatRupiah } from '@/lib/currency';
  * printed (some daily bars and the months of the yearly chart other than
  * September–November) are reconstructed: monthly values so that they add up to
  * the quarter totals shown in the table, daily bars read from the chart (±0.1 jt,
- * Estimated). The "Mingguan" period has no approved final (Utama.png is
- * unconfirmed), so it has no fixture. Replace with page props in the backend phase.
+ * Estimated; Kamis 3 Des is Rp4.000.000 per the weekly report). The "Mingguan"
+ * fixture comes from `Utama.png`, identified by its content (Mingguan segment
+ * selected, "30 Nov – 6 Des 2026"); the file name is still unconfirmed with the
+ * owner and the image is a content-area export (1192 px wide). Replace with page props in the backend phase.
  */
 export type ReportPeriod = 'daily' | 'weekly' | 'monthly' | 'yearly' | 'custom';
 
@@ -64,7 +66,7 @@ const breakdownSubtitle = 'Angka yang sama dengan grafik, ikut terunduh di CSV d
 const bibitSubtitle = 'Jumlah polybag terjual dan omzetnya';
 export const recapSubtitle = bibitSubtitle;
 
-export const reportData: Record<Exclude<ReportPeriod, 'weekly'>, ReportData> = {
+export const reportData: Record<ReportPeriod, ReportData> = {
     daily: {
         dateLabel: 'Sabtu, 5 Des 2026',
         stats: {
@@ -85,7 +87,7 @@ export const reportData: Record<Exclude<ReportPeriod, 'weekly'>, ReportData> = {
                 { label: 'Sen 30', tooltipTitle: 'Senin, 30 Nov', income: m(0.9), expense: m(0.6) },
                 { label: 'Sel 1', tooltipTitle: 'Selasa, 1 Des', income: m(0.75), expense: m(1.2) },
                 { label: 'Rab 2', tooltipTitle: 'Rabu, 2 Des', income: m(0.6), expense: m(1.05) },
-                { label: 'Kam 3', tooltipTitle: 'Kamis, 3 Des', income: m(3.2), expense: m(0.6) },
+                { label: 'Kam 3', tooltipTitle: 'Kamis, 3 Des', income: m(4.0), expense: m(0.6) },
                 { label: 'Jum 4', tooltipTitle: 'Jumat, 4 Des', income: m(2.5), expense: m(0.15) },
                 { label: 'Sab 5', tooltipTitle: 'Sabtu, 5 Des', income: m(1.35), expense: m(0.85) },
             ],
@@ -101,6 +103,58 @@ export const reportData: Record<Exclude<ReportPeriod, 'weekly'>, ReportData> = {
                 { label: 'Pengeluaran · Polybag 20×25 cm', values: [null, 850000, -850000] },
             ],
             total: { label: 'Total 5 Desember', values: [1350000, 850000, 500000] },
+        },
+    },
+    weekly: {
+        dateLabel: '30 Nov – 6 Des 2026',
+        stats: {
+            revenue: { value: 11100000, note: '7 transaksi tercatat' },
+            expenses: { value: 4450000, note: 'Terbesar: benih dan perawatan' },
+            profit: { value: 6650000, note: 'Omzet dikurangi pengeluaran' },
+            receivable: { value: 6250000, note: '3 transaksi belum lunas' },
+        },
+        chart: {
+            title: 'Pemasukan dan pengeluaran per hari',
+            subtitle: '30 November – 6 Desember 2026, dalam juta rupiah',
+            yMax: m(5),
+            yStep: m(1),
+            defaultActive: 3,
+            groups: [
+                { label: 'Sen', tooltipTitle: 'Senin, 30 Nov', income: m(0.9), expense: m(0.6) },
+                { label: 'Sel', tooltipTitle: 'Selasa, 1 Des', income: m(0.75), expense: m(1.2) },
+                { label: 'Rab', tooltipTitle: 'Rabu, 2 Des', income: m(0.6), expense: m(1.05) },
+                { label: 'Kam', tooltipTitle: 'Kamis, 3 Des', income: m(4.0), expense: m(0.6) },
+                { label: 'Jum', tooltipTitle: 'Jumat, 4 Des', income: m(2.5), expense: m(0.15) },
+                { label: 'Sab', tooltipTitle: 'Sabtu, 5 Des', income: m(1.35), expense: m(0.85) },
+                { label: 'Min', tooltipTitle: 'Minggu, 6 Des', income: m(1.0), expense: 0 },
+            ],
+        },
+        recap: {
+            rows: [
+                { name: 'Aren', sold: 750, amount: 6000000 },
+                { name: 'Kopi Arabika', sold: 500, amount: 2500000 },
+                { name: 'Sengon', sold: 360, amount: 900000 },
+                { name: 'Mahoni', sold: 250, amount: 750000 },
+                { name: 'Dukuh', sold: 40, amount: 600000 },
+                { name: 'Ongkos kirim', amount: 350000 },
+            ],
+            total: 11100000,
+        },
+        breakdown: {
+            title: 'Rincian per hari',
+            subtitle: breakdownSubtitle,
+            firstColumn: 'Hari',
+            columns: ['Pemasukan', 'Pengeluaran', 'Laba bersih'],
+            rows: [
+                { label: 'Senin, 30 Nov', values: [900000, 600000, 300000] },
+                { label: 'Selasa, 1 Des', values: [750000, 1200000, -450000] },
+                { label: 'Rabu, 2 Des', values: [600000, 1050000, -450000] },
+                { label: 'Kamis, 3 Des', values: [4000000, 600000, 3400000] },
+                { label: 'Jumat, 4 Des', values: [2500000, 150000, 2350000] },
+                { label: 'Sabtu, 5 Des', values: [1350000, 850000, 500000] },
+                { label: 'Minggu, 6 Des', values: [1000000, null, 1000000] },
+            ],
+            total: { label: 'Total minggu ini', values: [11100000, 4450000, 6650000] },
         },
     },
     monthly: {

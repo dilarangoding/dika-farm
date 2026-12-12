@@ -9,7 +9,7 @@ import type { ReportPeriod } from '@/components/admin/reports/report-fixtures';
 
 const periodOptions: readonly { value: ReportPeriod; label: string; disabled?: boolean }[] = [
     { value: 'daily', label: 'Harian' },
-    { value: 'weekly', label: 'Mingguan', disabled: true },
+    { value: 'weekly', label: 'Mingguan' },
     { value: 'monthly', label: 'Bulanan' },
     { value: 'yearly', label: 'Tahunan' },
     { value: 'custom', label: 'Kustom' },
@@ -26,7 +26,7 @@ const paymentOptions = [
 /**
  * Period segments, the period's date control (a Select showing the fixture's
  * period, or the DateRangePopover for "Kustom"), and the two filters on the
- * right. "Mingguan" is disabled: no approved final exists. The date options
+ * right. The date options
  * hold only the period of the fixture, and the seedling/payment filters are
  * presentation-only (the fixtures have no per-seedling or per-status data).
  */

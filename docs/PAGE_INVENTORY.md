@@ -91,6 +91,9 @@ All nine public pages (ten finals; the order form's two states share one impleme
 ## Phase 7A — Admin desktop (implemented by static review, awaiting manual verification)
 Implemented: Dashboard (`/admin`), Catat Penjualan (`/admin/penjualan/baru`), Riwayat Transaksi (`/admin/transaksi`), Tandai Lunas overlay (from the Dashboard rows). Not in this batch: Pengeluaran Operasional, Laporan Keuangan (4 variants), Katalog Bibit (Daftar, Ubah, Konfirmasi Hapus), Konten (Artikel, Tulis Artikel, Galeri & Testimoni, Pengaturan Kontak). Phase 7B adds Pengeluaran Operasional (`/admin/pengeluaran`) and Laporan Keuangan (`/admin/laporan-keuangan`; Harian, Bulanan, Tahunan, Kustom — **Mingguan still has no approved final**). **No design exists for a transaction detail**; `Panel Foto.png` and `Utama.png` remain unconfirmed. Details: `ARCHITECTURE.md` § Phase 7A.
 
+## Phase 7C — Admin desktop complete (implemented by static review, awaiting manual verification)
+All 18 admin desktop references are addressed except `Panel Foto.png` (login visual, no login design): see the reconciliation table in `ARCHITECTURE.md` § "Admin desktop reconciliation". `Utama.png` is the Mingguan report (identified by content; file name unconfirmed with the owner). The "missing Laporan Mingguan" and "ambiguous Utama.png" entries below are therefore resolved on that basis. Still missing/undrawn: Detail Transaksi, create/edit forms for several record types, desktop login, "Akun" destination.
+
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
 

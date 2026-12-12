@@ -32,11 +32,11 @@ const presets = [
  * development preview only), following the four Laporan Keuangan finals
  * (Harian, Bulanan, Tahunan, Kustom). The period segments switch between
  * separate temporary report fixtures; the date range of "Kustom" and the
- * seedling/payment filters do NOT recalculate anything. "Mingguan" has no
- * approved final and is disabled. Unduh CSV/PDF are unavailable.
+ * seedling/payment filters do NOT recalculate anything. "Mingguan" uses the
+ * fixture of Utama.png (identified by content). Unduh CSV/PDF are unavailable.
  */
 export default function Reports() {
-    const [period, setPeriod] = useState<Exclude<ReportPeriod, 'weekly'>>('monthly');
+    const [period, setPeriod] = useState<ReportPeriod>('monthly');
     const [range, setRange] = useState<DateRangeValue>(presets[2].range);
     const [seedling, setSeedling] = useState('all');
     const [payment, setPayment] = useState('all');
@@ -60,7 +60,7 @@ export default function Reports() {
             <div className="mt-5"><BukuKasTabs active="reports" /></div>
             <ReportToolbar
                 period={period}
-                onPeriodChange={(next) => next !== 'weekly' && setPeriod(next)}
+                onPeriodChange={setPeriod}
                 dateLabel={dateLabel}
                 range={range}
                 onRangeApply={setRange}
