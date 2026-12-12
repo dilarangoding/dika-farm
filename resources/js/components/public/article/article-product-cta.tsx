@@ -27,13 +27,13 @@ export function ArticleProductCta({
             <section aria-labelledby="article-product-title" className="layout-container">
                 <div className="mx-auto max-w-180 pt-8 pb-10">
                     <SectionMarker number="01">Bibit di artikel ini</SectionMarker>
-                    <h2 id="article-product-title" className="mt-2 text-h2 text-content">{heading}</h2>
+                    <h2 id="article-product-title" className="mt-2 text-h3 text-content lg:text-h2">{heading}</h2>
                     <div className="mt-5 flex items-center gap-3">
                         <ProductCard className="w-41 shrink-0" imageSrc={samplePhoto} imageAlt="" href={productHref(product)} {...product} />
                         <div className="flex min-w-0 flex-1 flex-col gap-3">
                             {text ? <p className="text-body text-content-muted">{text}</p> : null}
-                            <LinkAction href={productHref(product)} variant="primary" className="w-full">Lihat Detail Bibit</LinkAction>
-                            <WhatsAppButton phone={whatsAppPhone} message={whatsAppMessage} className="w-full">Pesan via WA</WhatsAppButton>
+                            <LinkAction href={productHref(product)} variant="primary" className="h-auto min-h-12 w-full px-3 py-2 whitespace-normal">Lihat Detail Bibit</LinkAction>
+                            <WhatsAppButton phone={whatsAppPhone} message={whatsAppMessage} className="h-auto min-h-12 w-full px-3 py-2 whitespace-normal">Pesan via WA</WhatsAppButton>
                         </div>
                     </div>
                 </div>

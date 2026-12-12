@@ -7,16 +7,16 @@ import { samplePhoto } from '@/components/public/sample-products';
 function Block({ block }: { block: ArticleBlock }) {
     switch (block.kind) {
         case 'lead':
-            return <p className="text-body-lg text-content">{block.text}</p>;
+            return <p className="text-body text-content lg:text-body-lg">{block.text}</p>;
         case 'heading':
-            return <h2 className="mt-2 text-h2 text-content">{block.text}</h2>;
+            return <h2 className="mt-2 text-h3 text-content lg:text-h2">{block.text}</h2>;
         case 'paragraph':
-            return <p className="text-body-lg text-content-muted">{block.text}</p>;
+            return <p className="text-body text-content-muted lg:text-body-lg">{block.text}</p>;
         case 'steps':
             return (
                 <section className="rounded-card bg-surface-soft p-5">
-                    <h3 className="text-h3 text-forest">{block.title}</h3>
-                    <ol className="mt-3 list-inside list-decimal text-body text-content">
+                    <h3 className="text-label text-forest lg:text-h3">{block.title}</h3>
+                    <ol className="mt-3 list-inside list-decimal text-caption text-content lg:text-body">
                         {block.items.map((item) => (
                             <li key={item}>{item}</li>
                         ))}
@@ -38,7 +38,7 @@ export function ArticleBody({ article, detail }: { article: SampleArticle; detai
             <div className="mx-auto max-w-180 pt-5 pb-10">
                 <Breadcrumb items={[articlesBreadcrumbRoot(), { label: article.category }]} />
                 <p className="mt-3 text-overline text-leaf uppercase">{article.category}</p>
-                <h1 id="article-title" className="mt-3 text-h1 text-content">{article.title}</h1>
+                <h1 id="article-title" className="mt-3 text-h2 text-content lg:text-h1">{article.title}</h1>
                 {detail.meta ? <p className="mt-3 text-caption text-content-muted">{detail.meta}</p> : null}
                 <img src={samplePhoto} alt="" className="mt-3 h-50 w-full rounded-hero object-cover" />
                 <div className="mt-4 flex flex-col gap-4">
