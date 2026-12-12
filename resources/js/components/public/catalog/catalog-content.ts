@@ -8,7 +8,13 @@ import type { ProductCardData } from '@/types/domain';
  * "Status: Semua" control, so the option list is a provisional frontend
  * decision, not a confirmed requirement.
  */
-export const categoryFilters = ['Semua', 'Perkebunan', 'Buah', 'Kayu', 'Lainnya'] as const;
+export const categoryFilters = [
+    'Semua',
+    'Perkebunan',
+    'Buah',
+    'Kayu',
+    'Lainnya',
+] as const;
 export type CategoryFilter = (typeof categoryFilters)[number];
 
 export const statusFilterOptions = [
@@ -33,6 +39,7 @@ export function filterProducts(
         (product) =>
             product.name.toLowerCase().includes(needle) &&
             (category === 'Semua' || product.category === category) &&
-            (status === 'Semua' || availabilityLabels[product.availability] === status),
+            (status === 'Semua' ||
+                availabilityLabels[product.availability] === status),
     );
 }

@@ -15,15 +15,29 @@ export type GalleryCardProps = {
  * below. Static: the finals show no lightbox or hover behavior, so the tile is
  * not interactive. It fills its grid cell (190 px in the 6-column desktop grid).
  */
-export function GalleryCard({ imageSrc, imageAlt, caption, className }: GalleryCardProps) {
+export function GalleryCard({
+    imageSrc,
+    imageAlt,
+    caption,
+    className,
+}: GalleryCardProps) {
     return (
         <figure className={cn('flex flex-col gap-2', className)}>
             {imageSrc ? (
-                <img src={imageSrc} alt={imageAlt} className="h-39 w-full rounded-card object-cover" />
+                <img
+                    src={imageSrc}
+                    alt={imageAlt}
+                    className="h-39 w-full rounded-card object-cover"
+                />
             ) : (
-                <div aria-hidden="true" className="h-39 w-full rounded-card bg-surface-soft" />
+                <div
+                    aria-hidden="true"
+                    className="h-39 w-full rounded-card bg-surface-soft"
+                />
             )}
-            <figcaption className="text-caption text-content-muted">{caption}</figcaption>
+            <figcaption className="text-caption text-content-muted">
+                {caption}
+            </figcaption>
         </figure>
     );
 }

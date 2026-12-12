@@ -1,4 +1,9 @@
-import type { Availability, IsoDate, PaymentStatus, Rupiah } from '@/types/domain';
+import type {
+    Availability,
+    IsoDate,
+    PaymentStatus,
+    Rupiah,
+} from '@/types/domain';
 
 /** Contracts of the Dashboard (`DashboardController`; `dashboard` is a deferred prop = `ReportQuery::dashboard()`). */
 export type DashboardMetrics = {
@@ -27,7 +32,11 @@ export type DashboardUnpaidRow = {
 
 export type DashboardTopProduct = { name: string; quantity: number };
 
-export type DashboardStockItem = { id: number; name: string; availability: Availability };
+export type DashboardStockItem = {
+    id: number;
+    name: string;
+    availability: Availability;
+};
 
 export type DashboardData = {
     /** "Desember 2026". */

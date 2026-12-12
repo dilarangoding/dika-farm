@@ -16,26 +16,48 @@ import type { IsoDate } from '@/types/domain';
  * header, no bottom navigation, a sticky total / submit bar. The form starts
  * empty; the server validates, computes totals and redirects to the detail.
  */
-export default function SalesCreate({ products, today }: { products: SaleProductOption[]; today: IsoDate }) {
+export default function SalesCreate({
+    products,
+    today,
+}: {
+    products: SaleProductOption[];
+    today: IsoDate;
+}) {
     const backHref = transactions().url;
 
     return (
         <>
             <Head title="Catat penjualan baru" />
-            <AdminMobileTaskHeader title="Catat penjualan" backHref={backHref} backLabel="Kembali ke Riwayat transaksi" />
+            <AdminMobileTaskHeader
+                title="Catat penjualan"
+                backHref={backHref}
+                backLabel="Kembali ke Riwayat transaksi"
+            />
             <AdminPageHeader
                 eyebrow={
                     <nav aria-label="Breadcrumb">
                         Buku kas usaha /{' '}
-                        <Link href={backHref} className="rounded-thumb focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">Riwayat transaksi</Link>
+                        <Link
+                            href={backHref}
+                            className="rounded-thumb focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                        >
+                            Riwayat transaksi
+                        </Link>
                     </nav>
                 }
                 title="Catat penjualan baru"
                 description="Isi setelah harga disepakati di WhatsApp atau saat pembeli datang ke kebun."
             />
-            <SaleForm mode="create" products={products} today={today} cancelHref={backHref} />
+            <SaleForm
+                mode="create"
+                products={products}
+                today={today}
+                cancelHref={backHref}
+            />
         </>
     );
 }
 
-SalesCreate.layout = (page: ReactNode) => <AdminLayout mobileNavigation={false}>{page}</AdminLayout>;
+SalesCreate.layout = (page: ReactNode) => (
+    <AdminLayout mobileNavigation={false}>{page}</AdminLayout>
+);

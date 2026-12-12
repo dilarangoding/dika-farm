@@ -67,7 +67,20 @@ export function toIsoDate(date: Date): string {
     return `${date.getFullYear()}-${month}-${day}`;
 }
 
-const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'] as const;
+const monthNames = [
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
+] as const;
 
 /** `YYYY-MM` to "Desember 2026". */
 export function formatMonthLabel(month: string): string {
@@ -77,7 +90,11 @@ export function formatMonthLabel(month: string): string {
 }
 
 /** The last `count` months ending at `anchor` (`YYYY-MM`), newest first; `include` is added when outside that window. */
-export function monthChoices(anchor: string, include: string, count = 12): string[] {
+export function monthChoices(
+    anchor: string,
+    include: string,
+    count = 12,
+): string[] {
     const [year, number] = anchor.split('-').map(Number);
     const months = Array.from({ length: count }, (_, offset) => {
         const date = new Date(year, number - 1 - offset, 1);
@@ -85,5 +102,7 @@ export function monthChoices(anchor: string, include: string, count = 12): strin
         return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
     });
 
-    return months.includes(include) ? months : [...months, include].sort().reverse();
+    return months.includes(include)
+        ? months
+        : [...months, include].sort().reverse();
 }

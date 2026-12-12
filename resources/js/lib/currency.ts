@@ -12,7 +12,9 @@ export function formatRupiah(amount: number): string {
 export function formatRupiahCompact(amount: number): string {
     if (amount >= 1_000_000) {
         const millions = amount / 1_000_000;
-        const text = millions.toFixed(millions < 20 ? 2 : 1).replace(/\.?0+$/, '');
+        const text = millions
+            .toFixed(millions < 20 ? 2 : 1)
+            .replace(/\.?0+$/, '');
 
         return `Rp${text.replace('.', ',')} jt`;
     }

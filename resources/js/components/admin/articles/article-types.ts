@@ -3,7 +3,10 @@ import type { ArticleDocument } from '@/components/public/article/article-docume
 /** Stable status keys of the backend (`ArticleStatus`); the labels stay in the frontend. */
 export type ArticleStatusKey = 'draft' | 'published';
 
-export const articleStatusLabels = { draft: 'Draf', published: 'Terbit' } as const satisfies Record<ArticleStatusKey, string>;
+export const articleStatusLabels = {
+    draft: 'Draf',
+    published: 'Terbit',
+} as const satisfies Record<ArticleStatusKey, string>;
 
 /** Row of the Artikel listing (`admin/articles`). */
 export type AdminArticleRow = {
@@ -16,7 +19,11 @@ export type AdminArticleRow = {
     coverUrl: string | null;
 };
 
-export type AdminArticleCounts = { semua: number; published: number; draft: number };
+export type AdminArticleCounts = {
+    semua: number;
+    published: number;
+    draft: number;
+};
 
 /** Article of the editor (`admin/article-create`); the page prop is `null` when writing a new one. */
 export type AdminArticle = {

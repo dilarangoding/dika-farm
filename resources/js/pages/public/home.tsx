@@ -11,7 +11,10 @@ import { HomeTestimonials } from '@/components/public/home/home-testimonials';
 import { samplePhoto } from '@/components/public/placeholder-photo';
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
-import type { ArticleCardData, TestimonialData } from '@/components/public/content-types';
+import type {
+    ArticleCardData,
+    TestimonialData,
+} from '@/components/public/content-types';
 import type { ProductCardData } from '@/types/domain';
 
 /**
@@ -36,9 +39,17 @@ export default function Home({
     return (
         <>
             <Head title="Beranda" />
-            <HomeHero imageSrc={samplePhoto} catalogHref={catalog} whatsAppPhone={whatsAppPhone} whatsAppMessage={site.whatsAppMessage} />
+            <HomeHero
+                imageSrc={samplePhoto}
+                catalogHref={catalog}
+                whatsAppPhone={whatsAppPhone}
+                whatsAppMessage={site.whatsAppMessage}
+            />
             <HomeCategories catalogHref={catalog} />
-            <HomeFeaturedProducts products={featuredProducts} catalogHref={catalog} />
+            <HomeFeaturedProducts
+                products={featuredProducts}
+                catalogHref={catalog}
+            />
             <HomeProcess />
             <HomeArticles articles={articles} />
             <HomeTestimonials testimonials={testimonials} />

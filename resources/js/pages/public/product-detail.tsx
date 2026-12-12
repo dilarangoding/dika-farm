@@ -15,7 +15,13 @@ import type { ProductCardData, ProductDetailData } from '@/types/domain';
  * the URL lies below `/katalog-bibit`. The care article page still shows
  * sample content until the article backend exists.
  */
-export default function ProductDetail({ product, related }: { product: ProductDetailData; related: ProductCardData[] }) {
+export default function ProductDetail({
+    product,
+    related,
+}: {
+    product: ProductDetailData;
+    related: ProductCardData[];
+}) {
     const site = useSite();
 
     return (
@@ -23,7 +29,11 @@ export default function ProductDetail({ product, related }: { product: ProductDe
             <Head title={product.name} />
             <ProductSummary
                 product={product}
-                careGuideHref={product.careArticle ? article({ slug: product.careArticle.slug }).url : undefined}
+                careGuideHref={
+                    product.careArticle
+                        ? article({ slug: product.careArticle.slug }).url
+                        : undefined
+                }
                 orderHref={order({ query: { produk: product.slug } }).url}
                 whatsAppPhone={primaryWhatsAppPhone(site)}
             />

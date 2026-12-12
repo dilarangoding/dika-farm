@@ -5,17 +5,31 @@ import type { OrderProductOption, OrderQuantityRules } from '@/types/domain';
 /** Receiving methods of the final ("Metode Penerimaan"). */
 export type ReceivingMethod = 'pickup' | 'delivery';
 
-export const receivingMethods: readonly { value: ReceivingMethod; title: string; description: string }[] = [
-    { value: 'pickup', title: 'Ambil di Lokasi', description: 'Kebun Cilongok' },
-    { value: 'delivery', title: 'Kirim ke Alamat', description: 'Se-Pulau Jawa' },
+export const receivingMethods: readonly {
+    value: ReceivingMethod;
+    title: string;
+    description: string;
+}[] = [
+    {
+        value: 'pickup',
+        title: 'Ambil di Lokasi',
+        description: 'Kebun Cilongok',
+    },
+    {
+        value: 'delivery',
+        title: 'Kirim ke Alamat',
+        description: 'Se-Pulau Jawa',
+    },
 ];
 
 /** Static copy of the final. The "Rp500.000" example of the final is not copied: the estimate is computed from the sample price. */
 export const orderCopy = {
     intro: 'Isi data di bawah, lalu pesan terbuka otomatis di WhatsApp DikaFarm. Tanpa daftar akun, data tidak disimpan di website.',
     nameHelper: 'Nama dipakai di pesan WhatsApp.',
-    pickupNote: 'Kendaraan pengangkut dibawa sendiri. Kabari kami dulu via WhatsApp sebelum datang.',
-    deliveryNote: 'Ongkos kirim dihitung dan disepakati lewat WhatsApp. Saat ini melayani pengiriman ke seluruh Pulau Jawa.',
+    pickupNote:
+        'Kendaraan pengangkut dibawa sendiri. Kabari kami dulu via WhatsApp sebelum datang.',
+    deliveryNote:
+        'Ongkos kirim dihitung dan disepakati lewat WhatsApp. Saat ini melayani pengiriman ke seluruh Pulau Jawa.',
     footnote: 'Pembayaran dan ongkos kirim disepakati langsung di WhatsApp.',
 } as const;
 
@@ -46,12 +60,18 @@ export type OrderMessageTemplates = {
 };
 
 /** Display estimate: quantity × unit price (informational, not a price rule). */
-export function estimateTotal(product: OrderProductOption, quantity: number): string {
+export function estimateTotal(
+    product: OrderProductOption,
+    quantity: number,
+): string {
     return formatRupiah(product.price * quantity);
 }
 
 /** Inline error of the quantity field, or null when the quantity satisfies the rules. */
-export function validateQuantity(quantity: number, rules: OrderQuantityRules): string | null {
+export function validateQuantity(
+    quantity: number,
+    rules: OrderQuantityRules,
+): string | null {
     if (Number.isNaN(quantity)) {
         return 'Jumlah wajib diisi.';
     }
@@ -86,7 +106,10 @@ function methodLabel(method: ReceivingMethod): string {
  * filled, are appended as a "Catatan" line. Without a template the built-in
  * wording is used (only filled fields are included, nothing is required).
  */
-export function buildOrderMessage(values: OrderValues, templates: OrderMessageTemplates): string {
+export function buildOrderMessage(
+    values: OrderValues,
+    templates: OrderMessageTemplates,
+): string {
     const name = values.name.trim();
     const notes = values.notes.trim();
     const dateText = values.pickupDate ? formatLongDate(values.pickupDate) : '';
@@ -100,7 +123,8 @@ export function buildOrderMessage(values: OrderValues, templates: OrderMessageTe
             '[nama]': name || '-',
             '[metode]': methodLabel(values.method),
             '[alamat]': values.method === 'delivery' && address ? address : '-',
-            '[tanggal]': values.method === 'pickup' && dateText ? dateText : '-',
+            '[tanggal]':
+                values.method === 'pickup' && dateText ? dateText : '-',
         };
         const filled = Object.entries(replacements).reduce(
             (text, [placeholder, value]) => text.split(placeholder).join(value),
@@ -129,11 +153,20 @@ export function buildOrderMessage(values: OrderValues, templates: OrderMessageTe
  * Availability inquiry for `masa_semai` / `habis` products: no quantity or
  * price. `openingMessageTemplate` ([nama bibit], [nama]) is used when set.
  */
-export function buildInquiryMessage(product: OrderProductOption, name: string, templates: OrderMessageTemplates, notes: string): string {
+export function buildInquiryMessage(
+    product: OrderProductOption,
+    name: string,
+    templates: OrderMessageTemplates,
+    notes: string,
+): string {
     const buyer = name.trim();
     const trimmedNotes = notes.trim();
     const base = templates.openingMessageTemplate
-        ? templates.openingMessageTemplate.split('[nama bibit]').join(product.name).split('[nama]').join(buyer || '-')
+        ? templates.openingMessageTemplate
+              .split('[nama bibit]')
+              .join(product.name)
+              .split('[nama]')
+              .join(buyer || '-')
         : `Halo DikaFarm, saya ingin menanyakan ketersediaan ${product.name}.${buyer ? `\nNama: ${buyer}` : ''}`;
 
     return trimmedNotes ? `${base}\nCatatan: ${trimmedNotes}` : base;

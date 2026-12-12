@@ -19,7 +19,11 @@ export function placeholderImage(
 
 export const publicNavItems = [
     { label: 'Beranda', href: '/dev/components?fixture=beranda' },
-    { label: 'Katalog Bibit', href: '/dev/components?fixture=katalog', active: true },
+    {
+        label: 'Katalog Bibit',
+        href: '/dev/components?fixture=katalog',
+        active: true,
+    },
     { label: 'Profil & Alur', href: '/dev/components?fixture=profil' },
     { label: 'Galeri', href: '/dev/components?fixture=galeri' },
     { label: 'Artikel', href: '/dev/components?fixture=artikel' },
@@ -29,7 +33,8 @@ export const publicNavItems = [
 export const placeholderText = {
     short: 'Contoh teks pendek',
     long: 'Contoh teks yang sangat panjang untuk memeriksa pembungkusan baris, pemotongan, dan tinggi kartu pada layar sempit tanpa memutus tata letak komponen',
-    unbroken: 'KataTanpaSpasiYangSangatPanjangUntukMemeriksaLuapanKonten1234567890',
+    unbroken:
+        'KataTanpaSpasiYangSangatPanjangUntukMemeriksaLuapanKonten1234567890',
 };
 
 /**
@@ -41,7 +46,11 @@ export const devLayoutNavigation = [
     { label: 'Beranda', href: '/dev/fixture/beranda' },
     { label: 'Katalog Bibit', href: '/dev/fixture/katalog' },
     { label: 'Profil & Alur', href: '/dev/fixture/profil' },
-    { label: 'Galeri', footerLabel: 'Galeri & Testimoni', href: '/dev/fixture/galeri' },
+    {
+        label: 'Galeri',
+        footerLabel: 'Galeri & Testimoni',
+        href: '/dev/fixture/galeri',
+    },
     { label: 'Artikel', href: '/dev/fixture/artikel' },
     { label: 'Lokasi & Kontak', href: '/dev/fixture/lokasi' },
 ] as const;
@@ -56,14 +65,32 @@ export const devLayoutSite = {
     copyright: '© 0000 Fixture · Tempat contoh',
     whatsAppMessage: 'Halo (fixture)',
     contacts: [
-        { label: 'Kontak A (fixture)', phone: devPhoneA, description: '0000 0000 0001' },
+        {
+            label: 'Kontak A (fixture)',
+            phone: devPhoneA,
+            description: '0000 0000 0001',
+        },
         { label: 'Kontak B (fixture)', phone: devPhoneB },
     ],
     displayContacts: [],
-    socialLinks: [{ platform: 'instagram', href: '/dev/fixture/instagram' }, { platform: 'whatsapp' }],
+    socialLinks: [
+        { platform: 'instagram', href: '/dev/fixture/instagram' },
+        { platform: 'whatsapp' },
+    ],
     footerColumns: [
-        { title: 'Kontak', lines: ['Baris kontak contoh 1', '0000 0000 0001', 'Baris kontak contoh 2', '0000 0000 0002'] },
-        { title: 'Alamat kebun', lines: ['Alamat contoh, RT 0 RW 0, Kecamatan Contoh'] },
+        {
+            title: 'Kontak',
+            lines: [
+                'Baris kontak contoh 1',
+                '0000 0000 0001',
+                'Baris kontak contoh 2',
+                '0000 0000 0002',
+            ],
+        },
+        {
+            title: 'Alamat kebun',
+            lines: ['Alamat contoh, RT 0 RW 0, Kecamatan Contoh'],
+        },
         { title: 'Jam layanan', lines: ['Hari contoh', '00.00–00.00'] },
     ],
 } as const;
@@ -80,7 +107,13 @@ export const devLayoutSiteUnavailable = {
     description: 'Teks deskripsi contoh (fixture). Bukan konten bisnis.',
     copyright: '© 0000 Fixture · Tempat contoh',
     contacts: [],
-    displayContacts: [{ name: 'Kontak A (fixture)', phone: '0000 0000 0001', role: 'Peran contoh' }],
+    displayContacts: [
+        {
+            name: 'Kontak A (fixture)',
+            phone: '0000 0000 0001',
+            role: 'Peran contoh',
+        },
+    ],
     socialLinks: [{ platform: 'instagram' }, { platform: 'whatsapp' }],
     footerColumns: devLayoutSite.footerColumns,
 } as const;

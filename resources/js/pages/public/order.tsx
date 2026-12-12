@@ -24,10 +24,19 @@ type OrderProps = {
  * product is used, as the finals show one preselected. Nothing is stored or
  * submitted: the form hands off to WhatsApp.
  */
-export default function Order({ products, selectedSlug, rules, orderMessageTemplate, openingMessageTemplate }: OrderProps) {
+export default function Order({
+    products,
+    selectedSlug,
+    rules,
+    orderMessageTemplate,
+    openingMessageTemplate,
+}: OrderProps) {
     const site = useSharedSite();
-    const initialProduct = products.find((item) => item.slug === selectedSlug) ?? products[0];
-    const [product, setProduct] = useState<OrderProductOption | undefined>(initialProduct);
+    const initialProduct =
+        products.find((item) => item.slug === selectedSlug) ?? products[0];
+    const [product, setProduct] = useState<OrderProductOption | undefined>(
+        initialProduct,
+    );
 
     return (
         <>

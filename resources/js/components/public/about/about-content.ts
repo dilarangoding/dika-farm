@@ -24,11 +24,28 @@ export const aboutProcess = {
     title: 'Dari biji sampai siap tanam',
     subtitle: 'Setiap bibit kami rawat sendiri, jadi Anda tahu asal-usulnya.',
     steps: [
-        { photoLabel: 'Foto tahap semai biji', title: 'Semai biji', description: 'Benih unggul ditanam di media semai (bedengan atau tray) dengan kelembapan dan cahaya yang optimal hingga berkecambah dan muncul daun pertama.' },
-        { photoLabel: 'Foto pindah tanam ke polybag', title: 'Pindah tanam ke polybag', description: 'Kecambah yang sudah kuat dipindah ke polybag berisi campuran tanah dan pupuk organik untuk merangsang akar yang kokoh.' },
-        { photoLabel: 'Foto bibit siap tanam', title: 'Rawat hingga siap tanam', description: 'Penyiraman, penyiangan gulma, pemupukan berkala, dan pengendalian hama. Siap tanam di umur sekitar 3–6 bulan, tergantung jenis bibit.' },
+        {
+            photoLabel: 'Foto tahap semai biji',
+            title: 'Semai biji',
+            description:
+                'Benih unggul ditanam di media semai (bedengan atau tray) dengan kelembapan dan cahaya yang optimal hingga berkecambah dan muncul daun pertama.',
+        },
+        {
+            photoLabel: 'Foto pindah tanam ke polybag',
+            title: 'Pindah tanam ke polybag',
+            description:
+                'Kecambah yang sudah kuat dipindah ke polybag berisi campuran tanah dan pupuk organik untuk merangsang akar yang kokoh.',
+        },
+        {
+            photoLabel: 'Foto bibit siap tanam',
+            title: 'Rawat hingga siap tanam',
+            description:
+                'Penyiraman, penyiangan gulma, pemupukan berkala, dan pengendalian hama. Siap tanam di umur sekitar 3–6 bulan, tergantung jenis bibit.',
+        },
     ],
 } as const;
 
 /** Destinations of this page's actions; "Lihat lokasi kebun" opens the contact page. */
-export const aboutDestinations: { location?: string } = { location: contact().url };
+export const aboutDestinations: { location?: string } = {
+    location: contact().url,
+};

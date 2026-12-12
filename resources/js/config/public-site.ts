@@ -65,13 +65,22 @@ export type PublicDisplayContact = {
 const unavailableLine = 'Belum tersedia';
 
 /** Maps the shared `site` prop (null = nothing configured) to the shell content. */
-export function toPublicSiteContent(site: SharedSite | null | undefined): PublicSiteContent {
+export function toPublicSiteContent(
+    site: SharedSite | null | undefined,
+): PublicSiteContent {
     const contacts = site?.contacts ?? [];
-    const instagramHandle = site?.instagram ? `@${site.instagram.handle}` : undefined;
+    const instagramHandle = site?.instagram
+        ? `@${site.instagram.handle}`
+        : undefined;
     const tiktokHandle = site?.tiktok ? `@${site.tiktok.handle}` : undefined;
-    const firstWhatsAppUrl = contacts[0] ? buildWhatsAppUrl(contacts[0].whatsapp) : undefined;
+    const firstWhatsAppUrl = contacts[0]
+        ? buildWhatsAppUrl(contacts[0].whatsapp)
+        : undefined;
     const contactLines = [
-        ...contacts.flatMap((contact) => [`WA ${contact.name}`, contact.display]),
+        ...contacts.flatMap((contact) => [
+            `WA ${contact.name}`,
+            contact.display,
+        ]),
         ...(instagramHandle ? [`Instagram ${instagramHandle}`] : []),
         ...(tiktokHandle ? [`TikTok ${tiktokHandle}`] : []),
     ];
@@ -88,16 +97,29 @@ export function toPublicSiteContent(site: SharedSite | null | undefined): Public
         contacts: contacts.map((contact) => ({
             label: contact.name,
             phone: contact.whatsapp,
-            description: [contact.role, contact.display].filter(Boolean).join(' · ') || undefined,
+            description:
+                [contact.role, contact.display].filter(Boolean).join(' · ') ||
+                undefined,
         })),
         displayContacts: [],
         socialLinks: [
-            { platform: 'instagram', href: site?.instagram?.url, handle: instagramHandle },
+            {
+                platform: 'instagram',
+                href: site?.instagram?.url,
+                handle: instagramHandle,
+            },
             { platform: 'whatsapp', href: firstWhatsAppUrl },
         ],
         footerColumns: [
-            { title: 'Kontak', lines: contactLines.length > 0 ? contactLines : [unavailableLine] },
-            { title: 'Alamat kebun', lines: [site?.address ?? unavailableLine] },
+            {
+                title: 'Kontak',
+                lines:
+                    contactLines.length > 0 ? contactLines : [unavailableLine],
+            },
+            {
+                title: 'Alamat kebun',
+                lines: [site?.address ?? unavailableLine],
+            },
             { title: 'Jam layanan', lines: [site?.hours ?? unavailableLine] },
         ],
     };
@@ -118,6 +140,9 @@ export function useSite(): PublicSiteContent {
 }
 
 /** Phone of the first contact with a valid number (contacts are already ordered), or undefined when none is configured. */
-export function primaryWhatsAppPhone(site: PublicSiteContent): string | undefined {
-    return site.contacts.find((contact) => isValidWhatsAppPhone(contact.phone))?.phone;
+export function primaryWhatsAppPhone(
+    site: PublicSiteContent,
+): string | undefined {
+    return site.contacts.find((contact) => isValidWhatsAppPhone(contact.phone))
+        ?.phone;
 }

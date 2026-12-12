@@ -8,7 +8,11 @@ import { cn } from '@/lib/utils';
  * (`AdminTh`), cells carry no background. Use `align="right"` for amounts.
  * No sorting, selection or virtualization.
  */
-export function AdminTable({ className, children, ...props }: ComponentProps<'table'>) {
+export function AdminTable({
+    className,
+    children,
+    ...props
+}: ComponentProps<'table'>) {
     return (
         <div className="overflow-x-auto">
             <table
@@ -26,12 +30,42 @@ export function AdminTable({ className, children, ...props }: ComponentProps<'ta
 
 type Align = 'left' | 'right';
 
-const alignClass: Record<Align, string> = { left: 'text-left', right: 'text-right' };
+const alignClass: Record<Align, string> = {
+    left: 'text-left',
+    right: 'text-right',
+};
 
-export function AdminTh({ align = 'left', className, ...props }: ComponentProps<'th'> & { align?: Align }) {
-    return <th scope="col" className={cn('pr-4 pb-3 text-caption font-normal text-content-muted', alignClass[align], className)} {...props} />;
+export function AdminTh({
+    align = 'left',
+    className,
+    ...props
+}: ComponentProps<'th'> & { align?: Align }) {
+    return (
+        <th
+            scope="col"
+            className={cn(
+                'pr-4 pb-3 text-caption font-normal text-content-muted',
+                alignClass[align],
+                className,
+            )}
+            {...props}
+        />
+    );
 }
 
-export function AdminTd({ align = 'left', className, ...props }: ComponentProps<'td'> & { align?: Align }) {
-    return <td className={cn('py-3 pr-4 align-middle', alignClass[align], className)} {...props} />;
+export function AdminTd({
+    align = 'left',
+    className,
+    ...props
+}: ComponentProps<'td'> & { align?: Align }) {
+    return (
+        <td
+            className={cn(
+                'py-3 pr-4 align-middle',
+                alignClass[align],
+                className,
+            )}
+            {...props}
+        />
+    );
 }

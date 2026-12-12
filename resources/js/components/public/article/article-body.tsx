@@ -25,11 +25,29 @@ export function ArticleBody({ article }: { article: ArticleDetailData }) {
     return (
         <article aria-labelledby="article-title" className="layout-container">
             <div className="mx-auto max-w-180 pt-5 pb-10">
-                <Breadcrumb items={[articlesBreadcrumbRoot(), { label: article.category }]} />
-                <p className="mt-3 text-overline text-leaf uppercase">{article.category}</p>
-                <h1 id="article-title" className="mt-3 text-title-mobile text-content lg:text-h1">{article.title}</h1>
-                <p className="mt-3 text-caption text-content-muted">{articleMeta(article)}</p>
-                <img src={article.coverUrl ?? samplePhoto} alt="" className="mt-3 h-50 w-full rounded-hero object-cover" />
+                <Breadcrumb
+                    items={[
+                        articlesBreadcrumbRoot(),
+                        { label: article.category },
+                    ]}
+                />
+                <p className="mt-3 text-overline text-leaf uppercase">
+                    {article.category}
+                </p>
+                <h1
+                    id="article-title"
+                    className="mt-3 text-title-mobile text-content lg:text-h1"
+                >
+                    {article.title}
+                </h1>
+                <p className="mt-3 text-caption text-content-muted">
+                    {articleMeta(article)}
+                </p>
+                <img
+                    src={article.coverUrl ?? samplePhoto}
+                    alt=""
+                    className="mt-3 h-50 w-full rounded-hero object-cover"
+                />
                 <ArticleDocumentView body={article.body} />
             </div>
         </article>

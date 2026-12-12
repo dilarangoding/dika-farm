@@ -43,9 +43,19 @@ export type ReportSeriesPoint = {
     expense: Rupiah;
 };
 
-export type ReportBreakdownRow = { label: string; income: Rupiah | null; expense: Rupiah | null; balance: Rupiah };
+export type ReportBreakdownRow = {
+    label: string;
+    income: Rupiah | null;
+    expense: Rupiah | null;
+    balance: Rupiah;
+};
 
-export type ReportQuarter = { label: string; income: Rupiah; expense: Rupiah; balance: Rupiah };
+export type ReportQuarter = {
+    label: string;
+    income: Rupiah;
+    expense: Rupiah;
+    balance: Rupiah;
+};
 
 export type ReportData = {
     period: ReportPeriod;
@@ -63,15 +73,19 @@ export type ReportData = {
     quarters: ReportQuarter[] | null;
 };
 
-export const periodOptions: readonly { value: ReportPeriod; label: string }[] = [
-    { value: 'daily', label: 'Harian' },
-    { value: 'weekly', label: 'Mingguan' },
-    { value: 'monthly', label: 'Bulanan' },
-    { value: 'yearly', label: 'Tahunan' },
-    { value: 'custom', label: 'Kustom' },
-];
+export const periodOptions: readonly { value: ReportPeriod; label: string }[] =
+    [
+        { value: 'daily', label: 'Harian' },
+        { value: 'weekly', label: 'Mingguan' },
+        { value: 'monthly', label: 'Bulanan' },
+        { value: 'yearly', label: 'Tahunan' },
+        { value: 'custom', label: 'Kustom' },
+    ];
 
-export const paymentFilterOptions: readonly { value: 'all' | PaymentStatus; label: string }[] = [
+export const paymentFilterOptions: readonly {
+    value: 'all' | PaymentStatus;
+    label: string;
+}[] = [
     { value: 'all', label: 'Semua status bayar' },
     { value: 'lunas', label: 'Lunas' },
     { value: 'sebagian', label: 'DP' },
@@ -96,7 +110,9 @@ export function formatReportCompact(value: number | null): string {
         return '–';
     }
 
-    return value < 0 ? `–${formatRupiahCompact(-value)}` : formatRupiahCompact(value);
+    return value < 0
+        ? `–${formatRupiahCompact(-value)}`
+        : formatRupiahCompact(value);
 }
 
 /** "12 Desember 2026 14.30" for the server's `YYYY-MM-DD HH:mm`. */
@@ -141,8 +157,14 @@ const niceSteps = [1, 2, 5];
  * Y axis of the chart: the smallest "nice" step (1, 2 or 5 × 10ⁿ, from 100 rb)
  * that fits the largest value in at most five intervals.
  */
-export function chartScale(series: readonly ReportSeriesPoint[]): { yMax: number; yStep: number } {
-    const largest = Math.max(0, ...series.flatMap((point) => [point.income, point.expense]));
+export function chartScale(series: readonly ReportSeriesPoint[]): {
+    yMax: number;
+    yStep: number;
+} {
+    const largest = Math.max(
+        0,
+        ...series.flatMap((point) => [point.income, point.expense]),
+    );
     let magnitude = 100_000;
 
     for (;;) {
@@ -150,7 +172,10 @@ export function chartScale(series: readonly ReportSeriesPoint[]): { yMax: number
             const step = factor * magnitude;
 
             if (Math.ceil(largest / step) <= 5) {
-                return { yMax: Math.max(1, Math.ceil(largest / step)) * step, yStep: step };
+                return {
+                    yMax: Math.max(1, Math.ceil(largest / step)) * step,
+                    yStep: step,
+                };
             }
         }
 

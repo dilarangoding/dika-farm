@@ -2,7 +2,11 @@ import { Calendar as CalendarIcon, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import type { CalendarProps } from '@/components/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover';
 import { triggerClasses } from '@/components/ui/trigger-styles';
 import { formatLongDate } from '@/lib/date';
 import { cn } from '@/lib/utils';
@@ -62,15 +66,24 @@ export function DatePicker({
                     {...triggerProps}
                 >
                     {iconPosition === 'start' ? (
-                        <CalendarIcon aria-hidden="true" className="text-content" />
+                        <CalendarIcon
+                            aria-hidden="true"
+                            className="text-content"
+                        />
                     ) : null}
                     <span className="min-w-0 flex-1 truncate">
                         {value ? formatDate(value) : placeholder}
                     </span>
                     {iconPosition === 'start' ? (
-                        <ChevronDown aria-hidden="true" className="text-content" />
+                        <ChevronDown
+                            aria-hidden="true"
+                            className="text-content"
+                        />
                     ) : iconPosition === 'end' ? (
-                        <CalendarIcon aria-hidden="true" className="text-content" />
+                        <CalendarIcon
+                            aria-hidden="true"
+                            className="text-content"
+                        />
                     ) : null}
                 </button>
             </PopoverTrigger>

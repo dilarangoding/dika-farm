@@ -14,14 +14,25 @@ export function ContactLocation({ site }: { site: PublicSiteContent }) {
     const name = site.locationName ?? unavailableText.location;
 
     return (
-        <section aria-labelledby="contact-location-title" className="layout-container grid grid-cols-1 items-start gap-4 pt-6 lg:grid-cols-2">
+        <section
+            aria-labelledby="contact-location-title"
+            className="layout-container grid grid-cols-1 items-start gap-4 pt-6 lg:grid-cols-2"
+        >
             <div className="flex h-55 flex-col items-center justify-center gap-3 rounded-card border border-line bg-surface-soft text-label text-forest">
                 <MapPin aria-hidden="true" className="size-5" />
-                Peta Google Maps{site.locationName ? ` · ${site.locationName}` : ''}
+                Peta Google Maps
+                {site.locationName ? ` · ${site.locationName}` : ''}
             </div>
             <div className="rounded-card bg-surface-alt p-5">
-                <h2 id="contact-location-title" className="text-label text-content lg:text-h3">{name}</h2>
-                <p className="mt-3.5 text-caption text-content-muted lg:text-body">{site.address ?? unavailableText.address}</p>
+                <h2
+                    id="contact-location-title"
+                    className="text-label text-content lg:text-h3"
+                >
+                    {name}
+                </h2>
+                <p className="mt-3.5 text-caption text-content-muted lg:text-body">
+                    {site.address ?? unavailableText.address}
+                </p>
                 <p className="mt-3 text-label text-forest">
                     {site.hours ? `Buka ${site.hours}` : unavailableText.hours}
                 </p>

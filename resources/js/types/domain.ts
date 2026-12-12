@@ -14,7 +14,14 @@ export type PaymentStatus = 'belum' | 'sebagian' | 'lunas';
 
 export type Paginated<T> = {
     data: T[];
-    page: { current: number; last: number; perPage: number; total: number; from: number | null; to: number | null };
+    page: {
+        current: number;
+        last: number;
+        perPage: number;
+        total: number;
+        from: number | null;
+        to: number | null;
+    };
 };
 
 export type AuthUser = { id: number; name: string; email: string };
@@ -155,4 +162,8 @@ export type OrderProductOption = {
     availability: Availability;
 };
 
-export type OrderQuantityRules = { min: number; max: number | null; step: number };
+export type OrderQuantityRules = {
+    min: number;
+    max: number | null;
+    step: number;
+};

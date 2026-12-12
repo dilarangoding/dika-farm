@@ -11,8 +11,16 @@ export const contactCopy = {
 } as const;
 
 export const fulfilmentOptions = [
-    { icon: 'pickup', title: 'Ambil di Lokasi', text: 'Buat janji dulu via WhatsApp sebelum datang. Kendaraan atau mobil pengangkut dibawa sendiri.' },
-    { icon: 'delivery', title: 'Kirim ke Alamat', text: 'Melayani pengiriman ke seluruh Pulau Jawa. Ongkos kirim dan biaya tambahan dibicarakan via WhatsApp.' },
+    {
+        icon: 'pickup',
+        title: 'Ambil di Lokasi',
+        text: 'Buat janji dulu via WhatsApp sebelum datang. Kendaraan atau mobil pengangkut dibawa sendiri.',
+    },
+    {
+        icon: 'delivery',
+        title: 'Kirim ke Alamat',
+        text: 'Melayani pengiriman ke seluruh Pulau Jawa. Ongkos kirim dan biaya tambahan dibicarakan via WhatsApp.',
+    },
 ] as const;
 
 /** Shown in place of missing configuration (not business data). */

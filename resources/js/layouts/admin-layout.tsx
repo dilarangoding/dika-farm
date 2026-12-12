@@ -14,7 +14,10 @@ import {
 import type { ReactNode } from 'react';
 import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
-import type { AdminNavigationGroup, AdminNavigationItem } from '@/components/admin/navigation';
+import type {
+    AdminNavigationGroup,
+    AdminNavigationItem,
+} from '@/components/admin/navigation';
 import { Callout } from '@/components/ui/callout';
 import { adminNavigation, adminSections } from '@/config/admin-navigation';
 import type { AdminIconName } from '@/config/admin-navigation';
@@ -95,7 +98,10 @@ export function AdminLayout({
     const activeHref = adminNavigation
         .flatMap((group) => group.items)
         .map((item) => item.href)
-        .filter((href): href is string => href !== undefined && isActive(href, path))
+        .filter(
+            (href): href is string =>
+                href !== undefined && isActive(href, path),
+        )
         .sort((a, b) => b.length - a.length)[0];
     const groups: AdminNavigationGroup[] = adminNavigation.map((group) => ({
         title: group.title,
@@ -111,7 +117,9 @@ export function AdminLayout({
         label: section.label,
         href: section.href,
         icon: icons[section.icon],
-        active: activeHref !== undefined && section.moduleHrefs.includes(activeHref),
+        active:
+            activeHref !== undefined &&
+            section.moduleHrefs.includes(activeHref),
     }));
 
     return (
@@ -128,18 +136,37 @@ export function AdminLayout({
             <main
                 className={cn(
                     'min-w-0 flex-1 px-4 lg:px-10 lg:py-8',
-                    mobileNavigation ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-8' : 'pb-0 lg:pb-8',
+                    mobileNavigation
+                        ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-8'
+                        : 'pb-0 lg:pb-8',
                 )}
             >
                 {flash.success ? (
-                    <Callout role="status" showIcon className="mt-4 lg:mt-0 lg:mb-6">{flash.success}</Callout>
+                    <Callout
+                        role="status"
+                        showIcon
+                        className="mt-4 lg:mt-0 lg:mb-6"
+                    >
+                        {flash.success}
+                    </Callout>
                 ) : null}
                 {flash.error ? (
-                    <Callout role="alert" showIcon className="mt-4 lg:mt-0 lg:mb-6">{flash.error}</Callout>
+                    <Callout
+                        role="alert"
+                        showIcon
+                        className="mt-4 lg:mt-0 lg:mb-6"
+                    >
+                        {flash.error}
+                    </Callout>
                 ) : null}
                 {children}
             </main>
-            {mobileNavigation ? <AdminBottomNav items={sections} className="fixed inset-x-0 bottom-0 z-30 lg:hidden" /> : null}
+            {mobileNavigation ? (
+                <AdminBottomNav
+                    items={sections}
+                    className="fixed inset-x-0 bottom-0 z-30 lg:hidden"
+                />
+            ) : null}
         </div>
     );
 }

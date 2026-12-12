@@ -20,7 +20,9 @@ export function SectionMarker({
             <span className="grid h-6 w-7 place-items-center rounded-sm bg-primary text-caption font-bold text-white">
                 {number}
             </span>
-            <span className="text-overline text-forest uppercase">{children}</span>
+            <span className="text-overline text-forest uppercase">
+                {children}
+            </span>
         </p>
     );
 }

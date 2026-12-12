@@ -2,7 +2,12 @@ import { Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { Callout } from '@/components/ui/callout';
-import { DialogClose, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog';
+import {
+    DialogClose,
+    DialogDescription,
+    DialogFooter,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Modal, ModalContent } from '@/components/ui/modal';
 
 /**
@@ -13,21 +18,55 @@ import { Modal, ModalContent } from '@/components/ui/modal';
  * `onConfirm` (the caller archives the product). Its trigger is the red
  * "Hapus bibit ini dari katalog" link of the edit page.
  */
-export function DeleteProductModal({ name, open, processing = false, onOpenChange, onConfirm }: { name: string; open: boolean; processing?: boolean; onOpenChange: (open: boolean) => void; onConfirm: () => void }) {
+export function DeleteProductModal({
+    name,
+    open,
+    processing = false,
+    onOpenChange,
+    onConfirm,
+}: {
+    name: string;
+    open: boolean;
+    processing?: boolean;
+    onOpenChange: (open: boolean) => void;
+    onConfirm: () => void;
+}) {
     return (
         <Modal open={open} onOpenChange={onOpenChange}>
-            <ModalContent sheetOnMobile aria-describedby="delete-product-description">
-                <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-error-soft text-error"><Trash2 className="size-5" /></span>
+            <ModalContent
+                sheetOnMobile
+                aria-describedby="delete-product-description"
+            >
+                <span
+                    aria-hidden="true"
+                    className="grid size-12 place-items-center rounded-full bg-error-soft text-error"
+                >
+                    <Trash2 className="size-5" />
+                </span>
                 <DialogTitle>Hapus bibit {name}?</DialogTitle>
                 <DialogDescription id="delete-product-description">
-                    Bibit ini akan hilang dari katalog website. Riwayat penjualan yang memakai {name} tetap tersimpan di buku kas.
+                    Bibit ini akan hilang dari katalog website. Riwayat
+                    penjualan yang memakai {name} tetap tersimpan di buku kas.
                 </DialogDescription>
                 <Callout title="Cuma ingin menyembunyikan sementara?">
-                    Matikan "Tampil di katalog" di halaman Ubah bibit, datanya tetap aman.
+                    Matikan "Tampil di katalog" di halaman Ubah bibit, datanya
+                    tetap aman.
                 </Callout>
                 <DialogFooter className="max-lg:grid max-lg:grid-cols-2">
-                    <DialogClose asChild><Button variant="outline">Batal</Button></DialogClose>
-                    <button type="button" disabled={processing} onClick={onConfirm} className={buttonClassName('primary', 'bg-clay disabled:opacity-80')}>Hapus bibit</button>
+                    <DialogClose asChild>
+                        <Button variant="outline">Batal</Button>
+                    </DialogClose>
+                    <button
+                        type="button"
+                        disabled={processing}
+                        onClick={onConfirm}
+                        className={buttonClassName(
+                            'primary',
+                            'bg-clay disabled:opacity-80',
+                        )}
+                    >
+                        Hapus bibit
+                    </button>
                 </DialogFooter>
             </ModalContent>
         </Modal>

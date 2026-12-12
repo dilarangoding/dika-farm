@@ -66,7 +66,9 @@ export function SiteHeader({
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        aria-current={item.active ? 'page' : undefined}
+                                        aria-current={
+                                            item.active ? 'page' : undefined
+                                        }
                                         className={cn(
                                             'text-label focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest',
                                             item.active

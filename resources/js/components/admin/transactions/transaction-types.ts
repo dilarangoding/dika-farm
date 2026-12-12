@@ -1,4 +1,12 @@
-import type { Availability, IsoDate, IsoInstant, OrderStatus, Paginated, PaymentStatus, Rupiah } from '@/types/domain';
+import type {
+    Availability,
+    IsoDate,
+    IsoInstant,
+    OrderStatus,
+    Paginated,
+    PaymentStatus,
+    Rupiah,
+} from '@/types/domain';
 
 /** Contracts of the sales / transactions pages (docs/requirements/INERTIA_CONTRACTS.md §3; props of `TransactionController` and `SaleController`). */
 export type ReceivingMethod = 'pickup' | 'delivery';
@@ -14,7 +22,11 @@ export type SaleProductOption = {
     archived?: boolean;
 };
 
-export type TransactionRowItem = { product: string; quantity: number; unit: string };
+export type TransactionRowItem = {
+    product: string;
+    quantity: number;
+    unit: string;
+};
 
 /** One row of Riwayat transaksi (`TransactionController::row()`). */
 export type TransactionRow = {
@@ -34,7 +46,11 @@ export type TransactionRow = {
 };
 
 export type HistoryStatus = 'semua' | PaymentStatus;
-export type TransactionFilters = { q: string; status: HistoryStatus; month: string };
+export type TransactionFilters = {
+    q: string;
+    status: HistoryStatus;
+    month: string;
+};
 export type TransactionCounts = Record<HistoryStatus, number>;
 export type MonthOption = { value: string; label: string };
 export type TransactionPage = Paginated<TransactionRow>;
@@ -76,9 +92,18 @@ export type CorrectionRecord = {
     by: string | null;
 };
 
-export type CancellationRecord = { at: IsoInstant | null; by: string | null; reason: string | null };
+export type CancellationRecord = {
+    at: IsoInstant | null;
+    by: string | null;
+    reason: string | null;
+};
 
-export type TransactionCan = { edit: boolean; correct: boolean; recordPayment: boolean; cancel: boolean };
+export type TransactionCan = {
+    edit: boolean;
+    correct: boolean;
+    recordPayment: boolean;
+    cancel: boolean;
+};
 
 /** `TransactionController::detail()`. */
 export type TransactionDetail = {
@@ -109,7 +134,12 @@ export type TransactionDetail = {
 export type SaleFormMode = 'create' | 'edit' | 'correct';
 
 /** One editable line; `key` is client-only and never sent. `product_id` is '' until a product is chosen. */
-export type SaleFormItem = { key: string; product_id: string; quantity: number; unit_price: Rupiah };
+export type SaleFormItem = {
+    key: string;
+    product_id: string;
+    quantity: number;
+    unit_price: Rupiah;
+};
 
 export type SalePaymentChoice = 'belum' | 'dp' | 'lunas';
 export type SaleOrderChoice = 'disiapkan' | 'selesai';

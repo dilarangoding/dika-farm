@@ -14,14 +14,23 @@ import { PublicLayout } from '@/layouts/public-layout';
  * `articles` prop; search (title) and category chips are local state (not in
  * the URL) and the visible list is derived each render.
  */
-export default function Articles({ articles }: { articles: ArticleCardData[] }) {
+export default function Articles({
+    articles,
+}: {
+    articles: ArticleCardData[];
+}) {
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState<ArticleCategoryFilter>('Semua');
 
     return (
         <>
             <Head title="Artikel & Panduan" />
-            <ArticleListingIntro query={query} onQueryChange={setQuery} category={category} onCategoryChange={setCategory} />
+            <ArticleListingIntro
+                query={query}
+                onQueryChange={setQuery}
+                category={category}
+                onCategoryChange={setCategory}
+            />
             <ArticleGrid articles={filterArticles(articles, query, category)} />
         </>
     );

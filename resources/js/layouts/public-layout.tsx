@@ -4,7 +4,10 @@ import { FloatingWhatsApp } from '@/components/public/floating-whatsapp';
 import { SiteFooter, SiteFooterColumn } from '@/components/public/site-footer';
 import { SiteHeader } from '@/components/public/site-header';
 import { InstagramIcon, WhatsAppIcon } from '@/components/ui/brand-icons';
-import { publicNavigation, resolvePublicNavigation } from '@/config/public-navigation';
+import {
+    publicNavigation,
+    resolvePublicNavigation,
+} from '@/config/public-navigation';
 import type { PublicNavigationEntry } from '@/config/public-navigation';
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import type { PublicSiteContent } from '@/config/public-site';
@@ -22,7 +25,10 @@ export type PublicLayoutProps = {
 };
 
 const socialPresentation = {
-    instagram: { label: 'Instagram', icon: <InstagramIcon className="size-5" /> },
+    instagram: {
+        label: 'Instagram',
+        icon: <InstagramIcon className="size-5" />,
+    },
     whatsapp: { label: 'WhatsApp', icon: <WhatsAppIcon className="size-5" /> },
 } as const;
 
@@ -74,7 +80,10 @@ export function PublicLayout({
                 {site.footerColumns
                     .filter((column) => column.lines.length > 0)
                     .map((column) => (
-                        <SiteFooterColumn key={column.title} title={column.title}>
+                        <SiteFooterColumn
+                            key={column.title}
+                            title={column.title}
+                        >
                             {column.lines.map((line) => (
                                 <span key={line}>{line}</span>
                             ))}

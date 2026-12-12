@@ -35,21 +35,31 @@ export function HomeHero({
         >
             {imageSrc ? (
                 <>
-                    <img src={imageSrc} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+                    <img
+                        src={imageSrc}
+                        alt=""
+                        className="absolute inset-0 -z-20 size-full object-cover"
+                    />
                     <div className="absolute inset-0 -z-10 bg-linear-to-t from-forest-deep/80 to-transparent" />
                 </>
             ) : null}
             <div className="layout-container w-full pb-6 lg:pb-14">
-                <h1 id="home-hero-title" className="text-hero-mobile text-white lg:text-display-desktop">
+                <h1
+                    id="home-hero-title"
+                    className="text-hero-mobile text-white lg:text-display-desktop"
+                >
                     Solusi bibit
                     <br />
                     <span className="text-harvest">produktif Anda</span>
                 </h1>
                 <p className="mt-4 max-w-136 text-body text-white lg:text-body-lg">
-                    Bibit Kopi Arabika, Aren, dan tanaman kayu yang kami semai dan rawat sendiri sejak 2007. Pesan cukup lewat WhatsApp.
+                    Bibit Kopi Arabika, Aren, dan tanaman kayu yang kami semai
+                    dan rawat sendiri sejak 2007. Pesan cukup lewat WhatsApp.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                    <LinkAction href={catalogHref} variant="accent">Lihat Katalog</LinkAction>
+                    <LinkAction href={catalogHref} variant="accent">
+                        Lihat Katalog
+                    </LinkAction>
                     <WhatsAppButton
                         phone={whatsAppPhone}
                         message={whatsAppMessage}
@@ -65,9 +75,17 @@ export function HomeHero({
                         const Icon = highlightIcons[item.icon];
 
                         return (
-                            <li key={item.label} className="flex flex-col gap-2.5 lg:w-54">
-                                <Icon aria-hidden="true" className="size-5 text-harvest" />
-                                <span className="text-caption font-semibold text-white">{item.label}</span>
+                            <li
+                                key={item.label}
+                                className="flex flex-col gap-2.5 lg:w-54"
+                            >
+                                <Icon
+                                    aria-hidden="true"
+                                    className="size-5 text-harvest"
+                                />
+                                <span className="text-caption font-semibold text-white">
+                                    {item.label}
+                                </span>
                             </li>
                         );
                     })}

@@ -4,7 +4,13 @@
  * (below / from `lg`); the hidden one is `display: none`, so assistive
  * technology reads only the visible wording.
  */
-export function ResponsiveText({ mobile, desktop }: { mobile: string; desktop: string }) {
+export function ResponsiveText({
+    mobile,
+    desktop,
+}: {
+    mobile: string;
+    desktop: string;
+}) {
     return (
         <>
             <span className="lg:hidden">{mobile}</span>

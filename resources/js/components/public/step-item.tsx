@@ -9,7 +9,12 @@ export type StepItemProps = {
 };
 
 /** Numbered process step (Komponen Halaman Publik; Beranda "Alur pembibitan"): Light Leaf circle, title, description. */
-export function StepItem({ number, title, description, className }: StepItemProps) {
+export function StepItem({
+    number,
+    title,
+    description,
+    className,
+}: StepItemProps) {
     return (
         <div className={cn('flex items-start gap-3', className)}>
             <span
@@ -20,7 +25,9 @@ export function StepItem({ number, title, description, className }: StepItemProp
             </span>
             <div className="flex flex-col gap-1">
                 <span className="text-h3 text-content">{title}</span>
-                <span className="text-body text-content-muted">{description}</span>
+                <span className="text-body text-content-muted">
+                    {description}
+                </span>
             </div>
         </div>
     );

@@ -17,7 +17,11 @@ const productText = 'Bibit hasil semai sendiri, dirawat sampai siap tanam.';
  * "Artikel" stays active via the URL prefix. The final shows no related-article
  * list, so none is rendered.
  */
-export default function ArticleDetail({ article }: { article: ArticleDetailData }) {
+export default function ArticleDetail({
+    article,
+}: {
+    article: ArticleDetailData;
+}) {
     const site = useSite();
     const { product } = article;
 

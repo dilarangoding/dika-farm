@@ -20,7 +20,11 @@ export function MoneyInput({
             inputMode="numeric"
             placeholder="Rp0"
             value={value > 0 ? formatRupiah(value) : ''}
-            onChange={(event) => onValueChange(Number(event.target.value.replace(/\D/g, '')) || 0)}
+            onChange={(event) =>
+                onValueChange(
+                    Number(event.target.value.replace(/\D/g, '')) || 0,
+                )
+            }
             {...props}
         />
     );

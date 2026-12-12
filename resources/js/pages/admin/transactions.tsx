@@ -3,14 +3,23 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AdminCard } from '@/components/admin/admin-card';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
-import { BukuKasMobileHeader, BukuKasTabs } from '@/components/admin/buku-kas-tabs';
+import {
+    BukuKasMobileHeader,
+    BukuKasTabs,
+} from '@/components/admin/buku-kas-tabs';
 import { HistoryCards } from '@/components/admin/transactions/history-cards';
 import { HistoryPagination } from '@/components/admin/transactions/history-pagination';
 import { HistoryTable } from '@/components/admin/transactions/history-table';
 import { HistoryToolbar } from '@/components/admin/transactions/history-toolbar';
 import { PaymentDialog } from '@/components/admin/transactions/payment-dialog';
 import { businessToday } from '@/components/admin/transactions/transaction-format';
-import type { HistoryStatus, MonthOption, TransactionCounts, TransactionFilters, TransactionRow } from '@/components/admin/transactions/transaction-types';
+import type {
+    HistoryStatus,
+    MonthOption,
+    TransactionCounts,
+    TransactionFilters,
+    TransactionRow,
+} from '@/components/admin/transactions/transaction-types';
 import { LinkAction } from '@/components/public/link-action';
 import { AdminLayout } from '@/layouts/admin-layout';
 import { sales, transactions as transactionsRoute } from '@/routes/admin';
@@ -41,7 +50,12 @@ export default function Transactions({
     const [settling, setSettling] = useState<TransactionRow>();
 
     const visit = useCallback(
-        (next: { q?: string; status?: HistoryStatus; month?: string; page?: number }) => {
+        (next: {
+            q?: string;
+            status?: HistoryStatus;
+            month?: string;
+            page?: number;
+        }) => {
             const q = (next.q ?? query).trim();
             const status = next.status ?? filters.status;
             const month = next.month ?? filters.month;
@@ -63,7 +77,11 @@ export default function Transactions({
                 params.page = next.page;
             }
 
-            router.get(transactionsRoute().url, params, { preserveState: true, preserveScroll: true, replace: true });
+            router.get(transactionsRoute().url, params, {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+            });
         },
         [query, filters.status, filters.month],
     );
@@ -79,7 +97,11 @@ export default function Transactions({
     }, [query, filters.q, visit]);
 
     const page = transactions.page;
-    const monthLabel = filters.month === '' ? 'Semua bulan' : (months.find((option) => option.value === filters.month)?.label ?? filters.month);
+    const monthLabel =
+        filters.month === ''
+            ? 'Semua bulan'
+            : (months.find((option) => option.value === filters.month)?.label ??
+              filters.month);
 
     return (
         <>
@@ -89,9 +111,15 @@ export default function Transactions({
                 eyebrow="Buku kas usaha"
                 title="Riwayat transaksi"
                 description="Semua penjualan yang dicatat dari WhatsApp atau pembeli yang datang langsung."
-                actions={<LinkAction href={sales().url} variant="primary">Catat penjualan baru</LinkAction>}
+                actions={
+                    <LinkAction href={sales().url} variant="primary">
+                        Catat penjualan baru
+                    </LinkAction>
+                }
             />
-            <div className="mt-5 max-lg:hidden"><BukuKasTabs active="transactions" /></div>
+            <div className="mt-5 max-lg:hidden">
+                <BukuKasTabs active="transactions" />
+            </div>
             <HistoryToolbar
                 query={query}
                 onQueryChange={setQuery}
@@ -102,12 +130,26 @@ export default function Transactions({
                 months={months}
                 onMonthChange={(month) => visit({ month })}
             />
-            <HistoryCards transactions={transactions.data} total={page.total} monthLabel={monthLabel} onMarkPaid={setSettling} />
-            <AdminCard className="mt-5 max-lg:hidden" aria-label="Daftar transaksi">
+            <HistoryCards
+                transactions={transactions.data}
+                total={page.total}
+                monthLabel={monthLabel}
+                onMarkPaid={setSettling}
+            />
+            <AdminCard
+                className="mt-5 max-lg:hidden"
+                aria-label="Daftar transaksi"
+            >
                 {transactions.data.length > 0 ? (
-                    <HistoryTable transactions={transactions.data} onMarkPaid={setSettling} />
+                    <HistoryTable
+                        transactions={transactions.data}
+                        onMarkPaid={setSettling}
+                    />
                 ) : (
-                    <p className="py-6 text-center text-body text-content-muted">Tidak ada transaksi yang cocok dengan pencarian atau filter ini.</p>
+                    <p className="py-6 text-center text-body text-content-muted">
+                        Tidak ada transaksi yang cocok dengan pencarian atau
+                        filter ini.
+                    </p>
                 )}
             </AdminCard>
             {settling ? (

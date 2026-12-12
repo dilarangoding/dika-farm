@@ -3,7 +3,12 @@ import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { DatePicker } from '@/components/ui/date-picker';
-import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+    Popover,
+    PopoverClose,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover';
 import { triggerClasses } from '@/components/ui/trigger-styles';
 import { formatCompactDate, formatDateRange, isSameDay } from '@/lib/date';
 import type { DateRangeValue } from '@/lib/date';
@@ -150,7 +155,10 @@ export function DateRangePopover({
                 ) : null}
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
                     <div className="flex min-w-0 flex-col gap-1">
-                        <label htmlFor={`${fieldId}-from`} className="text-caption text-content">
+                        <label
+                            htmlFor={`${fieldId}-from`}
+                            className="text-caption text-content"
+                        >
                             {fromLabel}
                         </label>
                         <DatePicker
@@ -160,12 +168,20 @@ export function DateRangePopover({
                             placeholder="Pilih tanggal"
                             value={draft.from}
                             formatDate={formatCompactDate}
-                            onChange={(from) => setDraft((current) => ({ ...current, from }))}
-                            calendarProps={{ showNavigation: true, disabled: limits(min, draft.to ?? max) }}
+                            onChange={(from) =>
+                                setDraft((current) => ({ ...current, from }))
+                            }
+                            calendarProps={{
+                                showNavigation: true,
+                                disabled: limits(min, draft.to ?? max),
+                            }}
                         />
                     </div>
                     <div className="flex min-w-0 flex-col gap-1">
-                        <label htmlFor={`${fieldId}-to`} className="text-caption text-content">
+                        <label
+                            htmlFor={`${fieldId}-to`}
+                            className="text-caption text-content"
+                        >
                             {toLabel}
                         </label>
                         <DatePicker
@@ -175,8 +191,13 @@ export function DateRangePopover({
                             placeholder="Pilih tanggal"
                             value={draft.to}
                             formatDate={formatCompactDate}
-                            onChange={(to) => setDraft((current) => ({ ...current, to }))}
-                            calendarProps={{ showNavigation: true, disabled: limits(draft.from ?? min, max) }}
+                            onChange={(to) =>
+                                setDraft((current) => ({ ...current, to }))
+                            }
+                            calendarProps={{
+                                showNavigation: true,
+                                disabled: limits(draft.from ?? min, max),
+                            }}
                         />
                     </div>
                 </div>

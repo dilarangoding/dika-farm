@@ -28,23 +28,46 @@ export function AdminTabNav({
     className?: string;
 }) {
     return (
-        <nav aria-label={label} className={cn('border-b border-line', className)}>
+        <nav
+            aria-label={label}
+            className={cn('border-b border-line', className)}
+        >
             <ul className="flex lg:gap-7">
                 {items.map((item) => {
                     const classes = cn(
                         '-mb-px flex h-11 items-center justify-center border-b-2 text-body whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest lg:justify-start',
-                        item.active ? 'border-forest font-semibold text-forest' : 'border-transparent text-content-muted',
+                        item.active
+                            ? 'border-forest font-semibold text-forest'
+                            : 'border-transparent text-content-muted',
                     );
-                    const text = item.shortLabel ? <ResponsiveText mobile={item.shortLabel} desktop={item.label} /> : item.label;
+                    const text = item.shortLabel ? (
+                        <ResponsiveText
+                            mobile={item.shortLabel}
+                            desktop={item.label}
+                        />
+                    ) : (
+                        item.label
+                    );
 
                     return (
                         <li key={item.label} className="min-w-0 max-lg:flex-1">
                             {item.href ? (
-                                <Link href={item.href} aria-current={item.active ? 'page' : undefined} className={classes}>
+                                <Link
+                                    href={item.href}
+                                    aria-current={
+                                        item.active ? 'page' : undefined
+                                    }
+                                    className={classes}
+                                >
                                     {text}
                                 </Link>
                             ) : (
-                                <span aria-disabled="true" className={cn(classes, 'cursor-default')}>{text}</span>
+                                <span
+                                    aria-disabled="true"
+                                    className={cn(classes, 'cursor-default')}
+                                >
+                                    {text}
+                                </span>
                             )}
                         </li>
                     );

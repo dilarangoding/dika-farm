@@ -19,12 +19,12 @@ B5 depends only on B1–B2 and may run before B3/B4; the default order is B1 →
 
 ## 2. Dependency approvals (record before the relevant batch)
 
-| ID | Item | Needed by | If not approved |
-|---|---|---|---|
-| A-1 | `barryvdh/laravel-dompdf` | B4 (PDF export) | print-optimized HTML page labelled "Unduh PDF"; record as a limitation |
-| A-2 | TipTap packages (`@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-image`) | B5 (article editor) | block editor from existing components |
-| A-3 | change test configuration to a MySQL test schema (`phpunit.xml`, `.env.example`, compose init for `dikafarm_testing`) | B1 | sqlite tests; financial concurrency tests marked skipped (not recommended) |
-The master prompt states that approvals are granted only when the user's Phase 10 message says so; otherwise the fallbacks apply.
+| ID                                                                                                                                | Item                                                                                                                  | Needed by           | If not approved                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------- |
+| A-1                                                                                                                               | `barryvdh/laravel-dompdf`                                                                                             | B4 (PDF export)     | print-optimized HTML page labelled "Unduh PDF"; record as a limitation     |
+| A-2                                                                                                                               | TipTap packages (`@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-image`)                     | B5 (article editor) | block editor from existing components                                      |
+| A-3                                                                                                                               | change test configuration to a MySQL test schema (`phpunit.xml`, `.env.example`, compose init for `dikafarm_testing`) | B1                  | sqlite tests; financial concurrency tests marked skipped (not recommended) |
+| The master prompt states that approvals are granted only when the user's Phase 10 message says so; otherwise the fallbacks apply. |
 
 ## 3. Batches
 

@@ -3,7 +3,10 @@ import type { ReactNode } from 'react';
 import { KontenMobileHeader } from '@/components/admin/konten-tabs';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { GalleryPhotosCard } from '@/components/admin/gallery/gallery-admin';
-import type { AdminGalleryPhoto, AdminTestimonial } from '@/components/admin/gallery/gallery-types';
+import type {
+    AdminGalleryPhoto,
+    AdminTestimonial,
+} from '@/components/admin/gallery/gallery-types';
 import { TestimonialsCard } from '@/components/admin/gallery/testimonials-admin';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { AdminLayout } from '@/layouts/admin-layout';
@@ -35,7 +38,14 @@ export default function Gallery({
                 eyebrow="Konten website"
                 title="Galeri & testimoni"
                 description="Foto kebun dan cerita pembeli yang tampil di halaman Galeri."
-                actions={<Link href={publicGallery().url} className={buttonClassName('outline')}>Lihat halaman</Link>}
+                actions={
+                    <Link
+                        href={publicGallery().url}
+                        className={buttonClassName('outline')}
+                    >
+                        Lihat halaman
+                    </Link>
+                }
             />
             <div className="mt-4 flex flex-col gap-4 lg:mt-5 lg:flex-row lg:items-start">
                 <GalleryPhotosCard photos={photos} categories={categories} />

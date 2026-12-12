@@ -3,7 +3,11 @@ import { Link } from '@inertiajs/react';
 import { Menu } from 'lucide-react';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { Logo } from '@/components/shared/logo';
-import { DialogClose, DialogCloseButton, DialogTitle } from '@/components/ui/dialog';
+import {
+    DialogClose,
+    DialogCloseButton,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import type { NavigationItem } from '@/components/public/navigation';
 import { cn } from '@/lib/utils';
 
@@ -72,14 +76,21 @@ export function MobileMenu({
                     <nav aria-label={title} className="layout-container w-full">
                         <ul>
                             {items.map((item) => (
-                                <li key={item.href} className="border-b border-line">
+                                <li
+                                    key={item.href}
+                                    className="border-b border-line"
+                                >
                                     <DialogClose asChild>
                                         <Link
                                             href={item.href}
-                                            aria-current={item.active ? 'page' : undefined}
+                                            aria-current={
+                                                item.active ? 'page' : undefined
+                                            }
                                             className={cn(
                                                 'flex h-15 items-center text-body-lg font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest',
-                                                item.active ? 'text-forest' : 'text-content',
+                                                item.active
+                                                    ? 'text-forest'
+                                                    : 'text-content',
                                             )}
                                         >
                                             {item.label}

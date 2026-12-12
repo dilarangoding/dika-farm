@@ -7,9 +7,16 @@ import type { ArticleCardData } from '@/components/public/content-types';
  * height, as in the final). The empty result is a provisional one-line message;
  * the final has no pagination.
  */
-export function ArticleGrid({ articles }: { articles: readonly ArticleCardData[] }) {
+export function ArticleGrid({
+    articles,
+}: {
+    articles: readonly ArticleCardData[];
+}) {
     return (
-        <section aria-label="Daftar artikel" className="layout-container pt-6 pb-10">
+        <section
+            aria-label="Daftar artikel"
+            className="layout-container pt-6 pb-10"
+        >
             {articles.length > 0 ? (
                 <ul className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-4">
                     {articles.map((article) => (
@@ -20,7 +27,8 @@ export function ArticleGrid({ articles }: { articles: readonly ArticleCardData[]
                 </ul>
             ) : (
                 <p className="rounded-card border border-line p-6 text-body text-content-muted">
-                    Tidak ada artikel yang cocok dengan pencarian atau kategori ini.
+                    Tidak ada artikel yang cocok dengan pencarian atau kategori
+                    ini.
                 </p>
             )}
         </section>

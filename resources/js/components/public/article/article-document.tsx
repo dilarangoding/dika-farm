@@ -1,6 +1,9 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import type { ArticleDocument, ArticleNode } from '@/components/public/article/article-document-types';
+import type {
+    ArticleDocument,
+    ArticleNode,
+} from '@/components/public/article/article-document-types';
 
 const bodyText = 'text-body text-content-muted lg:text-body-lg';
 
@@ -35,9 +38,15 @@ function List({ node, className }: { node: ArticleNode; className: string }) {
         <li key={index}>
             {(item.content ?? []).map((child, childIndex) =>
                 child.type === 'paragraph' ? (
-                    <Fragment key={childIndex}><Inline nodes={child.content} /></Fragment>
+                    <Fragment key={childIndex}>
+                        <Inline nodes={child.content} />
+                    </Fragment>
                 ) : (
-                    <List key={childIndex} node={child} className="ml-4 list-inside" />
+                    <List
+                        key={childIndex}
+                        node={child}
+                        className="ml-4 list-inside"
+                    />
                 ),
             )}
         </li>
@@ -68,9 +77,17 @@ export function ArticleDocumentView({ body }: { body: ArticleDocument }) {
 
         if (node.type === 'heading' && next?.type === 'orderedList') {
             blocks.push(
-                <section key={index} className="rounded-card bg-surface-soft p-5">
-                    <h3 className="text-label text-forest lg:text-h3">{plainText(node)}</h3>
-                    <List node={next} className="mt-3 text-caption text-content lg:text-body" />
+                <section
+                    key={index}
+                    className="rounded-card bg-surface-soft p-5"
+                >
+                    <h3 className="text-label text-forest lg:text-h3">
+                        {plainText(node)}
+                    </h3>
+                    <List
+                        node={next}
+                        className="mt-3 text-caption text-content lg:text-body"
+                    />
                 </section>,
             );
             index += 1;
@@ -80,30 +97,62 @@ export function ArticleDocumentView({ body }: { body: ArticleDocument }) {
         switch (node.type) {
             case 'paragraph':
                 blocks.push(
-                    <p key={index} className={index === leadIndex ? 'text-body text-content lg:text-body-lg' : bodyText}>
+                    <p
+                        key={index}
+                        className={
+                            index === leadIndex
+                                ? 'text-body text-content lg:text-body-lg'
+                                : bodyText
+                        }
+                    >
                         <Inline nodes={node.content} />
                     </p>,
                 );
                 break;
             case 'heading':
-                blocks.push(<h2 key={index} className="mt-2 text-section-mobile text-content lg:text-h2"><Inline nodes={node.content} /></h2>);
+                blocks.push(
+                    <h2
+                        key={index}
+                        className="mt-2 text-section-mobile text-content lg:text-h2"
+                    >
+                        <Inline nodes={node.content} />
+                    </h2>,
+                );
                 break;
             case 'bulletList':
             case 'orderedList':
-                blocks.push(<List key={index} node={node} className={`${bodyText} list-inside`} />);
+                blocks.push(
+                    <List
+                        key={index}
+                        node={node}
+                        className={`${bodyText} list-inside`}
+                    />,
+                );
                 break;
             case 'blockquote':
                 blocks.push(
-                    <blockquote key={index} className={`border-l-2 border-line pl-4 ${bodyText}`}>
+                    <blockquote
+                        key={index}
+                        className={`border-l-2 border-line pl-4 ${bodyText}`}
+                    >
                         {(node.content ?? []).map((child, childIndex) => (
-                            <p key={childIndex}><Inline nodes={child.content} /></p>
+                            <p key={childIndex}>
+                                <Inline nodes={child.content} />
+                            </p>
                         ))}
                     </blockquote>,
                 );
                 break;
             case 'image':
                 if (node.attrs?.src) {
-                    blocks.push(<img key={index} src={node.attrs.src} alt={node.attrs.alt ?? ''} className="w-full rounded-card object-cover" />);
+                    blocks.push(
+                        <img
+                            key={index}
+                            src={node.attrs.src}
+                            alt={node.attrs.alt ?? ''}
+                            className="w-full rounded-card object-cover"
+                        />,
+                    );
                 }
 
                 break;

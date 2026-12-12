@@ -1,5 +1,8 @@
 import { ArrowRight } from 'lucide-react';
-import { contactCopy, unavailableText } from '@/components/public/contact/contact-content';
+import {
+    contactCopy,
+    unavailableText,
+} from '@/components/public/contact/contact-content';
 import { InstagramIcon, WhatsAppIcon } from '@/components/ui/brand-icons';
 import type { PublicSiteContent } from '@/config/public-site';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -15,24 +18,43 @@ type ContactCardData = {
     href?: string;
 };
 
-function ContactCard({ kind, title, description, href }: Omit<ContactCardData, 'key'>) {
-    const classes = 'flex items-center gap-3 rounded-card border border-line bg-surface p-4';
+function ContactCard({
+    kind,
+    title,
+    description,
+    href,
+}: Omit<ContactCardData, 'key'>) {
+    const classes =
+        'flex items-center gap-3 rounded-card border border-line bg-surface p-4';
     const content = (
         <>
             <span
                 aria-hidden="true"
                 className={cn(
                     'grid size-11 shrink-0 place-items-center rounded-full',
-                    kind === 'whatsapp' ? 'bg-whatsapp text-white' : 'bg-surface-soft text-forest',
+                    kind === 'whatsapp'
+                        ? 'bg-whatsapp text-white'
+                        : 'bg-surface-soft text-forest',
                 )}
             >
-                {kind === 'whatsapp' ? <WhatsAppIcon className="size-6" /> : <InstagramIcon className="size-5" />}
+                {kind === 'whatsapp' ? (
+                    <WhatsAppIcon className="size-6" />
+                ) : (
+                    <InstagramIcon className="size-5" />
+                )}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-label text-content">{title}</span>
-                {description ? <span className="text-caption text-content-muted">{description}</span> : null}
+                {description ? (
+                    <span className="text-caption text-content-muted">
+                        {description}
+                    </span>
+                ) : null}
             </span>
-            <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-content" />
+            <ArrowRight
+                aria-hidden="true"
+                className="size-5 shrink-0 text-content"
+            />
         </>
     );
 
@@ -41,7 +63,10 @@ function ContactCard({ kind, title, description, href }: Omit<ContactCardData, '
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(classes, 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest')}
+            className={cn(
+                classes,
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
+            )}
         >
             {content}
         </a>
@@ -58,7 +83,9 @@ function ContactCard({ kind, title, description, href }: Omit<ContactCardData, '
  * values at all they fall back to neutral slots (two WhatsApp + one Instagram).
  */
 export function ContactCards({ site }: { site: PublicSiteContent }) {
-    const instagram = site.socialLinks.find((link) => link.platform === 'instagram' && link.handle);
+    const instagram = site.socialLinks.find(
+        (link) => link.platform === 'instagram' && link.handle,
+    );
     const whatsAppCards: ContactCardData[] =
         site.contacts.length > 0
             ? site.contacts.map((contact) => ({
@@ -89,11 +116,24 @@ export function ContactCards({ site }: { site: PublicSiteContent }) {
               description: instagram.description,
               href: instagram.href,
           }
-        : { key: 'instagram', kind: 'instagram', title: unavailableText.instagramTitle, description: unavailableText.instagramDescription };
+        : {
+              key: 'instagram',
+              kind: 'instagram',
+              title: unavailableText.instagramTitle,
+              description: unavailableText.instagramDescription,
+          };
 
     return (
-        <section aria-labelledby="contact-cards-title" className="layout-container pt-8 pb-8">
-            <h2 id="contact-cards-title" className="text-section-mobile text-content lg:text-h2">{contactCopy.contactsTitle}</h2>
+        <section
+            aria-labelledby="contact-cards-title"
+            className="layout-container pt-8 pb-8"
+        >
+            <h2
+                id="contact-cards-title"
+                className="text-section-mobile text-content lg:text-h2"
+            >
+                {contactCopy.contactsTitle}
+            </h2>
             <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
                 {[...whatsAppCards, instagramCard].map(({ key, ...card }) => (
                     <li key={key}>

@@ -17,9 +17,12 @@ export function PlaygroundLayout({
                     <span className="rounded-full bg-clay-light px-3 py-1 text-badge text-clay">
                         DEV ONLY
                     </span>
-                    <h1 className="text-h3 text-content">DikaFarm component playground</h1>
+                    <h1 className="text-h3 text-content">
+                        DikaFarm component playground
+                    </h1>
                     <span className="hidden text-caption text-content-muted md:inline">
-                        Local environment only · components are not runtime-verified
+                        Local environment only · components are not
+                        runtime-verified
                     </span>
                 </div>
             </header>
@@ -42,7 +45,10 @@ export function PlaygroundLayout({
                     </ul>
                 </nav>
                 <main className="min-w-0 flex-1 px-4 pb-24 lg:px-8">
-                    <nav aria-label="Playground sections (small screens)" className="py-4 lg:hidden">
+                    <nav
+                        aria-label="Playground sections (small screens)"
+                        className="py-4 lg:hidden"
+                    >
                         <ul className="flex flex-wrap gap-2">
                             {items.map((item) => (
                                 <li key={item.id}>

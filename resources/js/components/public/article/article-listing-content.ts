@@ -5,7 +5,12 @@ import type { ArticleCardData } from '@/components/public/content-types';
  * fixed article categories of the backend (`ArticleCategory`). Filtering is
  * client-side: title contains the query (case-insensitive) and exact category match.
  */
-export const articleCategoryFilters = ['Semua', 'Panduan tanam', 'Perawatan', 'Info kebun'] as const;
+export const articleCategoryFilters = [
+    'Semua',
+    'Panduan tanam',
+    'Perawatan',
+    'Info kebun',
+] as const;
 export type ArticleCategoryFilter = (typeof articleCategoryFilters)[number];
 
 export function filterArticles(

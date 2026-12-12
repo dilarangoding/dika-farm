@@ -73,7 +73,9 @@ export function QuantityStepper({
         Number.isFinite(step) &&
         step > 0;
     const square = variant === 'square';
-    const buttonShape = square ? 'size-12 rounded-control' : 'size-11 rounded-full';
+    const buttonShape = square
+        ? 'size-12 rounded-control'
+        : 'size-11 rounded-full';
     const isEmpty = Number.isNaN(value);
     const canDecrement = !disabled && isConfigValid && !isEmpty && value > min;
     const canIncrement = !disabled && isConfigValid && (isEmpty || value < max);
@@ -108,7 +110,11 @@ export function QuantityStepper({
 
     return (
         <div
-            className={cn('flex items-center', square ? 'gap-2' : 'gap-3', className)}
+            className={cn(
+                'flex items-center',
+                square ? 'gap-2' : 'gap-3',
+                className,
+            )}
             {...props}
         >
             <button
@@ -136,7 +142,10 @@ export function QuantityStepper({
                 aria-describedby={ariaDescribedby}
                 aria-invalid={ariaInvalid}
                 onKeyDown={handleKeyDown}
-                className={cn('min-w-0 flex-1 [appearance:textfield] rounded-control border border-line bg-surface px-4 text-center text-h3 font-bold text-content focus-visible:border-forest focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none', square ? 'h-12' : 'h-11')}
+                className={cn(
+                    'min-w-0 flex-1 [appearance:textfield] rounded-control border border-line bg-surface px-4 text-center text-h3 font-bold text-content focus-visible:border-forest focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
+                    square ? 'h-12' : 'h-11',
+                )}
             />
             <button
                 type="button"

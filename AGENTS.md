@@ -8,6 +8,7 @@
 This application is a Laravel application running on PHP 8.5. Always use the APIs that match the installed major version of each package — do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
+
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
 - JS packages: check `package.json` for the installed versions.
 
@@ -78,7 +79,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Execute PHP in app context for debugging and testing code. Do not create models without user approval, prefer tests with factories instead. Prefer existing Artisan commands over custom tinker code.
 - Always use single quotes to prevent shell expansion: `php artisan tinker --execute 'Your::code();'`
-  - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
+    - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
 
 === php rules ===
 
@@ -189,10 +190,12 @@ Use Wayfinder to generate TypeScript functions for Laravel routes. Import from `
 DikaFarm is a public catalog website plus an admin app (bookkeeping + content). Indonesian UI language. Component-first, design-system-driven workflow. Current phase: see `docs/PROGRESS.md`.
 
 ## Required reading
+
 - Any UI task: activate the `dikafarm-design-system` skill, then read `docs/DESIGN_SYSTEM.md`, `docs/COMPONENTS.md`, `docs/INTERACTIONS.md` as relevant.
 - Page tasks: `docs/PAGE_INVENTORY.md`. Plan/phase questions: `docs/ROADMAP.md`. Architecture: `docs/ARCHITECTURE.md`. Original references: `docs/ui/README.md`.
 
 ## Mandatory development rules
+
 - Never implement multiple application pages from a single page-specific task.
 - Never automatically proceed to the next phase (`docs/ROADMAP.md`); wait for explicit approval.
 - Never implement a page that has not been explicitly requested.
@@ -212,7 +215,9 @@ DikaFarm is a public catalog website plus an admin app (bookkeeping + content). 
 - No backend work during frontend slicing unless explicitly authorized. Do not infer business requirements from visuals alone.
 - Update `docs/PROGRESS.md` after each approved task.
 - Do not modify original files under `docs/ui/`.
+
 ## Version Control
+
 - Inspect `git status` before starting a task and review existing changes before modifying files. Never overwrite or revert unrelated user changes.
 - After each authorized implementation task or logical checkpoint, create a local commit (routine local commits need no extra approval). Keep commits atomic and focused; commit related documentation updates together with their implementation.
 - Use Conventional Commits with concise English messages that describe the actual change, not generic progress.

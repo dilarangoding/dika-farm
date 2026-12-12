@@ -18,10 +18,28 @@ export function toIsoDate(date: Date): string {
 
 /** Today's business date (Asia/Jakarta) for pages whose props carry no `today`. */
 export function businessToday(): string {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jakarta',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(new Date());
 }
 
-const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'] as const;
+const shortMonths = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'Mei',
+    'Jun',
+    'Jul',
+    'Agu',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
+] as const;
 
 /** "6 Des" for a business date. */
 export function formatIsoShortDate(value: string): string {
@@ -32,13 +50,22 @@ export function formatIsoShortDate(value: string): string {
 
 /** "6 Desember 2026" for a business date. */
 export function formatIsoMedium(value: string): string {
-    return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(parseIsoDate(value));
+    return new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    }).format(parseIsoDate(value));
 }
 
 /** "6 Desember 2026 14.30" for an ISO instant, in Asia/Jakarta. */
 export function formatInstant(value: string): string {
     return new Intl.DateTimeFormat('id-ID', {
-        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Asia/Jakarta',
     }).format(new Date(value));
 }
 
@@ -48,7 +75,9 @@ export const receivingLabels: Record<ReceivingMethod, string> = {
 };
 
 /** Badge label of a derived payment status. */
-export function paymentBadgeLabel(status: PaymentStatus): 'Belum Dibayar' | 'DP' | 'Lunas' {
+export function paymentBadgeLabel(
+    status: PaymentStatus,
+): 'Belum Dibayar' | 'DP' | 'Lunas' {
     if (status === 'lunas') {
         return 'Lunas';
     }
@@ -57,6 +86,13 @@ export function paymentBadgeLabel(status: PaymentStatus): 'Belum Dibayar' | 'DP'
 }
 
 /** "Bibit A × 300, Bibit B × 100". */
-export function formatItemSummary(items: readonly { product: string; quantity: number }[]): string {
-    return items.map((item) => `${item.product} × ${item.quantity.toLocaleString('id-ID')}`).join(', ');
+export function formatItemSummary(
+    items: readonly { product: string; quantity: number }[],
+): string {
+    return items
+        .map(
+            (item) =>
+                `${item.product} × ${item.quantity.toLocaleString('id-ID')}`,
+        )
+        .join(', ');
 }

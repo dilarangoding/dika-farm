@@ -16,21 +16,41 @@ import type { ProductDetailData } from '@/types/domain';
 
 const noteIcons = { pickup: Store, delivery: Truck } as const;
 
-function CareGuideCard({ title, subtitle, href }: { title: string; subtitle: string; href?: string }) {
-    const classes = 'mt-4 flex items-center gap-4 rounded-control bg-surface-soft p-4';
+function CareGuideCard({
+    title,
+    subtitle,
+    href,
+}: {
+    title: string;
+    subtitle: string;
+    href?: string;
+}) {
+    const classes =
+        'mt-4 flex items-center gap-4 rounded-control bg-surface-soft p-4';
     const content = (
         <>
-            <BookOpen aria-hidden="true" className="size-5 shrink-0 text-content" />
+            <BookOpen
+                aria-hidden="true"
+                className="size-5 shrink-0 text-content"
+            />
             <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-label text-forest">{title}</span>
-                <span className="text-caption text-content-muted">{subtitle}</span>
+                <span className="text-caption text-content-muted">
+                    {subtitle}
+                </span>
             </span>
-            <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-content" />
+            <ArrowRight
+                aria-hidden="true"
+                className="size-5 shrink-0 text-content"
+            />
         </>
     );
 
     return href ? (
-        <Link href={href} className={`${classes} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest`}>
+        <Link
+            href={href}
+            className={`${classes} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest`}
+        >
             {content}
         </Link>
     ) : (
@@ -48,7 +68,11 @@ function ProductGallery({ images }: { images: ProductDetailData['images'] }) {
 
     return (
         <>
-            <img src={current?.url ?? samplePhoto} alt={current?.alt ?? ''} className="mt-2 h-75 w-full rounded-hero object-cover" />
+            <img
+                src={current?.url ?? samplePhoto}
+                alt={current?.alt ?? ''}
+                className="mt-2 h-75 w-full rounded-hero object-cover"
+            />
             <ul className="mt-2 grid grid-cols-4 gap-2">
                 {images.length > 0 ? (
                     images.map((image, index) => (
@@ -60,20 +84,34 @@ function ProductGallery({ images }: { images: ProductDetailData['images'] }) {
                                 onClick={() => setSelected(index)}
                                 className={cn(
                                     'block h-16 w-full cursor-pointer overflow-hidden rounded-control border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
-                                    index === selected ? 'border-forest' : 'border-transparent',
+                                    index === selected
+                                        ? 'border-forest'
+                                        : 'border-transparent',
                                 )}
                             >
-                                <img src={image.url} alt="" className="size-full object-cover" />
+                                <img
+                                    src={image.url}
+                                    alt=""
+                                    className="size-full object-cover"
+                                />
                             </button>
                         </li>
                     ))
                 ) : (
                     <li className="h-16 overflow-hidden rounded-control border-2 border-forest">
-                        <img src={samplePhoto} alt="" className="size-full object-cover" />
+                        <img
+                            src={samplePhoto}
+                            alt=""
+                            className="size-full object-cover"
+                        />
                     </li>
                 )}
                 {Array.from({ length: emptySlots }, (_, slot) => (
-                    <li key={`empty-${slot}`} aria-hidden="true" className="h-16 rounded-control bg-surface-soft" />
+                    <li
+                        key={`empty-${slot}`}
+                        aria-hidden="true"
+                        className="h-16 rounded-control bg-surface-soft"
+                    />
                 ))}
             </ul>
         </>
@@ -103,11 +141,16 @@ export function ProductSummary({
     /** Article the care-guide card opens (the product's published care article). */
     careGuideHref?: string;
 }) {
-    const canOrder = product.availability === 'tersedia' || product.availability === 'terbatas';
+    const canOrder =
+        product.availability === 'tersedia' ||
+        product.availability === 'terbatas';
     const shortName = product.name.replace(/^Bibit /, '');
 
     return (
-        <section aria-labelledby="product-title" className="layout-container grid grid-cols-1 gap-6 pt-4 pb-8 lg:grid-cols-2">
+        <section
+            aria-labelledby="product-title"
+            className="layout-container grid grid-cols-1 gap-6 pt-4 pb-8 lg:grid-cols-2"
+        >
             <div>
                 <Breadcrumb
                     items={[
@@ -119,21 +162,47 @@ export function ProductSummary({
                 <ProductGallery key={product.slug} images={product.images} />
             </div>
             <div>
-                <p className="text-overline text-leaf uppercase">{product.category}</p>
-                <h1 id="product-title" className="mt-2 text-title-mobile text-content lg:text-h1">{product.name}</h1>
-                <StatusBadge domain="availability" status={availabilityLabels[product.availability]} className="mt-2" />
-                {product.shortDescription ? <p className="mt-2 text-body text-content-muted">{product.shortDescription}</p> : null}
+                <p className="text-overline text-leaf uppercase">
+                    {product.category}
+                </p>
+                <h1
+                    id="product-title"
+                    className="mt-2 text-title-mobile text-content lg:text-h1"
+                >
+                    {product.name}
+                </h1>
+                <StatusBadge
+                    domain="availability"
+                    status={availabilityLabels[product.availability]}
+                    className="mt-2"
+                />
+                {product.shortDescription ? (
+                    <p className="mt-2 text-body text-content-muted">
+                        {product.shortDescription}
+                    </p>
+                ) : null}
                 <p className="mt-4 flex items-baseline gap-2">
-                    <span className="text-title-mobile text-forest lg:text-h1">{formatRupiah(product.price)}</span>
-                    <span className="text-caption text-content-muted">/ {product.unit} · harga satuan dasar</span>
+                    <span className="text-title-mobile text-forest lg:text-h1">
+                        {formatRupiah(product.price)}
+                    </span>
+                    <span className="text-caption text-content-muted">
+                        / {product.unit} · harga satuan dasar
+                    </span>
                 </p>
                 {product.availability === 'terbatas' ? (
                     <Callout showIcon className="mt-3.5 p-3">
-                        Stok terbatas, kami konfirmasi ketersediaan sebelum pesanan diproses.
+                        Stok terbatas, kami konfirmasi ketersediaan sebelum
+                        pesanan diproses.
                     </Callout>
                 ) : null}
                 <div className="mt-3.5 flex flex-col gap-3">
-                    <LinkAction href={canOrder ? orderHref : undefined} variant="primary" className="w-full">Pesan Sekarang</LinkAction>
+                    <LinkAction
+                        href={canOrder ? orderHref : undefined}
+                        variant="primary"
+                        className="w-full"
+                    >
+                        Pesan Sekarang
+                    </LinkAction>
                     {canOrder ? null : (
                         <WhatsAppButton
                             phone={whatsAppPhone}
@@ -165,8 +234,14 @@ export function ProductSummary({
                         const Icon = noteIcons[note.icon];
 
                         return (
-                            <li key={note.text} className="flex items-center gap-3.5 text-body text-content">
-                                <Icon aria-hidden="true" className="size-5 shrink-0" />
+                            <li
+                                key={note.text}
+                                className="flex items-center gap-3.5 text-body text-content"
+                            >
+                                <Icon
+                                    aria-hidden="true"
+                                    className="size-5 shrink-0"
+                                />
                                 {note.text}
                             </li>
                         );

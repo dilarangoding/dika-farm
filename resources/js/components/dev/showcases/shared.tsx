@@ -11,9 +11,17 @@ import {
 } from '@/components/dev/showcase-section';
 
 const destinations: [string, string, string | undefined][] = [
-    ['Valid fixture + message with special characters', '+62 000-0000-0001', 'Halo, saya mau pesan 10 bibit & tanya harga?'],
+    [
+        'Valid fixture + message with special characters',
+        '+62 000-0000-0001',
+        'Halo, saya mau pesan 10 bibit & tanya harga?',
+    ],
     ['Valid fixture without message', devPhoneA, undefined],
-    ['Valid fixture with grouping characters', '(+62) 000.0000.0002', undefined],
+    [
+        'Valid fixture with grouping characters',
+        '(+62) 000.0000.0002',
+        undefined,
+    ],
     ['Invalid: empty string', '', undefined],
     ['Invalid: no digits', 'abc', 'x'],
     ['Invalid: letters mixed in', '62abc0000000001', undefined],
@@ -40,7 +48,12 @@ export function SharedShowcase() {
                     <Logo />
                     <Logo size="lg" />
                     <Logo size="lg" tagline="Panel admin" />
-                    <div className="rounded-control bg-forest-deep p-4"><Logo tone="inverse" tagline="Pembibitan Cilongok sejak 2007" /></div>
+                    <div className="rounded-control bg-forest-deep p-4">
+                        <Logo
+                            tone="inverse"
+                            tagline="Pembibitan Cilongok sejak 2007"
+                        />
+                    </div>
                 </div>
             </Example>
             <Example
@@ -49,10 +62,18 @@ export function SharedShowcase() {
                 code={`<WhatsAppIcon className="size-7" />`}
             >
                 <div className="flex flex-wrap items-center gap-6">
-                    <WhatsAppIcon /><WhatsAppIcon className="size-5" /><WhatsAppIcon className="size-7" />
-                    <InstagramIcon /><InstagramIcon className="size-5" /><InstagramIcon className="size-7" />
-                    <span className="rounded-full bg-primary p-2 text-white"><InstagramIcon className="size-5" /></span>
-                    <span className="rounded-full bg-whatsapp p-2 text-white"><WhatsAppIcon className="size-7" /></span>
+                    <WhatsAppIcon />
+                    <WhatsAppIcon className="size-5" />
+                    <WhatsAppIcon className="size-7" />
+                    <InstagramIcon />
+                    <InstagramIcon className="size-5" />
+                    <InstagramIcon className="size-7" />
+                    <span className="rounded-full bg-primary p-2 text-white">
+                        <InstagramIcon className="size-5" />
+                    </span>
+                    <span className="rounded-full bg-whatsapp p-2 text-white">
+                        <WhatsAppIcon className="size-7" />
+                    </span>
                 </div>
             </Example>
             <Example
@@ -63,19 +84,49 @@ export function SharedShowcase() {
                 <NavigationGuard>
                     <div className="flex flex-col gap-4">
                         {destinations.map(([label, phone, message]) => (
-                            <div key={label} className="flex flex-wrap items-center gap-3">
-                                <WhatsAppButton phone={phone} message={message}>Pesan via WhatsApp</WhatsAppButton>
+                            <div
+                                key={label}
+                                className="flex flex-wrap items-center gap-3"
+                            >
+                                <WhatsAppButton phone={phone} message={message}>
+                                    Pesan via WhatsApp
+                                </WhatsAppButton>
                                 <div className="text-caption text-content-muted">
                                     <p>{label}</p>
-                                    <p>buildWhatsAppUrl → {buildWhatsAppUrl(phone, message) ?? 'undefined'}</p>
+                                    <p>
+                                        buildWhatsAppUrl →{' '}
+                                        {buildWhatsAppUrl(phone, message) ??
+                                            'undefined'}
+                                    </p>
                                 </div>
                             </div>
                         ))}
-                        <WhatsAppButton phone={devPhoneA} newTab={false} className="w-full max-w-xs">Same tab, full width</WhatsAppButton>
+                        <WhatsAppButton
+                            phone={devPhoneA}
+                            newTab={false}
+                            className="w-full max-w-xs"
+                        >
+                            Same tab, full width
+                        </WhatsAppButton>
                         <div className="flex flex-wrap items-center gap-3 rounded-control bg-forest-deep p-4">
-                            <WhatsAppButton phone={devPhoneA} variant="outline" icon={false} className="border-white bg-transparent text-white">Outline, no icon (valid)</WhatsAppButton>
-                            <WhatsAppButton variant="outline" icon={false} className="border-white bg-transparent text-white">Outline, no icon (phone missing)</WhatsAppButton>
-                            <WhatsAppButton>Phone missing (disabled)</WhatsAppButton>
+                            <WhatsAppButton
+                                phone={devPhoneA}
+                                variant="outline"
+                                icon={false}
+                                className="border-white bg-transparent text-white"
+                            >
+                                Outline, no icon (valid)
+                            </WhatsAppButton>
+                            <WhatsAppButton
+                                variant="outline"
+                                icon={false}
+                                className="border-white bg-transparent text-white"
+                            >
+                                Outline, no icon (phone missing)
+                            </WhatsAppButton>
+                            <WhatsAppButton>
+                                Phone missing (disabled)
+                            </WhatsAppButton>
                         </div>
                     </div>
                 </NavigationGuard>
@@ -86,16 +137,39 @@ export function SharedShowcase() {
                 code={`<StatusBadge domain="availability" status="Terbatas" />`}
             >
                 <div className="flex flex-col gap-3">
-                    <div className="flex flex-wrap gap-2"><span className="w-24 text-caption">availability</span>
-                        <StatusBadge domain="availability" status="Tersedia" /><StatusBadge domain="availability" status="Terbatas" /><StatusBadge domain="availability" status="Masa Semai" /><StatusBadge domain="availability" status="Habis" /></div>
-                    <div className="flex flex-wrap gap-2"><span className="w-24 text-caption">payment</span>
-                        <StatusBadge domain="payment" status="Lunas" /><StatusBadge domain="payment" status="DP" /><StatusBadge domain="payment" status="Belum Dibayar" /></div>
-                    <div className="flex flex-wrap gap-2"><span className="w-24 text-caption">order</span>
-                        <StatusBadge domain="order" status="Disiapkan" /><StatusBadge domain="order" status="Selesai" /></div>
-                    <div className="flex flex-wrap gap-2"><span className="w-24 text-caption">article</span>
-                        <StatusBadge domain="article" status="Terbit" /><StatusBadge domain="article" status="Draf" /></div>
-                    <div className="flex flex-wrap gap-2"><span className="w-24 text-caption">unknown</span>
-                        <StatusBadge domain="order" status={'Status tidak dikenal' as never} /></div>
+                    <div className="flex flex-wrap gap-2">
+                        <span className="w-24 text-caption">availability</span>
+                        <StatusBadge domain="availability" status="Tersedia" />
+                        <StatusBadge domain="availability" status="Terbatas" />
+                        <StatusBadge
+                            domain="availability"
+                            status="Masa Semai"
+                        />
+                        <StatusBadge domain="availability" status="Habis" />
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        <span className="w-24 text-caption">payment</span>
+                        <StatusBadge domain="payment" status="Lunas" />
+                        <StatusBadge domain="payment" status="DP" />
+                        <StatusBadge domain="payment" status="Belum Dibayar" />
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        <span className="w-24 text-caption">order</span>
+                        <StatusBadge domain="order" status="Disiapkan" />
+                        <StatusBadge domain="order" status="Selesai" />
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        <span className="w-24 text-caption">article</span>
+                        <StatusBadge domain="article" status="Terbit" />
+                        <StatusBadge domain="article" status="Draf" />
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        <span className="w-24 text-caption">unknown</span>
+                        <StatusBadge
+                            domain="order"
+                            status={'Status tidak dikenal' as never}
+                        />
+                    </div>
                 </div>
             </Example>
         </ShowcaseSection>

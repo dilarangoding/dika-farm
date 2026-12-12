@@ -18,7 +18,7 @@ Start commit: the latest commit on `main` containing `docs/requirements/PHASE_10
 2. `docs/requirements/DECISION_REGISTER.md` (approved decisions and amendments), `DATABASE_DESIGN.md`, `FINANCIAL_SPECIFICATION.md`, `SECURITY_DESIGN.md`, `BACKEND_ARCHITECTURE.md`, `INERTIA_CONTRACTS.md`, `IMPLEMENTATION_ROADMAP.md`.
 3. For evidence only when needed: `BACKEND_DISCOVERY_AUDIT.md`, `BUSINESS_REQUIREMENTS_DISCOVERY.md`, `MODULE_DEPENDENCIES.md`, `DISCOVERY_CHECKPOINT.md`.
 4. `docs/DESIGN_SYSTEM.md`, `COMPONENTS.md`, `INTERACTIONS.md`, `PAGE_INVENTORY.md`, `PROGRESS.md`, `ROADMAP.md`.
-Use `search-docs` for Laravel/Inertia/Wayfinder APIs; confirm versions with `composer show`/`package.json` rather than assuming.
+   Use `search-docs` for Laravel/Inertia/Wayfinder APIs; confirm versions with `composer show`/`package.json` rather than assuming.
 
 ## 3. Non-negotiable rules
 
@@ -44,13 +44,14 @@ Use `search-docs` for Laravel/Inertia/Wayfinder APIs; confirm versions with `com
 ## 5. Execution plan
 
 Execute the six batches of `docs/requirements/IMPLEMENTATION_ROADMAP.md` in order (B1 → B6), autonomously, without asking for per-table/controller/page approvals. For each batch:
+
 1. Re-read its section (scope, migrations, backend, frontend, acceptance, tests).
 2. Implement migrations (including CHECK constraints guarded for MySQL), models, factories, actions, Form Requests, controllers, routes, and the Inertia page contracts; replace fixtures page by page; regenerate Wayfinder after route changes.
 3. Write/extend Pest tests first or alongside; the financial suite uses the canonical dataset of `FINANCIAL_SPECIFICATION.md` §4.
 4. Run: the narrowest relevant `php artisan test --compact` while developing; at batch end the full suite, `vendor/bin/pint --dirty --format agent`, the project's type check, lint/format check and `npm run build` (use the scripts in `package.json`). A failing check is fixed, never skipped or deleted.
 5. Prepare the manual verification checklist for the batch in `docs/COMPONENT_VERIFICATION.md` (new section) with procedures and `Not checked` status; do not claim manual checks passed.
 6. Update `docs/PROGRESS.md` (and `ROADMAP.md`/`ARCHITECTURE.md` where facts change), commit locally with coherent atomic commits, and continue.
-Dependency approvals: use A-1/A-2/A-3 only if the user's authorization message grants them; otherwise implement the documented fallbacks and list them as limitations. Any other dependency needs explicit user approval: stop and ask only for that.
+   Dependency approvals: use A-1/A-2/A-3 only if the user's authorization message grants them; otherwise implement the documented fallbacks and list them as limitations. Any other dependency needs explicit user approval: stop and ask only for that.
 
 ## 6. When to stop and ask
 

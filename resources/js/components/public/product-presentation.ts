@@ -5,7 +5,10 @@ import { product as productRoute } from '@/routes';
 import type { Availability, ProductCardData } from '@/types/domain';
 
 /** Badge label of each availability value (the label drives the StatusBadge tone). */
-export const availabilityLabels: Record<Availability, ProductCardProps['availability']> = {
+export const availabilityLabels: Record<
+    Availability,
+    ProductCardProps['availability']
+> = {
     tersedia: 'Tersedia',
     terbatas: 'Terbatas',
     masa_semai: 'Masa Semai',

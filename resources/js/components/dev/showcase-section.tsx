@@ -20,7 +20,9 @@ export function ShowcaseSection({
         <section id={id} className="scroll-mt-20 border-t border-line py-10">
             <h2 className="text-h1 text-content">{title}</h2>
             {reference ? (
-                <p className="mt-1 text-caption text-content-muted">{reference}</p>
+                <p className="mt-1 text-caption text-content-muted">
+                    {reference}
+                </p>
             ) : null}
             <div className="mt-6 flex flex-col gap-8">{children}</div>
         </section>
@@ -46,7 +48,9 @@ export function Example({
         <div className="flex flex-col gap-2">
             <h3 className="text-h3 text-content">{title}</h3>
             {notes ? (
-                <p className="max-w-3xl text-caption text-content-muted">{notes}</p>
+                <p className="max-w-3xl text-caption text-content-muted">
+                    {notes}
+                </p>
             ) : null}
             <div
                 className={cn(
@@ -89,7 +93,9 @@ export function ViewportFrame({
     return (
         <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
-                <span className="text-caption text-content-muted">Frame width:</span>
+                <span className="text-caption text-content-muted">
+                    Frame width:
+                </span>
                 {viewportWidths.map((value) => (
                     <Chip
                         key={value}

@@ -75,7 +75,10 @@ export function AdminSidebar({
                     const titleId = `${baseId}-group-${groupIndex}`;
 
                     return (
-                        <div key={group.title ?? groupIndex} className="mt-6 first:mt-0">
+                        <div
+                            key={group.title ?? groupIndex}
+                            className="mt-6 first:mt-0"
+                        >
                             {group.title ? (
                                 <p
                                     id={titleId}
@@ -85,7 +88,9 @@ export function AdminSidebar({
                                 </p>
                             ) : null}
                             <ul
-                                aria-labelledby={group.title ? titleId : undefined}
+                                aria-labelledby={
+                                    group.title ? titleId : undefined
+                                }
                                 className="flex flex-col gap-1"
                             >
                                 {group.items.map((item) => {
@@ -101,14 +106,24 @@ export function AdminSidebar({
                                             {item.href ? (
                                                 <Link
                                                     href={item.href}
-                                                    aria-current={item.active ? 'page' : undefined}
+                                                    aria-current={
+                                                        item.active
+                                                            ? 'page'
+                                                            : undefined
+                                                    }
                                                     className={itemClasses}
                                                 >
                                                     {item.icon}
                                                     {item.label}
                                                 </Link>
                                             ) : (
-                                                <span aria-disabled="true" className={cn(itemClasses, 'cursor-default')}>
+                                                <span
+                                                    aria-disabled="true"
+                                                    className={cn(
+                                                        itemClasses,
+                                                        'cursor-default',
+                                                    )}
+                                                >
                                                     {item.icon}
                                                     {item.label}
                                                 </span>

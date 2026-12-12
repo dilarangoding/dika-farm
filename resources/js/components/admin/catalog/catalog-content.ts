@@ -10,17 +10,23 @@ export const availabilityLabels = {
 
 export const availabilityFilterOptions = [
     { value: 'Semua', label: 'Semua status' },
-    ...(Object.keys(availabilityLabels) as Availability[]).map((value) => ({ value, label: availabilityLabels[value] })),
+    ...(Object.keys(availabilityLabels) as Availability[]).map((value) => ({
+        value,
+        label: availabilityLabels[value],
+    })),
 ];
 
 export const availabilityHelp: Partial<Record<Availability, string>> = {
-    terbatas: 'Terbatas: pengunjung diminta konfirmasi jumlah lewat WhatsApp sebelum memesan.',
+    terbatas:
+        'Terbatas: pengunjung diminta konfirmasi jumlah lewat WhatsApp sebelum memesan.',
 };
 
-export const catalogNote = 'Status ketersediaan cukup dipilih: Tersedia, Terbatas, Masa Semai, atau Habis. Jumlah stok pasti tidak ditampilkan di website.';
+export const catalogNote =
+    'Status ketersediaan cukup dipilih: Tersedia, Terbatas, Masa Semai, atau Habis. Jumlah stok pasti tidak ditampilkan di website.';
 
 /** Wording of the mobile final. */
-export const catalogNoteMobile = 'Jumlah stok pasti tidak ditampilkan di website, cukup status ketersediaannya.';
+export const catalogNoteMobile =
+    'Jumlah stok pasti tidak ditampilkan di website, cukup status ketersediaannya.';
 
 export function filterCatalog(
     products: readonly CatalogListItem[],

@@ -1,6 +1,10 @@
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
-import { destroyTestimonial, reorderTestimonials, updateTestimonial } from '@/actions/App/Http/Controllers/Admin/GalleryController';
+import {
+    destroyTestimonial,
+    reorderTestimonials,
+    updateTestimonial,
+} from '@/actions/App/Http/Controllers/Admin/GalleryController';
 import { AdminCard } from '@/components/admin/admin-card';
 import { ResponsiveText } from '@/components/admin/responsive-text';
 import { DeleteConfirmModal } from '@/components/admin/delete-confirm-modal';
@@ -29,7 +33,11 @@ function initialsOf(name: string): string {
  * move down (saved through the reorder route), edit and delete (confirmation
  * Modal). "Tambah" opens the add Modal; the count line is derived.
  */
-export function TestimonialsCard({ testimonials }: { testimonials: readonly AdminTestimonial[] }) {
+export function TestimonialsCard({
+    testimonials,
+}: {
+    testimonials: readonly AdminTestimonial[];
+}) {
     const [dialog, setDialog] = useState<TestimonialDialogState>(null);
     const [deleting, setDeleting] = useState<AdminTestimonial | null>(null);
     const [busy, setBusy] = useState(false);
@@ -50,7 +58,16 @@ export function TestimonialsCard({ testimonials }: { testimonials: readonly Admi
     };
 
     const toggleVisible = (item: AdminTestimonial, isVisible: boolean) => {
-        router.put(updateTestimonial.url(item.id), { name: item.name, descriptor: item.descriptor, quote: item.quote, is_visible: isVisible }, requestOptions);
+        router.put(
+            updateTestimonial.url(item.id),
+            {
+                name: item.name,
+                descriptor: item.descriptor,
+                quote: item.quote,
+                is_visible: isVisible,
+            },
+            requestOptions,
+        );
     };
 
     const confirmDelete = () => {
@@ -66,25 +83,73 @@ export function TestimonialsCard({ testimonials }: { testimonials: readonly Admi
     };
 
     return (
-        <AdminCard aria-labelledby="testimonials-title" className="w-full shrink-0 lg:w-95">
+        <AdminCard
+            aria-labelledby="testimonials-title"
+            className="w-full shrink-0 lg:w-95"
+        >
             <div className="flex items-start justify-between gap-4">
                 <div>
-                    <h2 id="testimonials-title" className="text-h3 text-content">Testimoni</h2>
-                    <p className="mt-1 text-caption text-content-muted">{shown} dari {testimonials.length} tampil</p>
+                    <h2
+                        id="testimonials-title"
+                        className="text-h3 text-content"
+                    >
+                        Testimoni
+                    </h2>
+                    <p className="mt-1 text-caption text-content-muted">
+                        {shown} dari {testimonials.length} tampil
+                    </p>
                 </div>
-                <Button variant="outline" className={mobileTextAction} onClick={() => setDialog({ testimonial: null })}><ResponsiveText mobile="+ Tambah" desktop="Tambah" /></Button>
+                <Button
+                    variant="outline"
+                    className={mobileTextAction}
+                    onClick={() => setDialog({ testimonial: null })}
+                >
+                    <ResponsiveText mobile="+ Tambah" desktop="Tambah" />
+                </Button>
             </div>
             {testimonials.length > 0 ? (
                 <ul className="mt-4 divide-y divide-line">
                     {testimonials.map((item, index) => (
-                        <li key={item.id} className="flex gap-3 py-4 first:pt-0 last:pb-0">
-                            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-soft text-label text-forest">{initialsOf(item.name)}</span>
+                        <li
+                            key={item.id}
+                            className="flex gap-3 py-4 first:pt-0 last:pb-0"
+                        >
+                            <span
+                                aria-hidden="true"
+                                className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-soft text-label text-forest"
+                            >
+                                {initialsOf(item.name)}
+                            </span>
                             <div className="min-w-0">
-                                <p><span className="text-label text-content">{item.name}</span>{item.descriptor ? <span className="text-caption text-content-muted"> · {item.descriptor}</span> : null}</p>
-                                <blockquote className="mt-1 text-body text-content">“{item.quote}”</blockquote>
+                                <p>
+                                    <span className="text-label text-content">
+                                        {item.name}
+                                    </span>
+                                    {item.descriptor ? (
+                                        <span className="text-caption text-content-muted">
+                                            {' '}
+                                            · {item.descriptor}
+                                        </span>
+                                    ) : null}
+                                </p>
+                                <blockquote className="mt-1 text-body text-content">
+                                    “{item.quote}”
+                                </blockquote>
                                 <label className="mt-2 flex items-center gap-2 text-caption text-content-muted">
-                                    <Switch aria-label={`Tampil di website: ${item.name}`} checked={item.isVisible} disabled={busy} onChange={(event) => toggleVisible(item, event.target.checked)} />
-                                    {item.isVisible ? 'Tampil di website' : 'Disembunyikan'}
+                                    <Switch
+                                        aria-label={`Tampil di website: ${item.name}`}
+                                        checked={item.isVisible}
+                                        disabled={busy}
+                                        onChange={(event) =>
+                                            toggleVisible(
+                                                item,
+                                                event.target.checked,
+                                            )
+                                        }
+                                    />
+                                    {item.isVisible
+                                        ? 'Tampil di website'
+                                        : 'Disembunyikan'}
                                 </label>
                                 <RowActions
                                     subject={`testimoni ${item.name}`}
@@ -92,7 +157,9 @@ export function TestimonialsCard({ testimonials }: { testimonials: readonly Admi
                                     isLast={index === testimonials.length - 1}
                                     busy={busy}
                                     onMove={(delta) => move(index, delta)}
-                                    onEdit={() => setDialog({ testimonial: item })}
+                                    onEdit={() =>
+                                        setDialog({ testimonial: item })
+                                    }
                                     onDelete={() => setDeleting(item)}
                                 />
                             </div>
@@ -100,10 +167,32 @@ export function TestimonialsCard({ testimonials }: { testimonials: readonly Admi
                     ))}
                 </ul>
             ) : (
-                <p className="mt-4 text-body text-content-muted">Belum ada testimoni.</p>
+                <p className="mt-4 text-body text-content-muted">
+                    Belum ada testimoni.
+                </p>
             )}
-            {dialog ? <TestimonialDialog key={dialog.testimonial?.id ?? 'new'} testimonial={dialog.testimonial} onClose={() => setDialog(null)} /> : null}
-            {deleting ? <DeleteConfirmModal title="Hapus testimoni ini?" description={`Testimoni dari ${deleting.name} akan hilang dari website.`} confirmLabel="Hapus testimoni" open processing={busy} onOpenChange={(open) => { if (!open) { setDeleting(null); } }} onConfirm={confirmDelete} /> : null}
+            {dialog ? (
+                <TestimonialDialog
+                    key={dialog.testimonial?.id ?? 'new'}
+                    testimonial={dialog.testimonial}
+                    onClose={() => setDialog(null)}
+                />
+            ) : null}
+            {deleting ? (
+                <DeleteConfirmModal
+                    title="Hapus testimoni ini?"
+                    description={`Testimoni dari ${deleting.name} akan hilang dari website.`}
+                    confirmLabel="Hapus testimoni"
+                    open
+                    processing={busy}
+                    onOpenChange={(open) => {
+                        if (!open) {
+                            setDeleting(null);
+                        }
+                    }}
+                    onConfirm={confirmDelete}
+                />
+            ) : null}
         </AdminCard>
     );
 }

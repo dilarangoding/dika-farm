@@ -1,7 +1,14 @@
 import { Calendar, Search } from 'lucide-react';
 import { ResponsiveText } from '@/components/admin/responsive-text';
-import { allMonths, statusChips } from '@/components/admin/transactions/history-content';
-import type { HistoryStatus, MonthOption, TransactionCounts } from '@/components/admin/transactions/transaction-types';
+import {
+    allMonths,
+    statusChips,
+} from '@/components/admin/transactions/history-content';
+import type {
+    HistoryStatus,
+    MonthOption,
+    TransactionCounts,
+} from '@/components/admin/transactions/transaction-types';
 import { Chip } from '@/components/ui/chip';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
@@ -36,7 +43,10 @@ export function HistoryToolbar({
     return (
         <div className="mt-4 flex flex-col gap-1 lg:mt-5 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-2 lg:gap-y-2">
             <div className="relative lg:mr-2 lg:w-75">
-                <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-content" />
+                <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-content"
+                />
                 <Input
                     type="search"
                     aria-label="Cari nama pembeli atau nomor WA"
@@ -46,10 +56,27 @@ export function HistoryToolbar({
                     onChange={(event) => onQueryChange(event.target.value)}
                 />
             </div>
-            <div role="group" aria-label="Status pembayaran" className="-mx-4 flex gap-x-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+            <div
+                role="group"
+                aria-label="Status pembayaran"
+                className="-mx-4 flex gap-x-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+            >
                 {statusChips.map((chip) => (
-                    <Chip key={chip.value} selected={chip.value === status} onClick={() => onStatusChange(chip.value)} className="shrink-0">
-                        {chip.label === chip.mobileLabel ? chip.label : <ResponsiveText mobile={chip.mobileLabel} desktop={chip.label} />} · {counts[chip.value]}
+                    <Chip
+                        key={chip.value}
+                        selected={chip.value === status}
+                        onClick={() => onStatusChange(chip.value)}
+                        className="shrink-0"
+                    >
+                        {chip.label === chip.mobileLabel ? (
+                            chip.label
+                        ) : (
+                            <ResponsiveText
+                                mobile={chip.mobileLabel}
+                                desktop={chip.label}
+                            />
+                        )}{' '}
+                        · {counts[chip.value]}
                     </Chip>
                 ))}
             </div>
@@ -57,9 +84,14 @@ export function HistoryToolbar({
                 aria-label="Bulan"
                 className="h-11 w-full lg:ml-auto lg:w-52"
                 icon={<Calendar aria-hidden="true" className="text-content" />}
-                options={[{ value: allMonths, label: 'Semua bulan' }, ...months]}
+                options={[
+                    { value: allMonths, label: 'Semua bulan' },
+                    ...months,
+                ]}
                 value={month === '' ? allMonths : month}
-                onValueChange={(value) => onMonthChange(value === allMonths ? '' : value)}
+                onValueChange={(value) =>
+                    onMonthChange(value === allMonths ? '' : value)
+                }
             />
         </div>
     );

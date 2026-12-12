@@ -1,8 +1,22 @@
 import { Store, Truck } from 'lucide-react';
 import { useState } from 'react';
-import { buildInquiryMessage, buildOrderMessage, estimateTotal, orderCopy, receivingMethods, unavailableRecipients, validateQuantity } from '@/components/public/order/order-content';
-import type { OrderMessageTemplates, ReceivingMethod } from '@/components/public/order/order-content';
-import { DeliveryPanel, PickupPanel } from '@/components/public/order/order-method-panel';
+import {
+    buildInquiryMessage,
+    buildOrderMessage,
+    estimateTotal,
+    orderCopy,
+    receivingMethods,
+    unavailableRecipients,
+    validateQuantity,
+} from '@/components/public/order/order-content';
+import type {
+    OrderMessageTemplates,
+    ReceivingMethod,
+} from '@/components/public/order/order-content';
+import {
+    DeliveryPanel,
+    PickupPanel,
+} from '@/components/public/order/order-method-panel';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { Input } from '@/components/ui/input';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
@@ -10,9 +24,16 @@ import { RadioCard } from '@/components/ui/radio-card';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { formatRupiah } from '@/lib/currency';
-import type { OrderProductOption, OrderQuantityRules, PublicContact } from '@/types/domain';
+import type {
+    OrderProductOption,
+    OrderQuantityRules,
+    PublicContact,
+} from '@/types/domain';
 
-const methodIcons = { pickup: <Store className="size-5" />, delivery: <Truck className="size-5" /> } as const;
+const methodIcons = {
+    pickup: <Store className="size-5" />,
+    delivery: <Truck className="size-5" />,
+} as const;
 const legendClass = 'mb-2 text-label text-content';
 
 /**
@@ -49,22 +70,45 @@ export function OrderForm({
     const [pickupDate, setPickupDate] = useState<Date>();
     const [address, setAddress] = useState('');
     const [notes, setNotes] = useState('');
-    const [recipientId, setRecipientId] = useState<number | null>(contacts[0]?.id ?? null);
+    const [recipientId, setRecipientId] = useState<number | null>(
+        contacts[0]?.id ?? null,
+    );
 
     const productOptions = products.map((item) => ({
         value: item.slug,
         label: `${item.name} · ${formatRupiah(item.price)}/${item.unit}`,
     }));
-    const isInquiry = product !== undefined && (product.availability === 'masa_semai' || product.availability === 'habis');
-    const quantityError = isInquiry || product === undefined ? null : validateQuantity(quantity, rules);
-    const recipient = contacts.find((contact) => contact.id === recipientId) ?? contacts[0];
+    const isInquiry =
+        product !== undefined &&
+        (product.availability === 'masa_semai' ||
+            product.availability === 'habis');
+    const quantityError =
+        isInquiry || product === undefined
+            ? null
+            : validateQuantity(quantity, rules);
+    const recipient =
+        contacts.find((contact) => contact.id === recipientId) ?? contacts[0];
     const message =
         product === undefined
             ? undefined
             : isInquiry
               ? buildInquiryMessage(product, name, templates, notes)
-              : buildOrderMessage({ name, product, quantity, method, pickupDate, address, notes }, templates);
-    const canSend = product !== undefined && quantityError === null && recipient !== undefined;
+              : buildOrderMessage(
+                    {
+                        name,
+                        product,
+                        quantity,
+                        method,
+                        pickupDate,
+                        address,
+                        notes,
+                    },
+                    templates,
+                );
+    const canSend =
+        product !== undefined &&
+        quantityError === null &&
+        recipient !== undefined;
     const unit = product?.unit ?? 'polybag';
 
     return (
@@ -76,12 +120,30 @@ export function OrderForm({
         >
             <div className="mx-auto flex max-w-160 flex-col gap-5 pt-6 pb-10">
                 <div>
-                    <label htmlFor="order-name" className="text-label text-content">Nama Pembeli</label>
-                    <Input id="order-name" className="mt-2" placeholder="Contoh: Budi Santoso" value={name} onChange={(event) => setName(event.target.value)} />
-                    <p className="mt-2 text-caption text-content-muted">{orderCopy.nameHelper}</p>
+                    <label
+                        htmlFor="order-name"
+                        className="text-label text-content"
+                    >
+                        Nama Pembeli
+                    </label>
+                    <Input
+                        id="order-name"
+                        className="mt-2"
+                        placeholder="Contoh: Budi Santoso"
+                        value={name}
+                        onChange={(event) => setName(event.target.value)}
+                    />
+                    <p className="mt-2 text-caption text-content-muted">
+                        {orderCopy.nameHelper}
+                    </p>
                 </div>
                 <div>
-                    <label htmlFor="order-product" className="text-label text-content">Jenis Bibit</label>
+                    <label
+                        htmlFor="order-product"
+                        className="text-label text-content"
+                    >
+                        Jenis Bibit
+                    </label>
                     <Select
                         id="order-product"
                         className="mt-2"
@@ -90,7 +152,9 @@ export function OrderForm({
                         disabled={products.length === 0}
                         placeholder="Belum ada bibit tersedia"
                         onValueChange={(slug) => {
-                            const next = products.find((item) => item.slug === slug);
+                            const next = products.find(
+                                (item) => item.slug === slug,
+                            );
 
                             if (next) {
                                 setProduct(next);
@@ -100,12 +164,21 @@ export function OrderForm({
                     />
                 </div>
                 <div>
-                    <p id="order-quantity-label" className="text-label text-content">Jumlah Bibit ({unit})</p>
+                    <p
+                        id="order-quantity-label"
+                        className="text-label text-content"
+                    >
+                        Jumlah Bibit ({unit})
+                    </p>
                     <QuantityStepper
                         variant="square"
                         className="mt-2"
                         aria-labelledby="order-quantity-label"
-                        aria-describedby={quantityError ? 'order-quantity-error order-quantity-helper' : 'order-quantity-helper'}
+                        aria-describedby={
+                            quantityError
+                                ? 'order-quantity-error order-quantity-helper'
+                                : 'order-quantity-helper'
+                        }
                         aria-invalid={quantityError !== null}
                         disabled={isInquiry || product === undefined}
                         value={quantity}
@@ -115,9 +188,18 @@ export function OrderForm({
                         step={rules.step}
                     />
                     {quantityError ? (
-                        <p id="order-quantity-error" role="alert" className="mt-2 text-caption text-error">{quantityError}</p>
+                        <p
+                            id="order-quantity-error"
+                            role="alert"
+                            className="mt-2 text-caption text-error"
+                        >
+                            {quantityError}
+                        </p>
                     ) : null}
-                    <p id="order-quantity-helper" className="mt-2 text-caption text-content-muted">
+                    <p
+                        id="order-quantity-helper"
+                        className="mt-2 text-caption text-content-muted"
+                    >
                         {isInquiry
                             ? 'Ketersediaan bibit ini dikonfirmasi lewat WhatsApp.'
                             : product && !Number.isNaN(quantity)
@@ -143,13 +225,24 @@ export function OrderForm({
                         ))}
                     </div>
                     {method === 'pickup' ? (
-                        <PickupPanel pickupDate={pickupDate} onPickupDateChange={setPickupDate} />
+                        <PickupPanel
+                            pickupDate={pickupDate}
+                            onPickupDateChange={setPickupDate}
+                        />
                     ) : (
-                        <DeliveryPanel address={address} onAddressChange={setAddress} />
+                        <DeliveryPanel
+                            address={address}
+                            onAddressChange={setAddress}
+                        />
                     )}
                 </fieldset>
                 <div>
-                    <label htmlFor="order-notes" className="text-label text-content">Catatan Tambahan (opsional)</label>
+                    <label
+                        htmlFor="order-notes"
+                        className="text-label text-content"
+                    >
+                        Catatan Tambahan (opsional)
+                    </label>
                     <Textarea
                         id="order-notes"
                         rows={3}
@@ -169,9 +262,16 @@ export function OrderForm({
                                       name="recipient"
                                       value={String(contact.id)}
                                       title={contact.name}
-                                      description={[contact.role, contact.display].filter(Boolean).join(' · ')}
+                                      description={[
+                                          contact.role,
+                                          contact.display,
+                                      ]
+                                          .filter(Boolean)
+                                          .join(' · ')}
                                       checked={recipient?.id === contact.id}
-                                      onChange={() => setRecipientId(contact.id)}
+                                      onChange={() =>
+                                          setRecipientId(contact.id)
+                                      }
                                   />
                               ))
                             : unavailableRecipients.map((contact, index) => (
@@ -190,10 +290,18 @@ export function OrderForm({
                     </div>
                 </fieldset>
                 <div>
-                    <WhatsAppButton phone={canSend ? recipient?.whatsapp : undefined} message={message} className="h-13 w-full">
-                        {isInquiry ? 'Tanya ketersediaan via WhatsApp' : 'Kirim Pesanan via WhatsApp'}
+                    <WhatsAppButton
+                        phone={canSend ? recipient?.whatsapp : undefined}
+                        message={message}
+                        className="h-13 w-full"
+                    >
+                        {isInquiry
+                            ? 'Tanya ketersediaan via WhatsApp'
+                            : 'Kirim Pesanan via WhatsApp'}
                     </WhatsAppButton>
-                    <p className="mt-3 text-center text-caption text-content-muted">{orderCopy.footnote}</p>
+                    <p className="mt-3 text-center text-caption text-content-muted">
+                        {orderCopy.footnote}
+                    </p>
                 </div>
             </div>
         </form>

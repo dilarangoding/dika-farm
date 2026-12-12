@@ -22,8 +22,12 @@ export function PickupPanel({
             <div className="flex gap-4">
                 <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
                 <div className="flex flex-col">
-                    <p className="text-label text-content">{site.locationName ?? unavailableText.location}</p>
-                    <p className="text-caption text-content-muted">{site.address ?? unavailableText.address}</p>
+                    <p className="text-label text-content">
+                        {site.locationName ?? unavailableText.location}
+                    </p>
+                    <p className="text-caption text-content-muted">
+                        {site.address ?? unavailableText.address}
+                    </p>
                     {site.directionsUrl ? (
                         <a
                             href={site.directionsUrl}
@@ -35,14 +39,20 @@ export function PickupPanel({
                             <ArrowRight aria-hidden="true" className="size-5" />
                         </a>
                     ) : (
-                        <Button variant="link" disabled className="mt-2 h-auto justify-start gap-2 py-0">
+                        <Button
+                            variant="link"
+                            disabled
+                            className="mt-2 h-auto justify-start gap-2 py-0"
+                        >
                             Buka di Google Maps
                             <ArrowRight aria-hidden="true" className="size-5" />
                         </Button>
                     )}
                 </div>
             </div>
-            <p id="pickup-date-label" className="mt-5 text-label text-content">Rencana tanggal &amp; jam ambil</p>
+            <p id="pickup-date-label" className="mt-5 text-label text-content">
+                Rencana tanggal &amp; jam ambil
+            </p>
             <DatePicker
                 aria-labelledby="pickup-date-label"
                 iconPosition="end"
@@ -51,7 +61,9 @@ export function PickupPanel({
                 onChange={onPickupDateChange}
                 className="mt-2"
             />
-            <Callout showIcon className="mt-4 p-3">{orderCopy.pickupNote}</Callout>
+            <Callout showIcon className="mt-4 p-3">
+                {orderCopy.pickupNote}
+            </Callout>
         </div>
     );
 }
@@ -65,7 +77,9 @@ export function DeliveryPanel({
 }) {
     return (
         <div className="mt-2 rounded-card bg-surface-alt p-4">
-            <label htmlFor="order-address" className="text-label text-content">Alamat lengkap pengiriman</label>
+            <label htmlFor="order-address" className="text-label text-content">
+                Alamat lengkap pengiriman
+            </label>
             <Textarea
                 id="order-address"
                 rows={3}
@@ -74,7 +88,9 @@ export function DeliveryPanel({
                 onChange={(event) => onAddressChange(event.target.value)}
                 className="mt-2 h-24"
             />
-            <Callout showIcon className="mt-4 p-3">{orderCopy.deliveryNote}</Callout>
+            <Callout showIcon className="mt-4 p-3">
+                {orderCopy.deliveryNote}
+            </Callout>
         </div>
     );
 }

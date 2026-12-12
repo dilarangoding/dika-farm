@@ -27,7 +27,9 @@ export function ModalContent({
     children,
     sheetOnMobile = false,
     ...props
-}: ComponentProps<typeof DialogPrimitive.Content> & { sheetOnMobile?: boolean }) {
+}: ComponentProps<typeof DialogPrimitive.Content> & {
+    sheetOnMobile?: boolean;
+}) {
     return (
         <DialogPrimitive.Portal>
             <DialogOverlay />
@@ -40,7 +42,10 @@ export function ModalContent({
                 {...props}
             >
                 {sheetOnMobile ? (
-                    <span aria-hidden="true" className="mx-auto h-1 w-10 shrink-0 rounded-full bg-line lg:hidden" />
+                    <span
+                        aria-hidden="true"
+                        className="mx-auto h-1 w-10 shrink-0 rounded-full bg-line lg:hidden"
+                    />
                 ) : null}
                 {children}
             </DialogPrimitive.Content>

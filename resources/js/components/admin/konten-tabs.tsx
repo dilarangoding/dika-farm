@@ -11,16 +11,44 @@ function KontenTabs({ active }: { active: KontenPage }) {
         <AdminTabNav
             label="Konten website"
             items={[
-                { label: 'Katalog', href: catalog().url, active: active === 'catalog' },
-                { label: 'Artikel', href: articles().url, active: active === 'articles' },
-                { label: 'Galeri', href: gallery().url, active: active === 'gallery' },
-                { label: 'Kontak', href: contactSettings().url, active: active === 'contact' },
+                {
+                    label: 'Katalog',
+                    href: catalog().url,
+                    active: active === 'catalog',
+                },
+                {
+                    label: 'Artikel',
+                    href: articles().url,
+                    active: active === 'articles',
+                },
+                {
+                    label: 'Galeri',
+                    href: gallery().url,
+                    active: active === 'gallery',
+                },
+                {
+                    label: 'Kontak',
+                    href: contactSettings().url,
+                    active: active === 'contact',
+                },
             ]}
         />
     );
 }
 
 /** Mobile header of the Konten list pages: "Konten website", an optional action ("+ Tambah", "+ Tulis") and the four tabs. */
-export function KontenMobileHeader({ active, action }: { active: KontenPage; action?: AdminMobileAction }) {
-    return <AdminMobileModuleHeader title="Konten website" action={action} tabs={<KontenTabs active={active} />} />;
+export function KontenMobileHeader({
+    active,
+    action,
+}: {
+    active: KontenPage;
+    action?: AdminMobileAction;
+}) {
+    return (
+        <AdminMobileModuleHeader
+            title="Konten website"
+            action={action}
+            tabs={<KontenTabs active={active} />}
+        />
+    );
 }

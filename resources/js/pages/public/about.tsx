@@ -21,7 +21,10 @@ export default function About() {
             <Head title="Profil & Alur Pembibitan" />
             <AboutIntro />
             <AboutHighlightsAndProcess />
-            <AboutHours hours={site.hours} locationHref={aboutDestinations.location} />
+            <AboutHours
+                hours={site.hours}
+                locationHref={aboutDestinations.location}
+            />
         </>
     );
 }

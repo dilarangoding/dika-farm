@@ -23,14 +23,19 @@ export function CatalogResults({
     return (
         <section aria-label="Daftar bibit" className="layout-container pt-5">
             <div className="flex items-center justify-between gap-4">
-                <p aria-live="polite" className="text-caption text-content-muted">
+                <p
+                    aria-live="polite"
+                    className="text-caption text-content-muted"
+                >
                     {products.length} bibit ditemukan
                 </p>
                 <Select
                     aria-label="Filter status ketersediaan"
                     options={statusFilterOptions}
                     value={status}
-                    onValueChange={(value) => onStatusChange(value as StatusFilter)}
+                    onValueChange={(value) =>
+                        onStatusChange(value as StatusFilter)
+                    }
                     showChevron={false}
                     icon={
                         <span className="flex items-center gap-2">
@@ -45,7 +50,10 @@ export function CatalogResults({
                 <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
                     {products.map((product) => (
                         <li key={product.id} className="flex">
-                            <ProductCard className="flex-1" {...toProductCardProps(product)} />
+                            <ProductCard
+                                className="flex-1"
+                                {...toProductCardProps(product)}
+                            />
                         </li>
                     ))}
                 </ul>

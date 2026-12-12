@@ -45,7 +45,8 @@ export function WhatsAppButton({
     rel,
     ...props
 }: WhatsAppButtonProps) {
-    const href = phone === undefined ? undefined : buildWhatsAppUrl(phone, message);
+    const href =
+        phone === undefined ? undefined : buildWhatsAppUrl(phone, message);
     const content = (
         <>
             {icon ? <WhatsAppIcon className="size-5" /> : null}
@@ -58,7 +59,10 @@ export function WhatsAppButton({
             <button
                 type="button"
                 disabled
-                className={buttonClassName(variant, `disabled:opacity-80 ${className ?? ''}`)}
+                className={buttonClassName(
+                    variant,
+                    `disabled:opacity-80 ${className ?? ''}`,
+                )}
             >
                 {content}
                 <span className="sr-only">, belum tersedia</span>

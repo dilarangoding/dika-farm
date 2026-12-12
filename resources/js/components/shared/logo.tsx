@@ -55,7 +55,9 @@ export function Logo({
                     <span
                         className={cn(
                             'text-caption',
-                            tone === 'inverse' ? 'text-white' : 'text-content-muted',
+                            tone === 'inverse'
+                                ? 'text-white'
+                                : 'text-content-muted',
                         )}
                     >
                         {tagline}

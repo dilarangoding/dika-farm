@@ -1,7 +1,10 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { PublicGalleryPhoto, TestimonialData } from '@/components/public/content-types';
+import type {
+    PublicGalleryPhoto,
+    TestimonialData,
+} from '@/components/public/content-types';
 import { filterGallery } from '@/components/public/gallery/gallery-content';
 import type { GalleryFilter } from '@/components/public/gallery/gallery-content';
 import { GalleryGrid } from '@/components/public/gallery/gallery-grid';
@@ -15,7 +18,13 @@ import { PublicLayout } from '@/layouts/public-layout';
  * testimonials come from the `photos` and `testimonials` props; the category
  * chip is local state (not in the URL).
  */
-export default function Gallery({ photos, testimonials }: { photos: PublicGalleryPhoto[]; testimonials: TestimonialData[] }) {
+export default function Gallery({
+    photos,
+    testimonials,
+}: {
+    photos: PublicGalleryPhoto[];
+    testimonials: TestimonialData[];
+}) {
     const [filter, setFilter] = useState<GalleryFilter>('Semua');
 
     return (

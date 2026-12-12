@@ -27,7 +27,10 @@ export function formatLongDate(date: Date, locale = 'id-ID'): string {
 }
 
 /** e.g. "1 Sep – 30 Nov 2026"; the year is repeated on both ends when they differ. */
-export function formatDateRange(range: DateRangeValue, locale = 'id-ID'): string {
+export function formatDateRange(
+    range: DateRangeValue,
+    locale = 'id-ID',
+): string {
     const withYear = new Intl.DateTimeFormat(locale, {
         day: 'numeric',
         month: 'short',
@@ -44,10 +47,18 @@ export function formatDateRange(range: DateRangeValue, locale = 'id-ID'): string
 
 /** "6 Desember 2026" (no weekday), as shown in the administrative forms. */
 export function formatMediumDate(date: Date, locale = 'id-ID'): string {
-    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+    return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    }).format(date);
 }
 
 /** "1 Sep 2026": the compact textual date of the range fields (Popover · Rentang Kustom). Application-controlled, never the browser's numeric format. */
 export function formatCompactDate(date: Date, locale = 'id-ID'): string {
-    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+    return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+    }).format(date);
 }

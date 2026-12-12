@@ -19,24 +19,36 @@ export function HomeFeaturedProducts({
     catalogHref?: string;
 }) {
     return (
-        <section aria-labelledby="home-products-title" className="layout-container pt-12 pb-10">
+        <section
+            aria-labelledby="home-products-title"
+            className="layout-container pt-12 pb-10"
+        >
             <SectionHeading
                 id="home-products-title"
                 number="02"
                 overline="Produk unggulan"
                 title="Bibit andalan DikaFarm"
-                action={<LinkAction href={catalogHref} variant="outline">Lihat semua</LinkAction>}
+                action={
+                    <LinkAction href={catalogHref} variant="outline">
+                        Lihat semua
+                    </LinkAction>
+                }
             />
             {products.length > 0 ? (
                 <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
                     {products.map((product) => (
                         <li key={product.id} className="flex">
-                            <ProductCard className="flex-1" {...toProductCardProps(product)} />
+                            <ProductCard
+                                className="flex-1"
+                                {...toProductCardProps(product)}
+                            />
                         </li>
                     ))}
                 </ul>
             ) : (
-                <p className="mt-5 text-body text-content-muted">Belum ada bibit unggulan.</p>
+                <p className="mt-5 text-body text-content-muted">
+                    Belum ada bibit unggulan.
+                </p>
             )}
         </section>
     );

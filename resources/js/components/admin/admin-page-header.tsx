@@ -20,13 +20,30 @@ export function AdminPageHeader({
     className?: string;
 }) {
     return (
-        <header className={cn('hidden flex-wrap items-start justify-between gap-4 lg:flex', className)}>
+        <header
+            className={cn(
+                'hidden flex-wrap items-start justify-between gap-4 lg:flex',
+                className,
+            )}
+        >
             <div className="min-w-0">
-                {eyebrow ? <div className="text-caption text-content-muted">{eyebrow}</div> : null}
+                {eyebrow ? (
+                    <div className="text-caption text-content-muted">
+                        {eyebrow}
+                    </div>
+                ) : null}
                 <h1 className="text-h1 text-forest">{title}</h1>
-                {description ? <p className="mt-1 text-body text-content-muted">{description}</p> : null}
+                {description ? (
+                    <p className="mt-1 text-body text-content-muted">
+                        {description}
+                    </p>
+                ) : null}
             </div>
-            {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
+            {actions ? (
+                <div className="flex flex-wrap items-center gap-3">
+                    {actions}
+                </div>
+            ) : null}
         </header>
     );
 }

@@ -33,7 +33,7 @@ export function RadioCard({
     const radio = (
         <span
             aria-hidden="true"
-            className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-muted bg-surface after:size-2.5 after:rounded-full peer-checked:border-forest peer-checked:after:bg-forest group-has-checked/card:border-forest group-has-checked/card:after:bg-forest"
+            className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-muted bg-surface group-has-checked/card:border-forest peer-checked:border-forest after:size-2.5 after:rounded-full group-has-checked/card:after:bg-forest peer-checked:after:bg-forest"
         />
     );
     const text = (
@@ -70,7 +70,9 @@ export function RadioCard({
                     <span className="flex flex-col gap-1.5">
                         <span className="text-label text-content">{title}</span>
                         {description ? (
-                            <span className="text-caption text-content-muted">{description}</span>
+                            <span className="text-caption text-content-muted">
+                                {description}
+                            </span>
                         ) : null}
                     </span>
                 </>

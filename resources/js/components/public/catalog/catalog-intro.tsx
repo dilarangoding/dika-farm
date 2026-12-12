@@ -21,13 +21,27 @@ export function CatalogIntro({
     return (
         <section aria-labelledby="catalog-title" className="bg-surface-alt">
             <div className="layout-container pt-6 pb-5">
-                <Breadcrumb items={[{ label: 'Beranda', href: home().url }, { label: 'Katalog Bibit' }]} />
-                <h1 id="catalog-title" className="mt-4 text-title-mobile text-forest lg:text-h1">Katalog Bibit</h1>
+                <Breadcrumb
+                    items={[
+                        { label: 'Beranda', href: home().url },
+                        { label: 'Katalog Bibit' },
+                    ]}
+                />
+                <h1
+                    id="catalog-title"
+                    className="mt-4 text-title-mobile text-forest lg:text-h1"
+                >
+                    Katalog Bibit
+                </h1>
                 <p className="mt-2 text-body text-content-muted">
-                    Harga yang tertera adalah harga satuan dasar. Untuk pembelian partai besar, hubungi kami via WhatsApp.
+                    Harga yang tertera adalah harga satuan dasar. Untuk
+                    pembelian partai besar, hubungi kami via WhatsApp.
                 </p>
                 <div className="relative mt-4 max-w-140">
-                    <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-content" />
+                    <Search
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-content"
+                    />
                     <Input
                         type="search"
                         aria-label="Cari nama bibit"
@@ -37,9 +51,17 @@ export function CatalogIntro({
                         className="pl-13"
                     />
                 </div>
-                <div role="group" aria-label="Kategori bibit" className="mt-3 flex flex-wrap gap-x-2">
+                <div
+                    role="group"
+                    aria-label="Kategori bibit"
+                    className="mt-3 flex flex-wrap gap-x-2"
+                >
                     {categoryFilters.map((name) => (
-                        <Chip key={name} selected={name === category} onClick={() => onCategoryChange(name)}>
+                        <Chip
+                            key={name}
+                            selected={name === category}
+                            onClick={() => onCategoryChange(name)}
+                        >
                             {name}
                         </Chip>
                     ))}

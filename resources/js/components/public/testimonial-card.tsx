@@ -39,7 +39,8 @@ export function TestimonialCard({
     ratingLabel,
     className,
 }: TestimonialCardProps) {
-    const stars = rating === undefined ? 0 : Math.max(0, Math.min(5, Math.round(rating)));
+    const stars =
+        rating === undefined ? 0 : Math.max(0, Math.min(5, Math.round(rating)));
 
     return (
         <figure
@@ -63,7 +64,9 @@ export function TestimonialCard({
                     ))}
                 </div>
             ) : null}
-            <blockquote className="text-body text-content">“{quote}”</blockquote>
+            <blockquote className="text-body text-content">
+                “{quote}”
+            </blockquote>
             <figcaption className="flex items-center gap-3">
                 <span
                     aria-hidden="true"

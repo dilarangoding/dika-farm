@@ -2,7 +2,10 @@ import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { filterProducts } from '@/components/public/catalog/catalog-content';
-import type { CategoryFilter, StatusFilter } from '@/components/public/catalog/catalog-content';
+import type {
+    CategoryFilter,
+    StatusFilter,
+} from '@/components/public/catalog/catalog-content';
 import { CatalogCallout } from '@/components/public/catalog/catalog-callout';
 import { CatalogIntro } from '@/components/public/catalog/catalog-intro';
 import { CatalogResults } from '@/components/public/catalog/catalog-results';
@@ -26,8 +29,17 @@ export default function Catalog({ products }: { products: ProductCardData[] }) {
     return (
         <>
             <Head title="Katalog Bibit" />
-            <CatalogIntro query={query} onQueryChange={setQuery} category={category} onCategoryChange={setCategory} />
-            <CatalogResults products={visibleProducts} status={status} onStatusChange={setStatus} />
+            <CatalogIntro
+                query={query}
+                onQueryChange={setQuery}
+                category={category}
+                onCategoryChange={setCategory}
+            />
+            <CatalogResults
+                products={visibleProducts}
+                status={status}
+                onStatusChange={setStatus}
+            />
             <CatalogCallout
                 whatsAppPhone={primaryWhatsAppPhone(site)}
                 whatsAppMessage={site.whatsAppMessage}
