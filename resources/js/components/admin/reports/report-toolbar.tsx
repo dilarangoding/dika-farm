@@ -1,76 +1,150 @@
 import { Calendar, Sprout } from 'lucide-react';
+import { formatMonthLabel, monthChoices } from '@/components/admin/expenses/expense-types';
+import { paymentFilterOptions, periodOptions } from '@/components/admin/reports/report-types';
+import type { ReportFilters, ReportPeriod, ReportProduct } from '@/components/admin/reports/report-types';
+import { businessToday, parseIsoDate, toIsoDate } from '@/components/admin/transactions/transaction-format';
+import { DatePicker } from '@/components/ui/date-picker';
 import { DateRangePopover } from '@/components/ui/date-range-popover';
 import type { DateRangePreset } from '@/components/ui/date-range-popover';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Select } from '@/components/ui/select';
-import { sampleProducts } from '@/components/public/sample-products';
+import { formatMediumDate } from '@/lib/date';
 import type { DateRangeValue } from '@/lib/date';
-import type { ReportPeriod } from '@/components/admin/reports/report-fixtures';
+import type { PaymentStatus } from '@/types/domain';
 
-export const periodOptions: readonly { value: ReportPeriod; label: string; disabled?: boolean }[] = [
-    { value: 'daily', label: 'Harian' },
-    { value: 'weekly', label: 'Mingguan' },
-    { value: 'monthly', label: 'Bulanan' },
-    { value: 'yearly', label: 'Tahunan' },
-    { value: 'custom', label: 'Kustom' },
-];
+/** A change of the filters; the page turns the merged result into one `router.get`. */
+export type ReportFilterChange = Partial<ReportFilters>;
 
-export const seedlingOptions = [{ value: 'all', label: 'Semua bibit' }, ...sampleProducts.map((item) => ({ value: item.slug, label: item.name.replace(/^Bibit /, '') }))];
-export const paymentOptions = [
-    { value: 'all', label: 'Semua status bayar' },
-    { value: 'Lunas', label: 'Lunas' },
-    { value: 'DP', label: 'DP' },
-    { value: 'Belum Dibayar', label: 'Belum Dibayar' },
-];
+const allValue = 'all';
+
+const addDays = (date: Date, days: number): Date => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+/** Quick ranges of the custom popover, relative to the business "today". */
+function rangePresets(): DateRangePreset[] {
+    const today = parseIsoDate(businessToday());
+
+    return [
+        { label: '7 hari terakhir', range: { from: addDays(today, -6), to: today } },
+        { label: '30 hari terakhir', range: { from: addDays(today, -29), to: today } },
+        { label: 'Bulan ini', range: { from: new Date(today.getFullYear(), today.getMonth(), 1), to: today } },
+        { label: 'Tahun ini', range: { from: new Date(today.getFullYear(), 0, 1), to: today } },
+    ];
+}
+
+/** Options of the month Select: the last 24 months plus the active one. */
+function monthOptions(active: string): { value: string; label: string }[] {
+    return monthChoices(businessToday().slice(0, 7), active, 24).map((month) => ({ value: month, label: formatMonthLabel(month) }));
+}
+
+/** Options of the year Select: this year and the five before, plus the active one. */
+function yearOptions(active: string): { value: string; label: string }[] {
+    const current = Number(businessToday().slice(0, 4));
+    const years = Array.from({ length: 6 }, (_, offset) => String(current - offset));
+
+    return (years.includes(active) ? years : [...years, active].sort().reverse()).map((year) => ({ value: year, label: year }));
+}
+
+function productOptions(products: readonly ReportProduct[]): { value: string; label: string }[] {
+    return [{ value: allValue, label: 'Semua bibit' }, ...products.map((product) => ({ value: String(product.id), label: product.name }))];
+}
 
 /**
- * Period segments, the period's date control (a Select showing the fixture's
- * period, or the DateRangePopover for "Kustom"), and the two filters on the
- * right. The date options
- * hold only the period of the fixture, and the seedling/payment filters are
- * presentation-only (the fixtures have no per-seedling or per-status data).
+ * The control that picks the period's date: a DatePicker for daily and weekly
+ * (any day of the week), a month Select, a year Select, or the
+ * DateRangePopover for "Kustom". It only reports the change.
+ */
+export function ReportDateControl({
+    filters,
+    onChange,
+    className,
+}: {
+    filters: ReportFilters;
+    onChange: (change: ReportFilterChange) => void;
+    className?: string;
+}) {
+    if (filters.period === 'custom') {
+        return (
+            <DateRangePopover
+                aria-label="Rentang tanggal"
+                className={className}
+                value={{ from: parseIsoDate(filters.from), to: parseIsoDate(filters.to) }}
+                onApply={(range: DateRangeValue) => onChange({ from: toIsoDate(range.from), to: toIsoDate(range.to) })}
+                presets={rangePresets()}
+            />
+        );
+    }
+
+    if (filters.period === 'monthly') {
+        return (
+            <Select
+                aria-label="Bulan laporan"
+                className={className}
+                icon={<Calendar aria-hidden="true" className="text-content" />}
+                options={monthOptions(filters.month)}
+                value={filters.month}
+                onValueChange={(month) => onChange({ month })}
+            />
+        );
+    }
+
+    if (filters.period === 'yearly') {
+        return (
+            <Select
+                aria-label="Tahun laporan"
+                className={className}
+                icon={<Calendar aria-hidden="true" className="text-content" />}
+                options={yearOptions(filters.year)}
+                value={filters.year}
+                onValueChange={(year) => onChange({ year })}
+            />
+        );
+    }
+
+    return (
+        <DatePicker
+            aria-label={filters.period === 'weekly' ? 'Tanggal dalam minggu laporan' : 'Tanggal laporan'}
+            iconPosition="start"
+            className={className}
+            value={parseIsoDate(filters.date)}
+            formatDate={formatMediumDate}
+            onChange={(date) => onChange({ date: toIsoDate(date) })}
+        />
+    );
+}
+
+function selectedProduct(filters: ReportFilters): string {
+    return filters.product === null ? allValue : String(filters.product);
+}
+
+function parseProduct(value: string): number | null {
+    return value === allValue ? null : Number(value);
+}
+
+function parsePayment(value: string): PaymentStatus | null {
+    return value === allValue ? null : (value as PaymentStatus);
+}
+
+/**
+ * Period segments, the period's date control, and the two filters on the
+ * right. Every change is reported to the page, which asks the server for the
+ * new report.
  */
 export function ReportToolbar({
-    period,
-    onPeriodChange,
-    dateLabel,
-    range,
-    onRangeApply,
-    presets,
-    seedling,
-    onSeedlingChange,
-    payment,
-    onPaymentChange,
+    filters,
+    products,
+    onChange,
 }: {
-    period: ReportPeriod;
-    onPeriodChange: (period: ReportPeriod) => void;
-    dateLabel: string;
-    range: DateRangeValue;
-    onRangeApply: (range: DateRangeValue) => void;
-    presets: readonly DateRangePreset[];
-    seedling: string;
-    onSeedlingChange: (value: string) => void;
-    payment: string;
-    onPaymentChange: (value: string) => void;
+    filters: ReportFilters;
+    products: readonly ReportProduct[];
+    onChange: (change: ReportFilterChange) => void;
 }) {
     return (
         <div className="mt-5 flex flex-wrap items-center gap-3 max-lg:hidden">
-            <SegmentedControl aria-label="Periode laporan" options={periodOptions} value={period} onChange={(value) => onPeriodChange(value as ReportPeriod)} />
-            {period === 'custom' ? (
-                <DateRangePopover aria-label="Rentang tanggal" className="h-11 w-auto" value={range} onApply={onRangeApply} presets={presets} />
-            ) : (
-                <Select
-                    key={period}
-                    aria-label="Tanggal laporan"
-                    className="h-11 w-auto"
-                    icon={<Calendar aria-hidden="true" className="text-content" />}
-                    options={[{ value: 'fixture', label: dateLabel }]}
-                    value="fixture"
-                />
-            )}
+            <SegmentedControl aria-label="Periode laporan" options={periodOptions} value={filters.period} onChange={(value) => onChange({ period: value as ReportPeriod })} />
+            <ReportDateControl filters={filters} onChange={onChange} className="h-11 w-auto" />
             <div className="ml-auto flex flex-wrap gap-3">
-                <Select aria-label="Jenis bibit" className="h-11 w-auto" icon={<Sprout aria-hidden="true" className="text-content" />} options={seedlingOptions} value={seedling} onValueChange={onSeedlingChange} />
-                <Select aria-label="Status bayar" className="h-11 w-auto" options={paymentOptions} value={payment} onValueChange={onPaymentChange} />
+                <Select aria-label="Jenis bibit" className="h-11 w-auto" icon={<Sprout aria-hidden="true" className="text-content" />} options={productOptions(products)} value={selectedProduct(filters)} onValueChange={(value) => onChange({ product: parseProduct(value) })} />
+                <Select aria-label="Status bayar" className="h-11 w-auto" options={paymentFilterOptions} value={filters.payment ?? allValue} onValueChange={(value) => onChange({ payment: parsePayment(value) })} />
             </div>
         </div>
     );

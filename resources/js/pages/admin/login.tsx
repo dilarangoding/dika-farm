@@ -3,7 +3,7 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Logo } from '@/components/shared/logo';
-import { samplePhoto } from '@/components/public/sample-products';
+import { samplePhoto } from '@/components/public/placeholder-photo';
 import { Callout } from '@/components/ui/callout';
 import { store } from '@/actions/App/Http/Controllers/Admin/Auth/LoginController';
 import { home } from '@/routes';

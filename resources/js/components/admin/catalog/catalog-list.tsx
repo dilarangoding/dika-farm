@@ -8,7 +8,7 @@ import { AdminListToolbar } from '@/components/admin/admin-list-toolbar';
 import { ResponsiveText } from '@/components/admin/responsive-text';
 import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
 import { availabilityFilterOptions, availabilityLabels, catalogNote, catalogNoteMobile, filterCatalog } from '@/components/admin/catalog/catalog-content';
-import { formatShortDate } from '@/components/admin/sample-transactions';
+import { formatIsoShortDate as formatShortDate } from '@/components/admin/transactions/transaction-format';
 import { Callout } from '@/components/ui/callout';
 import { Select } from '@/components/ui/select';
 import { StatusBadge } from '@/components/shared/status-badge';

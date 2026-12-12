@@ -1,6 +1,6 @@
 import { Breadcrumb } from '@/components/public/breadcrumb';
 import { aboutIntro } from '@/components/public/about/about-content';
-import { samplePhoto } from '@/components/public/sample-products';
+import { samplePhoto } from '@/components/public/placeholder-photo';
 import { SectionMarker } from '@/components/public/section-marker';
 import { home } from '@/routes';
 

@@ -11,15 +11,24 @@ import { HomeTestimonials } from '@/components/public/home/home-testimonials';
 import { samplePhoto } from '@/components/public/placeholder-photo';
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
+import type { ArticleCardData, TestimonialData } from '@/components/public/content-types';
 import type { ProductCardData } from '@/types/domain';
 
 /**
  * Homepage (route `home`, `/`), desktop first. Sections in the order of
  * Beranda · Desktop.png; each owns its background, spacing and container.
- * Featured products come from the `featuredProducts` prop; articles and
- * testimonials are still temporary presentation data.
+ * Featured products, featured articles and visible testimonials come from the
+ * `featuredProducts`, `articles` and `testimonials` props.
  */
-export default function Home({ featuredProducts }: { featuredProducts: ProductCardData[] }) {
+export default function Home({
+    featuredProducts,
+    articles,
+    testimonials,
+}: {
+    featuredProducts: ProductCardData[];
+    articles: ArticleCardData[];
+    testimonials: TestimonialData[];
+}) {
     const site = useSite();
     const whatsAppPhone = primaryWhatsAppPhone(site);
     const { catalog, orderForm } = homeDestinations;
@@ -31,8 +40,8 @@ export default function Home({ featuredProducts }: { featuredProducts: ProductCa
             <HomeCategories catalogHref={catalog} />
             <HomeFeaturedProducts products={featuredProducts} catalogHref={catalog} />
             <HomeProcess />
-            <HomeArticles />
-            <HomeTestimonials />
+            <HomeArticles articles={articles} />
+            <HomeTestimonials testimonials={testimonials} />
             <HomeCta
                 orderFormHref={orderForm}
                 whatsAppPhone={whatsAppPhone}

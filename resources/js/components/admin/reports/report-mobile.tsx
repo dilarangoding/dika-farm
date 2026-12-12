@@ -1,13 +1,15 @@
-import { Button } from '@/components/ui/button';
+import { ReportDateControl } from '@/components/admin/reports/report-toolbar';
+import type { ReportFilterChange } from '@/components/admin/reports/report-toolbar';
+import { formatReportCompact, notApplicableNote, paymentFilterOptions } from '@/components/admin/reports/report-types';
+import type { ReportFilters, ReportPeriod, ReportProduct, ReportStats } from '@/components/admin/reports/report-types';
+import { StatCard } from '@/components/admin/stat-card';
+import { parseIsoDate, toIsoDate } from '@/components/admin/transactions/transaction-format';
+import { buttonClassName } from '@/components/ui/button-styles';
 import { DatePicker } from '@/components/ui/date-picker';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Select } from '@/components/ui/select';
-import { StatCard } from '@/components/admin/stat-card';
-import { paymentOptions, seedlingOptions } from '@/components/admin/reports/report-toolbar';
-import type { ReportData, ReportPeriod } from '@/components/admin/reports/report-fixtures';
 import { formatCompactDate } from '@/lib/date';
-import type { DateRangeValue } from '@/lib/date';
-import { formatRupiahCompact } from '@/lib/currency';
+import type { PaymentStatus } from '@/types/domain';
 
 /** Segment labels of the mobile final ("Hari", "Minggu", "Bulan", "Tahun", "Kustom"). */
 const mobilePeriodOptions: readonly { value: ReportPeriod; label: string }[] = [
@@ -21,9 +23,13 @@ const mobilePeriodOptions: readonly { value: ReportPeriod; label: string }[] = [
 /** Text-only Select look of the final's "Semua bibit" / "Semua status" controls. */
 const textSelectClasses = 'h-11 w-auto gap-1 border-0 bg-transparent px-0 text-caption font-semibold text-forest';
 
-/** "3 bulan · 91 hari" (whole calendar months) or "12 hari": provisional display arithmetic for the custom range. */
-function describeRange({ from, to }: DateRangeValue): string {
-    const days = Math.round((new Date(to.getFullYear(), to.getMonth(), to.getDate()).getTime() - new Date(from.getFullYear(), from.getMonth(), from.getDate()).getTime()) / 86_400_000) + 1;
+const allValue = 'all';
+
+/** "3 bulan · 91 hari" (whole calendar months) or "12 hari": display arithmetic for the custom range. */
+function describeRange(fromIso: string, toIso: string): string {
+    const from = parseIsoDate(fromIso);
+    const to = parseIsoDate(toIso);
+    const days = Math.round((to.getTime() - from.getTime()) / 86_400_000) + 1;
     const endsMonth = new Date(to.getFullYear(), to.getMonth() + 1, 0).getDate() === to.getDate();
 
     if (from.getDate() === 1 && endsMonth) {
@@ -37,43 +43,32 @@ function describeRange({ from, to }: DateRangeValue): string {
 
 /**
  * Mobile controls of Laporan keuangan (Admin Mobile · Laporan Keuangan · *):
- * five equal period segments, then either the period's date as plain text or,
- * for "Kustom", two date fields ("Dari", "Sampai") with the range summary,
- * and the two filters as text selectors at the right. Like the desktop
- * toolbar, the filters and the range do not recalculate the fixtures. The
- * custom fields edit the same `range` as the desktop popover.
+ * five equal period segments, then the period's date control or, for
+ * "Kustom", two date fields ("Dari", "Sampai") with the range summary, and the
+ * two filters as text selectors at the right. Same filters and the same
+ * `onChange` as the desktop toolbar.
  */
 export function ReportMobileToolbar({
-    period,
-    onPeriodChange,
-    dateLabel,
-    range,
-    onRangeChange,
-    seedling,
-    onSeedlingChange,
-    payment,
-    onPaymentChange,
+    filters,
+    products,
+    onChange,
 }: {
-    period: ReportPeriod;
-    onPeriodChange: (period: ReportPeriod) => void;
-    dateLabel: string;
-    range: DateRangeValue;
-    onRangeChange: (range: DateRangeValue) => void;
-    seedling: string;
-    onSeedlingChange: (value: string) => void;
-    payment: string;
-    onPaymentChange: (value: string) => void;
+    filters: ReportFilters;
+    products: readonly ReportProduct[];
+    onChange: (change: ReportFilterChange) => void;
 }) {
+    const productChoices = [{ value: allValue, label: 'Semua bibit' }, ...products.map((product) => ({ value: String(product.id), label: product.name }))];
+
     return (
         <div className="mt-4 lg:hidden">
             <SegmentedControl
                 aria-label="Periode laporan"
                 className="flex w-full [&>label]:min-w-0 [&>label]:flex-1 [&>label]:px-0"
                 options={mobilePeriodOptions}
-                value={period}
-                onChange={(value) => onPeriodChange(value as ReportPeriod)}
+                value={filters.period}
+                onChange={(value) => onChange({ period: value as ReportPeriod })}
             />
-            {period === 'custom' ? (
+            {filters.period === 'custom' ? (
                 <div className="mt-4 grid grid-cols-2 gap-3">
                     <div>
                         <p id="report-from-label" className="text-label text-content">Dari</p>
@@ -81,10 +76,14 @@ export function ReportMobileToolbar({
                             aria-labelledby="report-from-label"
                             iconPosition="none"
                             className="mt-2"
-                            value={range.from}
+                            value={parseIsoDate(filters.from)}
                             formatDate={formatCompactDate}
                             calendarProps={{ showNavigation: true }}
-                            onChange={(from) => onRangeChange({ from, to: from > range.to ? from : range.to })}
+                            onChange={(from) => {
+                                const fromIso = toIsoDate(from);
+
+                                onChange({ from: fromIso, to: fromIso > filters.to ? fromIso : filters.to });
+                            }}
                         />
                         <p className="mt-2 text-caption text-content-muted">Tanggal mulai</p>
                     </div>
@@ -94,44 +93,46 @@ export function ReportMobileToolbar({
                             aria-labelledby="report-to-label"
                             iconPosition="none"
                             className="mt-2"
-                            value={range.to}
+                            value={parseIsoDate(filters.to)}
                             formatDate={formatCompactDate}
-                            calendarProps={{ showNavigation: true, disabled: { before: range.from } }}
-                            onChange={(to) => onRangeChange({ from: range.from, to })}
+                            calendarProps={{ showNavigation: true, disabled: { before: parseIsoDate(filters.from) } }}
+                            onChange={(to) => onChange({ to: toIsoDate(to) })}
                         />
                         <p className="mt-2 text-caption text-content-muted">Tanggal akhir</p>
                     </div>
                 </div>
-            ) : null}
+            ) : (
+                <ReportDateControl filters={filters} onChange={onChange} className="mt-4 h-11 w-full" />
+            )}
             <div className="mt-2 flex items-center justify-between gap-3">
-                <p className="text-label text-content">{period === 'custom' ? describeRange(range) : dateLabel}</p>
-                <div className="flex gap-3">
-                    <Select aria-label="Jenis bibit" className={textSelectClasses} options={seedlingOptions} value={seedling} onValueChange={onSeedlingChange} showChevron={false} />
-                    <Select aria-label="Status bayar" className={textSelectClasses} options={paymentOptions.map((item) => (item.value === 'all' ? { ...item, label: 'Semua status' } : item))} value={payment} onValueChange={onPaymentChange} showChevron={false} />
+                <p className="text-label text-content">{filters.period === 'custom' ? describeRange(filters.from, filters.to) : ''}</p>
+                <div className="ml-auto flex gap-3">
+                    <Select aria-label="Jenis bibit" className={textSelectClasses} options={productChoices} value={filters.product === null ? allValue : String(filters.product)} onValueChange={(value) => onChange({ product: value === allValue ? null : Number(value) })} showChevron={false} />
+                    <Select aria-label="Status bayar" className={textSelectClasses} options={paymentFilterOptions.map((item) => (item.value === allValue ? { ...item, label: 'Semua status' } : item))} value={filters.payment ?? allValue} onValueChange={(value) => onChange({ payment: value === allValue ? null : (value as PaymentStatus) })} showChevron={false} />
                 </div>
             </div>
         </div>
     );
 }
 
-/** The four mobile StatCards (2 × 2, compact amounts, the final's short notes; "Laba bersih" highlighted). */
-export function ReportMobileStats({ data }: { data: ReportData }) {
+/** The four mobile StatCards (2 × 2, compact amounts; "Selisih operasional" highlighted). A figure the filter does not apply to shows "–". */
+export function ReportMobileStats({ stats }: { stats: ReportStats }) {
     return (
         <section aria-label="Ringkasan angka" className="mt-2 grid grid-cols-2 gap-3 lg:hidden">
-            <StatCard label="Total omzet" value={formatRupiahCompact(data.stats.revenue.value)} description={data.mobile.revenueNote} />
-            <StatCard label="Pengeluaran" value={formatRupiahCompact(data.stats.expenses.value)} description={data.mobile.expensesNote} />
-            <StatCard tone="highlight" label="Laba bersih" value={formatRupiahCompact(data.stats.profit.value)} description="Omzet – pengeluaran" />
-            <StatCard label="Belum dibayar" value={formatRupiahCompact(data.stats.receivable.value)} description={data.mobile.receivableNote} />
+            <StatCard label="Total omzet" value={formatReportCompact(stats.omzet)} description={`${stats.transactionCount.toLocaleString('id-ID')} transaksi`} />
+            <StatCard label="Pengeluaran" value={formatReportCompact(stats.expenses)} description={stats.expenses === null ? notApplicableNote : undefined} />
+            <StatCard tone="highlight" label="Selisih operasional" value={formatReportCompact(stats.surplus)} description={stats.surplus === null ? notApplicableNote : 'Omzet dikurangi pengeluaran'} />
+            <StatCard label="Piutang" value={formatReportCompact(stats.receivable)} description={stats.receivable === null ? notApplicableNote : `${(stats.receivableCount ?? 0).toLocaleString('id-ID')} transaksi belum lunas`} />
         </section>
     );
 }
 
-/** "Unduh CSV" / "Unduh PDF" side by side. Both stay unavailable: no export exists. */
-export function ReportMobileActions() {
+/** "Unduh CSV" / "Unduh PDF" side by side: plain links (downloads, not Inertia visits) with the current filters. */
+export function ReportMobileActions({ csvHref, pdfHref }: { csvHref: string; pdfHref: string }) {
     return (
         <div className="mt-4 grid grid-cols-2 gap-3 lg:hidden">
-            <Button variant="outline" disabled className="disabled:opacity-80">Unduh CSV</Button>
-            <Button disabled className="disabled:opacity-80">Unduh PDF</Button>
+            <a href={csvHref} download className={buttonClassName('outline')}>Unduh CSV</a>
+            <a href={pdfHref} download className={buttonClassName('primary')}>Unduh PDF</a>
         </div>
     );
 }

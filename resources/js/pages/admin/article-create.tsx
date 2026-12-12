@@ -2,24 +2,35 @@ import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { AdminMobileTaskHeader } from '@/components/admin/admin-mobile-header';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
-import { ArticleEditor } from '@/components/admin/articles/article-editor';
+import { ArticleEditor, useArticleEditor } from '@/components/admin/articles/article-editor';
+import type { AdminArticle, ArticleProductOption } from '@/components/admin/articles/article-types';
 import { Button } from '@/components/ui/button';
 import { AdminLayout } from '@/layouts/admin-layout';
 import { articles } from '@/routes/admin';
 
+type ArticleCreateProps = {
+    article: AdminArticle | null;
+    categories: string[];
+    products: ArticleProductOption[];
+    today: string;
+};
+
 /**
- * Tulis artikel (route `admin.articleCreate`, `/admin/artikel/baru`, local
- * development preview only), following Admin · Konten · Tulis Artikel.png. The
- * page shows the draft drawn in the final. "Simpan draf" and "Terbitkan" are
- * disabled: nothing is saved or published. Below `lg` it is the mobile task
- * screen (Admin Mobile · Tulis Artikel.png); its "Pratinjau" is shown
- * unavailable (no preview exists).
+ * Tulis artikel (route `admin.articleCreate`, `article` is `null`) and Ubah
+ * artikel (route `admin.articles.edit`), following Admin · Konten · Tulis
+ * Artikel.png; both are this page. "Simpan draf" and "Terbitkan" save through
+ * the editor state. Below `lg` it is the mobile task screen (Admin Mobile ·
+ * Tulis Artikel.png); its "Pratinjau" is shown unavailable (no preview design).
  */
-export default function ArticleCreate() {
+function ArticleWorkspace({ article, categories, products, today }: ArticleCreateProps) {
+    const state = useArticleEditor(article, categories, today);
+    const title = article ? 'Ubah artikel' : 'Tulis artikel';
+    const busy = state.form.processing || !state.editor;
+
     return (
         <>
-            <Head title="Tulis artikel" />
-            <AdminMobileTaskHeader title="Tulis artikel" backHref={articles().url} backLabel="Kembali ke Artikel" action={{ label: 'Pratinjau' }} />
+            <Head title={title} />
+            <AdminMobileTaskHeader title={title} backHref={articles().url} backLabel="Kembali ke Artikel" action={{ label: 'Pratinjau' }} />
             <AdminPageHeader
                 eyebrow={
                     <nav aria-label="Breadcrumb">
@@ -27,18 +38,23 @@ export default function ArticleCreate() {
                         <Link href={articles().url} className="rounded-thumb focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">Artikel</Link>
                     </nav>
                 }
-                title="Tulis artikel"
-                description="Draf tersimpan otomatis 2 menit lalu."
+                title={title}
+                description="Simpan sebagai draf atau terbitkan ke halaman Artikel."
                 actions={
                     <>
-                        <Button variant="outline" disabled className="disabled:opacity-80">Simpan draf</Button>
-                        <Button disabled className="disabled:opacity-80">Terbitkan</Button>
+                        <Button variant="outline" disabled={busy} onClick={() => state.save('draft')}>Simpan draf</Button>
+                        <Button disabled={busy} onClick={() => state.save('published')}>Terbitkan</Button>
                     </>
                 }
             />
-            <ArticleEditor />
+            <ArticleEditor state={state} products={products} />
         </>
     );
+}
+
+/** The `key` remounts the editor after a first save redirects from the create page to the edit page. */
+export default function ArticleCreate(props: ArticleCreateProps) {
+    return <ArticleWorkspace key={props.article?.id ?? 'new'} {...props} />;
 }
 
 ArticleCreate.layout = (page: ReactNode) => <AdminLayout mobileNavigation={false}>{page}</AdminLayout>;

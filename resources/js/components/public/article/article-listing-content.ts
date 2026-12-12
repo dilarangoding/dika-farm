@@ -1,18 +1,18 @@
-import type { SampleArticle } from '@/components/public/sample-articles';
+import type { ArticleCardData } from '@/components/public/content-types';
 
 /**
- * Article listing controls (Daftar Artikel · Desktop.png): the category chips of
- * the final. Filtering rules are provisional frontend behavior: title contains
- * the query (case-insensitive) and exact category match.
+ * Article listing controls (Daftar Artikel · Desktop.png): "Semua" plus the
+ * fixed article categories of the backend (`ArticleCategory`). Filtering is
+ * client-side: title contains the query (case-insensitive) and exact category match.
  */
-export const articleCategoryFilters = ['Semua', 'Panduan perawatan', 'Info kopi', 'Info aren'] as const;
+export const articleCategoryFilters = ['Semua', 'Panduan tanam', 'Perawatan', 'Info kebun'] as const;
 export type ArticleCategoryFilter = (typeof articleCategoryFilters)[number];
 
 export function filterArticles(
-    articles: readonly SampleArticle[],
+    articles: readonly ArticleCardData[],
     query: string,
     category: ArticleCategoryFilter,
-): SampleArticle[] {
+): ArticleCardData[] {
     const needle = query.trim().toLowerCase();
 
     return articles.filter(

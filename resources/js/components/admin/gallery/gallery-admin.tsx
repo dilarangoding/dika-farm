@@ -1,66 +1,100 @@
+import { router } from '@inertiajs/react';
 import { useState } from 'react';
+import { destroyPhoto, reorderPhotos, updatePhoto } from '@/actions/App/Http/Controllers/Admin/GalleryController';
 import { AdminCard } from '@/components/admin/admin-card';
 import { ResponsiveText } from '@/components/admin/responsive-text';
-import { adminGalleryPhotos, adminTestimonials } from '@/components/admin/gallery/gallery-content';
-import { samplePhoto } from '@/components/public/sample-products';
+import { DeleteConfirmModal } from '@/components/admin/delete-confirm-modal';
+import type { AdminGalleryPhoto } from '@/components/admin/gallery/gallery-types';
+import { PhotoDialog } from '@/components/admin/gallery/photo-dialog';
+import { RowActions } from '@/components/admin/gallery/row-actions';
+import { samplePhoto } from '@/components/public/placeholder-photo';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import { cn } from '@/lib/utils';
 
-/** Disabled action: the outline button from `lg`, a text action ("Unggah", "+ Tambah") on mobile, as in the final. */
-const mobileTextAction = 'disabled:opacity-80 max-lg:h-11 max-lg:border-0 max-lg:bg-transparent max-lg:px-2 max-lg:text-forest';
+/** Outline button from `lg`, a text action ("Unggah", "+ Tambah") on mobile, as in the final. */
+export const mobileTextAction = 'max-lg:h-11 max-lg:border-0 max-lg:bg-transparent max-lg:px-2 max-lg:text-forest';
 
-/** "Galeri foto" card: 3-column grid of photos with captions. Reordering (the final says "seret untuk mengubah urutan") and uploading are not implemented: they need drag-and-drop and file storage, so "Unggah foto" is disabled. */
-export function GalleryPhotosCard() {
+type PhotoDialogState = { photo: AdminGalleryPhoto | null } | null;
+
+/**
+ * "Galeri foto" card: 3-column grid of photos with captions. Each photo has a
+ * visibility switch (persisted immediately), move up / move down (the order is
+ * saved through the reorder route), edit and delete (confirmation Modal).
+ * "Unggah foto" opens the upload Modal.
+ */
+export function GalleryPhotosCard({ photos, categories }: { photos: readonly AdminGalleryPhoto[]; categories: readonly string[] }) {
+    const [dialog, setDialog] = useState<PhotoDialogState>(null);
+    const [deleting, setDeleting] = useState<AdminGalleryPhoto | null>(null);
+    const [busy, setBusy] = useState(false);
+
+    const requestOptions = {
+        preserveScroll: true,
+        preserveState: true,
+        onStart: () => setBusy(true),
+        onFinish: () => setBusy(false),
+    };
+
+    const move = (index: number, delta: -1 | 1) => {
+        const ids = photos.map((photo) => photo.id);
+
+        [ids[index], ids[index + delta]] = [ids[index + delta], ids[index]];
+        router.patch(reorderPhotos().url, { ids }, requestOptions);
+    };
+
+    const toggleVisible = (photo: AdminGalleryPhoto, isVisible: boolean) => {
+        router.put(updatePhoto.url(photo.id), { caption: photo.caption, category: photo.category, is_visible: isVisible }, requestOptions);
+    };
+
+    const confirmDelete = () => {
+        if (deleting) {
+            router.delete(destroyPhoto.url(deleting.id), {
+                ...requestOptions,
+                onFinish: () => {
+                    setBusy(false);
+                    setDeleting(null);
+                },
+            });
+        }
+    };
+
     return (
         <AdminCard aria-labelledby="gallery-photos-title" className="min-w-0 flex-1 w-full">
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <h2 id="gallery-photos-title" className="text-h3 text-content">Galeri foto</h2>
-                    <p className="mt-1 text-caption text-content-muted">{adminGalleryPhotos.length} foto · <ResponsiveText mobile="geser untuk mengurutkan" desktop="seret untuk mengubah urutan" /></p>
+                    <p className="mt-1 text-caption text-content-muted">{photos.length} foto · urutkan dengan tombol panah</p>
                 </div>
-                <Button variant="outline" disabled className={mobileTextAction}><ResponsiveText mobile="Unggah" desktop="Unggah foto" /></Button>
+                <Button variant="outline" className={mobileTextAction} onClick={() => setDialog({ photo: null })}><ResponsiveText mobile="Unggah" desktop="Unggah foto" /></Button>
             </div>
-            <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3">
-                {adminGalleryPhotos.map((caption) => (
-                    <li key={caption}>
-                        <img src={samplePhoto} alt="" className="h-23 w-full rounded-card object-cover lg:h-30" />
-                        <p className="mt-2 text-caption text-content">{caption}</p>
-                    </li>
-                ))}
-            </ul>
-        </AdminCard>
-    );
-}
-
-/** "Testimoni" card (380 px): avatar initials, name, city, quote and a visibility switch per testimonial (local state; the count line is derived). "Tambah" is disabled: no creation form is drawn. */
-export function TestimonialsCard() {
-    const [visible, setVisible] = useState<Record<string, boolean>>(() => Object.fromEntries(adminTestimonials.map((item) => [item.id, item.visible])));
-    const shown = adminTestimonials.filter((item) => visible[item.id]).length;
-
-    return (
-        <AdminCard aria-labelledby="testimonials-title" className="w-full shrink-0 lg:w-95">
-            <div className="flex items-start justify-between gap-4">
-                <div>
-                    <h2 id="testimonials-title" className="text-h3 text-content">Testimoni</h2>
-                    <p className="mt-1 text-caption text-content-muted">{shown} dari {adminTestimonials.length} tampil</p>
-                </div>
-                <Button variant="outline" disabled className={mobileTextAction}><ResponsiveText mobile="+ Tambah" desktop="Tambah" /></Button>
-            </div>
-            <ul className="mt-4 divide-y divide-line">
-                {adminTestimonials.map((item) => (
-                    <li key={item.id} className="flex gap-3 py-4 first:pt-0 last:pb-0">
-                        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-soft text-label text-forest">{item.initials}</span>
-                        <div className="min-w-0">
-                            <p><span className="text-label text-content">{item.name}</span> <span className="text-caption text-content-muted">· {item.city}</span></p>
-                            <blockquote className="mt-1 text-body text-content">“{item.quote}”</blockquote>
-                            <label className="mt-2 flex items-center gap-2 text-caption text-content-muted">
-                                <Switch aria-label={`Tampil di website: ${item.name}`} checked={visible[item.id]} onChange={(event) => setVisible((current) => ({ ...current, [item.id]: event.target.checked }))} />
-                                {visible[item.id] ? 'Tampil di website' : 'Disembunyikan'}
+            {photos.length > 0 ? (
+                <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3">
+                    {photos.map((photo, index) => (
+                        <li key={photo.id}>
+                            <img src={photo.url ?? samplePhoto} alt="" className={cn('h-23 w-full rounded-card object-cover lg:h-30', !photo.isVisible && 'opacity-50')} />
+                            <p className="mt-2 text-caption text-content">{photo.caption}</p>
+                            <p className="text-caption text-content-muted">{photo.category}</p>
+                            <label className="mt-1 flex items-center gap-2 text-caption text-content-muted">
+                                <Switch aria-label={`Tampil di website: ${photo.caption}`} checked={photo.isVisible} disabled={busy} onChange={(event) => toggleVisible(photo, event.target.checked)} />
+                                {photo.isVisible ? 'Tampil di website' : 'Disembunyikan'}
                             </label>
-                        </div>
-                    </li>
-                ))}
-            </ul>
+                            <RowActions
+                                subject={`foto ${photo.caption}`}
+                                isFirst={index === 0}
+                                isLast={index === photos.length - 1}
+                                busy={busy}
+                                onMove={(delta) => move(index, delta)}
+                                onEdit={() => setDialog({ photo })}
+                                onDelete={() => setDeleting(photo)}
+                            />
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <p className="mt-4 text-body text-content-muted">Belum ada foto. Unggah foto pertama untuk halaman Galeri.</p>
+            )}
+            {dialog ? <PhotoDialog key={dialog.photo?.id ?? 'new'} photo={dialog.photo} categories={categories} onClose={() => setDialog(null)} /> : null}
+            {deleting ? <DeleteConfirmModal title="Hapus foto ini?" description={`Foto “${deleting.caption}” akan hilang dari halaman Galeri.`} confirmLabel="Hapus foto" open processing={busy} onOpenChange={(open) => { if (!open) { setDeleting(null); } }} onConfirm={confirmDelete} /> : null}
         </AdminCard>
     );
 }
