@@ -1,5 +1,4 @@
 import { catalog } from '@/routes';
-import placeholderPhoto from '../../../../images/placeholder-photo.svg';
 
 /**
  * TEMPORARY PRESENTATION DATA for the Homepage (Phase 5B).
@@ -9,11 +8,9 @@ import placeholderPhoto from '../../../../images/placeholder-photo.svg';
  * design-reference content, NOT confirmed business data: product names,
  * prices, availability, articles, testimonials and claims must be replaced by
  * page props (or owner-confirmed copy) when the backend phase supplies them.
- * Photographs are replaced by one flat local placeholder; see
- * docs/PAGE_INVENTORY.md for the missing-asset list.
+ * Photographs: the single supplied image (`samplePhoto`) fills every image
+ * slot; see docs/PAGE_INVENTORY.md for the missing-asset list.
  */
-
-export const homePhotoPlaceholder = placeholderPhoto;
 
 /** Destinations that do not exist yet. Set each when its page is implemented; until then the action renders as unavailable. */
 export const homeDestinations: {

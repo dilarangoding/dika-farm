@@ -1,4 +1,8 @@
 import type { ProductCardProps } from '@/components/public/product-card';
+import heroPhoto from '../../../images/hero.jpg';
+
+/** The one photograph supplied so far (resources/images/hero.jpg, 735 × 490). Used for the hero, product and article image slots until real photos exist. */
+export const samplePhoto = heroPhoto;
 
 /**
  * TEMPORARY PRESENTATION DATA shared by the Homepage and the Katalog Bibit

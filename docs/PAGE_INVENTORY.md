@@ -55,7 +55,7 @@ Source `pages/public/home.tsx`, route `home` (`/`), reference `Beranda · Deskto
 | – | CTA band | Forest Deep, radius 24, padding 24 (V), 40 above/below (V) | h2, text, "Isi Formulir Pemesanan" (accent) + "Chat WhatsApp" (green) | |
 Section headers: SectionMarker, 8 px gap, h2 22 px, 20 px to content (V).
 - **Temporary presentation data:** all text, prices, product/category names, articles, testimonials and highlight claims are copied from the final into `home-content.ts` as design-reference samples, **not confirmed business data** (including prices, "sejak 2007", "se-Pulau Jawa", "Pak Sutaryo atau Wisnu Handika").
-- **Missing assets:** hero photograph, 4 product photographs, 2 article covers (all one shared photo in the final). Placeholders in use; supply files under `resources/images/` and pass them in (`HomeHero imageSrc`, `homePhotoPlaceholder` consumers).
+- **Assets:** `resources/images/hero.jpg` (735 × 490, supplied) is used for the hero and all product/article slots, like the single photo in the final; hero is upscaled ≈ 2× (soft). Distinct product/article photos still missing; replace by passing files from `resources/images/` (`HomeHero imageSrc`, `homePhotoPlaceholder` consumers).
 - **Unavailable destinations:** Lihat Katalog, Lihat semua, 4 category tiles (→ Katalog; category filtering is not defined), Isi Formulir Pemesanan, 4 product cards (→ Detail Produk), 2 article cards (→ Baca Artikel).
 - **Accepted/known deviations:** availability badges all "Tersedia" in Leaf (final shows Leaf/Harvest/Sky variants of the same label, see COMPONENTS C-04); stars use the accepted Lucide Star; disabled actions are dimmed; WhatsApp controls and footer content absent (see ARCHITECTURE § Phase 5B); photographs absent.
 
@@ -68,7 +68,7 @@ Source `pages/public/catalog.tsx`, route `catalog` (`/katalog-bibit`), reference
 | Callout | white, 32 px above (E), 40 below (V) | Sky Light panel 1200 × 159 (V): "Butuh ratusan bibit?", text, "Tanya harga partai besar" (WhatsApp button) |
 | Floating WhatsApp | – | present in the final (absent here until a contact is configured) |
 - **Temporary data:** 6 sample products in `sample-products.ts` (Kopi Arabika, Aren, Mahoni, Dukuh, Mangklid, Sengon), all "Tersedia". The final draws the same label in Leaf/Harvest/Sky/Clay; the design-system mapping (label → tone) is kept (documented conflict, COMPONENTS C-04).
-- **Missing assets:** 6 product photographs (one shared photo in the final); `placeholder-photo.svg` in use.
+- **Missing assets:** 6 product photographs (one shared photo in the final); `resources/images/hero.jpg` is used for all six.
 - **Unavailable destinations:** product detail (cards are plain blocks).
 - **Deviations:** photographs; badge tones; WhatsApp button and floating button absent without a configured contact; "Status" option list, empty-state message and category/status behavior are provisional; the callout is a local panel, not `Callout`.
 

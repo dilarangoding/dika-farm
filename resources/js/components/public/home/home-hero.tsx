@@ -11,7 +11,8 @@ const highlightIcons = {
 
 /**
  * Hero (Beranda final: 720 px high band directly under the header). The photo
- * is an optional slot: without `imageSrc` the band is plain Forest Deep. The
+ * is an optional slot (the page passes the supplied image; without `imageSrc`
+ * the band is plain Forest Deep). The
  * scrim keeps the text legible over a photograph (Estimated strength). Content
  * sits at the bottom of the band.
  */

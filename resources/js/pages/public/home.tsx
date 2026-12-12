@@ -8,6 +8,7 @@ import { HomeFeaturedProducts } from '@/components/public/home/home-featured-pro
 import { HomeHero } from '@/components/public/home/home-hero';
 import { HomeProcess } from '@/components/public/home/home-process';
 import { HomeTestimonials } from '@/components/public/home/home-testimonials';
+import { samplePhoto } from '@/components/public/sample-products';
 import { primaryWhatsAppPhone, publicSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -27,7 +28,7 @@ export default function Home() {
     return (
         <>
             <Head title="Beranda" />
-            <HomeHero catalogHref={catalog} whatsAppHref={whatsAppHref} />
+            <HomeHero imageSrc={samplePhoto} catalogHref={catalog} whatsAppHref={whatsAppHref} />
             <HomeCategories catalogHref={catalog} />
             <HomeFeaturedProducts catalogHref={catalog} />
             <HomeProcess />

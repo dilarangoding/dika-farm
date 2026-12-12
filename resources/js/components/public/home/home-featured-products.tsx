@@ -1,8 +1,7 @@
 import { HomeAction } from '@/components/public/home/home-action';
-import { homePhotoPlaceholder } from '@/components/public/home/home-content';
 import { SectionHeading } from '@/components/public/home/section-heading';
 import { ProductCard } from '@/components/public/product-card';
-import { sampleProducts } from '@/components/public/sample-products';
+import { samplePhoto, sampleProducts } from '@/components/public/sample-products';
 
 /** The Homepage shows the first four shared sample products (the final lists Kopi Arabika, Aren, Mahoni, Dukuh). */
 const featuredProducts = sampleProducts.slice(0, 4);
@@ -29,7 +28,7 @@ export function HomeFeaturedProducts({ catalogHref }: { catalogHref?: string }) 
                     <li key={product.name} className="flex">
                         <ProductCard
                             className="flex-1"
-                            imageSrc={homePhotoPlaceholder}
+                            imageSrc={samplePhoto}
                             imageAlt=""
                             {...product}
                         />

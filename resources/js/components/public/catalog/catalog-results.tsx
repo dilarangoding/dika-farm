@@ -1,8 +1,8 @@
 import { Funnel } from 'lucide-react';
 import { statusFilterOptions } from '@/components/public/catalog/catalog-content';
 import type { StatusFilter } from '@/components/public/catalog/catalog-content';
-import { homePhotoPlaceholder } from '@/components/public/home/home-content';
 import { ProductCard } from '@/components/public/product-card';
+import { samplePhoto } from '@/components/public/sample-products';
 import type { SampleProduct } from '@/components/public/sample-products';
 import { Select } from '@/components/ui/select';
 
@@ -46,7 +46,7 @@ export function CatalogResults({
                 <ul className="mt-4 grid grid-cols-6 gap-3">
                     {products.map((product) => (
                         <li key={product.name} className="flex">
-                            <ProductCard className="flex-1" imageSrc={homePhotoPlaceholder} imageAlt="" {...product} />
+                            <ProductCard className="flex-1" imageSrc={samplePhoto} imageAlt="" {...product} />
                         </li>
                     ))}
                 </ul>

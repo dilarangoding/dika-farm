@@ -1,6 +1,7 @@
 import { ArticleCard } from '@/components/public/article-card';
-import { guideArticles, homePhotoPlaceholder } from '@/components/public/home/home-content';
+import { guideArticles } from '@/components/public/home/home-content';
 import { SectionHeading } from '@/components/public/home/section-heading';
+import { samplePhoto } from '@/components/public/sample-products';
 
 /** Two ArticleCards; no destination yet (article pages are not implemented), so they render as plain blocks. */
 export function HomeArticles() {
@@ -12,7 +13,7 @@ export function HomeArticles() {
                     <li key={article.title} className="flex">
                         <ArticleCard
                             className="flex-1"
-                            imageSrc={homePhotoPlaceholder}
+                            imageSrc={samplePhoto}
                             imageAlt=""
                             actionLabel="Baca panduan"
                             {...article}
