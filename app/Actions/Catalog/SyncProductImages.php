@@ -61,7 +61,7 @@ class SyncProductImages
                 throw ValidationException::withMessages(['ids' => 'Urutan foto tidak valid.']);
             }
 
-            foreach (array_values($orderedIds) as $index => $id) {
+            foreach ($orderedIds as $index => $id) {
                 ProductImage::query()->whereKey($id)->update(['position' => $index + 1]);
             }
         });

@@ -26,7 +26,7 @@ final class TransactionLines
         $rows = [];
         $itemsTotal = 0;
 
-        foreach (array_values($items) as $index => $item) {
+        foreach ($items as $index => $item) {
             $product = $products->get((int) $item['product_id']);
 
             if ($product === null) {

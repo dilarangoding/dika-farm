@@ -28,6 +28,6 @@ class ReorderRequest extends FormRequest
     /** @return list<int> */
     public function ids(): array
     {
-        return array_map('intval', $this->input('ids', []));
+        return array_values(array_map('intval', $this->input('ids', [])));
     }
 }

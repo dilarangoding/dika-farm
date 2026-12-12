@@ -16,7 +16,11 @@ final class ReportRange
         public readonly string $period,
         public readonly string $from,
         public readonly string $to,
-    ) {}
+    ) {
+        if ($from > $to) {
+            throw ValidationException::withMessages(['from' => 'Tanggal awal tidak boleh setelah tanggal akhir.']);
+        }
+    }
 
     /**
      * @param  array<string, mixed>  $input  validated query (period, date, month, year, from, to)

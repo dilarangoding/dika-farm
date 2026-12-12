@@ -14,7 +14,6 @@ final class ReportExporter
 {
     /**
      * @param  array<string, mixed>  $report
-     * @param  array<string, mixed>  $filters
      */
     public function csv(array $report, string $productName, string $paymentLabel): StreamedResponse
     {
@@ -22,6 +21,10 @@ final class ReportExporter
 
         return response()->streamDownload(function () use ($report, $productName, $paymentLabel): void {
             $out = fopen('php://output', 'w');
+            if ($out === false) {
+                throw new \RuntimeException('Unable to open CSV output stream.');
+            }
+
             fwrite($out, "\xEF\xBB\xBF");
             $put = fn (array $row) => fputcsv($out, array_map(fn ($cell) => is_string($cell) ? self::guard($cell) : $cell, $row));
 

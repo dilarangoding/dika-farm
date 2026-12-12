@@ -30,7 +30,7 @@ test('deleting an expense needs a reason, is soft and recoverable by command', f
     $expense = Expense::factory()->create(['created_by' => $admin->id]);
 
     $this->delete(route('admin.expenses.destroy', $expense), [])->assertSessionHasErrors('reason');
-    $this->delete(route('admin.expenses.destroy', $expense), ['reason' => 'catatan ganda'])->assertSessionHasNoErrors();
+    $this->delete(route('admin.expenses.destroy', $expense), ['reason' => 'catatan ganda'])->assertRedirect()->assertSessionHasNoErrors();
 
     $trashed = Expense::withTrashed()->find($expense->id);
     expect($trashed->trashed())->toBeTrue()->and($trashed->deleted_by)->toBe($admin->id)->and($trashed->deletion_reason)->toBe('catatan ganda');

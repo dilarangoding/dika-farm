@@ -11,6 +11,7 @@ use App\Models\Product;
 use App\Models\Transaction;
 use App\Support\BusinessDate;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 /**
@@ -60,7 +61,7 @@ final class ReportQuery
         return $paid;
     }
 
-    private static function counts(string $on, ?CarbonImmutable $voidedAt, ?string $asOf, ?CarbonImmutable $cut): bool
+    private static function counts(string $on, ?CarbonInterface $voidedAt, ?string $asOf, ?CarbonImmutable $cut): bool
     {
         if ($asOf === null) {
             return $voidedAt === null;
@@ -125,7 +126,7 @@ final class ReportQuery
                 'omzet' => $omzet,
                 'cashReceived' => $cash,
                 'refunds' => $refunds,
-                'netCash' => $cash === null || $refunds === null ? null : $cash - $refunds,
+                'netCash' => $cash === null ? null : $cash - $refunds,
                 'receivable' => $this->productId !== null ? null : (int) $receivableRows->sum(),
                 'receivableCount' => $this->productId !== null ? null : $receivableRows->count(),
                 'expenses' => $expenses,
@@ -251,8 +252,8 @@ final class ReportQuery
     /** @return list<int> */
     private function matchingTransactionIds(): array
     {
-        return Transaction::query()->with('payments.refunds')->get()
-            ->filter(fn (Transaction $t) => $this->matches($t))->pluck('id')->all();
+        return array_values(Transaction::query()->with('payments.refunds')->get()
+            ->filter(fn (Transaction $t) => $this->matches($t))->map(fn (Transaction $t) => $t->id)->all());
     }
 
     /**
@@ -272,7 +273,7 @@ final class ReportQuery
 
         $delivery = $this->productId !== null ? 0 : (int) $eligible->sum('delivery_charge');
 
-        return ['rows' => $rows, 'deliveryCharge' => $delivery, 'total' => (int) array_sum(array_column($rows, 'amount')) + $delivery];
+        return ['rows' => array_values($rows), 'deliveryCharge' => $delivery, 'total' => (int) array_sum(array_column($rows, 'amount')) + $delivery];
     }
 
     /**
@@ -302,7 +303,7 @@ final class ReportQuery
     }
 
     /**
-     * @return list<array{label: string, tooltip: string, from: string, to: string}>
+     * @return non-empty-list<array{label: string, tooltip: string, from: string, to: string}>
      */
     private function buckets(): array
     {
@@ -336,7 +337,7 @@ final class ReportQuery
                 $buckets = [];
                 $cursor = $from;
                 $n = 1;
-                while ($cursor <= $to) {
+                do {
                     $end = min(BusinessDate::endOfWeek($cursor), $to);
                     $buckets[] = [
                         'label' => 'Minggu '.$n++,
@@ -345,19 +346,19 @@ final class ReportQuery
                         'to' => $end,
                     ];
                     $cursor = BusinessDate::parse($end)->addDay()->toDateString();
-                }
+                } while ($cursor <= $to);
 
                 return $buckets;
             default:
                 $buckets = [];
                 $cursor = $from;
-                while ($cursor <= $to) {
+                do {
                     $end = min(BusinessDate::endOfMonth($cursor), $to);
                     $bucket = $month($cursor, $end);
                     $bucket['label'] = $this->range->period === 'custom' ? $bucket['label'].' '.substr($cursor, 2, 2) : $bucket['label'];
                     $buckets[] = $bucket;
                     $cursor = BusinessDate::parse($end)->addDay()->toDateString();
-                }
+                } while ($cursor <= $to);
 
                 return $buckets;
         }
@@ -390,7 +391,7 @@ final class ReportQuery
 
         $rows = array_map(fn (array $b) => [
             'label' => $b['tooltip'], 'income' => $b['income'], 'expense' => $b['expense'], 'balance' => $b['income'] - $b['expense'],
-        ], $this->range->period === 'daily' ? [] : $this->series());
+        ], $this->series());
 
         $income = (int) array_sum(array_column($rows, 'income'));
         $expense = (int) array_sum(array_column($rows, 'expense'));

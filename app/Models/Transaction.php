@@ -91,13 +91,21 @@ class Transaction extends Model
         return $this->order_status === OrderStatus::Dibatalkan;
     }
 
-    /** SQL: Σ active payments (decimal, never null). */
+    /**
+     * SQL: Σ active payments (decimal, never null).
+     *
+     * @return literal-string
+     */
     public static function paidAmountSql(): string
     {
         return '(select coalesce(sum(p.amount), 0) from payments p where p.transaction_id = transactions.id and p.voided_at is null)';
     }
 
-    /** SQL: Σ active refunds of the transaction's payments (decimal, never null). */
+    /**
+     * SQL: Σ active refunds of the transaction's payments (decimal, never null).
+     *
+     * @return literal-string
+     */
     public static function refundedAmountSql(): string
     {
         return '(select coalesce(sum(r.amount), 0) from payment_refunds r join payments rp on rp.id = r.payment_id where rp.transaction_id = transactions.id and r.voided_at is null)';

@@ -18,7 +18,7 @@ use Illuminate\Validation\ValidationException;
 class CorrectTransaction
 {
     /**
-     * @param  array{transaction_date: string, delivery_charge: int|string, items: list<array<string, mixed>>}  $data
+     * @param  array{transaction_date: string, delivery_charge: int|string, items: list<array{product_id: int|string, quantity: int|string, unit_price: int|string}>}  $data
      *
      * @throws ValidationException
      */

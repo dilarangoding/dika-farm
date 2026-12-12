@@ -26,8 +26,8 @@ class ExpenseController extends Controller
 
         $scope = fn () => Expense::query()->whereBetween('expense_date', [$from, $to]);
 
-        $breakdown = $scope()->selectRaw('category, sum(amount) as total')->groupBy('category')->orderByDesc('total')->get()
-            ->map(fn ($row) => ['category' => $row->category->value, 'amount' => (int) $row->total])->all();
+        $breakdown = $scope()->selectRaw('category, sum(amount) as total')->groupBy('category')->orderByDesc('total')->toBase()->get()
+            ->map(fn ($row) => ['category' => $row->category, 'amount' => (int) $row->total])->all();
 
         $paginator = $scope()->orderByDesc('expense_date')->orderByDesc('id')->paginate(self::PAGE_SIZE)->withQueryString();
 
@@ -83,10 +83,10 @@ class ExpenseController extends Controller
     public function destroy(ReasonRequest $request, Expense $expense): RedirectResponse
     {
         $expense->forceFill([
+            'deleted_at' => now(),
             'deleted_by' => $request->user()->id,
             'deletion_reason' => $request->string('reason')->toString(),
         ])->save();
-        $expense->delete();
 
         return back()->with('success', 'Pengeluaran dihapus.');
     }

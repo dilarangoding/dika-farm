@@ -34,6 +34,12 @@ class UpdateTransactionRequest extends FormRequest
                 ...$this->chargeRules(),
                 ...$this->itemRules(),
             ];
+        } else {
+            $rules += [
+                'items' => ['missing'],
+                'delivery_charge' => ['missing'],
+                'transaction_date' => ['missing'],
+            ];
         }
 
         return $rules;

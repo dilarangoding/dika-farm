@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  * The single business settings record (id = 1).
  *
  * @property int $id
+ * @property int|null $updated_by
  * @property string|null $tagline
  * @property string|null $description
  * @property string|null $location_name

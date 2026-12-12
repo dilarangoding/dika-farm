@@ -22,6 +22,11 @@ beforeEach(function () {
 
 afterEach(fn () => CarbonImmutable::setTestNow());
 
+test('a reversed report range is rejected before computing buckets', function () {
+    expect(fn () => new ReportRange('monthly', '2026-12-31', '2026-12-01'))
+        ->toThrow(ValidationException::class);
+});
+
 test('December 2026 report reproduces every specification figure (§4.2)', function () {
     $r = runReport('2026-12-01', '2026-12-31', 'monthly');
     $s = $r['stats'];

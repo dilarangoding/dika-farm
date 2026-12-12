@@ -11,6 +11,7 @@ use App\Models\Article;
 use App\Models\Product;
 use App\Support\MediaStorage;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -92,11 +93,11 @@ class CatalogController extends Controller
         return back();
     }
 
-    public function archive(Product $product): RedirectResponse
+    public function archive(Request $request, Product $product): RedirectResponse
     {
         if ($product->archived_at === null) {
             $product->archived_at = now();
-            $product->archived_by = auth()->id();
+            $product->archived_by = $request->user()->id;
             $product->is_featured = false;
             $product->featured_position = null;
             $product->save();

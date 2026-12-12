@@ -1,19 +1,19 @@
 # Phase 10 Implementation Checkpoint
 
-Persistent checkpoint of the backend implementation and frontend integration (authorized from commit `2b86ec4`). **Implementation is complete; nothing has been executed** (no test, build, type check, lint, migration, server or browser run). Correctness is unverified until the commands in §6 are run by the owner.
+Persistent checkpoint of the backend implementation and frontend integration (authorized from commit `2b86ec4`). **Implementation is complete. Automated verification passed on 2026-12-12:** 138 tests (922 assertions), Pint, PHPStan with a 512 MB memory limit, TypeScript, frontend formatting/lint and the production build. Browser and manual workflow checks remain pending. The owner has run local setup/migrations; this repair task only migrates the isolated test schema.
 
 ## 1. Status
 
-| Batch | Scope | Status |
-|---|---|---|
-| B1 | Foundation, authentication, account, error pages, MySQL test schema | Implemented |
-| B2 | Settings, contacts, products, photos, public catalog | Implemented |
-| B3 | Sales, payments, refunds, cancellation, corrections, expenses | Implemented |
-| B4 | `ReportQuery`, Dashboard, reports, CSV and PDF export | Implemented |
-| B5 | Articles (TipTap), gallery, testimonials, public content | Implemented |
-| B6 | Integration review, docs, release readiness | Implemented (documentation, audits); runtime checks pending |
+| Batch | Scope                                                               | Status                                                    |
+| ----- | ------------------------------------------------------------------- | --------------------------------------------------------- |
+| B1    | Foundation, authentication, account, error pages, MySQL test schema | Implemented                                               |
+| B2    | Settings, contacts, products, photos, public catalog                | Implemented                                               |
+| B3    | Sales, payments, refunds, cancellation, corrections, expenses       | Implemented                                               |
+| B4    | `ReportQuery`, Dashboard, reports, CSV and PDF export               | Implemented                                               |
+| B5    | Articles (TipTap), gallery, testimonials, public content            | Implemented                                               |
+| B6    | Integration review, docs, release readiness                         | Implemented; automated checks pass; manual checks pending |
 
-Current batch: none (all implemented). Remaining: user-run verification (§6), production data entry (§8).
+Current batch: none (all implemented). Remaining: browser/manual verification (`COMPONENT_VERIFICATION.md` § Phase 10), production data entry (§8).
 
 ## 2. Approvals used
 
@@ -65,7 +65,7 @@ php artisan wayfinder:generate
 # 3. Automated verification
 vendor/bin/pint --format agent
 php artisan test --compact                 # Unit + Feature + Concurrency on dikafarm_testing
-vendor/bin/phpstan analyse --memory-limit=1G
+composer types:check                       # PHPStan with --memory-limit=512M
 npm run types:check && npm run check && npm run build
 ```
 

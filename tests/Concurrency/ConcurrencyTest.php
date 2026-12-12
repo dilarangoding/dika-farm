@@ -10,7 +10,7 @@ use Illuminate\Validation\ValidationException;
 
 /*
  * Real row-lock behaviour needs committed data and a second connection, so
- * this suite uses truncation (see tests/Pest.php) instead of the wrapping
+ * this suite migrates each test schema (see tests/Pest.php) without a wrapping
  * and only runs on the isolated MySQL test schema.
  */
 beforeEach(function () {

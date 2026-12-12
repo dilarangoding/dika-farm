@@ -47,12 +47,17 @@ final class ArticleDocument
         return ['type' => 'doc', 'content' => $content];
     }
 
-    /** Reading time in minutes: max(1, ceil(words / 200)). */
+    /**
+     * Reading time in minutes: max(1, ceil(words / 200)).
+     *
+     * @param  array<string, mixed>  $document
+     */
     public static function readingMinutes(array $document): int
     {
         return max(1, (int) ceil(self::wordCount($document) / 200));
     }
 
+    /** @param array<string, mixed> $document */
     public static function wordCount(array $document): int
     {
         $text = '';
@@ -62,6 +67,7 @@ final class ArticleDocument
     }
 
     /**
+     * @param  array<string, mixed>  $document
      * @return list<string>
      */
     public static function imagePaths(array $document): array
@@ -102,6 +108,7 @@ final class ArticleDocument
         return $walk($document);
     }
 
+    /** @param array<string, mixed> $node */
     private static function collect(array $node, string &$text): void
     {
         if (($node['type'] ?? null) === 'text') {
@@ -116,7 +123,6 @@ final class ArticleDocument
     }
 
     /**
-     * @param  array<string, mixed>  $node
      * @param  list<string>  $allowed
      * @return array<string, mixed>
      */

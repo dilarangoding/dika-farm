@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTruncation;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -20,9 +20,12 @@ pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature');
 
-// Row-lock tests need committed data and a second connection: truncation, not a wrapping transaction.
 pest()->extend(TestCase::class)
-    ->use(DatabaseTruncation::class)
+    ->in('Unit/ArticleDocumentTest.php', 'Unit/BusinessDateTest.php');
+
+// Row-lock tests need committed data and a second connection, with a fresh schema per test.
+pest()->extend(TestCase::class)
+    ->use(DatabaseMigrations::class)
     ->in('Concurrency');
 
 /*

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\Availability;
 use App\Enums\ProductCategory;
 use App\Support\MediaStorage;
+use Carbon\CarbonInterface;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,7 +13,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -36,9 +36,9 @@ use Illuminate\Support\Str;
  * @property int|null $featured_position
  * @property bool $show_bulk_whatsapp
  * @property int|null $care_article_id
- * @property Carbon|null $archived_at
+ * @property CarbonInterface|null $archived_at
  * @property int|null $archived_by
- * @property Carbon|null $updated_at
+ * @property CarbonInterface|null $updated_at
  */
 #[Fillable([
     'name', 'category', 'latin_name', 'age_text', 'height_text', 'polybag_size', 'short_description',

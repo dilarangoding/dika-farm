@@ -63,10 +63,10 @@ test('deposit and paid-in-full create the right payment; duplicate token creates
     $dp = salePayload($product, ['payment_status' => 'dp', 'deposit_amount' => 1000000]);
     $this->post(route('admin.sales.store'), $dp);
     $this->post(route('admin.sales.store'), $dp);
-    expect(Transaction::count())->toBe(1)->and(Payment::sum('amount'))->toBe(1000000);
+    expect(Transaction::count())->toBe(1)->and((int) Payment::sum('amount'))->toBe(1000000);
 
     $this->post(route('admin.sales.store'), salePayload($product, ['payment_status' => 'lunas']));
-    expect(Payment::sum('amount'))->toBe(1000000 + 1700000);
+    expect((int) Payment::sum('amount'))->toBe(1000000 + 1700000);
 
     $this->post(route('admin.sales.store'), salePayload($product, ['payment_status' => 'dp', 'deposit_amount' => 1700000]))->assertSessionHasErrors('deposit_amount');
 });
@@ -100,6 +100,23 @@ test('an unpaid transaction can be edited including items', function () {
 
     expect($d->t['T2']->fresh()->total_amount)->toBe(800000);
 });
+
+test('each protected field is rejected independently on a paid transaction', function (string $field, mixed $value) {
+    $d = CanonicalDataset::seed();
+    actingAsAdmin($d->admin);
+
+    $this->put(route('admin.transactions.update', $d->t['T3']), [
+        'buyer_name' => 'Changed buyer', 'receiving_method' => 'pickup', 'order_status' => 'selesai',
+        $field => $value,
+    ])->assertSessionHasErrors($field);
+
+    expect($d->t['T3']->fresh()->buyer_name)->toBe('Bu Rina')
+        ->and($d->t['T3']->fresh()->total_amount)->toBe(2500000);
+})->with([
+    'items' => ['items', []],
+    'delivery charge' => ['delivery_charge', 0],
+    'transaction date' => ['transaction_date', '2026-12-03'],
+]);
 
 test('history filters by search, derived status and month, 8 per page', function () {
     $d = CanonicalDataset::seed();

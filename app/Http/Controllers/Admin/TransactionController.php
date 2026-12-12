@@ -58,7 +58,7 @@ class TransactionController extends Controller
 
         return Inertia::render('admin/transactions', [
             'transactions' => $this->paginated($paginator, fn (Transaction $t) => $this->row($t)),
-            'filters' => ['q' => $q, 'status' => $paymentStatus?->value ?? 'semua', 'month' => $month],
+            'filters' => ['q' => $q, 'status' => $paymentStatus->value ?? 'semua', 'month' => $month],
             'counts' => $counts,
             'months' => $this->months(),
         ]);
@@ -202,7 +202,7 @@ class TransactionController extends Controller
     }
 
     /**
-     * @return list<array{value: string, label: string}>
+     * @return array<int, array{value: string, label: string}>
      */
     private function months(): array
     {
@@ -214,13 +214,14 @@ class TransactionController extends Controller
     }
 
     /**
+     * @param  LengthAwarePaginator<int, Transaction>  $paginator
      * @param  callable(Transaction): array<string, mixed>  $map
      * @return array{data: list<array<string, mixed>>, page: array<string, int|null>}
      */
     private function paginated(LengthAwarePaginator $paginator, callable $map): array
     {
         return [
-            'data' => collect($paginator->items())->map($map)->values()->all(),
+            'data' => array_values(array_map($map, $paginator->items())),
             'page' => [
                 'current' => $paginator->currentPage(),
                 'last' => $paginator->lastPage(),

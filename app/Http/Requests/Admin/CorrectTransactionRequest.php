@@ -26,4 +26,19 @@ class CorrectTransactionRequest extends FormRequest
             ...$this->itemRules(),
         ];
     }
+
+    /**
+     * @return array{reason: string, transaction_date: string, delivery_charge: int, items: list<array{product_id: int|string, quantity: int|string, unit_price: int|string}>}
+     */
+    public function payload(): array
+    {
+        $data = $this->validated();
+
+        return [
+            'reason' => $data['reason'],
+            'transaction_date' => $data['transaction_date'],
+            'delivery_charge' => (int) ($data['delivery_charge'] ?? 0),
+            'items' => array_values($data['items']),
+        ];
+    }
 }

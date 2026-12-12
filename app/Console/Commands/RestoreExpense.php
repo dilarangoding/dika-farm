@@ -21,7 +21,7 @@ class RestoreExpense extends Command
             return self::FAILURE;
         }
 
-        $expense->forceFill(['deleted_by' => null, 'deletion_reason' => null])->save();
+        $expense->forceFill(['deleted_by' => null, 'deletion_reason' => null]);
         $expense->restore();
         $this->info("Pengeluaran #{$expense->id} dipulihkan.");
 

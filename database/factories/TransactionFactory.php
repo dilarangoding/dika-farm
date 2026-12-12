@@ -49,7 +49,7 @@ class TransactionFactory extends Factory
             'delivery_charge' => $deliveryCharge,
             'total_amount' => $itemsTotal + $deliveryCharge,
         ])->afterCreating(function (Transaction $transaction) use ($lines): void {
-            foreach (array_values($lines) as $index => [$product, $quantity, $price]) {
+            foreach ($lines as $index => [$product, $quantity, $price]) {
                 $product = $product instanceof Product ? $product : Product::query()->findOrFail($product);
                 TransactionItem::query()->create([
                     'transaction_id' => $transaction->id,

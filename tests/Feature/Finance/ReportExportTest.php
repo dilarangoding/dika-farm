@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Expense;
+use App\Models\TransactionItem;
 use App\Reports\ReportQuery;
 use Carbon\CarbonImmutable;
 use Tests\Support\CanonicalDataset;
@@ -33,6 +34,7 @@ test('CSV export contains the same figures as the page with raw integer cells', 
 });
 
 test('CSV text cells are guarded against formula injection', function () {
+    TransactionItem::where('product_name', 'Aren')->update(['product_name' => '=HYPERLINK("x")']);
     Expense::factory()->create(['expense_date' => '2026-12-05', 'description' => '=HYPERLINK("x")', 'amount' => 1000, 'created_by' => auth()->id()]);
 
     $csv = $this->get(route('admin.reports.export', ['format' => 'csv', 'period' => 'daily', 'date' => '2026-12-05']))->streamedContent();
