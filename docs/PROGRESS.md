@@ -102,3 +102,9 @@ All components documented in the design-system PDFs and `COMPONENTS.md` are impl
 - Unresolved specs remain as classified in `DESIGN_SYSTEM.md` / `INTERACTIONS.md` (hover/focus/disabled, modal scrim, badge colors for Disiapkan/Selesai, desktop page margin, overline tracking unit, shadow color, tablet behavior, stepper min conflict, calendar disabled-date rule).
 - Missing/ambiguous page references: `PAGE_INVENTORY.md`.
 - Finals were reviewed at contact-sheet scale; re-read per page at slicing.
+
+## Admin login correction — 2026-12-12
+
+- Updated only the admin login presentation to match the supplied desktop and mobile references: full-height photo panel and centered form on desktop, photo header and stacked form on mobile, responsive typography, supporting copy and password helper.
+- Kept email authentication as explicitly requested; password recovery remains unavailable with administrator guidance. Connected field descriptions and password validation errors for accessibility.
+- Verified: TypeScript, scoped login lint, production build and browser screenshots at 1440 × 900 and 360 × 688. Authentication tests were not run (presentation-only change).
