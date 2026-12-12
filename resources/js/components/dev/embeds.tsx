@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
 import { NavigationGuard } from '@/components/dev/showcase-section';
 import { bottomItems, StatCardsFixture } from '@/components/dev/showcases/admin';
+import { PublicLayoutPreview } from '@/components/dev/showcases/public-layout';
 import { CardsFixture, FooterFixture, floatingEmbeds, HeaderFixture } from '@/components/dev/showcases/public';
 
 /**
@@ -24,6 +25,10 @@ export function renderEmbed(id: string): ReactNode {
             return <NavigationGuard placement="before"><div className="h-[200vh] p-4 text-caption text-content-muted">Tap the button to open the chooser.{floating.multi}</div></NavigationGuard>;
         case 'floating-none':
             return <NavigationGuard placement="before"><div className="p-4 text-caption text-content-muted">No valid contact: nothing should render.{floating.none}</div></NavigationGuard>;
+        case 'public-layout-short':
+            return <PublicLayoutPreview variant="short" />;
+        case 'public-layout-long':
+            return <PublicLayoutPreview variant="long" />;
         case 'admin-nav':
             return <NavigationGuard><div className="h-48 p-4 text-caption text-content-muted">Placeholder content</div><AdminBottomNav items={bottomItems} /></NavigationGuard>;
         case 'stat-cards':

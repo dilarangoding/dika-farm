@@ -28,4 +28,6 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 
 **Implemented in C-06 (not runtime-verified):** AdminSidebar: links with `aria-current`, scrolling nav area, optional logout callback (no request). AdminBottomNav: link items with a Light Leaf pill on the active icon (design-system PDF; the finals show no pill — conflict). StatCard is static. Accountless states, the "Akun" destination, tablet behavior and the sidebar/bottom-nav switch remain Unspecified.
 
+**Implemented in Phase 5A (not runtime-verified):** PublicLayout derives the active navigation item from the current Inertia URL (exact path or below it); the same resolved list drives desktop nav, mobile menu and footer. The FloatingWhatsApp button is shown on every layout page; the finals omit it only on the two Formulir Pemesanan pages (open decision for that page). Header is not sticky.
+
 Global: no animation/transition specs exist; hover specs are absent from all sheets. Disabled styling is only shown for the stepper and calendar days.

@@ -31,3 +31,38 @@ export const placeholderText = {
     long: 'Contoh teks yang sangat panjang untuk memeriksa pembungkusan baris, pemotongan, dan tinggi kartu pada layar sempit tanpa memutus tata letak komponen',
     unbroken: 'KataTanpaSpasiYangSangatPanjangUntukMemeriksaLuapanKonten1234567890',
 };
+
+/**
+ * PublicLayout preview fixtures (Phase 5A). Neutral placeholders: the paths do
+ * not exist as routes (the preview blocks navigation), the contacts are the
+ * fictional numbers above, and nothing here is production configuration.
+ */
+export const devLayoutNavigation = [
+    { label: 'Beranda', href: '/dev/fixture/beranda' },
+    { label: 'Katalog Bibit', href: '/dev/fixture/katalog' },
+    { label: 'Profil & Alur', href: '/dev/fixture/profil' },
+    { label: 'Galeri', footerLabel: 'Galeri & Testimoni', href: '/dev/fixture/galeri' },
+    { label: 'Artikel', href: '/dev/fixture/artikel' },
+    { label: 'Lokasi & Kontak', href: '/dev/fixture/lokasi' },
+] as const;
+
+/** Nested path: demonstrates that "Katalog Bibit" stays active below its path. */
+export const devLayoutCurrentPath = '/dev/fixture/katalog/contoh-halaman-dalam';
+
+export const devLayoutSite = {
+    homeHref: '/dev/fixture/beranda',
+    tagline: 'Tagline contoh (fixture)',
+    description: 'Teks deskripsi contoh (fixture). Bukan konten bisnis.',
+    copyright: '© 0000 Fixture · Tempat contoh',
+    whatsAppMessage: 'Halo (fixture)',
+    contacts: [
+        { label: 'Kontak A (fixture)', phone: devPhoneA, description: '0000 0000 0001' },
+        { label: 'Kontak B (fixture)', phone: devPhoneB },
+    ],
+    socialLinks: [{ platform: 'instagram', href: '/dev/fixture/instagram' }],
+    footerColumns: [
+        { title: 'Kontak', lines: ['Baris kontak contoh 1', '0000 0000 0001', 'Baris kontak contoh 2', '0000 0000 0002'] },
+        { title: 'Alamat kebun', lines: ['Alamat contoh, RT 0 RW 0, Kecamatan Contoh'] },
+        { title: 'Jam layanan', lines: ['Hari contoh', '00.00–00.00'] },
+    ],
+} as const;

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** Phase 4C — component corrections (implemented, awaiting manual reinspection); earlier: Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06 + Callout), **not runtime-verified**. Phase 4: component playground **implemented** (route `/dev/components`, local environment only) and verification checklist prepared; **manual verification not started** (user task). Phase 4C implemented (static review only), reinspection pending. Phase 5 not authorized.
+**Current phase:** Phase 5A — PublicLayout (implemented by static review, awaiting manual verification); Phase 5B not authorized. Earlier: Phase 4C — component corrections (user manually reinspected and confirmed satisfactory); earlier: Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06 + Callout), **not runtime-verified**. Phase 4: component playground **implemented** (route `/dev/components`, local environment only) and verification checklist prepared; **manual verification not started** (user task). Phase 4C implemented (static review only), reinspection pending. Phase 5 not authorized.
 
 | Phase | Status |
 |---|---|
@@ -9,7 +9,8 @@
 | 2 Design Tokens | Complete (not runtime-verified) |
 | 3 Reusable Components | Implementation-complete: C-01–C-06 implemented (implementation-complete for the documented inventory), **not runtime-verified** |
 | 4 Component Playground | Implemented; user confirmed overall manual inspection (general only; the 45 individual checks remain `Not checked`) |
-| 4C Component corrections | Implemented by static review; awaiting manual reinspection (`COMPONENT_VERIFICATION.md` § Phase 4C) |
+| 4C Component corrections | Implemented by static review; user manually reinspected and confirmed they work satisfactorily (general confirmation; individual procedures not marked Passed) |
+| 5A PublicLayout | Implemented by static review; awaiting manual verification (`COMPONENT_VERIFICATION.md` § Phase 5A) |
 
 ## Completed
 - Phase 0: repository inspected; `AGENTS.md` project rules, `CLAUDE.md`, `docs/*`, `docs/ui/README.md`, skill `dikafarm-design-system` (`.agents/skills/` + `.claude/skills/`).
@@ -30,6 +31,9 @@
 - Infrastructure: local MySQL 8.4 via Docker Compose; `.env` switched to MySQL; existing migrations applied to the new database and the Laravel connection confirmed (`php artisan db:show`). Independent of the UI roadmap.
 - Local runtime fix: restarted `composer run dev` after confirming the running server inherited the old `DB_CONNECTION=sqlite` while `.env` already selected MySQL. MySQL connectivity and the existing `sessions` table confirmed; `/dev/components` returned HTTP 200 after restart. This verifies HTTP availability only; visual and interaction checks remain pending.
 - Phase 4C: playground route now also refuses non-local requests (controller check, 404) and the route-cache implications are documented; navigation guard extended to middle-click and the floating-WhatsApp iframes (+ iframe sandbox); WhatsApp phone contract (`lib/whatsapp.ts`) and `WhatsAppButton` renders nothing for invalid numbers; Select chevron rotates when open; Badge heights 24/26 px; Chip is a real 44 px box with a 36/32 px pill (additive `size` prop); DateRangePopover native date format retained as an accepted deviation. Not run, not runtime-verified. Deferred items unchanged.
+
+- Phase 4C confirmation: the user manually reinspected the Phase 4C corrections and confirmed everything works satisfactorily. This is a general confirmation; it does not mark any individual technical or accessibility procedure as Passed.
+- Phase 5A: `PublicLayout` (`layouts/public-layout.tsx`) as a persistent Inertia layout composing the existing header, `main`, footer and floating WhatsApp; `config/public-navigation.ts` (single navigation list, active state from the Inertia URL, hrefs connected per page task) and `config/public-site.ts` (empty production content); dev preview in the playground (*Phase 5A PublicLayout*, `?only=public-layout-short|long`). No component changed, no dependency added, no route, page or backend work. Not run, not runtime-verified. Missing content and open decisions: `ARCHITECTURE.md` § Phase 5A.
 
 ## Not verified
 No build, dev server, lint, format, type check, test or browser check has been run for Phase 2 or C-01 (both phases prohibited it). C-01 components were only reviewed statically; Tailwind class generation, tailwind-merge behavior with custom tokens, `aria-invalid:` variants, focus styles and visual fidelity need manual verification. Tailwind 4.3.5 supports the `--text-*--font-weight/--letter-spacing` theme keys (checked in the installed package source), but the generated CSS and font loading have not been exercised.

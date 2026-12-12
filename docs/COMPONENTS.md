@@ -339,6 +339,16 @@ Classification of every component documented in the design-system PDFs and the i
 
 **Phase 3 completion status:** implementation-complete for every component documented in the design-system PDFs and this inventory; finals-only patterns above are deferred or blocked as classified. **Not runtime-verified**; verification is Phase 4.
 
+## PublicLayout (Phase 5A; implemented, **awaiting manual verification**) — `layouts/public-layout.tsx`
+Shared public shell, not a UI component: composes SiteHeader (+ MobileMenu), `main`, SiteFooter/SiteFooterColumn and FloatingWhatsApp with no changes to them. Props: `children`, `navigation?`, `site?`, `currentPath?`. Configuration in `config/public-navigation.ts` and `config/public-site.ts`. Usage:
+```tsx
+export default function Katalog() {
+    return (<><Head title="Katalog Bibit" /><section className="layout-container py-12">…</section></>);
+}
+Katalog.layout = (page: ReactNode) => <PublicLayout>{page}</PublicLayout>;
+```
+Full description, limitations and deferred decisions: `ARCHITECTURE.md` § Phase 5A.
+
 ## Playground
 Every component and the foundation tokens can be inspected at `/dev/components` (local environment only; see `ARCHITECTURE.md` § Phase 4 playground). Manual verification is tracked in `COMPONENT_VERIFICATION.md`.
 

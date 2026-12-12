@@ -6,6 +6,7 @@ import { DateAndOverlaysShowcase } from '@/components/dev/showcases/date-and-ove
 import { FoundationShowcase } from '@/components/dev/showcases/foundation';
 import { FoundationalShowcase } from '@/components/dev/showcases/foundational';
 import { InteractiveControlsShowcase } from '@/components/dev/showcases/interactive-controls';
+import { PublicLayoutShowcase } from '@/components/dev/showcases/public-layout';
 import { PublicShowcase } from '@/components/dev/showcases/public';
 import { SharedShowcase } from '@/components/dev/showcases/shared';
 import { VerificationSection } from '@/components/dev/showcases/verification';
@@ -17,6 +18,7 @@ const sections = [
     { id: 'c03', title: 'C-03 Dates and overlays' },
     { id: 'c04', title: 'C-04 Shared' },
     { id: 'c05', title: 'C-05 Public' },
+    { id: 'phase5a', title: 'Phase 5A PublicLayout' },
     { id: 'c06', title: 'C-06 Administrative' },
     { id: 'verification', title: 'Verification backlog' },
 ];
@@ -49,6 +51,7 @@ export default function Components() {
                 <DateAndOverlaysShowcase />
                 <SharedShowcase />
                 <PublicShowcase />
+                <PublicLayoutShowcase />
                 <AdminShowcase />
                 <VerificationSection />
             </PlaygroundLayout>

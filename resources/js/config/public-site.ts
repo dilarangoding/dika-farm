@@ -1,0 +1,38 @@
+import type { FloatingWhatsAppContact } from '@/components/public/floating-whatsapp';
+
+/**
+ * Content of the shared public shell that is not navigation. Every field is
+ * optional or empty until the owner confirms it: the public finals contain
+ * sample contacts, address, hours and social handles, but those are design
+ * illustrations, not confirmed business data, and are deliberately not copied
+ * here. The backend phase decides where real values come from.
+ */
+export type PublicSiteContent = {
+    /** Destination of the logo links (the Beranda page), once it exists. */
+    homeHref?: string;
+    /** Line under the header logo. */
+    tagline?: string;
+    /** Blurb under the footer logo. */
+    description?: string;
+    /** Bottom band text. Required by SiteFooter; empty renders an empty band. */
+    copyright: string;
+    /** Prefilled WhatsApp message. */
+    whatsAppMessage?: string;
+    /**
+     * WhatsApp destinations. The floating button uses all valid ones (one =
+     * direct link, several = chooser); the header button uses the first valid.
+     */
+    contacts: readonly FloatingWhatsAppContact[];
+    /** Footer social buttons; entries without `href` are not rendered. */
+    socialLinks: readonly { platform: 'instagram' | 'whatsapp'; href?: string }[];
+    /** Footer text columns (contact, address, hours …), lines as plain text. The Menu column comes from the navigation. */
+    footerColumns: readonly { title: string; lines: readonly string[] }[];
+};
+
+/** Production values. Missing business content is intentionally empty (see docs/ARCHITECTURE.md, Phase 5A). */
+export const publicSite: PublicSiteContent = {
+    copyright: '',
+    contacts: [],
+    socialLinks: [],
+    footerColumns: [],
+};

@@ -42,6 +42,13 @@ Paths relative to `ui/final-desain/`. Desktop = 1440 px wide; mobile = 360 px wi
 Public: SiteHeader + SiteFooter + FloatingWhatsApp on every page; page header with breadcrumb/overline; alternating White/Cream sections; Forest Deep CTA band.
 Admin: sidebar 260 + content (desktop), top bar + AdminBottomNav (mobile); page header with title + primary action; tab/segment rows; cards.
 
+## Phase 5A shell findings (desktop finals, 1440 px)
+- Header (81 px, Logo + tagline, six links, green "Chat WhatsApp" button), footer (Cream with 4 columns + Forest Deep band) and 1200 px content edges are identical on all 10 finals; the active item is underlined and Forest-colored.
+- Floating WhatsApp (56 px circle, 32 px from the right edge) is present on Baca Artikel, Beranda, Daftar Artikel, Detail Produk, Galeri & Testimoni, Katalog, Lokasi & Kontak, Profil & Alur; **absent on both Formulir Pemesanan finals**.
+- Page backgrounds, full-width bands and section spacing differ per page and are owned by the pages, not the layout.
+- Footer Menu uses "Galeri & Testimoni"; the header uses "Galeri".
+- Navigation hrefs are connected per page task (`config/public-navigation.ts`).
+
 ## Missing or conflicting references
 - Admin desktop: no Login form; no Laporan Mingguan (unless `Utama.png`, which is also 1192 px wide vs 1440 for all others and has a non-descriptive name).
 - `Panel Foto.png` and `Utama.png` use no `Admin ·` naming; purpose unconfirmed.
