@@ -65,7 +65,7 @@ php artisan wayfinder:generate
 # 3. Automated verification
 vendor/bin/pint --format agent
 php artisan test --compact                 # Unit + Feature + Concurrency on dikafarm_testing
-vendor/bin/phpstan analyse
+vendor/bin/phpstan analyse --memory-limit=1G
 npm run types:check && npm run check && npm run build
 ```
 

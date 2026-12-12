@@ -106,7 +106,7 @@ export function PublicShowcase() {
             </Example>
             <Example
                 title="FloatingWhatsApp"
-                notes="`fixed` positioning is isolated in iframes so it does not cover this page. Expected: 56 px green circle, 16 px from the edges (32 px right on ≥1024, Estimated), safe-area bottom offset. Single contact = direct link; several = popover chooser; none/invalid = the same circle stays visible but disabled (accessible name "Chat WhatsApp (belum tersedia)", no navigation). Chat links are blocked inside the frames as well (guard + iframe sandbox): clicking, Enter and middle-click only report the generated URL at the top of the frame; nothing opens."
+                notes="`fixed` positioning is isolated in iframes so it does not cover this page. Expected: 56 px green circle, 16 px from the edges (32 px right on ≥1024, Estimated), safe-area bottom offset. Single contact = direct link; several = popover chooser; none/invalid = the same circle stays visible but disabled (accessible name 'Chat WhatsApp (belum tersedia)', no navigation). Chat links are blocked inside the frames as well (guard + iframe sandbox): clicking, Enter and middle-click only report the generated URL at the top of the frame; nothing opens."
                 code={`<FloatingWhatsApp contacts={[{ label: 'A', phone: pa }, { label: 'B', phone: pb }]} message="…" />`}
             >
                 <div className="grid gap-6 md:grid-cols-3">
