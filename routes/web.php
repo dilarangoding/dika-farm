@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminProductEditController;
 use App\Http\Controllers\ArticleDetailController;
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
 use App\Http\Controllers\ProductDetailController;
@@ -45,5 +46,7 @@ if (app()->environment('local')) {
             Route::inertia('/transaksi', 'admin/transactions')->name('transactions');
             Route::inertia('/pengeluaran', 'admin/expenses')->name('expenses');
             Route::inertia('/laporan-keuangan', 'admin/reports')->name('reports');
+            Route::inertia('/katalog-bibit', 'admin/catalog')->name('catalog');
+            Route::get('/katalog-bibit/{slug}/ubah', AdminProductEditController::class)->name('catalogEdit');
         });
 }

@@ -38,9 +38,30 @@ const kopiArabikaDetail: ProductDetailContent = {
     careGuide: { title: 'Lihat Cara Perawatan Bibit', subtitle: 'Panduan merawat Kopi Arabika setelah dibeli', articleSlug: 'cara-merawat-bibit-kopi-arabika' },
 };
 
+/** From the administrative catalog final (Admin · Katalog Bibit · Ubah Bibit.png, "Aren"); a design-reference sample, not verified product data. */
+const arenDetail: ProductDetailContent = {
+    specifications: [
+        { label: 'Umur bibit', value: '6–8 bulan' },
+        { label: 'Tinggi', value: '30–40 cm' },
+        { label: 'Karakteristik', value: 'Batang tegak, daun menyirip panjang, akar serabut kuat. Tahan lahan lembap dan lereng.' },
+        { label: 'Manfaat', value: 'Nira untuk gula aren, ijuk, dan kolang-kaling. Akar kuat menahan erosi di lahan miring.' },
+    ],
+    description: [
+        'Bibit aren hasil semai biji pilihan dari pohon induk produktif. Cocok untuk lahan lembap dan lereng. Umur siap tanam 6–8 bulan.',
+        missingDescription,
+    ],
+    careGuide: { title: 'Lihat Cara Perawatan Bibit', subtitle: 'Panduan menanam aren: jarak tanam dan pemupukan awal', articleSlug: 'menanam-aren-jarak-tanam-dan-pemupukan-awal' },
+};
+
+export const awaitingPartnerDataText = awaitingPartnerData;
+
 export function getProductDetail(item: SampleProduct): ProductDetailContent {
     if (item.slug === 'kopi-arabika') {
         return kopiArabikaDetail;
+    }
+
+    if (item.slug === 'aren') {
+        return arenDetail;
     }
 
     return {

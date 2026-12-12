@@ -46,7 +46,7 @@ export default function Dashboard() {
                 <UnpaidCard transactions={unpaidTransactions} transactionsHref={dashboardDestinations.transactions} onMarkPaid={setSettling} />
                 <div className="flex w-full shrink-0 flex-col gap-4 lg:w-95">
                     <TopSeedlingsCard />
-                    <StockAttentionCard />
+                    <StockAttentionCard catalogHref={dashboardDestinations.catalog} />
                 </div>
             </div>
             <MarkPaidModal transaction={settling} onClose={() => setSettling(undefined)} />

@@ -11,6 +11,10 @@ export const samplePhoto = heroPhoto;
  * the product detail and the order form (Phase 5B–5E). Copied from the sample
  * content of the approved desktop finals; names, categories, prices and
  * availability are design-reference samples, NOT confirmed business data.
+ * Availability follows the administrative catalog final (Admin · Katalog Bibit ·
+ * Daftar.png: Aren Terbatas, Dukuh Masa Semai, Mangklid Habis), which also
+ * explains the differently toned badges of the public finals; before Phase 7C all
+ * six read "Tersedia".
  * Replace with Inertia page props when the backend phase supplies products.
  * `slug` is a provisional identifier (mirrored in ProductDetailController);
  * `unitPrice` is the sample price in Rupiah, `price` its display string.
@@ -28,10 +32,10 @@ export const sampleProductUnit = 'polybag';
 
 const rawProducts: readonly Omit<SampleProduct, 'price'>[] = [
     { slug: 'kopi-arabika', category: 'Perkebunan', name: 'Bibit Kopi Arabika', unitPrice: 5000, availability: 'Tersedia' },
-    { slug: 'aren', category: 'Perkebunan', name: 'Bibit Aren', unitPrice: 8000, availability: 'Tersedia' },
+    { slug: 'aren', category: 'Perkebunan', name: 'Bibit Aren', unitPrice: 8000, availability: 'Terbatas' },
     { slug: 'mahoni', category: 'Kayu', name: 'Bibit Mahoni', unitPrice: 3000, availability: 'Tersedia' },
-    { slug: 'dukuh', category: 'Buah', name: 'Bibit Dukuh', unitPrice: 15000, availability: 'Tersedia' },
-    { slug: 'mangklid', category: 'Kayu', name: 'Bibit Mangklid', unitPrice: 3500, availability: 'Tersedia' },
+    { slug: 'dukuh', category: 'Buah', name: 'Bibit Dukuh', unitPrice: 15000, availability: 'Masa Semai' },
+    { slug: 'mangklid', category: 'Kayu', name: 'Bibit Mangklid', unitPrice: 3500, availability: 'Habis' },
     { slug: 'sengon', category: 'Kayu', name: 'Bibit Sengon', unitPrice: 2500, availability: 'Tersedia' },
 ];
 

@@ -1,6 +1,6 @@
 import { expenseSummary } from '@/components/admin/sample-expenses';
 import { formatRupiah } from '@/lib/currency';
-import { expenses, sales, transactions } from '@/routes/admin';
+import { catalog, expenses, sales, transactions } from '@/routes/admin';
 
 /**
  * TEMPORARY PRESENTATION DATA for the Dashboard (Admin · Dashboard.png).
@@ -35,8 +35,9 @@ export const stockAttention = [
 ] as const;
 
 /** Destinations of the Dashboard actions; set when the page exists. */
-export const dashboardDestinations: { sales?: string; transactions?: string; expenses?: string } = {
+export const dashboardDestinations: { sales?: string; transactions?: string; expenses?: string; catalog?: string } = {
     sales: sales().url,
     transactions: transactions().url,
     expenses: expenses().url,
+    catalog: catalog().url,
 };

@@ -1,0 +1,35 @@
+import { Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { buttonClassName } from '@/components/ui/button-styles';
+import { Callout } from '@/components/ui/callout';
+import { DialogClose, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog';
+import { Modal, ModalContent } from '@/components/ui/modal';
+
+/**
+ * "Hapus bibit …?" confirmation (Admin · Konfirmasi Hapus (modal).png): clay
+ * icon, title, consequence text, a Sky info callout suggesting to hide instead,
+ * and Batal / Hapus bibit. **Nothing is deleted**: the destructive button is
+ * disabled (no persistence, no simulated success). Its trigger is the red
+ * "Hapus bibit ini dari katalog" link of the edit page; the final shows the
+ * dialog over the list, which has no trigger of its own.
+ */
+export function DeleteProductModal({ name, open, onOpenChange }: { name: string; open: boolean; onOpenChange: (open: boolean) => void }) {
+    return (
+        <Modal open={open} onOpenChange={onOpenChange}>
+            <ModalContent aria-describedby="delete-product-description">
+                <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-error-soft text-error"><Trash2 className="size-5" /></span>
+                <DialogTitle>Hapus bibit {name}?</DialogTitle>
+                <DialogDescription id="delete-product-description">
+                    Bibit ini akan hilang dari katalog website. Riwayat penjualan yang memakai {name} tetap tersimpan di buku kas.
+                </DialogDescription>
+                <Callout title="Cuma ingin menyembunyikan sementara?">
+                    Matikan "Tampil di katalog" di halaman Ubah bibit, datanya tetap aman.
+                </Callout>
+                <DialogFooter>
+                    <DialogClose asChild><Button variant="outline">Batal</Button></DialogClose>
+                    <button type="button" disabled className={buttonClassName('primary', 'bg-clay disabled:opacity-80')}>Hapus bibit</button>
+                </DialogFooter>
+            </ModalContent>
+        </Modal>
+    );
+}

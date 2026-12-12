@@ -15,7 +15,7 @@ use Inertia\Response;
 class ProductDetailController extends Controller
 {
     /** @var list<string> */
-    private const SAMPLE_SLUGS = [
+    public const SAMPLE_SLUGS = [
         'kopi-arabika',
         'aren',
         'mahoni',
