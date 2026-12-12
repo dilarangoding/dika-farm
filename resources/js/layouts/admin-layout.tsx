@@ -11,10 +11,12 @@ import {
     Wallet,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
-import type { AdminNavigationGroup } from '@/components/admin/navigation';
-import { adminAccountPlaceholder, adminNavigation } from '@/config/admin-navigation';
+import type { AdminNavigationGroup, AdminNavigationItem } from '@/components/admin/navigation';
+import { adminAccountPlaceholder, adminNavigation, adminSections } from '@/config/admin-navigation';
 import type { AdminIconName } from '@/config/admin-navigation';
+import { cn } from '@/lib/utils';
 
 const icons: Record<AdminIconName, ReactNode> = {
     dashboard: <LayoutDashboard />,
@@ -50,17 +52,25 @@ function isActive(href: string, currentPath: string): boolean {
  * (or `currentPath`). Pages opt in with
  * `Page.layout = (page) => <AdminLayout>{page}</AdminLayout>`.
  *
- * The sidebar is shown from `lg`; no mobile navigation exists yet (admin
- * mobile is a later phase, AdminBottomNav is ready). Admin pages are a
- * development-only preview: see EnsureLocalEnvironment. The account card shows
- * temporary placeholder data and has no logout.
+ * From `lg` the sidebar is shown; below it the four-section AdminBottomNav
+ * (Ringkasan, Buku kas, Konten, Akun) is fixed at the bottom. Its active
+ * section derives from the same most-specific module match as the sidebar,
+ * through `adminSections` (config). `mobileNavigation={false}` hides the bar
+ * on task screens that draw their own fixed action bar (Catat penjualan, Ubah
+ * bibit, Tulis artikel). Mobile page headers are rendered by the pages
+ * (`AdminMobile*Header`), bleeding through the 16 px side padding. Admin pages
+ * are a development-only preview: see EnsureLocalEnvironment. The account card
+ * shows temporary placeholder data and has no logout.
  */
 export function AdminLayout({
     children,
     currentPath,
+    mobileNavigation = true,
 }: {
     children: ReactNode;
     currentPath?: string;
+    /** Show the fixed bottom navigation below `lg` (default). */
+    mobileNavigation?: boolean;
 }) {
     const { url } = usePage();
     const path = currentPath ?? url;
@@ -80,6 +90,13 @@ export function AdminLayout({
         })),
     }));
 
+    const sections: AdminNavigationItem[] = adminSections.map((section) => ({
+        label: section.label,
+        href: section.href,
+        icon: icons[section.icon],
+        active: activeHref !== undefined && section.moduleHrefs.includes(activeHref),
+    }));
+
     return (
         <div className="flex min-h-screen bg-surface-alt">
             <AdminSidebar
@@ -90,7 +107,15 @@ export function AdminLayout({
                 accountRole={adminAccountPlaceholder.role}
                 accountInitials={adminAccountPlaceholder.initials}
             />
-            <main className="min-w-0 flex-1 px-4 py-8 lg:px-10">{children}</main>
+            <main
+                className={cn(
+                    'min-w-0 flex-1 px-4 lg:px-10 lg:py-8',
+                    mobileNavigation ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-8' : 'pb-0 lg:pb-8',
+                )}
+            >
+                {children}
+            </main>
+            {mobileNavigation ? <AdminBottomNav items={sections} className="fixed inset-x-0 bottom-0 z-30 lg:hidden" /> : null}
         </div>
     );
 }

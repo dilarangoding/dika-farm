@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
 import { NavigationGuard } from '@/components/dev/showcase-section';
-import { bottomItems, StatCardsFixture } from '@/components/dev/showcases/admin';
+import { AdminMobileHeadersFixture, bottomItems, StatCardsFixture } from '@/components/dev/showcases/admin';
 import { PublicLayoutPreview } from '@/components/dev/showcases/public-layout';
 import { CardsFixture, FooterFixture, floatingEmbeds, HeaderFixture } from '@/components/dev/showcases/public';
 
@@ -31,6 +31,8 @@ export function renderEmbed(id: string): ReactNode {
             return <PublicLayoutPreview variant="long" />;
         case 'admin-nav':
             return <NavigationGuard><div className="h-48 p-4 text-caption text-content-muted">Placeholder content</div><AdminBottomNav items={bottomItems} /></NavigationGuard>;
+        case 'admin-mobile-headers':
+            return <NavigationGuard><AdminMobileHeadersFixture /></NavigationGuard>;
         case 'stat-cards':
             return <StatCardsFixture />;
         default:

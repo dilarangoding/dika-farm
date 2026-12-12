@@ -51,6 +51,39 @@ export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
 ];
 
 /**
+ * Mobile bottom-navigation sections (Admin Mobile finals): four sections, each
+ * grouping the desktop modules below it. `moduleHrefs` is the centralized
+ * section-level mapping: the section containing the most specific active
+ * module (the same one the desktop sidebar highlights) is the active section,
+ * so nested routes (e.g. `/admin/katalog-bibit/aren/ubah`) activate "Konten".
+ * `href` is where the section's icon leads. "Akun" has no approved
+ * destination or page design: it stays visible but unavailable (no `href`).
+ */
+export type AdminSectionEntry = {
+    label: string;
+    href?: string;
+    icon: AdminIconName;
+    moduleHrefs: readonly string[];
+};
+
+export const adminSections: readonly AdminSectionEntry[] = [
+    { label: 'Ringkasan', href: dashboard().url, icon: 'dashboard', moduleHrefs: [dashboard().url] },
+    {
+        label: 'Buku kas',
+        href: transactions().url,
+        icon: 'transactions',
+        moduleHrefs: [sales().url, transactions().url, expenses().url, reports().url],
+    },
+    {
+        label: 'Konten',
+        href: catalog().url,
+        icon: 'catalog',
+        moduleHrefs: [catalog().url, articles().url, gallery().url, contactSettings().url],
+    },
+    { label: 'Akun', icon: 'contacts', moduleHrefs: [] },
+];
+
+/**
  * TEMPORARY presentation data for the sidebar account card (the finals show
  * "Pak Sutaryo / Pemilik"). There is no authentication or session yet: this
  * is not a user, and the logout button is not rendered.

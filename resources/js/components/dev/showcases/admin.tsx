@@ -3,6 +3,9 @@ import {
     SlidersHorizontal, Sprout, Wallet,
 } from 'lucide-react';
 import { AdminCard } from '@/components/admin/admin-card';
+import { AdminMobileActionBar, AdminMobileModuleHeader, AdminMobileTaskHeader } from '@/components/admin/admin-mobile-header';
+import { ResponsiveText } from '@/components/admin/responsive-text';
+import { Button } from '@/components/ui/button';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
 import { AdminTabNav } from '@/components/admin/admin-tab-nav';
@@ -81,6 +84,27 @@ export function SidebarFixture({ groups = sidebarGroups, account = true }: { gro
     );
 }
 
+/** Fixture of the Phase 8 mobile headers (rendered inside a ViewportFrame: they exist below 1024 px only). */
+export function AdminMobileHeadersFixture() {
+    return (
+        <div className="min-h-120 bg-surface-alt px-4">
+            <AdminMobileModuleHeader
+                title="Buku kas"
+                action={{ label: '+ Catat', href: link('sales') }}
+                tabs={<AdminTabNav label="Contoh" items={[{ label: 'Riwayat transaksi', shortLabel: 'Riwayat', href: link('tab-a'), active: true }, { label: 'Pengeluaran operasional', shortLabel: 'Pengeluaran', href: link('tab-b') }, { label: 'Laporan keuangan', shortLabel: 'Laporan' }]} />}
+            />
+            <AdminMobileTaskHeader title="Ubah bibit: Aren" backHref={link('back')} backLabel="Kembali" action={{ label: 'Hapus', tone: 'danger', onClick: () => undefined }} />
+            <p className="py-6 text-body text-content-muted"><ResponsiveText mobile="Teks mobile" desktop="Teks desktop" /></p>
+            <AdminMobileActionBar>
+                <div className="grid grid-cols-2 gap-3">
+                    <Button variant="outline">Batal</Button>
+                    <Button disabled>Simpan</Button>
+                </div>
+            </AdminMobileActionBar>
+        </div>
+    );
+}
+
 export function AdminShowcase() {
     return (
         <ShowcaseSection
@@ -129,8 +153,15 @@ export function AdminShowcase() {
                 <div className="mt-4"><ViewportFrame embedId="stat-cards" height={640} initialWidth={375} /></div>
             </Example>
             <Example
+                title="Admin mobile headers, action bar, ResponsiveText, AdminTabNav short labels (Phase 8)"
+                notes="Below 1024 px only (the frame starts at 375 px): module header with title, text action and equal-width tabs (short labels), task header with back arrow and a red 'Hapus' action, sticky bottom action bar, and ResponsiveText (mobile/desktop wording). Items without href or onClick are shown unavailable. AdminPageHeader (desktop) is hidden below 1024 px."
+                code={`<AdminMobileModuleHeader title="Buku kas" action={{ label: '+ Catat', href }} tabs={<AdminTabNav … />} />\n<AdminMobileTaskHeader title="Ubah bibit: Aren" backHref={…} backLabel="Kembali" action={{ label: 'Hapus', tone: 'danger', onClick }} />\n<AdminMobileActionBar>…</AdminMobileActionBar>`}
+            >
+                <ViewportFrame embedId="admin-mobile-headers" height={460} initialWidth={375} />
+            </Example>
+            <Example
                 title="AdminPageHeader, AdminCard, AdminTabNav, AdminTable (Phase 7A)"
-                notes="Shared by the Dashboard, Catat Penjualan and Riwayat Transaksi pages. Header: caption/breadcrumb, Forest h1, muted description, actions on the right. Tabs are page links (second tab unavailable: no href). Table: semantic markup, right-aligned amounts, local horizontal scroll. Fixture data only."
+                notes="Shared by the Dashboard, Catat Penjualan and Riwayat Transaksi pages (the header is desktop-only since Phase 8; below 1024 px each page has an AdminMobile*Header; AdminCard padding is 16 px below 1024 px). Header: caption/breadcrumb, Forest h1, muted description, actions on the right. Tabs are page links (second tab unavailable: no href). Table: semantic markup, right-aligned amounts, local horizontal scroll. Fixture data only."
                 code={`<AdminPageHeader eyebrow="Buku kas usaha" title="Riwayat transaksi" actions={…} />\n<AdminTabNav label="Buku kas" items={[…]} />\n<AdminCard><AdminTable>…</AdminTable></AdminCard>`}
             >
                 <NavigationGuard>
