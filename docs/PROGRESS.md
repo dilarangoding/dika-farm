@@ -1,13 +1,13 @@
 # Progress
 
-**Current phase:** Phase 3 — Reusable Components. Batch C-01 implemented (not runtime-verified); C-02 pending authorization.
+**Current phase:** Phase 3 — Reusable Components. C-01 (+ corrections) and C-02 implemented, **not runtime-verified**; C-03 pending authorization.
 
 | Phase | Status |
 |---|---|
 | 0 Project Initialization | Complete |
 | 1 Design System Discovery | Complete |
 | 2 Design Tokens | Complete (not runtime-verified) |
-| 3 Reusable Components | In progress: C-01 implemented, **not runtime-verified**; C-02–C-06 pending authorization |
+| 3 Reusable Components | In progress: C-01 and C-02 implemented, **not runtime-verified**; C-03–C-06 pending authorization |
 
 ## Completed
 - Phase 0: repository inspected; `AGENTS.md` project rules, `CLAUDE.md`, `docs/*`, `docs/ui/README.md`, skill `dikafarm-design-system` (`.agents/skills/` + `.claude/skills/`).
@@ -18,6 +18,7 @@
 - C-01 (foundational UI): `lucide-react` installed; icon mapping documented; `Button`, `Badge`, `Input`, `Textarea`, `Chip` in `resources/js/components/ui/`; lint/fmt exclusion for `components/ui/*` removed; `cn()` taught the custom tokens; global 1.75 icon stroke. Details in `COMPONENTS.md` §C-01.
 
 - C-01 corrections: font weight 500 loaded; Chip 44 px hit area; icon inventory reconciled (29 Lucide + 2 official brand glyphs in `ui/brand-icons.tsx`, provenance in `COMPONENTS.md`).
+- C-02 (interactive controls): `Switch`, `RadioCard`, `QuantityStepper`, `SegmentedControl`, `Tabs` in `resources/js/components/ui/`; dependency `@radix-ui/react-tabs` (Tabs only). Details in `COMPONENTS.md` §C-02.
 - Infrastructure: local MySQL 8.4 via Docker Compose; `.env` switched to MySQL; existing migrations applied to the new database and the Laravel connection confirmed (`php artisan db:show`). Independent of the UI roadmap.
 
 ## Not verified
@@ -25,8 +26,8 @@ No build, dev server, lint, format, type check, test or browser check has been r
 
 ## Pending
 - Manual verification of C-01; then remaining Phase 3 batches (proposed; batch 1 = C-01 done):
-  1. Dependencies (Lucide, Radix packages needed per batch) + icon mapping, Button, Badge, Input/Textarea, Chip
-  2. Switch, RadioCard, QuantityStepper, SegmentedControl, Tabs
+  1. (C-01, done) Dependencies (Lucide, Radix packages needed per batch) + icon mapping, Button, Badge, Input/Textarea, Chip
+  2. (C-02, done) Switch, RadioCard, QuantityStepper, SegmentedControl, Tabs
   3. Dropdown, DatePicker (DayPicker), DateRangePopover, Modal/BottomSheet
   4. shared: Logo, WhatsAppButton, StatusBadge
   5. public: SiteHeader, MobileMenu, SiteFooter, FloatingWhatsApp, ProductCard, ArticleCard, TestimonialCard, StepItem, SectionMarker
@@ -36,6 +37,7 @@ No build, dev server, lint, format, type check, test or browser check has been r
 `@radix-ui/*`, `lucide-react`, `react-day-picker`, `recharts` — install only with the authorizing task.
 
 ## Blockers / open items
+- Stepper: typing a quantity directly is Unspecified (field is read-only); min-1 vs 10–200 conflict still open (page-level business decision).
 - Owner to confirm brand-icon color use (Ink vs official black) and check WhatsApp's guideline text on whatsappbrand.com.
 - Unresolved specs remain as classified in `DESIGN_SYSTEM.md` / `INTERACTIONS.md` (hover/focus/disabled, modal scrim, badge colors for Disiapkan/Selesai, desktop page margin, overline tracking unit, shadow color, tablet behavior, stepper min conflict, calendar disabled-date rule).
 - Missing/ambiguous page references: `PAGE_INVENTORY.md`.

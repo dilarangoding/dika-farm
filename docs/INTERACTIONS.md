@@ -20,4 +20,6 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 | **Floating WhatsApp** (Sistem Visual §04) | Bottom-right, 16 from edge, always visible on public pages; tap → pick chat target: Pak Sutaryo, Wisnu Handika | Chooser presentation (popover/sheet) U |
 | **Admin sidebar item** (Komponen Admin) | Active (Light Leaf bg, Forest icon/text) vs default (Ink/Muted). | Hover, collapsed state, tablet behavior |
 
+**Implemented in C-02 (provisional where noted; not runtime-verified):** Switch = native `role=switch` checkbox (Space). Radio cards = native radios (arrows within a `name`). Stepper: buttons disabled at min/max, ArrowUp/Down on the read-only field; typing unsupported. Segmented control = radio group (arrows). Tabs = Radix (arrows/Home/End, automatic activation). Focus ring and disabled opacity are provisional. The stepper's min-1 vs 10–200 conflict is untouched.
+
 Global: no animation/transition specs exist; hover specs are absent from all sheets. Disabled styling is only shown for the stepper and calendar days.

@@ -1,0 +1,126 @@
+import { Minus, Plus } from 'lucide-react';
+import type { ComponentProps, KeyboardEvent } from 'react';
+import { cn } from '@/lib/utils';
+
+export type QuantityStepperProps = Omit<
+    ComponentProps<'div'>,
+    'onChange' | 'children' | 'defaultValue'
+> & {
+    value: number;
+    onChange: (value: number) => void;
+    /** Technical defaults only, not business rules: min 0, no max, step 1. */
+    min?: number;
+    max?: number;
+    step?: number;
+    disabled?: boolean;
+    /** Field attributes (the value is submitted with forms when `name` is set). */
+    id?: string;
+    name?: string;
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    decrementLabel?: string;
+    incrementLabel?: string;
+};
+
+const buttonClasses =
+    'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-surface-soft text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50';
+
+/**
+ * Controlled numeric stepper: decrement button, read-only value field,
+ * increment button (Stepper · Jumlah Bibit). Label and helper text are composed
+ * by the consumer around it. The component never changes `value` by itself:
+ * a button press calls `onChange` with the value moved by `step` and kept
+ * within [min, max]; a button is disabled at its boundary. Typing into the
+ * field is not supported (unspecified in the design); ArrowUp/ArrowDown on the
+ * field step the value like the buttons.
+ * Invalid configuration (min > max, or a non-positive/non-finite step) disables
+ * both buttons and keyboard stepping; the value is still displayed.
+ */
+export function QuantityStepper({
+    value,
+    onChange,
+    min = 0,
+    max = Number.POSITIVE_INFINITY,
+    step = 1,
+    disabled = false,
+    id,
+    name,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
+    decrementLabel = 'Kurangi',
+    incrementLabel = 'Tambah',
+    className,
+    ...props
+}: QuantityStepperProps) {
+    const isConfigValid =
+        !Number.isNaN(min) &&
+        !Number.isNaN(max) &&
+        min <= max &&
+        Number.isFinite(step) &&
+        step > 0;
+    const canDecrement = !disabled && isConfigValid && value > min;
+    const canIncrement = !disabled && isConfigValid && value < max;
+
+    const clamp = (next: number) => Math.min(max, Math.max(min, next));
+    const decrement = () => {
+        if (canDecrement) {
+            onChange(clamp(value - step));
+        }
+    };
+    const increment = () => {
+        if (canIncrement) {
+            onChange(clamp(value + step));
+        }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            increment();
+        } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            decrement();
+        }
+    };
+
+    return (
+        <div className={cn('flex items-center gap-3', className)} {...props}>
+            <button
+                type="button"
+                aria-label={decrementLabel}
+                disabled={!canDecrement}
+                onClick={decrement}
+                className={buttonClasses}
+            >
+                <Minus className="size-4" aria-hidden="true" />
+            </button>
+            <input
+                type="number"
+                readOnly
+                id={id}
+                name={name}
+                value={value}
+                min={Number.isFinite(min) ? min : undefined}
+                max={Number.isFinite(max) ? max : undefined}
+                step={isConfigValid ? step : undefined}
+                disabled={disabled}
+                aria-label={ariaLabel}
+                aria-labelledby={ariaLabelledby}
+                aria-describedby={ariaDescribedby}
+                onKeyDown={handleKeyDown}
+                className="h-11 min-w-0 flex-1 [appearance:textfield] rounded-control border border-line bg-surface px-4 text-center text-h3 font-bold text-content focus-visible:border-forest focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            />
+            <button
+                type="button"
+                aria-label={incrementLabel}
+                disabled={!canIncrement}
+                onClick={increment}
+                className={buttonClasses}
+            >
+                <Plus className="size-4" aria-hidden="true" />
+            </button>
+        </div>
+    );
+}

@@ -49,6 +49,11 @@ Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`
 - Session, cache and queue still use the `database` driver, so they now live in MySQL. `composer setup` now requires the container to be running first.
 - `database/database.sqlite` is no longer used by the app; it is left in place (ignored by git).
 
+## C-02 notes
+- Dependency added: `@radix-ui/react-tabs` 1.2.4 (npm), only for `Tabs`. Switch, RadioCard, SegmentedControl and QuantityStepper use native elements (checkbox/radio/buttons/number input) because they already provide the needed semantics, keyboard behavior and form submission; no other Radix package was installed.
+- SegmentedControl is a radio group (value selection) and Tabs are content tabs: deliberately separate components.
+- No new tokens or tailwind-merge entries were needed.
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

@@ -89,6 +89,46 @@ Static review only: no type check, lint, build, browser or visual check was run.
 - Example: `<Chip selected={category === 'all'} onClick={() => setCategory('all')}>Semua</Chip>`.
 - Hit area: visual height stays 36 px; a `before` pseudo-element extends the interactive area to 44 px vertically (no horizontal change). It overlaps neighbors only if another interactive element is within 4 px above/below; keep ≥ 8 px vertical clearance. Not runtime-verified.
 
+## C-02 — Interactive controls (implemented, **not runtime-verified**)
+Static review only (no type check, lint, build, browser, screen-reader or visual check). Files in `resources/js/components/ui/`. Dimensions below were read from the PDFs' vector data (`pdftocairo -svg`); items marked E/provisional were not specified. Hover/pressed/animation: none (Unspecified). Disabled = 50% opacity + `not-allowed` everywhere (provisional). Focus-visible = 2 px Forest outline (provisional, Estimated from the open-dropdown border).
+
+### Switch — `ui/switch.tsx`
+- Reference: Sakelar · Interaktif.pdf. **Verified:** track 36 × 20 full radius, knob 16 white with 2 px inset; on = Forest, off = Line (#D8E0D7).
+- API: `SwitchProps = Omit<ComponentProps<'input'>, 'type' | 'role'>`. Controlled (`checked` + `onChange`) or uncontrolled (`defaultChecked`); `name`/`value` for forms; `disabled`.
+- Behavior/a11y: native checkbox with `role="switch"`; Space toggles; native focus. Name it with `aria-label`/`aria-labelledby`/a `<label>` (the component renders no label). No Radix (native element suffices).
+- Example: `<Switch aria-label="Tampilkan di katalog" defaultChecked />`.
+- Provisional: knob slide has no transition; label placement left to consumers.
+
+### RadioCard — `ui/radio-card.tsx`
+- Reference: Radio · Cara Terima.pdf. **Verified:** card 274 × 74, radio 20 px with 10 px dot, selected = Light Leaf fill + Forest border + Forest ring/dot, unselected = white + Line border + Muted ring; title (Label) + caption (Muted).
+- API: `RadioCardProps = Omit<ComponentProps<'input'>, 'type' | 'title' | 'children'> & { title: ReactNode; description?: ReactNode; icon?: ReactNode; className? }` (props go to the radio; `className` to the card).
+- Behavior/a11y: native radio inside a `<label>`; same `name` = one group, single selection and arrow-key navigation are native; wrap group in `<fieldset><legend>`. Controlled/uncontrolled; forms native. No hardcoded options.
+- Example: `<fieldset><legend>Cara terima</legend><RadioCard name="method" value="pickup" title="Ambil di Lokasi" description="Kebun Cilongok" defaultChecked /><RadioCard name="method" value="delivery" title="Kirim ke Alamat" description="Se-Pulau Jawa" /></fieldset>`.
+- Provisional: padding 16 + 12 gap (derived from the 74 px height, Estimated); radius `rounded-control` (Estimated); trailing `icon` slot exists because the final designs appear to show icons on the order-form cards (not inspected at full size, Estimated).
+
+### QuantityStepper — `ui/quantity-stepper.tsx`
+- Reference: Stepper · Jumlah Bibit.pdf. **Verified:** 44 px round buttons (Light Leaf, Forest −/+), 12 px gap, flexible 44 px-high value field with Line border and 12 px radius, centered bold value. Label ("Jumlah bibit (polybag)") and helper text sit outside the control and are composed by the consumer.
+- API: `value: number`, `onChange(value)`, `min?` (default 0), `max?` (default none), `step?` (default 1), `disabled?`, `id`, `name`, `aria-label`, `aria-labelledby`, `aria-describedby`, `decrementLabel?` ("Kurangi"), `incrementLabel?` ("Tambah"), plus div attributes. Defaults are technical, not business values; the PDF's 10/200/10 are page data.
+- Behavior: controlled only. Buttons call `onChange(clamp(value ± step))`; decrement is disabled at `value <= min`, increment at `value >= max` (matches the PDF: − disabled at 10, + disabled at 200). A value outside [min, max] is displayed unchanged (never modified); the next press moves and clamps. Invalid config (`min > max`, step ≤ 0 or non-finite, NaN bounds) disables both buttons and keyboard stepping. No totals, prices or stock logic.
+- a11y: buttons are native with accessible names; the field is a read-only `type="number"` input (spinbutton) with ArrowUp/ArrowDown stepping; `name` submits the value.
+- Example: `<QuantityStepper value={qty} min={10} max={200} step={10} onChange={setQty} aria-labelledby="qty-label" />`.
+- Provisional: value text `text-h3` bold (Estimated); disabled look = 50% opacity (the PDF shows a paler button; exact color Unspecified); icons Lucide `Minus`/`Plus` at 16 px. **Not decided (kept out of the component):** typing a quantity directly (Unspecified), and the min-1 vs 10–200 business conflict.
+
+### SegmentedControl — `ui/segmented-control.tsx`
+- Reference: Segmen · Periode Laporan.pdf. **Verified:** container Light Leaf, 4 px padding, 38 px-high segments, selected = Forest fill with white text, unselected text Muted.
+- API: `options: { value; label; disabled? }[]`, `value`, `onChange(value)`, `name?`, `disabled?`, plus div attributes (`aria-label`/`aria-labelledby` required for naming). Controlled only.
+- Semantics: value selector, so a native radio group (`role="radiogroup"`, sr-only radios in labels): arrow keys select, Tab enters/leaves. Not a tablist (no panels). Options are consumer-supplied.
+- Example: `<SegmentedControl aria-label="Periode" value={period} onChange={setPeriod} options={[{ value: 'day', label: 'Harian' }, …]} />`.
+- Provisional: radius 12 for container and segments (Estimated), label `text-label` (the PDF text looks ~13 px; 14 used), overflow on narrow screens Unspecified (`max-w-full`, no scrolling).
+
+### Tabs — `ui/tabs.tsx` (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
+- Reference: Tab · Buku Kas.pdf. **Verified:** equal-width tabs, selected = Forest semibold with Forest underline, others Muted regular, Line baseline.
+- API: Radix Tabs props (`value`/`onValueChange` controlled, `defaultValue` uncontrolled, `disabled` on triggers, `orientation`, `activationMode`); only class names are added.
+- Behavior/a11y (Radix): `tablist`/`tab`/`tabpanel` roles with ids and `aria-controls`, roving tabindex, Left/Right/Home/End, Tab moves into the panel. Name the list with `aria-label`.
+- Example: `<Tabs defaultValue="riwayat"><TabsList aria-label="Buku kas"><TabsTrigger value="riwayat">Riwayat</TabsTrigger>…</TabsList><TabsContent value="riwayat">…</TabsContent></Tabs>`.
+- Provisional: trigger height 44 and 2 px underline (Estimated from the render), unselected uses `text-body` regular; mobile overflow/scroll Unspecified.
+- Dependency: `@radix-ui/react-tabs` 1.2.4 — keyboard model, ARIA wiring and focus management are non-trivial to hand-build.
+
 ### C-01 corrections (post-C-01)
 1. Font weight 500 added to the Plus Jakarta Sans config in `vite.config.ts` (Bunny serves `plus-jakarta-sans` 500 — checked in the Bunny CSS API); used only by the unselected Chip.
 2. Chip hit area extended to 44 px without changing its 36 px visual height.
@@ -103,11 +143,11 @@ Static review only: no type check, lint, build, browser or visual check was run.
 | Input / Textarea *(C-01 done)* | default, focus E, error (Clay text), helper text, placeholder, label above | `label`, `helper`, `error`, standard input props | – | Sistem Visual §04; finals | P1 |
 | Chip *(C-01 done)* | selected (Forest fill, white text), default (outline Line); full radius | `selected`, `onClick` | – | Chip · Interaktif | P1 |
 | Dropdown (select) | closed, open (Forest border, chevron up, panel), item selected (Light Leaf + check); optional leading icon | `options`, `value`, `onChange`, `icon`, `placeholder` | Icon, Popover behavior | Dropdown · Bulan / Filter Bibit / Jenis Bibit | P1 |
-| Switch | on (Forest), off (light grey-green), white knob | `checked`, `onChange`, `label` | – | Sakelar · Interaktif | P2 |
-| RadioCard | selected (Light Leaf bg + Forest border + dot), unselected (Line border); title + caption | `value`, `title`, `description` in a `RadioGroup` | – | Radio · Cara Terima | P2 |
-| QuantityStepper | −/+ round buttons (Light Leaf), centered value in bordered field, disabled at min/max; label + helper below | `value`, `min`, `max`, `step`, `onChange`, `label`, `helper` | – | Stepper · Jumlah Bibit | P2 |
-| SegmentedControl | container Light Leaf, selected Forest fill white text | `options`, `value` | – | Segmen · Periode Laporan | P2 |
-| Tabs | underline tabs: selected Forest semibold + Forest underline, others Muted, base Line | `tabs`, `value` | – | Tab · Buku Kas | P2 |
+| Switch *(C-02 done)* | on (Forest), off (light grey-green), white knob | `checked`, `onChange`, `label` | – | Sakelar · Interaktif | P2 |
+| RadioCard *(C-02 done)* | selected (Light Leaf bg + Forest border + dot), unselected (Line border); title + caption | `value`, `title`, `description` in a `RadioGroup` | – | Radio · Cara Terima | P2 |
+| QuantityStepper *(C-02 done)* | −/+ round buttons (Light Leaf), centered value in bordered field, disabled at min/max; label + helper below | `value`, `min`, `max`, `step`, `onChange`, `label`, `helper` | – | Stepper · Jumlah Bibit | P2 |
+| SegmentedControl *(C-02 done)* | container Light Leaf, selected Forest fill white text | `options`, `value` | – | Segmen · Periode Laporan | P2 |
+| Tabs *(C-02 done)* | underline tabs: selected Forest semibold + Forest underline, others Muted, base Line | `tabs`, `value` | – | Tab · Buku Kas | P2 |
 | DatePicker (calendar dropdown) | trigger placeholder/selected; month grid Mon–Sun; selected day Forest fill; unavailable days grey | `value`, `onChange`, `minDate`, `placeholder` | Dropdown trigger, Icon | Kalender · Tanggal Ambil | P2 |
 | DateRangePopover | title, preset Chips, Dari/Sampai fields, Batal/Terapkan | `value`, `onApply`, `presets` | Chip, Input, Button | Popover · Rentang Kustom | P3 |
 | Modal / BottomSheet | desktop centered modal, mobile bottom sheet with grab handle & close; dark scrim | `open`, `onClose`, title, children | Button | finals only (Tandai Lunas, Hapus) — U | P2 |
