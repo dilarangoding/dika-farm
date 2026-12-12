@@ -9,11 +9,14 @@ import { cn } from '@/lib/utils';
  * Expense rows of the final (Tanggal, Kategori with its color dot, Keterangan,
  * Nominal right-aligned, edit icon). The final shows no search, filter or
  * pagination, so none exist. Edit is unavailable (no edit screen is drawn), so
- * the icon is a disabled button.
+ * the icon is a disabled button. Below `lg` the rows become the "Catatan
+ * terbaru" list of the mobile final (description, "category · date", amount;
+ * no edit icon is drawn there).
  */
 export function ExpenseTableCard() {
     return (
-        <AdminCard aria-label="Catatan pengeluaran">
+        <>
+        <AdminCard aria-label="Catatan pengeluaran" className="max-lg:hidden">
             <AdminTable aria-label="Catatan pengeluaran">
                 <thead>
                     <tr>
@@ -46,5 +49,20 @@ export function ExpenseTableCard() {
                 </tbody>
             </AdminTable>
         </AdminCard>
+        <AdminCard aria-labelledby="expense-recent-title" className="lg:hidden">
+            <h2 id="expense-recent-title" className="text-h3 text-content">Catatan terbaru</h2>
+            <ul className="mt-2 divide-y divide-line">
+                {sampleExpenses.map((item) => (
+                    <li key={item.id} className="flex items-center justify-between gap-3 py-4">
+                        <div className="min-w-0">
+                            <p className="text-label text-content">{item.description}</p>
+                            <p className="mt-0.5 text-body text-content-muted">{item.category} · {formatShortDate(item.date)}</p>
+                        </div>
+                        <p className="text-label whitespace-nowrap text-content">{formatRupiah(item.amount)}</p>
+                    </li>
+                ))}
+            </ul>
+        </AdminCard>
+        </>
     );
 }

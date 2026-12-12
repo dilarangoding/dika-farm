@@ -7,7 +7,7 @@ import { sampleProducts } from '@/components/public/sample-products';
 import type { DateRangeValue } from '@/lib/date';
 import type { ReportPeriod } from '@/components/admin/reports/report-fixtures';
 
-const periodOptions: readonly { value: ReportPeriod; label: string; disabled?: boolean }[] = [
+export const periodOptions: readonly { value: ReportPeriod; label: string; disabled?: boolean }[] = [
     { value: 'daily', label: 'Harian' },
     { value: 'weekly', label: 'Mingguan' },
     { value: 'monthly', label: 'Bulanan' },
@@ -15,8 +15,8 @@ const periodOptions: readonly { value: ReportPeriod; label: string; disabled?: b
     { value: 'custom', label: 'Kustom' },
 ];
 
-const seedlingOptions = [{ value: 'all', label: 'Semua bibit' }, ...sampleProducts.map((item) => ({ value: item.slug, label: item.name.replace(/^Bibit /, '') }))];
-const paymentOptions = [
+export const seedlingOptions = [{ value: 'all', label: 'Semua bibit' }, ...sampleProducts.map((item) => ({ value: item.slug, label: item.name.replace(/^Bibit /, '') }))];
+export const paymentOptions = [
     { value: 'all', label: 'Semua status bayar' },
     { value: 'Lunas', label: 'Lunas' },
     { value: 'DP', label: 'DP' },
@@ -54,7 +54,7 @@ export function ReportToolbar({
     onPaymentChange: (value: string) => void;
 }) {
     return (
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-3 max-lg:hidden">
             <SegmentedControl aria-label="Periode laporan" options={periodOptions} value={period} onChange={(value) => onPeriodChange(value as ReportPeriod)} />
             {period === 'custom' ? (
                 <DateRangePopover aria-label="Rentang tanggal" className="h-11 w-auto" value={range} onApply={onRangeApply} presets={presets} />

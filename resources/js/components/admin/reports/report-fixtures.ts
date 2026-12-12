@@ -14,7 +14,9 @@ import { formatRupiah } from '@/lib/currency';
  * Estimated; Kamis 3 Des is Rp4.000.000 per the weekly report). The "Mingguan"
  * fixture comes from `Utama.png`, identified by its content (Mingguan segment
  * selected, "30 Nov – 6 Des 2026"); the file name is still unconfirmed with the
- * owner and the image is a content-area export (1192 px wide). Replace with page props in the backend phase.
+ * owner and the image is a content-area export (1192 px wide). Phase 8: the
+ * mobile Mingguan final ("30 Nov – 6 Des 2026") carries the same figures, which
+ * corroborates that identification. Replace with page props in the backend phase.
  */
 export type ReportPeriod = 'daily' | 'weekly' | 'monthly' | 'yearly' | 'custom';
 
@@ -22,6 +24,19 @@ export type ReportChartGroup = { label: string; tooltipTitle: string; income: nu
 
 export type ReportData = {
     dateLabel: string;
+    /**
+     * Wording of the mobile finals (Admin Mobile · Laporan Keuangan · *), which
+     * shorten notes, chart titles and axis labels. The numbers are the same
+     * fixture values; `chartLabels` has one entry per chart group.
+     */
+    mobile: {
+        revenueNote: string;
+        expensesNote: string;
+        receivableNote: string;
+        chartTitle: string;
+        chartSubtitle: string;
+        chartLabels: readonly string[];
+    };
     stats: {
         revenue: { value: number; note: string };
         expenses: { value: number; note: string };
@@ -69,6 +84,14 @@ export const recapSubtitle = bibitSubtitle;
 export const reportData: Record<ReportPeriod, ReportData> = {
     daily: {
         dateLabel: 'Sabtu, 5 Des 2026',
+        mobile: {
+            revenueNote: '1 transaksi',
+            expensesNote: 'Polybag',
+            receivableNote: 'Semua lunas',
+            chartTitle: 'Tujuh hari terakhir',
+            chartSubtitle: 'Hari terpilih penuh, dalam juta rupiah',
+            chartLabels: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+        },
         stats: {
             revenue: { value: 1350000, note: '1 transaksi tercatat' },
             expenses: { value: 850000, note: 'Polybag 2.000 lembar' },
@@ -107,6 +130,14 @@ export const reportData: Record<ReportPeriod, ReportData> = {
     },
     weekly: {
         dateLabel: '30 Nov – 6 Des 2026',
+        mobile: {
+            revenueNote: '7 transaksi',
+            expensesNote: 'Terbesar: benih',
+            receivableNote: '3 belum lunas',
+            chartTitle: 'Pemasukan dan pengeluaran',
+            chartSubtitle: 'Per hari, dalam juta rupiah',
+            chartLabels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+        },
         stats: {
             revenue: { value: 11100000, note: '7 transaksi tercatat' },
             expenses: { value: 4450000, note: 'Terbesar: benih dan perawatan' },
@@ -159,6 +190,14 @@ export const reportData: Record<ReportPeriod, ReportData> = {
     },
     monthly: {
         dateLabel: 'November 2026',
+        mobile: {
+            revenueNote: '29 transaksi',
+            expensesNote: 'Terbesar: polybag',
+            receivableNote: '1 transaksi DP',
+            chartTitle: 'Pemasukan dan pengeluaran',
+            chartSubtitle: 'Per minggu, dalam juta rupiah',
+            chartLabels: ['1–7', '8–14', '15–21', '22–28', '29–30'],
+        },
         stats: {
             revenue: { value: 16470000, note: '29 transaksi tercatat' },
             expenses: { value: 6440000, note: 'Terbesar: polybag Rp2.100.000' },
@@ -207,6 +246,14 @@ export const reportData: Record<ReportPeriod, ReportData> = {
     },
     yearly: {
         dateLabel: 'Tahun 2026',
+        mobile: {
+            revenueNote: '312 transaksi',
+            expensesNote: 'Terbesar: polybag',
+            receivableNote: '4 belum lunas',
+            chartTitle: 'Pemasukan dan pengeluaran',
+            chartSubtitle: 'Per bulan, dalam juta rupiah',
+            chartLabels: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+        },
         stats: {
             revenue: { value: 149470000, note: '312 transaksi tercatat' },
             expenses: { value: 62740000, note: 'Terbesar: polybag Rp19.800.000' },
@@ -258,6 +305,14 @@ export const reportData: Record<ReportPeriod, ReportData> = {
     },
     custom: {
         dateLabel: '1 Sep – 30 Nov 2026',
+        mobile: {
+            revenueNote: '86 transaksi',
+            expensesNote: 'Terbesar: polybag',
+            receivableNote: '1 transaksi DP',
+            chartTitle: 'Pemasukan dan pengeluaran',
+            chartSubtitle: 'Per bulan, dalam juta rupiah',
+            chartLabels: ['Sep', 'Okt', 'Nov'],
+        },
         stats: {
             revenue: { value: 45370000, note: '86 transaksi tercatat' },
             expenses: { value: 18540000, note: 'Terbesar: polybag Rp5.900.000' },

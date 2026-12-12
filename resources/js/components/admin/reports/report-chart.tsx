@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdminCard } from '@/components/admin/admin-card';
+import { ResponsiveText } from '@/components/admin/responsive-text';
 import { formatReportAmount } from '@/components/admin/reports/report-fixtures';
 import type { ReportData } from '@/components/admin/reports/report-fixtures';
 import { cn } from '@/lib/utils';
@@ -12,8 +13,11 @@ import { cn } from '@/lib/utils';
  * final). Bars are scaled by value / yMax. Each group is focusable and has a
  * text alternative; the table below the chart carries the same numbers.
  * Component state resets when the parent re-keys it on a period change.
+ * Mobile (the Laporan Keuangan mobile finals): shorter title, subtitle and
+ * axis labels (`mobile`), a 150 px plot, narrower bars and no tooltip (none is
+ * drawn; the exact values stay in each group's text alternative).
  */
-export function ReportChart({ chart }: { chart: ReportData['chart'] }) {
+export function ReportChart({ chart, mobile }: { chart: ReportData['chart']; mobile: ReportData['mobile'] }) {
     const [active, setActive] = useState<number | undefined>(chart.defaultActive);
     const tickCount = Math.round(chart.yMax / chart.yStep);
     const ticks = Array.from({ length: tickCount + 1 }, (_, index) => (tickCount - index) * chart.yStep);
@@ -21,18 +25,18 @@ export function ReportChart({ chart }: { chart: ReportData['chart'] }) {
 
     return (
         <AdminCard aria-labelledby="report-chart-title" className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-start lg:justify-between">
                 <div>
-                    <h2 id="report-chart-title" className="text-h3 text-content">{chart.title}</h2>
-                    <p className="mt-1 text-caption text-content-muted">{chart.subtitle}</p>
+                    <h2 id="report-chart-title" className="text-h3 text-content"><ResponsiveText mobile={mobile.chartTitle} desktop={chart.title} /></h2>
+                    <p className="mt-1 text-caption text-content-muted"><ResponsiveText mobile={mobile.chartSubtitle} desktop={chart.subtitle} /></p>
                 </div>
                 <ul className="flex gap-4 text-caption text-content-muted">
                     <li className="flex items-center gap-2"><span aria-hidden="true" className="size-2.5 rounded-sm bg-leaf" />Pemasukan</li>
                     <li className="flex items-center gap-2"><span aria-hidden="true" className="size-2.5 rounded-sm bg-harvest" />Pengeluaran</li>
                 </ul>
             </div>
-            <div className="mt-4 flex gap-3">
-                <div aria-hidden="true" className="relative h-50 w-10 shrink-0 text-right text-caption text-content-muted">
+            <div className="mt-4 flex gap-2 lg:gap-3">
+                <div aria-hidden="true" className="relative h-37.5 w-10 shrink-0 lg:h-50 text-right text-caption text-content-muted">
                     {ticks.map((tick, index) => (
                         <span key={tick} className="absolute right-0 -translate-y-1/2" style={{ top: `${(index / tickCount) * 100}%` }}>
                             {tick === 0 ? '0' : `${tick / 1_000_000} jt`}
@@ -40,7 +44,7 @@ export function ReportChart({ chart }: { chart: ReportData['chart'] }) {
                     ))}
                 </div>
                 <div className="min-w-0 flex-1">
-                    <div className="relative h-50">
+                    <div className="relative h-37.5 lg:h-50">
                         <div aria-hidden="true" className="absolute inset-0">
                             {ticks.map((tick, index) => (
                                 <div
@@ -53,7 +57,7 @@ export function ReportChart({ chart }: { chart: ReportData['chart'] }) {
                         <div className="absolute inset-0 flex">
                             {chart.groups.map((group, index) => {
                                 const faded = chart.selectedIndex !== undefined && index !== chart.selectedIndex;
-                                const barClass = cn('rounded-t-sm', narrow ? 'w-4' : 'w-6', faded && 'opacity-40');
+                                const barClass = cn('rounded-t-sm', narrow ? 'w-2 lg:w-4' : 'w-3.5 lg:w-6', faded && 'opacity-40');
                                 const position = index === 0 ? 'left-0' : index === chart.groups.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2';
 
                                 return (
@@ -69,7 +73,7 @@ export function ReportChart({ chart }: { chart: ReportData['chart'] }) {
                                         <div className={cn(barClass, 'bg-leaf')} style={{ height: `${(group.income / chart.yMax) * 100}%` }} />
                                         <div className={cn(barClass, 'bg-harvest')} style={{ height: `${(group.expense / chart.yMax) * 100}%` }} />
                                         {active === index ? (
-                                            <div aria-hidden="true" className={cn('pointer-events-none absolute top-1 z-10 w-52 rounded-control bg-content p-3 text-caption text-white shadow-card', position)}>
+                                            <div aria-hidden="true" className={cn('pointer-events-none absolute top-1 z-10 hidden w-52 lg:block rounded-control bg-content p-3 text-caption text-white shadow-card', position)}>
                                                 <p className="font-semibold">{group.tooltipTitle}</p>
                                                 <p className="mt-1.5 flex items-center justify-between gap-2"><span className="flex items-center gap-2"><span className="size-2 rounded-sm bg-white" />Pemasukan</span><span className="font-semibold">{formatReportAmount(group.income)}</span></p>
                                                 <p className="mt-1 flex items-center justify-between gap-2"><span className="flex items-center gap-2"><span className="size-2 rounded-sm bg-harvest" />Pengeluaran</span><span className="font-semibold">{formatReportAmount(group.expense)}</span></p>
@@ -81,8 +85,10 @@ export function ReportChart({ chart }: { chart: ReportData['chart'] }) {
                         </div>
                     </div>
                     <div aria-hidden="true" className="mt-3 flex text-caption text-content-muted">
-                        {chart.groups.map((group) => (
-                            <span key={group.label} className="flex-1 text-center">{group.label}</span>
+                        {chart.groups.map((group, index) => (
+                            <span key={group.label} className="flex-1 text-center">
+                                <ResponsiveText mobile={mobile.chartLabels[index] ?? group.label} desktop={group.label} />
+                            </span>
                         ))}
                     </div>
                 </div>

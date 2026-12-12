@@ -5,13 +5,24 @@ import type { ReportData } from '@/components/admin/reports/report-fixtures';
 import { formatRupiah } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 
-/** "Rekap per jenis bibit" (380 px): sold quantity and revenue per seedling, shipping, and the total revenue. */
+/** "Rekap per jenis bibit" (380 px): sold quantity and revenue per seedling, shipping, and the total revenue. Mobile: a list (name, "n terjual" / "Dibayar pembeli", amount) instead of the table. */
 export function ReportRecapCard({ recap }: { recap: ReportData['recap'] }) {
     return (
         <AdminCard aria-labelledby="report-recap-title" className="w-full shrink-0 lg:w-95">
             <h2 id="report-recap-title" className="text-h3 text-content">Rekap per jenis bibit</h2>
-            <p className="mt-1 text-caption text-content-muted">{recapSubtitle}</p>
-            <div className="mt-4 border-t border-line pt-3">
+            <p className="mt-1 text-caption text-content-muted max-lg:hidden">{recapSubtitle}</p>
+            <ul className="mt-2 divide-y divide-line lg:hidden">
+                {recap.rows.map((row) => (
+                    <li key={row.name} className="flex items-center justify-between gap-3 py-3">
+                        <div>
+                            <p className="text-label text-content">{row.name}</p>
+                            <p className="text-body text-content-muted">{row.sold === undefined ? 'Dibayar pembeli' : `${row.sold.toLocaleString('id-ID')} terjual`}</p>
+                        </div>
+                        <p className="text-label whitespace-nowrap text-content">{formatRupiah(row.amount)}</p>
+                    </li>
+                ))}
+            </ul>
+            <div className="mt-4 border-t border-line pt-3 max-lg:hidden">
                 <AdminTable>
                     <thead>
                         <tr>
@@ -33,16 +44,16 @@ export function ReportRecapCard({ recap }: { recap: ReportData['recap'] }) {
             </div>
             <p className="flex items-center justify-between gap-3 border-t border-content pt-4">
                 <span className="text-label text-content">Total omzet</span>
-                <span className="text-h2 text-content">{formatRupiah(recap.total)}</span>
+                <span className="text-h3 text-content lg:text-h2">{formatRupiah(recap.total)}</span>
             </p>
         </AdminCard>
     );
 }
 
-/** Breakdown table ("Rincian per minggu" / "Catatan hari ini" …): a label column and three right-aligned amount columns; the total row is separated by a dark rule and its last amount is Forest. */
+/** Desktop only: the mobile finals draw no breakdown table. Breakdown table ("Rincian per minggu" / "Catatan hari ini" …): a label column and three right-aligned amount columns; the total row is separated by a dark rule and its last amount is Forest. */
 export function ReportBreakdownCard({ breakdown }: { breakdown: ReportData['breakdown'] }) {
     return (
-        <AdminCard aria-labelledby="report-breakdown-title">
+        <AdminCard aria-labelledby="report-breakdown-title" className="max-lg:hidden">
             <h2 id="report-breakdown-title" className="text-h3 text-content">{breakdown.title}</h2>
             <p className="mt-1 text-caption text-content-muted">{breakdown.subtitle}</p>
             <div className="mt-4 border-t border-line pt-3">
