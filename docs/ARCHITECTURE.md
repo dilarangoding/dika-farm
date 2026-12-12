@@ -1,0 +1,60 @@
+# Architecture
+
+Status: **proposed** (Phase 1). Repository facts are in `PROJECT.md`.
+
+## Principles
+- Design system → tokens → components → playground → pages, strictly in that order (`ROADMAP.md`).
+- One responsive implementation per page. Composition over duplication.
+- UI primitives carry no business logic; mock data never lives in components.
+- Add structure only when it has a first occupant: no empty directories, no pass-through wrappers.
+
+## Frontend layout (`resources/js`, alias `@/`)
+| Path | Responsibility |
+|---|---|
+| `components/ui/` | Generic primitives (Button, Badge, Input, Chip, Dropdown, Switch, …). No DikaFarm domain knowledge. |
+| `components/shared/` | DikaFarm-specific, used by both public and admin (e.g. status badges mapping, Logo, price/date formatting display, WhatsApp button). |
+| `components/public/` | Public-only (SiteHeader, SiteFooter, MobileMenu, ProductCard, ArticleCard, TestimonialCard, StepItem, FloatingWhatsApp). |
+| `components/admin/` | Admin-only (AdminSidebar, AdminBottomNav, StatCard, report segments, data tables). |
+| `layouts/` | `PublicLayout`, `AdminLayout` (+ auth/login layout when that page is requested). |
+| `pages/` | Inertia pages composing the above; mock data imported from a separate location. |
+| `lib/` | Existing `utils.ts` (`cn`); formatters (IDR, Indonesian dates) when first needed. |
+| `types/` | Shared TS types. |
+| `resources/css/app.css` | Tailwind import + `@theme` tokens (colors, fonts, type scale, radii, shadows, breakpoints). |
+
+Proposed, not yet created: mock data location (suggest `resources/js/mocks/`, decide in Phase 5), playground route (Phase 4, dev-only: registered only when `app()->environment('local')`).
+
+## Approved technical decisions (Phase 2)
+| Area | Decision | Install timing |
+|---|---|---|
+| Interactive components | Radix UI primitives for complex interactions (Dropdown/Select, Popover, Dialog/Sheet, Switch, RadioGroup, Tabs, …); Tailwind implements the DikaFarm visual design. Do not adopt another design system or install the whole shadcn/ui collection. Prefer native HTML when it meets interaction and a11y needs. | Phase 3, per authorized batch |
+| Icons | Lucide React, mapped to the 31 documented icons (`DESIGN_SYSTEM.md` §Icons); no decorative extras. | Phase 3 |
+| Variants | Plain TypeScript variant maps + existing `cn()`. No `cva` unless a concrete need is shown and approved. | – |
+| Calendar | React DayPicker as foundation. Disabled-date rules are configurable props; none inferred from designs. | Phase 3 (DatePicker batch) |
+| Charts | Recharts preferred. Deferred until the admin reporting task is authorized. | Phase 7 |
+| Code quality | Follow existing TS/Vite/lint/format conventions; no separate lint/format config for UI components. (Note: `vite.config.ts` currently ignores `resources/js/components/ui/*` for lint/fmt — inherited from the starter; left unchanged, flagged for review in Phase 3.) | – |
+| Typography | Plus Jakarta Sans via the existing `laravel-vite-plugin` `fonts` mechanism (implemented). | done |
+| Generic components vs business rules | Stepper min/max/step, calendar disabled dates, prices, quantities, availability restrictions are props supplied by callers; never embedded in `components/ui`. | – |
+
+Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`, `react-day-picker` (+ a date utility if DayPicker requires one), `recharts`.
+
+## Version-control handling (applied after Phase 2; originally proposed)
+Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
+Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):
+1. Delete the `/AGENTS.md` and `/CLAUDE.md` lines.
+2. Replace `/.agents` and `/.claude` with:
+```
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/dikafarm-design-system/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/dikafarm-design-system/
+```
+3. Keep `/.codex`, `/.pi`, `.mcp.json` ignored.
+Open risks: `php artisan boost:update` (runs on `composer update`) rewrites the Boost block in `AGENTS.md` and may re-sync skills — verify it leaves the `<dikafarm-project-rules>` block and the custom skill untouched (the skill is not listed in `boost.json`). The two skill copies must stay identical.
+
+## Other open decisions
+- Mock-data location (suggest `resources/js/mocks/`, decide in Phase 5).
+- Chart/stat-card details and Modal/Sheet/Table specs (finals only) — decide when their batches are authorized.
