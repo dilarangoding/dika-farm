@@ -1,4 +1,4 @@
-import { catalog } from '@/routes';
+import { catalog, order } from '@/routes';
 
 /**
  * TEMPORARY PRESENTATION DATA for the Homepage (Phase 5B).
@@ -16,7 +16,7 @@ import { catalog } from '@/routes';
 export const homeDestinations: {
     catalog?: string;
     orderForm?: string;
-} = { catalog: catalog().url };
+} = { catalog: catalog().url, orderForm: order().url };
 
 export const heroHighlights = [
     { icon: 'sprout', label: 'Disemai sendiri di kebun' },

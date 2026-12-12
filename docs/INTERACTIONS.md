@@ -34,4 +34,6 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 
 **Phase 5C (provisional, not runtime-verified):** Katalog search filters on the product name as you type (case-insensitive); category chips (single selection, `aria-pressed`) and the Status select combine with it; the count line updates; nothing is stored in the URL; no pagination. Homepage catalog actions and the category tiles now navigate to `/katalog-bibit`.
 
+**Phase 5D/5E (provisional, not runtime-verified):** product cards on the Homepage, catalog and detail open their product; "Pesan Sekarang" opens `/pemesanan?produk=<slug>`. Order form: name, product select, quantity stepper (provisional 10–200 step 10, initial 100, estimate = quantity × sample price), method radio cards (arrow keys native), pickup date picker (no disabled dates), delivery address, notes, recipient radios (only with configured contacts), WhatsApp hand-off link (disabled without a contact). **Open business decisions:** quantity limits/increments, minimum transaction, pickup availability and disabled dates, time of pickup, delivery coverage and charges, required fields, recipient and message wording, post-submission behavior.
+
 Global: no animation/transition specs exist; hover specs are absent from all sheets. Disabled styling is only shown for the stepper and calendar days.

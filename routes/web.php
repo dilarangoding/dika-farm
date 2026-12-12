@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::inertia('/', 'public/home')->name('home');
 Route::inertia('/katalog-bibit', 'public/catalog')->name('catalog');
 Route::get('/katalog-bibit/{slug}', ProductDetailController::class)->name('product');
+Route::inertia('/pemesanan', 'public/order')->name('order');
 
 /*
  * Development-only component playground. Guarded twice: the route is only

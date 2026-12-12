@@ -48,6 +48,8 @@
 
 - Public Desktop Batch 1 — Phase 5D: Detail Produk at `/katalog-bibit/{slug}` (route `product`, `ProductDetailController`, `pages/public/product-detail.tsx`, `components/public/product-detail/*`); shared sample products gained slugs/prices; `Breadcrumb` and `LinkAction` shared; Homepage/catalog cards link to their product. Not run, not runtime-verified. The Phase 5C.1 WhatsApp correction is still awaiting manual verification.
 
+- Public Desktop Batch 1 — Phase 5E: Formulir Pemesanan at `/pemesanan` (route `order`, `pages/public/order.tsx`, `components/public/order/*`); `PublicLayout` `showFloatingWhatsApp`; additive `RadioCard` `layout` and `DatePicker` `iconPosition` (+ playground examples); product handoff via `?produk=`; Detail "Pesan Sekarang" and Homepage CTA connected. No submission, persistence or business rules decided. Not run, not runtime-verified.
+
 ## Not verified
 No build, dev server, lint, format, type check, test or browser check has been run for Phase 2 or C-01 (both phases prohibited it). C-01 components were only reviewed statically; Tailwind class generation, tailwind-merge behavior with custom tokens, `aria-invalid:` variants, focus styles and visual fidelity need manual verification. Tailwind 4.3.5 supports the `--text-*--font-weight/--letter-spacing` theme keys (checked in the installed package source), but the generated CSS and font loading have not been exercised.
 

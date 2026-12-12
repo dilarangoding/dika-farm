@@ -7,6 +7,7 @@ import { RelatedProducts } from '@/components/public/product-detail/related-prod
 import { findSampleProduct, sampleProducts } from '@/components/public/sample-products';
 import { primaryWhatsAppPhone, publicSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
+import { order } from '@/routes';
 
 /**
  * Detail Produk (route `product`, `/katalog-bibit/{slug}`), desktop first,
@@ -30,6 +31,7 @@ export default function ProductDetail({ slug }: { slug: string }) {
             <ProductSummary
                 product={product}
                 detail={getProductDetail(product)}
+                orderHref={order({ query: { produk: product.slug } }).url}
                 whatsAppPhone={primaryWhatsAppPhone(publicSite)}
                 whatsAppMessage={publicSite.whatsAppMessage}
             />

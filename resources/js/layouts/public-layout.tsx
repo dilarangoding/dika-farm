@@ -17,6 +17,8 @@ export type PublicLayoutProps = {
     site?: PublicSiteContent;
     /** Path used for the active navigation item; defaults to the current Inertia URL. */
     currentPath?: string;
+    /** Set false on pages whose final omits the floating button (Formulir Pemesanan). Defaults to true. */
+    showFloatingWhatsApp?: boolean;
 };
 
 const socialPresentation = {
@@ -43,6 +45,7 @@ export function PublicLayout({
     navigation = publicNavigation,
     site = publicSite,
     currentPath,
+    showFloatingWhatsApp = true,
 }: PublicLayoutProps) {
     const { url } = usePage();
     const items = resolvePublicNavigation(navigation, currentPath ?? url);
@@ -89,10 +92,12 @@ export function PublicLayout({
                     </SiteFooterColumn>
                 ) : null}
             </SiteFooter>
-            <FloatingWhatsApp
-                contacts={site.contacts}
-                message={site.whatsAppMessage}
-            />
+            {showFloatingWhatsApp ? (
+                <FloatingWhatsApp
+                    contacts={site.contacts}
+                    message={site.whatsAppMessage}
+                />
+            ) : null}
         </div>
     );
 }

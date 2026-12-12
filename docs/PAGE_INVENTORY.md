@@ -75,6 +75,9 @@ Source `pages/public/catalog.tsx`, route `catalog` (`/katalog-bibit`), reference
 ## Phase 5D — Detail Produk desktop (implemented, awaiting manual verification)
 Source `pages/public/product-detail.tsx`, route `product` (`/katalog-bibit/{slug}`), reference `Detail Produk · Desktop.png`. Sections: breadcrumb + gallery (left) / category, name, badge, price, "Pesan Sekarang", WhatsApp "Hubungi via WhatsApp untuk Harga Partai Besar", care-guide card, two fulfilment lines (right); Cream band "Spesifikasi" + "Deskripsi"; "Bibit lain yang mungkin cocok" (2 cards); footer; floating WhatsApp present in the final. Temporary data and deviations: `ARCHITECTURE.md` § Phase 5D. Missing: gallery photos 2–4, product photos, partner-supplied specifications and descriptions, article page for the care guide.
 
+## Phase 5E — Formulir Pemesanan desktop (implemented, awaiting manual verification)
+Source `pages/public/order.tsx`, route `order` (`/pemesanan`), references: both `Formulir Pemesanan · … · Desktop.png`. Order: cream intro band (breadcrumb "Katalog / {product} / Pesan", h1, text); Nama Pembeli; Jenis Bibit; Jumlah Bibit with estimate; Metode Penerimaan cards; pickup or delivery panel; Catatan Tambahan; Kirim pesan ke (recipients); "Kirim Pesanan via WhatsApp" with footnote. No floating WhatsApp on this page (both finals). Flow: Homepage → Katalog → Detail → Formulir; Homepage CTA → Formulir. Details, open rules and deviations: `ARCHITECTURE.md` § Phase 5E.
+
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
 

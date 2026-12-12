@@ -7,8 +7,10 @@ export type RadioCardProps = Omit<
 > & {
     title: ReactNode;
     description?: ReactNode;
-    /** Optional trailing icon (decorative). */
+    /** Optional trailing icon (decorative). In `stacked` layout it sits at the top right. */
     icon?: ReactNode;
+    /** `inline` (default): radio, text, icon in one row. `stacked`: radio and icon in a top row, title and description below (Formulir Pemesanan "Metode Penerimaan"). */
+    layout?: 'inline' | 'stacked';
     /** Class for the outer card (`<label>`); other props go to the radio input. */
     className?: string;
 };
@@ -24,34 +26,61 @@ export function RadioCard({
     title,
     description,
     icon,
+    layout = 'inline',
     className,
     ...props
 }: RadioCardProps) {
+    const radio = (
+        <span
+            aria-hidden="true"
+            className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-muted bg-surface after:size-2.5 after:rounded-full peer-checked:border-forest peer-checked:after:bg-forest group-has-checked/card:border-forest group-has-checked/card:after:bg-forest"
+        />
+    );
+    const text = (
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="text-label text-content">{title}</span>
+            {description ? (
+                <span className="text-caption text-content-muted">
+                    {description}
+                </span>
+            ) : null}
+        </span>
+    );
+    const iconSlot = icon ? (
+        <span aria-hidden="true" className="shrink-0 text-forest">
+            {icon}
+        </span>
+    ) : null;
+
     return (
         <label
             className={cn(
-                'flex cursor-pointer items-center gap-3 rounded-control border border-line bg-surface p-4 has-checked:border-forest has-checked:bg-surface-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest has-disabled:cursor-not-allowed has-disabled:opacity-50',
+                'group/card flex cursor-pointer rounded-control border border-line bg-surface p-4 has-checked:border-forest has-checked:bg-surface-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest has-disabled:cursor-not-allowed has-disabled:opacity-50',
+                layout === 'stacked' ? 'flex-col gap-3' : 'items-center gap-3',
                 className,
             )}
         >
             <input type="radio" className="peer sr-only" {...props} />
-            <span
-                aria-hidden="true"
-                className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-muted bg-surface after:size-2.5 after:rounded-full peer-checked:border-forest peer-checked:after:bg-forest"
-            />
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-label text-content">{title}</span>
-                {description ? (
-                    <span className="text-caption text-content-muted">
-                        {description}
+            {layout === 'stacked' ? (
+                <>
+                    <span className="flex items-center justify-between">
+                        {radio}
+                        {iconSlot}
                     </span>
-                ) : null}
-            </span>
-            {icon ? (
-                <span aria-hidden="true" className="shrink-0 text-forest">
-                    {icon}
-                </span>
-            ) : null}
+                    <span className="flex flex-col gap-1.5">
+                        <span className="text-label text-content">{title}</span>
+                        {description ? (
+                            <span className="text-caption text-content-muted">{description}</span>
+                        ) : null}
+                    </span>
+                </>
+            ) : (
+                <>
+                    {radio}
+                    {text}
+                    {iconSlot}
+                </>
+            )}
         </label>
     );
 }

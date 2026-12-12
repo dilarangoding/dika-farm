@@ -28,7 +28,7 @@ export function ProductSummary({
 }: {
     product: SampleProduct;
     detail: ProductDetailContent;
-    /** Order form destination; the button is disabled without it. */
+    /** Order form destination (`?produk=<slug>` preselects this product); the button is disabled without it. */
     orderHref?: string;
     whatsAppPhone?: string;
     whatsAppMessage?: string;

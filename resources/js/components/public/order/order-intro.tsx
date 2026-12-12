@@ -1,0 +1,26 @@
+import { Breadcrumb } from '@/components/public/breadcrumb';
+import { orderCopy } from '@/components/public/order/order-content';
+import { productHref, shortProductName } from '@/components/public/sample-products';
+import type { SampleProduct } from '@/components/public/sample-products';
+import { catalog } from '@/routes';
+
+/** Cream band with a centered 640 px column: breadcrumb, h1 and intro text (Formulir final, 81–243). */
+export function OrderIntro({ product }: { product: SampleProduct }) {
+    return (
+        <section aria-labelledby="order-title" className="bg-surface-alt">
+            <div className="layout-container">
+                <div className="mx-auto max-w-160 pt-6 pb-6">
+                    <Breadcrumb
+                        items={[
+                            { label: 'Katalog', href: catalog().url },
+                            { label: shortProductName(product), href: productHref(product) },
+                            { label: 'Pesan' },
+                        ]}
+                    />
+                    <h1 id="order-title" className="mt-2 text-h1 text-forest">Formulir Pemesanan</h1>
+                    <p className="mt-2 text-body-lg text-content-muted">{orderCopy.intro}</p>
+                </div>
+            </div>
+        </section>
+    );
+}

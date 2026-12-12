@@ -55,6 +55,11 @@ export function InteractiveControlsShowcase() {
                     <RadioCard name="dev-method" value="disabled" title="Opsi nonaktif" description="Disabled" disabled checked={method === 'disabled'} onChange={() => setMethod('disabled')} />
                 </fieldset>
                 <p className="mt-2 text-caption text-content-muted">Selected: {method}</p>
+                <fieldset className="mt-4 grid max-w-xl grid-cols-2 gap-3">
+                    <legend className="mb-2 text-label">layout="stacked" (Formulir Pemesanan, same state)</legend>
+                    <RadioCard layout="stacked" name="dev-method-stacked" value="pickup" title="Ambil di Lokasi" description="Kebun Cilongok" icon={<Store className="size-5" />} checked={method === 'pickup'} onChange={() => setMethod('pickup')} />
+                    <RadioCard layout="stacked" name="dev-method-stacked" value="delivery" title="Kirim ke Alamat" description="Se-Pulau Jawa" icon={<Truck className="size-5" />} checked={method === 'delivery'} onChange={() => setMethod('delivery')} />
+                </fieldset>
             </Example>
             <Example
                 title="QuantityStepper"

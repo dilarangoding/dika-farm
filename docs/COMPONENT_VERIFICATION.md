@@ -201,13 +201,32 @@ Open `/katalog-bibit/kopi-arabika` at 1440 px beside `Detail Produk · Desktop.p
 | D-02 | Columns | Left/right 588 px, 24 px gap; breadcrumb "Katalog / Perkebunan / Kopi Arabika" (only "Katalog" is a link). | Not checked |
 | D-03 | Gallery | 588 × 300 image, radius 24; 4 thumbnails 64 px high, first with Forest border, others empty. | Not checked |
 | D-04 | Summary | Overline, h1, Tersedia badge (Leaf), "Rp5.000" with "/ polybag · harga satuan dasar", 48 px buttons. | Not checked |
-| D-05 | Actions | "Pesan Sekarang" disabled (until Phase 5E commit); WhatsApp button visible/disabled (no contact), icon at the left. | Not checked |
+| D-05 | Actions | "Pesan Sekarang" opens `/pemesanan?produk=<slug>` (disabled only if the order route is missing); WhatsApp button visible/disabled (no contact), icon at the left. | Not checked |
 | D-06 | Care-guide card and notes | Light Leaf card (Kopi Arabika only), not clickable; two fulfilment lines with icons. | Not checked |
 | D-07 | Spesifikasi / Deskripsi | Cream band; white card with 4 rows and dividers; description with two paragraphs. | Not checked |
 | D-08 | Related products | Aren and Mahoni cards, 300 px wide; each opens its own detail. | Not checked |
 | D-09 | Other slugs and 404 | `/katalog-bibit/aren` shows Aren with placeholder spec rows and no care card; `/katalog-bibit/unknown` gives 404. | Not checked |
 | D-10 | Home/catalog links | Every product card on `/` and `/katalog-bibit` opens the matching product. | Not checked |
 | D-11 | Overflow, console, title | No horizontal scroll at 1440/1280/1024; no console errors; title "Bibit Kopi Arabika - …". | Not checked |
+
+## Phase 5E Formulir Pemesanan desktop (implemented by static review, **awaiting manual verification**)
+Open `/pemesanan?produk=kopi-arabika` at 1440 px beside both Formulir finals. Refresh Wayfinder first if `order` is missing (`php artisan wayfinder:generate` or restart `npm run dev`). To see the recipient cards and a working WhatsApp button, temporarily add contacts to `publicSite.contacts` in `resources/js/config/public-site.ts` (do not commit real numbers). With this commit the detail page's "Pesan Sekarang" (D-05) and the Homepage CTA become active.
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| F-01 | Header, active item, no floating button | "Katalog Bibit" underlined; no floating WhatsApp even with contacts configured. | Not checked |
+| F-02 | Intro band | 81–243 cream, centered 640 px column, breadcrumb "Katalog / Kopi Arabika / Pesan" (first two are links), h1, two-line text. | Not checked |
+| F-03 | Fields | Nama (48 px, placeholder, helper), Jenis Bibit select showing "Bibit Kopi Arabika · Rp5.000/polybag", stepper 100 with helper "Perkiraan Rp500.000…". | Not checked |
+| F-04 | Product handoff | From `/katalog-bibit/aren` → Pesan Sekarang: the select shows Aren, breadcrumb "Aren"; `/pemesanan` alone shows Kopi Arabika; changing the select updates estimate and breadcrumb. | Not checked |
+| F-05 | Stepper | − / + move by 10 between 10 and 200 (provisional), disabled at the ends; helper recalculates (stepper buttons are 44 px round: known conflict with the final's 48 px squares). | Not checked |
+| F-06 | Method cards | Stacked cards (radio top-left, store/truck icon top-right, title, description); selected = Light Leaf; arrow keys switch. | Not checked |
+| F-07 | Pickup panel | Cream panel: pin, "Kebun DikaFarm", address, disabled "Buka di Google Maps", date field with calendar icon at the right, one-line Sky callout. | Not checked |
+| F-08 | Delivery panel | Cream panel: "Alamat lengkap pengiriman" 96 px textarea, two-line Sky callout. | Not checked |
+| F-09 | State kept | Type an address and pick a date; switch methods back and forth: both values and all other fields are preserved. | Not checked |
+| F-10 | Notes, recipients, submit | Notes textarea 96 px; without contacts: no "Kirim pesan ke" and a disabled green button + footnote; with contacts: two recipient cards (first selected) and a working link whose `wa.me` text contains the filled fields. | Not checked |
+| F-11 | Flow | Homepage → Katalog → Detail → Formulir; Homepage "Isi Formulir Pemesanan" opens `/pemesanan`; no dead links. | Not checked |
+| F-12 | Existing components | Playground: RadioCard stacked and DatePicker `iconPosition="end"` examples render; existing RadioCard/DatePicker examples unchanged. | Not checked |
+| F-13 | Overflow, console | No horizontal scroll at 1440/1280/1024; no console errors; title "Formulir Pemesanan - …". | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

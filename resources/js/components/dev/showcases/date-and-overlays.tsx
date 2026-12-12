@@ -112,6 +112,7 @@ export function DateAndOverlaysShowcase() {
                     <DatePicker aria-label="Tanggal (belum dipilih)" value={pickerDate} onChange={setPickerDate} placeholder="Pilih tanggal ambil" calendarProps={{ defaultMonth: fixedMonth, disabled: { before: d(12, 7) } }} />
                     <DatePicker aria-label="Tanggal (sudah dipilih)" value={pickerDate2} onChange={setPickerDate2} />
                     <DatePicker aria-label="Tanggal nonaktif" value={pickerDate2} onChange={setPickerDate2} disabled />
+                    <DatePicker aria-label="Tanggal, ikon di kanan" iconPosition="end" value={pickerDate} onChange={setPickerDate} placeholder="Pilih tanggal dan jam (07.00–17.00)" />
                 </div>
             </Example>
             <Example
