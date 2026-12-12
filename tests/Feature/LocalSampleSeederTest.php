@@ -22,7 +22,7 @@ use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\LocalSampleSeeder;
 use Illuminate\Support\Facades\Storage;
 
-test('local demo seeding populates every business module with consistent records and real image files', function () {
+test('local sample seeding populates every business module with consistent records and real image files', function () {
     $this->travelTo(CarbonImmutable::parse('2026-12-12 10:00:00', 'Asia/Jakarta'));
     $this->app->instance('env', 'local');
     Storage::fake('public');
@@ -75,7 +75,7 @@ test('local demo seeding populates every business module with consistent records
     expect($report['stats']['expenses'])->toBeGreaterThan(0);
 });
 
-test('running the local demo seeder again preserves records and does not duplicate financial history', function () {
+test('running the local sample seeder again preserves records and does not duplicate financial history', function () {
     $this->travelTo(CarbonImmutable::parse('2026-12-12 10:00:00', 'Asia/Jakarta'));
     $this->app->instance('env', 'local');
     Storage::fake('public');
@@ -92,10 +92,10 @@ test('running the local demo seeder again preserves records and does not duplica
     expect(array_map(fn (string $model) => $model::count(), $models))->toBe($counts);
     expect($transaction->fresh()->note)->toBe('Catatan yang telah diubah pemilik');
     expect($product->fresh()->base_price)->toBe(99000);
-    Storage::disk('public')->assertExists('products/demo-bibit-0.jpg');
+    Storage::disk('public')->assertExists('products/sample-bibit-0.jpg');
 });
 
-test('demo seeding leaves non-local environments untouched', function (string $seeder) {
+test('sample seeding leaves non-local environments untouched', function (string $seeder) {
     Storage::fake('public');
     $this->app->instance('env', 'production');
 
@@ -108,27 +108,33 @@ test('demo seeding leaves non-local environments untouched', function (string $s
     expect(Storage::disk('public')->allFiles())->toBeEmpty();
 })->with([DatabaseSeeder::class, LocalSampleSeeder::class]);
 
-test('previously seeded labels and slugs are upgraded without duplicating records or resetting prices', function () {
+test('existing sample content and financial records are preserved without duplication', function () {
     $this->travelTo(CarbonImmutable::parse('2026-12-12 10:00:00', 'Asia/Jakarta'));
     $this->app->instance('env', 'local');
     Storage::fake('public');
     $admin = User::factory()->create();
-    $product = Product::factory()->create(['slug' => 'demo-kopi-arabika', 'name' => 'Kopi Arabika (DEMO)', 'base_price' => 99000]);
+    $product = Product::factory()->create(['slug' => 'kopi-arabika', 'name' => 'Kopi Arabika', 'base_price' => 99000]);
+    $productPath = 'products/bibit-lama-bibit-0.jpg';
+    $galleryPath = 'gallery/kebun-kegiatan-0.jpg';
+    Storage::disk('public')->put($productPath, 'existing product image');
+    Storage::disk('public')->put($galleryPath, 'existing gallery image');
+    $product->images()->create(['path' => $productPath, 'position' => 1]);
+    $gallery = GalleryPhoto::factory()->create(['path' => $galleryPath, 'caption' => 'Dokumentasi milik pemilik']);
     $article = Article::factory()->create([
-        'slug' => 'demo-menyiapkan-media-tanam-bibit-di-polybag',
-        'title' => '[DEMO] Menyiapkan media tanam bibit di polybag',
-        'author_name' => 'Tim DikaFarm (DEMO)',
-        'body' => ['type' => 'doc', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => '[DEMO] Perawatan bibit.']]]]],
+        'slug' => 'menyiapkan-media-tanam-bibit-di-polybag',
+        'title' => 'Menyiapkan media tanam bibit di polybag',
+        'author_name' => 'Tim DikaFarm',
+        'body' => ['type' => 'doc', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Perawatan bibit.']]]]],
     ]);
-    $contact = Contact::factory()->create(['name' => 'Admin Penjualan (DEMO)']);
+    $contact = Contact::factory()->create(['name' => 'Admin Penjualan']);
     $transaction = Transaction::factory()->withLines([[$product, 10, 5000]])->create([
         'submission_token' => 'd1caf000-0000-4000-8000-000000000001',
-        'buyer_name' => 'Pak Budi (DEMO)', 'note' => '[DEMO] Penjualan 001', 'created_by' => $admin->id,
+        'buyer_name' => 'Pak Budi', 'note' => 'Penjualan 001', 'created_by' => $admin->id,
     ]);
 
     $payment = Payment::factory()->create([
         'transaction_id' => $transaction->id, 'amount' => 1000, 'created_by' => $admin->id,
-        'voided_at' => now(), 'voided_by' => $admin->id, 'void_reason' => '[DEMO] Salah pencatatan.',
+        'voided_at' => now(), 'voided_by' => $admin->id, 'void_reason' => 'Salah pencatatan.',
     ]);
 
     $this->seed(DatabaseSeeder::class);
@@ -137,7 +143,7 @@ test('previously seeded labels and slugs are upgraded without duplicating record
     expect($product->fresh()->slug)->toBe('kopi-arabika');
     expect($product->fresh()->base_price)->toBe(99000);
     expect($article->fresh()->title)->toBe('Menyiapkan media tanam bibit di polybag');
-    expect(json_encode($article->fresh()->body))->not->toContain('DEMO');
+    expect($article->fresh()->body['content'][0]['content'][0]['text'])->toBe('Perawatan bibit.');
     expect($contact->fresh()->name)->toBe('Admin Penjualan');
     expect($article->fresh()->author_name)->toBe('Tim DikaFarm');
     expect($payment->fresh()->void_reason)->toBe('Salah pencatatan.');
@@ -147,5 +153,8 @@ test('previously seeded labels and slugs are upgraded without duplicating record
     $this->assertDatabaseCount('articles', 8);
     $this->assertDatabaseCount('contacts', 3);
     $this->assertDatabaseCount('transactions', 36);
-    Storage::disk('public')->assertExists('products/demo-bibit-0.jpg');
+    $this->assertDatabaseCount('product_images', 12);
+    $this->assertDatabaseCount('gallery_photos', 9);
+    expect($gallery->fresh()->caption)->toBe('Dokumentasi milik pemilik');
+    Storage::disk('public')->assertExists([$productPath, $galleryPath]);
 });

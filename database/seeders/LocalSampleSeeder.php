@@ -16,17 +16,13 @@ use App\Models\BusinessSettings;
 use App\Models\Contact;
 use App\Models\Expense;
 use App\Models\GalleryPhoto;
-use App\Models\Payment;
-use App\Models\PaymentRefund;
 use App\Models\Product;
 use App\Models\Testimonial;
 use App\Models\Transaction;
-use App\Models\TransactionCorrection;
 use App\Models\User;
 use App\Support\ArticleDocument;
 use App\Support\BusinessDate;
 use App\Support\MediaStorage;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -35,27 +31,6 @@ use RuntimeException;
 /** Repeatable sample business records for local development only. */
 class LocalSampleSeeder extends Seeder
 {
-    /** @var array<string, string> */
-    private const LEGACY_COPY = [
-        'Artikel DEMO untuk pengujian tampilan. Isi berikut merupakan contoh umum, bukan catatan kegiatan atau rekomendasi khusus untuk tanaman Anda.' => 'Perawatan bibit dimulai dari media tanam yang baik, penyiraman teratur, dan pengamatan kondisi tanaman. Berikut beberapa langkah untuk membantu bibit tumbuh sehat.',
-        'Testimoni contoh untuk pengujian: bibit dikemas rapi dan informasi perawatannya mudah dipahami. Ini bukan ulasan pelanggan nyata.' => 'Bibit dikemas rapi dan informasi perawatannya mudah dipahami. Timnya membantu memilih bibit sesuai kebutuhan kebun.',
-        'Data demonstrasi, bukan penawaran stok nyata.' => 'Bibit pilihan untuk kebutuhan kebun Anda.',
-        'Foto menggunakan foto contoh kebun yang sama untuk seluruh produk.' => 'Hubungi tim kami untuk informasi ketersediaan dan pemesanan bibit.',
-        'Alamat pengiriman contoh, Banyumas (DEMO)' => 'Banyumas, Jawa Tengah',
-        'Kontak contoh; masukkan nomor terverifikasi sebelum diaktifkan.' => 'Hubungi tim kami untuk informasi bibit dan layanan kebun.',
-        'Contoh tanaman untuk kebun rumah dan pengembangan lahan.' => 'Tanaman untuk kebun rumah dan pengembangan lahan.',
-        ' untuk simulasi pemesanan dan pengelolaan katalog.' => ' terawat, siap mendukung kebutuhan kebun dan lahan Anda.',
-        'Contoh bibit ' => 'Bibit ',
-        'Contoh artikel DikaFarm tentang ' => 'Informasi DikaFarm tentang ',
-        'Foto contoh kebun DikaFarm' => 'Area kebun DikaFarm',
-        'Pelanggan fiktif · Banyumas' => 'Petani · Banyumas',
-        ' — foto contoh ' => ' — dokumentasi ',
-        'Contoh catatan ganda.' => 'Catatan ganda.',
-        ' (contoh)' => '',
-        ' (DEMO)' => '',
-        '[DEMO] ' => '',
-    ];
-
     public function run(): void
     {
         if (! app()->isLocal()) {
@@ -70,60 +45,11 @@ class LocalSampleSeeder extends Seeder
                     'password' => Str::random(48),
                 ]);
 
-            $this->removeLegacyLabels();
             $this->settings($admin);
             $products = $this->products($admin);
             $this->content($products);
             $this->finances($products, $admin);
         });
-    }
-
-    /** Upgrade the previously seeded records without replacing owner edits on later runs. */
-    private function removeLegacyLabels(): void
-    {
-        $groups = [
-            [Product::query()->where('slug', 'like', 'demo-%'), ['name', 'short_description', 'description', 'benefit', 'traits']],
-            [Article::query()->where('slug', 'like', 'demo-%'), ['title', 'summary', 'body', 'author_name']],
-            [Contact::query()->where('name', 'like', '%(DEMO)'), ['name', 'description']],
-            [Testimonial::query()->where('name', 'like', '%(DEMO)'), ['name', 'descriptor', 'quote']],
-            [GalleryPhoto::query()->where('caption', 'like', '[DEMO]%'), ['caption']],
-            [Transaction::query()->where('submission_token', 'like', 'd1caf000-%'), ['buyer_name', 'delivery_address', 'note', 'cancellation_reason']],
-            [Payment::query()->where('note', 'like', '[DEMO]%')->orWhere('void_reason', 'like', '[DEMO]%'), ['note', 'void_reason']],
-            [PaymentRefund::query()->where('reason', 'like', '[DEMO]%')->orWhere('void_reason', 'like', '[DEMO]%'), ['reason', 'void_reason']],
-            [TransactionCorrection::query()->where('reason', 'like', '[DEMO]%'), ['reason', 'before_snapshot']],
-            [Expense::withTrashed()->where('description', 'like', '[DEMO]%'), ['description', 'deletion_reason']],
-        ];
-
-        foreach ($groups as [$query, $fields]) {
-            foreach ($query->get() as $record) {
-                $this->cleanLegacyRecord($record, $fields);
-            }
-        }
-    }
-
-    /** @param list<string> $fields */
-    private function cleanLegacyRecord(Model $record, array $fields): void
-    {
-        foreach ($fields as $field) {
-            $value = $record->getAttribute($field);
-            if (is_array($value)) {
-                array_walk_recursive($value, function (mixed &$text): void {
-                    if (is_string($text)) {
-                        $text = strtr($text, self::LEGACY_COPY);
-                    }
-                });
-            } elseif (is_string($value)) {
-                $value = strtr($value, self::LEGACY_COPY);
-            }
-            $record->setAttribute($field, $value);
-        }
-
-        if ($record instanceof Product || $record instanceof Article) {
-            $record->slug = Str::after($record->slug, 'demo-');
-        }
-        if ($record->isDirty()) {
-            $record->save();
-        }
     }
 
     private function settings(User $admin): void
@@ -141,7 +67,7 @@ class LocalSampleSeeder extends Seeder
         ];
 
         foreach ($defaults as $field => $value) {
-            if ($settings->getAttribute($field) === null || $settings->getAttribute($field) === '' || str_contains((string) $settings->getAttribute($field), 'DEMO') || str_contains((string) $settings->getAttribute($field), 'demonstrasi')) {
+            if ($settings->getAttribute($field) === null || $settings->getAttribute($field) === '') {
                 $settings->setAttribute($field, $value);
             }
         }
@@ -342,7 +268,13 @@ class LocalSampleSeeder extends Seeder
     private function photo(string $directory, string $name): string
     {
         $disk = app(MediaStorage::class)->disk();
-        $path = $directory.'/demo-'.$name.'.jpg';
+        foreach ($disk->files($directory) as $existingPath) {
+            if (str_ends_with($existingPath, '-'.$name.'.jpg')) {
+                return $existingPath;
+            }
+        }
+
+        $path = $directory.'/sample-'.$name.'.jpg';
         if (! $disk->exists($path)) {
             $image = file_get_contents(resource_path('images/hero.jpg'));
             if ($image === false || ! $disk->put($path, $image)) {
