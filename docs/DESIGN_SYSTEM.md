@@ -87,3 +87,6 @@ Plus Jakarta Sans is loaded by `laravel-vite-plugin`'s `fonts` option (Bunny Fon
 
 ## Phase 8 addendum (admin mobile)
 No token was added or changed. Responsive conventions used: mobile = below `lg` (1024), `AdminCard` padding 16 → 24, page side padding 16 → 40, mobile headings use the existing `text-section-mobile` (module/task titles, 16 px bold) and `text-title-mobile` (Ringkasan greeting). Estimated, read from the mobile finals: compact Rupiah formatting rule (`formatRupiahCompact`), chart plot height 150 px on mobile, bar widths 8/14 px by group count, 44 px touch targets for header actions and chips.
+
+## Phase 8.1 addendum
+Rules added to `AGENTS.md`: visual completeness, component consistency, date selection through the DikaFarm Calendar/DatePicker/DateRangePopover only, shared corrections instead of page workarounds. No token changed. Estimated (no reference): `--calendar-cell` shrinking below 360 px so the 320 px calendar fits a 288 px popover; compact date format "1 Sep 2026" taken from Popover · Rentang Kustom.

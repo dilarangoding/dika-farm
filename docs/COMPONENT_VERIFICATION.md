@@ -355,5 +355,23 @@ Inspect at 320, 360, 375, 390, 768 (provisional), 1024 and 1440 px, local enviro
 | AM-19 | Playground | `/dev/components`: "Admin mobile headers…" example renders at 375 px. | Not checked |
 | AM-20 | Console | No console errors or React warnings (notably duplicate ids and `aria-*` on hidden markup). | Not checked |
 
+## Phase 8.1 — Final corrections checklist (all `Not checked`; static review only)
+| ID | Area | Check | Status |
+|---|---|---|---|
+| PC-01 | Header desktop | Any public page at 1440 px: circular logo, "DikaFarm" and "Pembibitan Cilongok sejak 2007" under it, nav aligned, "Chat WhatsApp" green but disabled (no contact verified). | Not checked |
+| PC-02 | Header mobile | At 360–390 px: logo, name, tagline, menu button; the menu overlay shows the same tagline. | Not checked |
+| PC-03 | Footer desktop | Five groups: logo/description/two social icons, Kontak (5 lines), Alamat kebun, Jam layanan, Menu (6 links, far right), Forest Deep band with "© 2026 DikaFarm · Cilongok, Banyumas". Compare with the finals (columns may sit up to ~28 px left of the reference). | Not checked |
+| PC-04 | Footer mobile | 2 × 2 columns under the brand block as in the mobile final; text wraps, nothing overflows at 320 px. | Not checked |
+| PC-05 | Footer icons | Instagram and WhatsApp icons visible, not focusable, no link. | Not checked |
+| PC-06 | Floating WhatsApp | Visible bottom-right (16 px, 32 px from 1024) on the eight public pages that show it, disabled (no navigation, tooltip/name "belum tersedia"); absent on both order pages and on `/admin/*`. | Not checked |
+| PC-07 | Contact page | `/kontak`: "Kebun DikaFarm", address, "Buka Senin–Minggu, 07.00–17.00 WIB", three contact cards with the display numbers/handle as plain blocks, "Petunjuk Arah" disabled. | Not checked |
+| PC-08 | Order form | `/pemesanan`: recipient cards Pak Sutaryo / Wisnu Handika selectable; "Kirim Pesanan via WhatsApp" still disabled; pickup panel shows the location and address. | Not checked |
+| PC-09 | Range popover | `/admin/laporan-keuangan` → Kustom: panel shows heading, presets, Dari "1 Sep 2026" / Sampai "30 Nov 2026" as DikaFarm triggers, Batal, Terapkan; no browser date UI anywhere. | Not checked |
+| PC-10 | Range calendars | Each field opens the DikaFarm calendar (Plus Jakarta Sans, Forest selection, Indonesian, Monday first, month arrows); picking a day closes only that calendar, the panel stays open; Escape closes the calendar, then the panel; focus returns to the field. | Not checked |
+| PC-11 | Range draft | Presets update the draft; Dari after Sampai disables Terapkan (no swapping); Terapkan commits, trigger shows "1 Sep – 30 Nov 2026"-style text; Batal/Escape/outside click discard; reopening restores the applied range. | Not checked |
+| PC-12 | Narrow viewports | At 320 px: panel and calendar stay inside the viewport (cells shrink), mobile report Dari/Sampai calendars navigate across months and years. | Not checked |
+| PC-13 | Other date pickers | Catat penjualan, Pengeluaran (panel and sheet), Tandai lunas, Tulis artikel, public order pickup: unchanged look and behaviour. | Not checked |
+| PC-14 | Playground | `/dev/components`: "no verified destination" layout frame, floating frames (disabled button in the "none" frame), 320 px date frame, DateRangePopover examples. | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

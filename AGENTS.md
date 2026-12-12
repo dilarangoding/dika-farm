@@ -203,6 +203,10 @@ DikaFarm is a public catalog website plus an admin app (bookkeeping + content). 
 - Use centralized design tokens. No arbitrary colors, spacing, typography, or other styling values.
 - No unnecessary dependencies or premature abstractions. Do not change dependencies without approval.
 - Do not redesign approved interfaces. Do not add decorative elements absent from the designs.
+- **Visual completeness:** documented UI elements must stay visually present even when production data or backend functionality is unavailable. Use approved design-reference fixtures (kept apart from verified production data and from actionable destinations) and an accessible unavailable state (disabled, inert, never a fake link) instead of removing elements or collapsing layouts.
+- **Component consistency:** before building a UI control, inspect the existing reusable components and reuse them; do not introduce browser-default implementations of a pattern that already has a design-system component.
+- **Date selection:** every visible calendar or date-selection control must use the DikaFarm `Calendar`, `DatePicker` or `DateRangePopover`. No native browser calendars (`type="date"`, `showPicker()`) unless explicitly authorized. Date formatting is application-controlled (`lib/date.ts`), never browser-default.
+- **Shared corrections:** when a reusable component has a visual inconsistency, fix the shared component and inspect all its consumers; no page-specific workarounds or duplicate implementations of the same pattern.
 - Do not build separate desktop and mobile implementations of the same page; use responsive layouts and shared components.
 - Use mock data during frontend slicing, kept separate from reusable UI components. No fake business logic.
 - No backend work during frontend slicing unless explicitly authorized. Do not infer business requirements from visuals alone.

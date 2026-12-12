@@ -25,3 +25,5 @@ Phase 5A (PublicLayout) was manually inspected by the user and confirmed working
 Status note: Phase 3 component implementation is complete for the design-system-documented inventory (C-01–C-06, not runtime-verified); see `COMPONENTS.md` for the final reconciliation and `PROGRESS.md` for the verification backlog. Phase 4 requires explicit authorization.
 
 Open decisions to resolve before the phase that needs them: `ARCHITECTURE.md` § Decisions required.
+
+Phase 8.1 (final frontend corrections: public header/footer/floating presentation, design-system calendars in `DateRangePopover`, date-selection audit, new permanent rules) is implemented by static review and awaiting manual verification (`COMPONENT_VERIFICATION.md` § Phase 8.1). It is the last frontend checkpoint; Phase 9 — Backend Discovery is **not authorized**.

@@ -46,3 +46,8 @@ Global: no animation/transition specs exist; hover specs are absent from all she
 - **Sheets:** Tandai lunas and Hapus bibit are the same dialogs as the desktop modals, presented as bottom sheets below 1024 px (CSS only; handle decorative, no swipe; Escape/backdrop/Batal close). Opening Tandai lunas on mobile: tap a "Belum lunas" row (Dashboard) or an unpaid/DP card (Riwayat); this trigger is provisional (not drawn). "Catat pengeluaran" opens a bottom sheet with the desktop panel's fields (provisional; not drawn).
 - **Lists:** transaction/catalog/article/expense rows are cards or lists; chips scroll horizontally; the month select, the catalog availability select, the report breakdown table and chart tooltips are not shown on mobile (not drawn).
 - **Login preview:** `/admin/masuk` never submits; nothing is stored.
+
+## Phase 8.1 — date range and unavailable public actions (provisional, not runtime-verified)
+- **DateRangePopover:** open → Dari/Sampai show the applied range (or "Pilih tanggal"); a field opens a calendar (month arrows, Monday first, Indonesian); picking a day closes only that calendar and updates the draft; Escape closes the calendar first, then the panel; Terapkan is disabled unless both dates exist and Dari ≤ Sampai; Batal, Escape or an outside click discard the draft; reopening restores the applied range. Presets set the draft range.
+- **Unavailable WhatsApp/social controls** (no verified destination): header "Chat WhatsApp", inline buttons and the floating button are visible and disabled; footer social icons are inert; contact cards are plain blocks; nothing navigates and no success is simulated.
+- No native browser calendar appears anywhere; date text is formatted by the app.
