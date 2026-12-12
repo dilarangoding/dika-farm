@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { AdminMobileBrandBar } from '@/components/admin/admin-mobile-header';
@@ -12,8 +12,7 @@ import { isUnpaid, sampleTransactions } from '@/components/admin/sample-transact
 import type { SampleTransaction } from '@/components/admin/sample-transactions';
 import { MarkPaidModal } from '@/components/admin/transactions/mark-paid-modal';
 import { LinkAction } from '@/components/public/link-action';
-import { adminAccountPlaceholder } from '@/config/admin-navigation';
-import { AdminLayout } from '@/layouts/admin-layout';
+import { AdminLayout, initialsOf } from '@/layouts/admin-layout';
 
 const unpaidTransactions = sampleTransactions
     .filter(isUnpaid)
@@ -31,18 +30,20 @@ const unpaidTransactions = sampleTransactions
  */
 export default function Dashboard() {
     const [settling, setSettling] = useState<SampleTransaction>();
+    const user = usePage().props.auth.user;
+    const name = user?.name ?? '';
 
     return (
         <>
             <Head title="Dashboard" />
-            <AdminMobileBrandBar accountName={adminAccountPlaceholder.name} accountInitials={adminAccountPlaceholder.initials} />
+            <AdminMobileBrandBar accountName={name} accountInitials={initialsOf(name)} />
             <div className="mt-5 lg:hidden">
-                <h1 className="text-title-mobile text-content">Halo, {adminAccountPlaceholder.name}</h1>
+                <h1 className="text-title-mobile text-content">Halo, {name}</h1>
                 <p className="mt-1 text-caption text-content-muted">{dashboardMobile.period}</p>
             </div>
             <DashboardMobileSections unpaid={unpaidTransactions} destinations={dashboardDestinations} onMarkPaid={setSettling} />
             <AdminPageHeader
-                title={`Selamat pagi, ${adminAccountPlaceholder.name}`}
+                title={`Selamat pagi, ${name}`}
                 description={dashboardGreeting.description}
                 actions={
                     <>

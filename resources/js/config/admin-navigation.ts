@@ -4,7 +4,7 @@
  * exists; such items are shown but unavailable (no fake routes, no `#`).
  * Connecting a module = setting its `href` here. Icons are mapped in the layout.
  */
-import { articles, catalog, contactSettings, dashboard, gallery, expenses, reports, sales, transactions } from '@/routes/admin';
+import { account, articles, catalog, contactSettings, dashboard, gallery, expenses, reports, sales, transactions } from '@/routes/admin';
 
 export type AdminIconName =
     | 'dashboard'
@@ -15,7 +15,8 @@ export type AdminIconName =
     | 'catalog'
     | 'articles'
     | 'gallery'
-    | 'contacts';
+    | 'contacts'
+    | 'account';
 
 export type AdminNavigationEntry = {
     label: string;
@@ -56,8 +57,7 @@ export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
  * section-level mapping: the section containing the most specific active
  * module (the same one the desktop sidebar highlights) is the active section,
  * so nested routes (e.g. `/admin/katalog-bibit/aren/ubah`) activate "Konten".
- * `href` is where the section's icon leads. "Akun" has no approved
- * destination or page design: it stays visible but unavailable (no `href`).
+ * `href` is where the section's icon leads. "Akun" leads to the account page.
  */
 export type AdminSectionEntry = {
     label: string;
@@ -80,16 +80,5 @@ export const adminSections: readonly AdminSectionEntry[] = [
         icon: 'catalog',
         moduleHrefs: [catalog().url, articles().url, gallery().url, contactSettings().url],
     },
-    { label: 'Akun', icon: 'contacts', moduleHrefs: [] },
+    { label: 'Akun', href: account().url, icon: 'account', moduleHrefs: [account().url] },
 ];
-
-/**
- * TEMPORARY presentation data for the sidebar account card (the finals show
- * "Pak Sutaryo / Pemilik"). There is no authentication or session yet: this
- * is not a user, and the logout button is not rendered.
- */
-export const adminAccountPlaceholder = {
-    name: 'Pak Sutaryo',
-    role: 'Pemilik',
-    initials: 'PS',
-} as const;

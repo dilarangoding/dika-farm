@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { Flash, SharedSite } from '@/types/domain';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -11,7 +12,9 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
-            sidebarOpen: boolean;
+            flash: Flash;
+            /** Present on public pages only. */
+            site?: SharedSite;
             [key: string]: unknown;
         };
     }

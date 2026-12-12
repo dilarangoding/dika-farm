@@ -1,4 +1,4 @@
-import { usePage } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import {
     BookOpen,
     ChartNoAxesColumn,
@@ -7,6 +7,7 @@ import {
     LayoutDashboard,
     Plus,
     SlidersHorizontal,
+    UserRound,
     Sprout,
     Wallet,
 } from 'lucide-react';
@@ -14,9 +15,11 @@ import type { ReactNode } from 'react';
 import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
 import type { AdminNavigationGroup, AdminNavigationItem } from '@/components/admin/navigation';
-import { adminAccountPlaceholder, adminNavigation, adminSections } from '@/config/admin-navigation';
+import { Callout } from '@/components/ui/callout';
+import { adminNavigation, adminSections } from '@/config/admin-navigation';
 import type { AdminIconName } from '@/config/admin-navigation';
 import { cn } from '@/lib/utils';
+import { logout } from '@/routes/admin';
 
 const icons: Record<AdminIconName, ReactNode> = {
     dashboard: <LayoutDashboard />,
@@ -28,7 +31,18 @@ const icons: Record<AdminIconName, ReactNode> = {
     articles: <BookOpen />,
     gallery: <ImageIcon />,
     contacts: <SlidersHorizontal />,
+    account: <UserRound />,
 };
+
+/** Two-letter avatar text from a display name. */
+export function initialsOf(name: string): string {
+    return name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase() ?? '')
+        .join('');
+}
 
 function pathOf(url: string): string {
     const path = url.split(/[?#]/)[0].replace(/\/+$/, '');
@@ -59,8 +73,9 @@ function isActive(href: string, currentPath: string): boolean {
  * on task screens that draw their own fixed action bar (Catat penjualan, Ubah
  * bibit, Tulis artikel). Mobile page headers are rendered by the pages
  * (`AdminMobile*Header`), bleeding through the 16 px side padding. Admin pages
- * are a development-only preview: see EnsureLocalEnvironment. The account card
- * shows temporary placeholder data and has no logout.
+ * require an authenticated, active administrator (middleware `auth` + `active`).
+ * The account card shows the signed-in user (shared `auth.user`) with logout;
+ * the shared `flash` messages render as a Callout above the page.
  */
 export function AdminLayout({
     children,
@@ -72,7 +87,9 @@ export function AdminLayout({
     /** Show the fixed bottom navigation below `lg` (default). */
     mobileNavigation?: boolean;
 }) {
-    const { url } = usePage();
+    const { url, props } = usePage();
+    const user = props.auth.user;
+    const flash = props.flash;
     const path = currentPath ?? url;
     // Several items can match as prefixes (`/admin` matches every page): only the most specific one is active.
     const activeHref = adminNavigation
@@ -103,9 +120,10 @@ export function AdminLayout({
                 className="sticky top-0 hidden h-screen lg:flex"
                 groups={groups}
                 tagline="Panel admin"
-                accountName={adminAccountPlaceholder.name}
-                accountRole={adminAccountPlaceholder.role}
-                accountInitials={adminAccountPlaceholder.initials}
+                accountName={user?.name}
+                accountRole={user?.email}
+                accountInitials={user ? initialsOf(user.name) : undefined}
+                onLogout={() => router.post(logout().url)}
             />
             <main
                 className={cn(
@@ -113,6 +131,12 @@ export function AdminLayout({
                     mobileNavigation ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-8' : 'pb-0 lg:pb-8',
                 )}
             >
+                {flash.success ? (
+                    <Callout role="status" showIcon className="mt-4 lg:mt-0 lg:mb-6">{flash.success}</Callout>
+                ) : null}
+                {flash.error ? (
+                    <Callout role="alert" showIcon className="mt-4 lg:mt-0 lg:mb-6">{flash.error}</Callout>
+                ) : null}
                 {children}
             </main>
             {mobileNavigation ? <AdminBottomNav items={sections} className="fixed inset-x-0 bottom-0 z-30 lg:hidden" /> : null}

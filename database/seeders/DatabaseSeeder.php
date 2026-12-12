@@ -15,11 +15,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Local development convenience only. No account is ever seeded
+        // elsewhere; production accounts come from `dikafarm:create-admin`.
+        if (! app()->isLocal()) {
+            return;
+        }
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin Lokal',
+            'email' => 'admin@dikafarm.test',
         ]);
     }
 }
