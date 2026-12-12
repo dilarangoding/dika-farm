@@ -375,3 +375,31 @@ Inspect at 320, 360, 375, 390, 768 (provisional), 1024 and 1440 px, local enviro
 
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.
+
+
+## Phase 10 — Backend integration (manual verification, all **Not checked**)
+
+Run the setup commands of `docs/requirements/PHASE_10_CHECKPOINT.md` §6 first. Record results here; do not mark Passed without performing the procedure.
+
+| ID | Procedure | Expected | Status |
+|---|---|---|---|
+| BE-01 | Open `/admin` logged out; log in with the created administrator; log out (desktop and mobile) | redirect to login, dashboard after login, session ends on logout | Not checked |
+| BE-02 | Wrong password 6 times in a minute | generic error, then a throttle message | Not checked |
+| BE-03 | Akun: change name; change password (current password required) | success banner; other sessions logged out | Not checked |
+| BE-04 | Pengaturan kontak: enter address, hours, Instagram, order rules; add a contact with `0813…`, activate | number normalized to `628…`; contact appears on public header/footer/order form | Not checked |
+| BE-05 | Add a contact without a number and try to activate it | refused with a message | Not checked |
+| BE-06 | Katalog: create a bibit, upload JPEG/PNG/WebP photos (5 max), reorder, remove; try SVG and a >5 MB file | rules enforced; first photo is the cover | Not checked |
+| BE-07 | Set availability terbatas / masa semai / habis and view the public detail and order pages | notice / disabled direct order with WhatsApp inquiry kept | Not checked |
+| BE-08 | Archive a product | disappears from admin and public; old sales keep its name | Not checked |
+| BE-09 | Catat penjualan: unpaid, DP and Lunas; submit twice quickly | totals computed by the server; one record | Not checked |
+| BE-10 | Record a second payment on another date; try to overpay | status DP → Lunas; overpayment rejected | Not checked |
+| BE-11 | Void a wrong payment; refund a payment; pay again after a refund | void removes from Kas diterima; refund appears under Pengembalian | Not checked |
+| BE-12 | Cancel a paid transaction (void and refund resolutions); correct a paid transaction | cancellation needs resolutions; correction keeps a history entry | Not checked |
+| BE-13 | Pengeluaran: create, edit, delete with a reason | list and summary agree; deleted row disappears | Not checked |
+| BE-14 | Dashboard vs Laporan for the same month-to-date range | same Omzet, Pengeluaran, Selisih | Not checked |
+| BE-15 | Laporan: each period, product and payment filters, custom range error; export CSV and PDF | exports show the same figures as the page | Not checked |
+| BE-16 | Compare one real month with the owner's records | figures reconcile | Not checked |
+| BE-17 | Write an article with heading, list, quote, image; save draft; publish; view publicly | renders faithfully; drafts/future dates are hidden | Not checked |
+| BE-18 | Gallery: upload, reorder, hide; testimonials: add, hide, reorder | public pages follow visibility and order | Not checked |
+| BE-19 | Deactivate a second administrator with `dikafarm:deactivate-admin` while signed in elsewhere | locked out | Not checked |
+| BE-20 | `APP_ENV=production` dry run: admin routes still require login; `/dev/components` is 404 | as stated | Not checked |
