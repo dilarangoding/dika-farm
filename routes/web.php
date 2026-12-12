@@ -5,9 +5,11 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContactSettingsController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\ArticleDetailController;
@@ -55,7 +57,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/akun/kata-sandi', [AccountController::class, 'updatePassword'])->name('account.password');
 
         // Pages below are replaced by real controllers in later batches.
-        Route::inertia('/', 'admin/dashboard')->name('dashboard');
+        Route::get('/', DashboardController::class)->name('dashboard');
 
         Route::get('/penjualan/baru', [SaleController::class, 'create'])->name('sales');
         Route::post('/penjualan', [SaleController::class, 'store'])->name('sales.store');
@@ -76,7 +78,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/pengeluaran', [ExpenseController::class, 'store'])->name('expenses.store');
         Route::put('/pengeluaran/{expense}', [ExpenseController::class, 'update'])->name('expenses.update');
         Route::delete('/pengeluaran/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
-        Route::inertia('/laporan-keuangan', 'admin/reports')->name('reports');
+        Route::get('/laporan-keuangan', [ReportController::class, 'index'])->name('reports');
+        Route::get('/laporan-keuangan/ekspor/{format}', [ReportController::class, 'export'])->middleware('throttle:exports')->name('reports.export');
 
         Route::get('/katalog-bibit', [CatalogController::class, 'index'])->name('catalog');
         Route::get('/katalog-bibit/baru', [CatalogController::class, 'create'])->name('catalog.create');

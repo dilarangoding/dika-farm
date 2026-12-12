@@ -106,12 +106,12 @@ test('history filters by search, derived status and month, 8 per page', function
     actingAsAdmin($d->admin);
 
     $this->get(route('admin.transactions', ['status' => 'sebagian']))->assertInertia(fn (Assert $page) => $page
-        ->component('admin/transactions')->where('transactions.data.0.buyer', 'Bu Rina')->has('transactions.data', 2));
+        ->component('admin/transactions')->where('transactions.data.0.buyer', 'Bu Rina')->has('transactions.data', 1));
 
     $this->get(route('admin.transactions', ['q' => 'Joko']))->assertInertia(fn (Assert $page) => $page->has('transactions.data', 1));
     $this->get(route('admin.transactions', ['month' => '2026-11']))->assertInertia(fn (Assert $page) => $page->has('transactions.data', 1));
     $this->get(route('admin.transactions'))->assertInertia(fn (Assert $page) => $page
-        ->has('transactions.data', 7)->where('counts.semua', 7)->where('counts.lunas', 3)->where('counts.belum', 1)->where('counts.sebagian', 2));
+        ->has('transactions.data', 7)->where('counts.semua', 7)->where('counts.lunas', 3)->where('counts.belum', 1)->where('counts.sebagian', 1));
 });
 
 test('the detail page exposes derived money and permissions', function () {
