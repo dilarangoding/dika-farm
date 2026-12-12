@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
 
 type ContactCardData = {
+    /** List key only; never passed to ContactCard. */
     key: string;
     kind: 'whatsapp' | 'instagram';
     title: string;
@@ -14,7 +15,7 @@ type ContactCardData = {
     href?: string;
 };
 
-function ContactCard({ kind, title, description, href }: ContactCardData) {
+function ContactCard({ kind, title, description, href }: Omit<ContactCardData, 'key'>) {
     const classes = 'flex items-center gap-3 rounded-card border border-line bg-surface p-4';
     const content = (
         <>
@@ -86,8 +87,8 @@ export function ContactCards({ site }: { site: PublicSiteContent }) {
         <section aria-labelledby="contact-cards-title" className="layout-container pt-8 pb-8">
             <h2 id="contact-cards-title" className="text-h2 text-content">{contactCopy.contactsTitle}</h2>
             <ul className="mt-4 grid grid-cols-3 gap-3">
-                {[...whatsAppCards, instagramCard].map((card) => (
-                    <li key={card.key}>
+                {[...whatsAppCards, instagramCard].map(({ key, ...card }) => (
+                    <li key={key}>
                         <ContactCard {...card} />
                     </li>
                 ))}
