@@ -1,0 +1,60 @@
+/**
+ * Administrative navigation (Komponen Admin.pdf, desktop finals): groups,
+ * labels and order as documented. `href` is undefined until the module's page
+ * exists; such items are shown but unavailable (no fake routes, no `#`).
+ * Connecting a module = setting its `href` here. Icons are mapped in the layout.
+ */
+export type AdminIconName =
+    | 'dashboard'
+    | 'add'
+    | 'transactions'
+    | 'expenses'
+    | 'reports'
+    | 'catalog'
+    | 'articles'
+    | 'gallery'
+    | 'contacts';
+
+export type AdminNavigationEntry = {
+    label: string;
+    href?: string;
+    icon: AdminIconName;
+};
+
+export type AdminNavigationGroupEntry = {
+    title: string;
+    items: readonly AdminNavigationEntry[];
+};
+
+export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
+    { title: 'Ringkasan', items: [{ label: 'Dashboard', icon: 'dashboard' }] },
+    {
+        title: 'Buku kas usaha',
+        items: [
+            { label: 'Catat penjualan', icon: 'add' },
+            { label: 'Riwayat transaksi', icon: 'transactions' },
+            { label: 'Pengeluaran', icon: 'expenses' },
+            { label: 'Laporan keuangan', icon: 'reports' },
+        ],
+    },
+    {
+        title: 'Konten website',
+        items: [
+            { label: 'Katalog bibit', icon: 'catalog' },
+            { label: 'Artikel', icon: 'articles' },
+            { label: 'Galeri & testimoni', icon: 'gallery' },
+            { label: 'Pengaturan kontak', icon: 'contacts' },
+        ],
+    },
+];
+
+/**
+ * TEMPORARY presentation data for the sidebar account card (the finals show
+ * "Pak Sutaryo / Pemilik"). There is no authentication or session yet: this
+ * is not a user, and the logout button is not rendered.
+ */
+export const adminAccountPlaceholder = {
+    name: 'Pak Sutaryo',
+    role: 'Pemilik',
+    initials: 'PS',
+} as const;

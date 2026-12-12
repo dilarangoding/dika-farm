@@ -1,0 +1,90 @@
+import { usePage } from '@inertiajs/react';
+import {
+    BookOpen,
+    ChartNoAxesColumn,
+    Download,
+    ImageIcon,
+    LayoutDashboard,
+    Plus,
+    SlidersHorizontal,
+    Sprout,
+    Wallet,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
+import { AdminSidebar } from '@/components/admin/admin-sidebar';
+import type { AdminNavigationGroup } from '@/components/admin/navigation';
+import { adminAccountPlaceholder, adminNavigation } from '@/config/admin-navigation';
+import type { AdminIconName } from '@/config/admin-navigation';
+
+const icons: Record<AdminIconName, ReactNode> = {
+    dashboard: <LayoutDashboard />,
+    add: <Plus />,
+    transactions: <Wallet />,
+    expenses: <Download />,
+    reports: <ChartNoAxesColumn />,
+    catalog: <Sprout />,
+    articles: <BookOpen />,
+    gallery: <ImageIcon />,
+    contacts: <SlidersHorizontal />,
+};
+
+function pathOf(url: string): string {
+    const path = url.split(/[?#]/)[0].replace(/\/+$/, '');
+
+    return path === '' ? '/' : path;
+}
+
+/** Active when the current path is the item's path or lies below it, so nested pages keep their module active. */
+function isActive(href: string, currentPath: string): boolean {
+    const hrefPath = pathOf(href);
+    const path = pathOf(currentPath);
+
+    return path === hrefPath || path.startsWith(`${hrefPath}/`);
+}
+
+/**
+ * Shell of every administrative page: the existing 248 px AdminSidebar (sticky,
+ * full height) and a Cream content area (Dashboard / Riwayat finals: content
+ * starts 40 px after the sidebar, 40 px side padding). Navigation comes from
+ * `config/admin-navigation.ts`; the active item derives from the Inertia URL
+ * (or `currentPath`). Pages opt in with
+ * `Page.layout = (page) => <AdminLayout>{page}</AdminLayout>`.
+ *
+ * The sidebar is shown from `lg`; no mobile navigation exists yet (admin
+ * mobile is a later phase, AdminBottomNav is ready). Admin pages are a
+ * development-only preview: see EnsureLocalEnvironment. The account card shows
+ * temporary placeholder data and has no logout.
+ */
+export function AdminLayout({
+    children,
+    currentPath,
+}: {
+    children: ReactNode;
+    currentPath?: string;
+}) {
+    const { url } = usePage();
+    const path = currentPath ?? url;
+    const groups: AdminNavigationGroup[] = adminNavigation.map((group) => ({
+        title: group.title,
+        items: group.items.map((item) => ({
+            label: item.label,
+            href: item.href,
+            icon: icons[item.icon],
+            active: item.href !== undefined && isActive(item.href, path),
+        })),
+    }));
+
+    return (
+        <div className="flex min-h-screen bg-surface-alt">
+            <AdminSidebar
+                className="sticky top-0 hidden h-screen lg:flex"
+                groups={groups}
+                tagline="Panel admin"
+                accountName={adminAccountPlaceholder.name}
+                accountRole={adminAccountPlaceholder.role}
+                accountInitials={adminAccountPlaceholder.initials}
+            />
+            <main className="min-w-0 flex-1 px-4 py-8 lg:px-10">{children}</main>
+        </div>
+    );
+}

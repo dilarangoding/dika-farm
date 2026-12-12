@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { ReactNode } from 'react';
 import type { AdminNavigationItem } from '@/components/admin/navigation';
 import { cn } from '@/lib/utils';
 
@@ -33,10 +34,11 @@ export function AdminBottomNav({
         >
             <ul className="flex">
                 {items.map((item) => (
-                    <li key={item.href} className="min-w-0 flex-1">
-                        <Link
+                    <li key={item.label} className="min-w-0 flex-1">
+                        <ItemTag
                             href={item.href}
                             aria-current={item.active ? 'page' : undefined}
+                            aria-disabled={item.href ? undefined : true}
                             className="flex min-h-14 flex-col items-center gap-1 pt-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest"
                         >
                             <span
@@ -60,10 +62,31 @@ export function AdminBottomNav({
                             >
                                 {item.label}
                             </span>
-                        </Link>
+                        </ItemTag>
                     </li>
                 ))}
             </ul>
         </nav>
+    );
+}
+
+/** A link, or a non-interactive element for an item without a destination. */
+function ItemTag({
+    href,
+    children,
+    ...props
+}: {
+    href?: string;
+    children: ReactNode;
+    className: string;
+    'aria-current'?: 'page';
+    'aria-disabled'?: boolean;
+}) {
+    return href ? (
+        <Link href={href} {...props}>
+            {children}
+        </Link>
+    ) : (
+        <div {...props}>{children}</div>
     );
 }

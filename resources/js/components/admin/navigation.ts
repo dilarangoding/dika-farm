@@ -8,7 +8,8 @@ import type { ReactNode } from 'react';
  */
 export type AdminNavigationItem = {
     label: string;
-    href: string;
+    /** Destination; an item without one is shown but unavailable (not a link, `aria-disabled`), e.g. a module whose page does not exist yet. */
+    href?: string;
     /** Icon element, e.g. `<LayoutDashboard />` (24px, stroke from the global rule). */
     icon: ReactNode;
     active?: boolean;

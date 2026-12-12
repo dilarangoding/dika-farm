@@ -2,6 +2,10 @@ import {
     BookOpen, ChartNoAxesColumn, Download, ImageIcon, LayoutDashboard, Plus,
     SlidersHorizontal, Sprout, Wallet,
 } from 'lucide-react';
+import { AdminCard } from '@/components/admin/admin-card';
+import { AdminPageHeader } from '@/components/admin/admin-page-header';
+import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
+import { AdminTabNav } from '@/components/admin/admin-tab-nav';
 import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
 import type { AdminNavigationGroup, AdminNavigationItem } from '@/components/admin/navigation';
@@ -123,6 +127,27 @@ export function AdminShowcase() {
             >
                 <div className="rounded-control bg-surface-alt"><StatCardsFixture /></div>
                 <div className="mt-4"><ViewportFrame embedId="stat-cards" height={640} initialWidth={375} /></div>
+            </Example>
+            <Example
+                title="AdminPageHeader, AdminCard, AdminTabNav, AdminTable (Phase 7A)"
+                notes="Shared by the Dashboard, Catat Penjualan and Riwayat Transaksi pages. Header: caption/breadcrumb, Forest h1, muted description, actions on the right. Tabs are page links (second tab unavailable: no href). Table: semantic markup, right-aligned amounts, local horizontal scroll. Fixture data only."
+                code={`<AdminPageHeader eyebrow="Buku kas usaha" title="Riwayat transaksi" actions={…} />\n<AdminTabNav label="Buku kas" items={[…]} />\n<AdminCard><AdminTable>…</AdminTable></AdminCard>`}
+            >
+                <NavigationGuard>
+                    <div className="flex flex-col gap-4 rounded-control bg-surface-alt p-6">
+                        <AdminPageHeader eyebrow="Buku kas usaha" title="Judul halaman contoh" description="Deskripsi contoh (fixture)." />
+                        <AdminTabNav label="Contoh" items={[{ label: 'Aktif', href: link('tab-a'), active: true }, { label: 'Belum tersedia' }]} />
+                        <AdminCard className="p-6">
+                            <AdminTable>
+                                <thead><tr><AdminTh>Nama</AdminTh><AdminTh align="right">Jumlah</AdminTh></tr></thead>
+                                <tbody>
+                                    <tr><AdminTd>Baris contoh 1</AdminTd><AdminTd align="right">Rp0</AdminTd></tr>
+                                    <tr><AdminTd>Baris contoh 2</AdminTd><AdminTd align="right">Rp0</AdminTd></tr>
+                                </tbody>
+                            </AdminTable>
+                        </AdminCard>
+                    </div>
+                </NavigationGuard>
             </Example>
         </ShowcaseSection>
     );

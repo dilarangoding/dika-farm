@@ -88,22 +88,34 @@ export function AdminSidebar({
                                 aria-labelledby={group.title ? titleId : undefined}
                                 className="flex flex-col gap-1"
                             >
-                                {group.items.map((item) => (
-                                    <li key={item.href}>
-                                        <Link
-                                            href={item.href}
-                                            aria-current={item.active ? 'page' : undefined}
-                                            className={cn(
-                                                'flex h-12 items-center gap-2 rounded-control px-4 text-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest [&_svg]:shrink-0',
-                                                item.active
-                                                    ? 'bg-surface-soft font-semibold text-forest'
-                                                    : 'text-content',
+                                {group.items.map((item) => {
+                                    const itemClasses = cn(
+                                        'flex h-12 items-center gap-2 rounded-control px-4 text-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest [&_svg]:shrink-0',
+                                        item.active
+                                            ? 'bg-surface-soft font-semibold text-forest'
+                                            : 'text-content',
+                                    );
+
+                                    return (
+                                        <li key={item.label}>
+                                            {item.href ? (
+                                                <Link
+                                                    href={item.href}
+                                                    aria-current={item.active ? 'page' : undefined}
+                                                    className={itemClasses}
+                                                >
+                                                    {item.icon}
+                                                    {item.label}
+                                                </Link>
+                                            ) : (
+                                                <span aria-disabled="true" className={cn(itemClasses, 'cursor-default')}>
+                                                    {item.icon}
+                                                    {item.label}
+                                                </span>
                                             )}
-                                        >
-                                            {item.icon}
-                                            {item.label}
-                                        </Link>
-                                    </li>
+                                        </li>
+                                    );
+                                })}
                                 ))}
                             </ul>
                         </div>
