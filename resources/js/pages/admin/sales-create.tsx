@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { SaleForm } from '@/components/admin/sales/sale-form';
 import { AdminLayout } from '@/layouts/admin-layout';
+import { transactions } from '@/routes/admin';
 
 /** Destinations used by this page; set when the target page exists. */
-const destinations: { transactions?: string } = {};
+const destinations: { transactions?: string } = { transactions: transactions().url };
 
 /**
  * Catat penjualan baru (route `admin.sales`, `/admin/penjualan/baru`, local

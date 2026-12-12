@@ -312,6 +312,10 @@ Local environment only. Refresh Wayfinder first (`php artisan wayfinder:generate
 | AD-03 | Dashboard layout | Header with two actions (first disabled), four stat cards in a row, "Belum lunas" card (6 rows) beside the 380 px column with ranking bars and two stock rows. | Not checked |
 | AD-04 | Dashboard data | Caption "6 transaksi · sisa tagihan Rp12.250.000"; badges DP (Harvest) / Belum Dibayar (Clay); Terbatas / Habis badges. | Not checked |
 | AD-05 | Tandai lunas overlay | Click "Tandai lunas" on Bu Rina: 480 px modal over a dark scrim, amounts Rp2.500.000 / Rp1.000.000 / Rp1.500.000, date field (6 Desember 2026, popover works), note field, Batal closes, save disabled; Escape and X close; focus returns to the trigger. | Not checked |
+| AD-07 | Catat penjualan | Four numbered cards + 360 px Ringkasan beside them; initial sample (Bu Rina, 300 × Rp5.000 + 100 × Rp8.000 + Rp200.000 = Rp2.500.000; DP Rp1.000.000 → sisa Rp1.500.000); changing a product reprices its row; add/remove rows (last row cannot be removed); switching Ambil/Kirim keeps values (pickup hides address and date); Lunas hides the Harvest box; "Simpan transaksi" disabled; "Batal" and the breadcrumb open Riwayat. | Not checked |
+| AD-08 | Riwayat transaksi | Header, tabs (second/third unavailable), search 300 px, chips "Semua · 10 / Belum Dibayar · 2 / DP · 4 / Lunas · 4", month select, table with 8 rows on page 1 and 2 on page 2 (pagination 1–2), badges and "Dibayar …" captions, disabled edit icons; search "darto" → 1 row; chip filters; empty message. | Not checked |
+| AD-09 | Navigation flow | Dashboard ↔ Riwayat ↔ Catat penjualan links work; no link leads to a 404; unavailable items are inert; no "Detail Transaksi" exists (no design). | Not checked |
+| AD-10 | Non-local environment | With `APP_ENV=production` (scratch copy) the three admin URLs return 404 (do not cache routes in this working copy). | Not checked |
 | AD-06 | Console | No console errors or React warnings. | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)

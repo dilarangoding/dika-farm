@@ -1,0 +1,44 @@
+import { cn } from '@/lib/utils';
+
+/** "Menampilkan x dari y transaksi" and numbered page buttons (36 px squares, current page Forest). Local presentation only. */
+export function HistoryPagination({
+    shown,
+    total,
+    page,
+    pageCount,
+    onPageChange,
+}: {
+    shown: number;
+    total: number;
+    page: number;
+    pageCount: number;
+    onPageChange: (page: number) => void;
+}) {
+    return (
+        <div className="mt-4 flex items-center justify-between gap-4">
+            <p className="text-caption text-content-muted">Menampilkan {shown} dari {total} transaksi</p>
+            {pageCount > 1 ? (
+                <nav aria-label="Halaman riwayat">
+                    <ul className="flex gap-2">
+                        {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
+                            <li key={number}>
+                                <button
+                                    type="button"
+                                    aria-current={number === page ? 'page' : undefined}
+                                    aria-label={`Halaman ${number}`}
+                                    onClick={() => onPageChange(number)}
+                                    className={cn(
+                                        'grid size-9 cursor-pointer place-items-center rounded-control border text-label focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
+                                        number === page ? 'border-forest bg-primary text-white' : 'border-line bg-surface text-content',
+                                    )}
+                                >
+                                    {number}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            ) : null}
+        </div>
+    );
+}

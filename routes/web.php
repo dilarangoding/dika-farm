@@ -42,5 +42,6 @@ if (app()->environment('local')) {
         ->group(function () {
             Route::inertia('/', 'admin/dashboard')->name('dashboard');
             Route::inertia('/penjualan/baru', 'admin/sales-create')->name('sales');
+            Route::inertia('/transaksi', 'admin/transactions')->name('transactions');
         });
 }

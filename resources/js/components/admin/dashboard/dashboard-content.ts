@@ -1,4 +1,4 @@
-import { sales } from '@/routes/admin';
+import { sales, transactions } from '@/routes/admin';
 
 /**
  * TEMPORARY PRESENTATION DATA for the Dashboard (Admin · Dashboard.png).
@@ -33,4 +33,4 @@ export const stockAttention = [
 ] as const;
 
 /** Destinations of the Dashboard actions; set when the page exists. */
-export const dashboardDestinations: { sales?: string; transactions?: string } = { sales: sales().url };
+export const dashboardDestinations: { sales?: string; transactions?: string } = { sales: sales().url, transactions: transactions().url };

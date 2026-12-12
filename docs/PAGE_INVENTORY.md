@@ -88,6 +88,9 @@ Source `pages/public/order.tsx`, route `order` (`/pemesanan`), references: both 
 ## Phase 6 — Public Mobile (implemented by static review, awaiting manual verification)
 All nine public pages (ten finals; the order form's two states share one implementation) have responsive mobile layouts in the same components, reference files in `final-desain/public/mobile/`. Details, conflicts and provisional tablet behavior: `ARCHITECTURE.md` § Phase 6. Missing assets and production content are unchanged (photography, specs, article bodies, testimonials, contact/location data).
 
+## Phase 7A — Admin desktop (implemented by static review, awaiting manual verification)
+Implemented: Dashboard (`/admin`), Catat Penjualan (`/admin/penjualan/baru`), Riwayat Transaksi (`/admin/transaksi`), Tandai Lunas overlay (from the Dashboard rows). Not in this batch: Pengeluaran Operasional, Laporan Keuangan (4 variants), Katalog Bibit (Daftar, Ubah, Konfirmasi Hapus), Konten (Artikel, Tulis Artikel, Galeri & Testimoni, Pengaturan Kontak). **No design exists for a transaction detail**; `Panel Foto.png` and `Utama.png` remain unconfirmed. Details: `ARCHITECTURE.md` § Phase 7A.
+
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
 
