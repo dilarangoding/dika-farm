@@ -22,7 +22,7 @@ export function CatalogIntro({
         <section aria-labelledby="catalog-title" className="bg-surface-alt">
             <div className="layout-container pt-6 pb-5">
                 <Breadcrumb items={[{ label: 'Beranda', href: home().url }, { label: 'Katalog Bibit' }]} />
-                <h1 id="catalog-title" className="mt-4 text-h2 text-forest lg:text-h1">Katalog Bibit</h1>
+                <h1 id="catalog-title" className="mt-4 text-title-mobile text-forest lg:text-h1">Katalog Bibit</h1>
                 <p className="mt-2 text-body text-content-muted">
                     Harga yang tertera adalah harga satuan dasar. Untuk pembelian partai besar, hubungi kami via WhatsApp.
                 </p>

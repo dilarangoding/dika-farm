@@ -17,7 +17,7 @@ export function OrderIntro({ product }: { product: SampleProduct }) {
                             { label: 'Pesan' },
                         ]}
                     />
-                    <h1 id="order-title" className="mt-2 text-h2 text-forest lg:text-h1">Formulir Pemesanan</h1>
+                    <h1 id="order-title" className="mt-2 text-title-mobile text-forest lg:text-h1">Formulir Pemesanan</h1>
                     <p className="mt-2 text-caption text-content-muted lg:text-body">{orderCopy.intro}</p>
                 </div>
             </div>

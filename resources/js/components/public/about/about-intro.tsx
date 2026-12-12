@@ -12,7 +12,7 @@ export function AboutIntro() {
                 <div>
                     <Breadcrumb items={[{ label: 'Beranda', href: home().url }, { label: 'Profil & Alur' }]} />
                     <SectionMarker className="mt-3" number="01">{aboutIntro.overline}</SectionMarker>
-                    <h1 id="about-title" className="mt-3 text-h2 text-forest lg:text-h1">{aboutIntro.title}</h1>
+                    <h1 id="about-title" className="mt-3 text-title-mobile text-forest lg:text-h1">{aboutIntro.title}</h1>
                     <p className="mt-3 text-body text-content-muted lg:text-body-lg">{aboutIntro.text}</p>
                 </div>
                 <img src={samplePhoto} alt="" className="h-55 w-full rounded-hero object-cover" />

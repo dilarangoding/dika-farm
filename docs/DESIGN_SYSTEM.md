@@ -37,6 +37,8 @@ Font: **Plus Jakarta Sans**, single family; minimum size 12 px.
 | Caption | 12/18 | Regular | – |
 | Badge | 12/16 | SemiBold | – |
 | Overline | 12/16 | Bold, UPPERCASE | +1.2 |
+**Public mobile headings (Phase 7A, measured on the mobile finals at 2× zoom against the desktop finals):** hero title ≈ 24 px, page titles ≈ 20 px, section headings ≈ 16 px, none of which matches Display (mobile) 36 / H1 28 / H2 22. Tokens `text-hero-mobile` (24/32 ExtraBold), `text-title-mobile` (20/28 Bold), `text-section-mobile` (16/24 Bold) were added to `app.css` (and to the `cn()` merge list) and are used below `lg` only; the desktop styles are unchanged. Line-heights are Estimated.
+
 H2–Label tracking: **U** (assume none). Instrument Sans was replaced in Phase 2.
 
 ## Spacing, radius, shadow

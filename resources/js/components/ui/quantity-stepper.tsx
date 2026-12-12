@@ -13,6 +13,12 @@ export type QuantityStepperProps = Omit<
     max?: number;
     step?: number;
     disabled?: boolean;
+    /**
+     * `round` (default): 44 px circular buttons (Stepper · Jumlah Bibit.pdf).
+     * `square`: 48 px rounded-square buttons and a 48 px field with an 8 px gap
+     * (the Formulir Pemesanan finals, desktop and mobile). Behavior is identical.
+     */
+    variant?: 'round' | 'square';
     /** Field attributes (the value is submitted with forms when `name` is set). */
     id?: string;
     name?: string;
@@ -24,7 +30,7 @@ export type QuantityStepperProps = Omit<
 };
 
 const buttonClasses =
-    'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-surface-soft text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50';
+    'grid shrink-0 cursor-pointer place-items-center bg-surface-soft text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50';
 
 /**
  * Controlled numeric stepper: decrement button, read-only value field,
@@ -44,6 +50,7 @@ export function QuantityStepper({
     max = Number.POSITIVE_INFINITY,
     step = 1,
     disabled = false,
+    variant = 'round',
     id,
     name,
     'aria-label': ariaLabel,
@@ -60,6 +67,8 @@ export function QuantityStepper({
         min <= max &&
         Number.isFinite(step) &&
         step > 0;
+    const square = variant === 'square';
+    const buttonShape = square ? 'size-12 rounded-control' : 'size-11 rounded-full';
     const canDecrement = !disabled && isConfigValid && value > min;
     const canIncrement = !disabled && isConfigValid && value < max;
 
@@ -86,13 +95,16 @@ export function QuantityStepper({
     };
 
     return (
-        <div className={cn('flex items-center gap-3', className)} {...props}>
+        <div
+            className={cn('flex items-center', square ? 'gap-2' : 'gap-3', className)}
+            {...props}
+        >
             <button
                 type="button"
                 aria-label={decrementLabel}
                 disabled={!canDecrement}
                 onClick={decrement}
-                className={buttonClasses}
+                className={cn(buttonClasses, buttonShape)}
             >
                 <Minus className="size-4" aria-hidden="true" />
             </button>
@@ -110,14 +122,14 @@ export function QuantityStepper({
                 aria-labelledby={ariaLabelledby}
                 aria-describedby={ariaDescribedby}
                 onKeyDown={handleKeyDown}
-                className="h-11 min-w-0 flex-1 [appearance:textfield] rounded-control border border-line bg-surface px-4 text-center text-h3 font-bold text-content focus-visible:border-forest focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                className={cn('min-w-0 flex-1 [appearance:textfield] rounded-control border border-line bg-surface px-4 text-center text-h3 font-bold text-content focus-visible:border-forest focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none', square ? 'h-12' : 'h-11')}
             />
             <button
                 type="button"
                 aria-label={incrementLabel}
                 disabled={!canIncrement}
                 onClick={increment}
-                className={buttonClasses}
+                className={cn(buttonClasses, buttonShape)}
             >
                 <Plus className="size-4" aria-hidden="true" />
             </button>

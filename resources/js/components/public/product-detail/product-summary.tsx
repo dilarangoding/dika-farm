@@ -81,10 +81,10 @@ export function ProductSummary({
             </div>
             <div>
                 <p className="text-overline text-leaf uppercase">{product.category}</p>
-                <h1 id="product-title" className="mt-2 text-h2 text-content lg:text-h1">{product.name}</h1>
+                <h1 id="product-title" className="mt-2 text-title-mobile text-content lg:text-h1">{product.name}</h1>
                 <StatusBadge domain="availability" status={product.availability} className="mt-2" />
                 <p className="mt-4 flex items-baseline gap-2">
-                    <span className="text-h2 text-forest lg:text-h1">{formatRupiah(product.unitPrice)}</span>
+                    <span className="text-title-mobile text-forest lg:text-h1">{formatRupiah(product.unitPrice)}</span>
                     <span className="text-caption text-content-muted">/ {sampleProductUnit} · harga satuan dasar</span>
                 </p>
                 <div className="mt-3.5 flex flex-col gap-3">

@@ -82,6 +82,7 @@ export function OrderForm({
                 <div>
                     <p id="order-quantity-label" className="text-label text-content">Jumlah Bibit ({sampleProductUnit})</p>
                     <QuantityStepper
+                        variant="square"
                         className="mt-2"
                         aria-labelledby="order-quantity-label"
                         aria-describedby="order-quantity-helper"

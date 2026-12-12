@@ -8,7 +8,7 @@ export function ContactFulfilment() {
     return (
         <div className="bg-surface-alt">
             <section aria-labelledby="contact-fulfilment-title" className="layout-container pt-8 pb-10">
-                <h2 id="contact-fulfilment-title" className="text-h3 text-content lg:text-h2">{contactCopy.fulfilmentTitle}</h2>
+                <h2 id="contact-fulfilment-title" className="text-section-mobile text-content lg:text-h2">{contactCopy.fulfilmentTitle}</h2>
                 <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
                     {fulfilmentOptions.map((option) => {
                         const Icon = icons[option.icon];

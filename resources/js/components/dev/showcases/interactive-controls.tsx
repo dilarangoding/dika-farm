@@ -68,6 +68,7 @@ export function InteractiveControlsShowcase() {
             >
                 <div className="grid max-w-xl gap-6">
                     <div><p className="mb-1 text-label">min 10 · max 200 · step 10 → {qty}</p><QuantityStepper aria-label="Jumlah contoh 1" value={qty} min={10} max={200} step={10} onChange={setQty} /></div>
+                    <div><p className="mb-1 text-label">variant="square" (Formulir Pemesanan, 48 px) → {qty}</p><QuantityStepper variant="square" aria-label="Jumlah kotak" value={qty} min={10} max={200} step={10} onChange={setQty} /></div>
                     <div><p className="mb-1 text-label">min 0 · max 100 · step 25 → {qty2}</p><QuantityStepper aria-label="Jumlah contoh 2" value={qty2} min={0} max={100} step={25} onChange={setQty2} /></div>
                     <div><p className="mb-1 text-label">out of range (value 5, min 10) → {outOfRange}</p><QuantityStepper aria-label="Jumlah di luar rentang" value={outOfRange} min={10} max={200} step={10} onChange={setOutOfRange} /></div>
                     <div><p className="mb-1 text-label">invalid config (min 10 &gt; max 5) → {badConfig}</p><QuantityStepper aria-label="Konfigurasi tidak valid" value={badConfig} min={10} max={5} step={1} onChange={setBadConfig} /></div>

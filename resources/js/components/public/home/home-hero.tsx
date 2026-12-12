@@ -40,7 +40,7 @@ export function HomeHero({
                 </>
             ) : null}
             <div className="layout-container w-full pb-6 lg:pb-14">
-                <h1 id="home-hero-title" className="text-h2 font-extrabold text-white lg:text-display-desktop">
+                <h1 id="home-hero-title" className="text-hero-mobile text-white lg:text-display-desktop">
                     Solusi bibit
                     <br />
                     <span className="text-harvest">produktif Anda</span>

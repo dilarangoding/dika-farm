@@ -10,7 +10,7 @@ export function AboutHighlightsAndProcess() {
                 <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
                     {aboutHighlights.map((item) => (
                         <li key={item.value} className="border-l border-forest pl-3">
-                            <p className="text-h3 text-forest lg:text-h2">{item.value}</p>
+                            <p className="text-section-mobile text-forest lg:text-h2">{item.value}</p>
                             <p className="text-caption text-content-muted">{item.label}</p>
                         </li>
                     ))}

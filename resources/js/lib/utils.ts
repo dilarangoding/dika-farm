@@ -13,6 +13,9 @@ const twMerge = extendTailwindMerge({
             text: [
                 'display-desktop',
                 'display',
+                'hero-mobile',
+                'title-mobile',
+                'section-mobile',
                 'h1',
                 'h2',
                 'h3',

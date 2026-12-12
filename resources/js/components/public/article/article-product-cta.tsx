@@ -27,7 +27,7 @@ export function ArticleProductCta({
             <section aria-labelledby="article-product-title" className="layout-container">
                 <div className="mx-auto max-w-180 pt-8 pb-10">
                     <SectionMarker number="01">Bibit di artikel ini</SectionMarker>
-                    <h2 id="article-product-title" className="mt-2 text-h3 text-content lg:text-h2">{heading}</h2>
+                    <h2 id="article-product-title" className="mt-2 text-section-mobile text-content lg:text-h2">{heading}</h2>
                     <div className="mt-5 flex items-center gap-3">
                         <ProductCard className="w-41 shrink-0" imageSrc={samplePhoto} imageAlt="" href={productHref(product)} {...product} />
                         <div className="flex min-w-0 flex-1 flex-col gap-3">

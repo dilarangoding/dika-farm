@@ -22,7 +22,7 @@ export function ArticleListingIntro({
         <section aria-labelledby="articles-title" className="bg-surface-alt">
             <div className="layout-container pt-6 pb-5">
                 <Breadcrumb items={[{ label: 'Beranda', href: home().url }, { label: 'Artikel' }]} />
-                <h1 id="articles-title" className="mt-4 text-h2 text-forest lg:text-h1">Artikel &amp; Panduan</h1>
+                <h1 id="articles-title" className="mt-4 text-title-mobile text-forest lg:text-h1">Artikel &amp; Panduan</h1>
                 <p className="mt-2 text-body text-content-muted">
                     Cara menanam, menyiram, memupuk, dan merawat bibit setelah dibeli. Plus cerita seputar kopi dan aren.
                 </p>
