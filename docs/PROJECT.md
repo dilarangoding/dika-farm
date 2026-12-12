@@ -18,7 +18,7 @@ Business rules (payments, order lifecycle, roles) are **not** specified here; th
 | Utilities installed | `clsx`, `tailwind-merge` (`cn()` in `resources/js/lib/utils.ts`) |
 | Routing | `laravel/wayfinder ^0.1.14`; single route `/` → `welcome` page |
 | Dev tooling | Pest 5, Pint, Larastan (phpstan), Laravel Boost 2.2 (MCP + skills) |
-| Database | sqlite (per `.env.example`); only default users/cache/jobs migrations; model `User` only |
+| Database | MySQL 8.4 in Docker Compose (`compose.yaml`, service `mysql`, volume `mysql-data`, published on `127.0.0.1:${DB_PORT:-3306}`); Laravel/PHP/Vite run natively. Default connection `mysql`; credentials in the git-ignored `.env` (placeholders in `.env.example`). Tests still use in-memory sqlite via `phpunit.xml`. Only default users/cache/jobs migrations; model `User` only |
 | Not installed | Auth/starter kit, shadcn/ui, Radix UI, any component/icon/date/chart library, `class-variance-authority` |
 | Fonts | Vite `fonts:` config (`laravel-vite-plugin`, Bunny provider, `@fonts` in `app.blade.php`) loads Plus Jakarta Sans 400/600/700/800 (changed in Phase 2 from Instrument Sans) |
 | Existing frontend | `pages/welcome.tsx` (starter), `lib/utils.ts`, `types/{auth,index,global.d,vite-env.d}.ts`; no components/layouts |

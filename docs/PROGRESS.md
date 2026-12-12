@@ -17,6 +17,8 @@
 
 - C-01 (foundational UI): `lucide-react` installed; icon mapping documented; `Button`, `Badge`, `Input`, `Textarea`, `Chip` in `resources/js/components/ui/`; lint/fmt exclusion for `components/ui/*` removed; `cn()` taught the custom tokens; global 1.75 icon stroke. Details in `COMPONENTS.md` §C-01.
 
+- Infrastructure: local MySQL 8.4 via Docker Compose; `.env` switched to MySQL; existing migrations applied to the new database and the Laravel connection confirmed (`php artisan db:show`). Independent of the UI roadmap.
+
 ## Not verified
 No build, dev server, lint, format, type check, test or browser check has been run for Phase 2 or C-01 (both phases prohibited it). C-01 components were only reviewed statically; Tailwind class generation, tailwind-merge behavior with custom tokens, `aria-invalid:` variants, focus styles and visual fidelity need manual verification. Tailwind 4.3.5 supports the `--text-*--font-weight/--letter-spacing` theme keys (checked in the installed package source), but the generated CSS and font loading have not been exercised.
 

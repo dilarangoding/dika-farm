@@ -43,6 +43,12 @@ Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`
 - Style helpers that are not components (`button-styles.ts`, `field-styles.ts`) live in separate files from the `.tsx` components, to keep component files exporting only components (React Fast Refresh convention). Lint was not run, so this is precautionary.
 - Dependency added: `lucide-react` 1.90.0 (npm; `package.json` and `package-lock.json`). Radix not installed (no C-01 component needs it).
 
+## Local database (infrastructure)
+- `compose.yaml` runs only MySQL 8.4 (utf8mb4, healthcheck, named volume). Start: `docker compose up -d --wait`; stop: `docker compose down` (data kept; `-v` deletes it).
+- Setup: copy `.env.example` to `.env`, set `DB_PASSWORD` and `DB_ROOT_PASSWORD`, then `docker compose up -d --wait` and `php artisan migrate`. Compose refuses to start if either password is unset. The port is bound to localhost only; change `DB_PORT` if 3306 is taken (Laravel reads the same variable).
+- Session, cache and queue still use the `database` driver, so they now live in MySQL. `composer setup` now requires the container to be running first.
+- `database/database.sqlite` is no longer used by the app; it is left in place (ignored by git).
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

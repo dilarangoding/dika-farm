@@ -1,0 +1,29 @@
+# Local development database only. Laravel, Vite and PHP run natively on the host.
+# Credentials come from .env (see .env.example); nothing secret is stored here.
+name: dikafarm
+
+services:
+    mysql:
+        image: mysql:8.4
+        restart: unless-stopped
+        command:
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_unicode_ci
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE:-dikafarm}
+            MYSQL_USER: ${DB_USERNAME:-dikafarm}
+            MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+        ports:
+            - '127.0.0.1:${DB_PORT:-3306}:3306'
+        volumes:
+            - mysql-data:/var/lib/mysql
+        healthcheck:
+            test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+            interval: 5s
+            timeout: 5s
+            retries: 20
+            start_period: 20s
+
+volumes:
+    mysql-data:
