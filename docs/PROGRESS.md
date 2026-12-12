@@ -1,13 +1,14 @@
 # Progress
 
-**Current phase:** Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06), **not runtime-verified**. Phase 4 (Component Playground / verification) pending authorization.
+**Current phase:** Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06 + Callout), **not runtime-verified**. Phase 4: component playground **implemented** (route `/dev/components`, local environment only) and verification checklist prepared; **manual verification not started** (user task). Phase 5 not authorized.
 
 | Phase | Status |
 |---|---|
 | 0 Project Initialization | Complete |
 | 1 Design System Discovery | Complete |
 | 2 Design Tokens | Complete (not runtime-verified) |
-| 3 Reusable Components | In progress: C-01–C-06 implemented (implementation-complete for the documented inventory), **not runtime-verified** |
+| 3 Reusable Components | Implementation-complete: C-01–C-06 implemented (implementation-complete for the documented inventory), **not runtime-verified** |
+| 4 Component Playground | Implemented (not run); manual verification: Not checked |
 
 ## Completed
 - Phase 0: repository inspected; `AGENTS.md` project rules, `CLAUDE.md`, `docs/*`, `docs/ui/README.md`, skill `dikafarm-design-system` (`.agents/skills/` + `.claude/skills/`).
@@ -24,6 +25,7 @@
 - C-05 (public components): `SiteHeader`, `MobileMenu`, `SiteFooter`/`SiteFooterColumn`, `FloatingWhatsApp`, `ProductCard`, `ArticleCard`, `TestimonialCard`, `StepItem`, `SectionMarker` in `resources/js/components/public/`; `layout-container` max-width adjusted. GalleryCard deferred (single-page pattern). C-04 decisions recorded (logo asset approved, StatusBadge mappings kept, WhatsApp destinations configurable). Details in `COMPONENTS.md` §C-05.
 - C-06 (admin): `AdminSidebar`, `AdminBottomNav`, `StatCard` (+ `navigation.ts`) in `resources/js/components/admin/`; sidebar token corrected to 248 px (conflict documented); C-05 decisions recorded; final Phase 3 inventory reconciliation in `COMPONENTS.md`. No dependencies added.
 - Phase 3 follow-up: reusable `Callout` (`ui/callout.tsx`) implemented from the finals (Sky info tone, optional icon/title); the info-callout gap is closed. C-06 decisions recorded (248 px sidebar token kept, bottom-nav pill kept, AdminBottomNav positioning left to AdminLayout, separate public/admin nav types, tablet provisional, Akun deferred).
+- Phase 4: playground (`routes/web.php` local-only route, `pages/dev/components.tsx`, `components/dev/*`) and `COMPONENT_VERIFICATION.md` created. Not run, not runtime-verified.
 - Infrastructure: local MySQL 8.4 via Docker Compose; `.env` switched to MySQL; existing migrations applied to the new database and the Laravel connection confirmed (`php artisan db:show`). Independent of the UI roadmap.
 
 ## Not verified
@@ -41,16 +43,8 @@ No build, dev server, lint, format, type check, test or browser check has been r
 ## Deferred dependencies
 `@radix-ui/*`, `lucide-react`, `react-day-picker`, `recharts` — install only with the authorizing task.
 
-## Phase 4 verification backlog (single consolidated list)
-Nothing below has been verified at runtime; all items belong to Phase 4 manual verification.
-- **Visual foundation:** Plus Jakarta Sans loading (incl. weight 500 from Bunny); Tailwind utility generation for the custom tokens; custom tailwind-merge token behavior (`text-label` + color, `rounded-control`, etc.).
-- **C-01:** Button visual fidelity (outline border width, accent text color); Input/Textarea invalid states (`aria-invalid:` variants); focus and disabled styles; Chip hit-area overlap (44 px extension) and unselected weight 500; official brand icon appearance (filled glyphs vs the sheet's line style).
-- **C-02:** Switch interaction; RadioCard keyboard navigation; QuantityStepper boundaries and read-only field; SegmentedControl and Tabs narrow-screen overflow.
-- **C-03:** Select chevron open-state rotation and small-viewport behavior; Popover positioning; Calendar keyboard navigation (DayPicker v10 classNames/DOM); DatePicker clearing requirement; DateRangePopover date-format deviation, disabled-date limitation and preset chip touch targets; Modal and BottomSheet focus behavior; overlay scrolling/viewport behavior.
-- **C-05:** header navigation behavior (inline nav ≥1024, active underline, tablet fallback to the mobile presentation); mobile menu interaction (modal dialog, focus trap/return, link-close, Escape, scroll); responsive footer layout (2 → 4 columns, paddings); floating WhatsApp positioning (mobile 16 px, desktop 32 px Estimated, safe area, z-index vs overlays, chooser Popover); missing or invalid WhatsApp destinations (SiteHeader/MobileMenu/FloatingWhatsApp omit the control; `WhatsAppButton` alone renders an anchor without `href`); ProductCard and ArticleCard visual fidelity (fixed 140/160 px image heights, typography sizes, no shadow); image aspect ratios and cropping (`object-cover`); narrow-screen behavior (long names/prices, 360 px, 2-column grid); TestimonialCard star rendering (Lucide vs glyph) and background override; `layout-container` 1200 px content width; Badge height (C-01: 26 px with the transparent border vs 24 px in Sistem Visual for non-neutral badges).
-- **C-06:** AdminSidebar dimensions (248 px, 215 px items) and visual fidelity (logo block, overlines, account card); admin navigation active states (sidebar fill/semibold vs. bottom-nav pill — PDF vs finals conflict); admin navigation icon mappings (Lucide choices incl. `Plus` for Catat penjualan, `SlidersHorizontal` for Pengaturan kontak/Akun); sidebar scrolling behavior with long groups/small heights; AdminBottomNav touch targets (≥ 44 px), mobile safe-area handling (`env(safe-area-inset-bottom)`) and narrow-screen behavior (label truncation with 4+ items); StatCard visual fidelity (desktop vs compact sizes, highlight tone) and content overflow (long values/descriptions); tablet (768–1023) stat card/navigation presentation (Unspecified).
-- **Callout:** Sky Light/Sky rendering, optional icon/title layouts, wrapping of long text, and the Estimated padding/radius/type sizes.
-- **C-04:** Logo rendering (circular crop of the JPEG, sizes 36/40, sharpness); WhatsAppButton URL/new-tab behavior and icon size; StatusBadge tone rendering.
+## Phase 4 verification
+The consolidated manual verification checklist (all previously recorded backlog items, with procedures, expected results, viewports and status fields) lives only in `COMPONENT_VERIFICATION.md`; it is not duplicated here. All checks are **Not checked** until the user records results there.
 
 ## Phase 3 completion
 All components documented in the design-system PDFs and `COMPONENTS.md` are implemented (final reconciliation in `COMPONENTS.md` §C-06). Finals-only patterns (tables, pagination, checkbox, progress bars, charts, rich-text, toast, info callout, photo upload) are deferred to page slicing or blocked by missing specifications; the info/alert callout was later implemented as `Callout`. Phase 3 is **not** runtime-verified.

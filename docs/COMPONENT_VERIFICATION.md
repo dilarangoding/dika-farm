@@ -1,0 +1,104 @@
+# Component Verification Checklist
+
+The single editable manual verification record for Phase 4. **Nothing here has been verified**: every status starts as `Not checked`. `docs/PROGRESS.md` links here instead of keeping its own copy. Record outcomes and observations directly in the tables below.
+
+**Statuses:** `Not checked` · `Passed` · `Failed` · `Blocked` · `Accepted deviation`.
+
+## How to open the playground
+1. `docker compose up -d --wait` (MySQL; sessions use the `database` driver).
+2. `composer run dev` — or, in two terminals, `php artisan serve` and `npm run dev`.
+3. Open `http://localhost:8000/dev/components` (the route exists only when `APP_ENV=local`; `.env` currently uses `local`).
+4. Never run `php artisan route:cache` in a local environment that is deployed: the route list is frozen at cache time.
+
+## Inspecting viewport-dependent behavior
+Tailwind `sm:/md:/lg:` utilities respond to the **browser viewport**, not to the width of a container. A narrow `div` therefore does not behave like a phone. Use either the browser's responsive mode (DevTools device toolbar) or the iframe *Frame width* controls in the C-05/C-06 sections (320/375/390/768/1024/1440 px; these are inspection targets, not design breakpoints). Safe-area behavior needs a real device or a simulator that reports `env(safe-area-inset-*)`.
+
+## 0. Setup and visual foundation
+Playground section: *Design foundation*.
+
+| ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
+|---|---|---|---|---|---|---|---|---|
+| F-01 | Plus Jakarta Sans loading | Sistem Visual §02; vite.config.ts fonts | Open the playground; inspect the typography rows and the weight rows (DevTools → Network/Computed font). | Family renders as Plus Jakarta Sans; weights 400/500/600/700/800 all visibly different; no fallback font; no console font errors. | Desktop | Not checked | External provider (Bunny); weight 500 Estimated for the unselected Chip only |  |
+| F-02 | Tailwind utility generation for custom tokens | resources/css/app.css | Check swatches, type scale, radius, shadow and layout examples; look for unstyled elements. | Every `text-*`, `bg-*`, `rounded-*`, `shadow-*`, `w-sidebar`, `max-w-page`, `layout-*` class has an effect; palette values show real hex (no '(not defined)'). | Desktop | Not checked | — |  |
+| F-03 | Custom tailwind-merge behavior | lib/utils.ts | Button/Chip/Input with `className` overrides (e.g. DateRangePopover chips `h-8`, Input `h-10`, StatCard `lg:text-h1`): confirm `text-label` is not dropped when combined with `text-white`/`text-forest`, and overrides win. | Font size/weight of labels preserved; overrides applied as intended. | Desktop | Not checked | — |  |
+| F-04 | Typography scale values | DESIGN_SYSTEM.md | Compare each row's *computed* line with its *spec* line. | Size/line-height/weight/letter-spacing match; overline tracking differs only in the documented provisional way. | Desktop | Not checked | Overline tracking provisional (0.1em) |  |
+| F-05 | Palette and semantic colors | Sistem Visual §01 | Compare swatch values with the PDF. | All hex values match. | Desktop | Not checked | — |  |
+| F-06 | Spacing, radius, shadow | Sistem Visual §03 | Compare visual examples with the PDF sheet. | Spacing steps 4–64, radii 8/12/16/24/full, shadows as documented. | Desktop | Not checked | Shadow color provisional (black) |  |
+| F-07 | Container width and grid | Sistem Visual §03; app.css | Read the live `layout-container` measurement at ≥1264 px and at 1024–1263 px; check grid columns at 360/768/1024. | Content width 1200 px on wide viewports; columns 4/8/12; margins 16/32; gutters 12/16/24; desktop margin 32 is provisional. | 360, 768, 1024, 1440 | Not checked | Desktop margin provisional; 1200 px content correction pending this check |  |
+| F-08 | Sidebar width token | Komponen Admin.pdf; finals | Read `w-sidebar` measurement. | 248 px. | Desktop | Not checked | Sistem Visual text says 260 (conflict, 248 chosen) |  |
+| F-09 | Icon inventory (31) | Sistem Visual §05 | Compare each rendered icon with the icon sheet; check 24 px size and 1.75 stroke for Lucide icons. | Each icon is recognizably the documented one; stroke weight uniform; brand glyphs filled. | Desktop | Not checked | Brand glyphs are filled vs line style in the sheet; 'close' Lucide matches not compared side by side |  |
+
+## 1. C-01 Foundational components
+Playground section: *C-01 Foundational*.
+
+| ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
+|---|---|---|---|---|---|---|---|---|
+| B-01 | Button variants fidelity | Sistem Visual §04 Tombol | Compare the five variants with the PDF at 100%. | Height 48, radius 12; primary Forest/white; outline 2 px Forest border; accent Harvest with Forest Deep text; whatsapp #177E46/white; link Forest text. | Desktop | Not checked | Outline border width and accent text color Estimated |  |
+| B-02 | Button keyboard focus and disabled | provisional | Tab through the buttons; look at disabled ones. | Visible 2 px outline on focus; disabled not focusable/clickable, 50% opacity. | Desktop | Not checked | Focus/disabled provisional; hover Unspecified |  |
+| B-03 | Anchor styled as button | button-styles.ts | Click/keyboard-activate the anchor example (blocked navigation is expected only in guarded previews). | Anchor looks identical to a primary Button; keyboard activation works. | Desktop | Not checked | — |  |
+| B-04 | Badge tones and height | Sistem Visual §04 | Read the measured heights next to each badge. | Dot + text, correct colors; heights compared with 24 px reference (26 px with transparent border is a known discrepancy). | Desktop | Not checked | Height 26 vs 24 (non-neutral) |  |
+| B-05 | Input/Textarea states | Sistem Visual §04 | Tab/click into each field; view invalid/disabled ones; type in them. | Forest 2 px focus; Clay 2 px invalid; Cream disabled; typing works; textarea resizes vertically. | Desktop | Not checked | `aria-invalid:` variants and focus styles unverified; Textarea height Unspecified |  |
+| B-06 | Chip selection, disabled, hit area | Chip · Interaktif.pdf | Click chips; tick 'Show hit areas'; check adjacent rows. | Selected = Forest fill; unselected weight 500; hit area extends to 44 px vertically; overlap appears only in the 2 px-gap rows. | Desktop, 375 | Not checked | Hit-area overlap requires design review |  |
+| B-07 | Brand icon appearance in buttons | brand-icons.tsx | View WhatsApp/Instagram glyphs on green/Forest backgrounds. | Glyphs crisp, centered, white on brand colors. | Desktop | Not checked | Ink-on-light usage pending brand confirmation |  |
+| B-08 | Callout | Order form / delete confirmation finals | View the four examples; check wrapping of the long unbroken text. | Sky Light panel, Sky text; icon aligned to the first line; no role on static ones; `role=status` present on the dynamic example (DevTools). | Desktop, 375 | Not checked | Padding/radius/type sizes Estimated |  |
+
+## 2. C-02 Interactive controls
+Playground section: *C-02*.
+
+| ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
+|---|---|---|---|---|---|---|---|---|
+| I-01 | Switch | Sakelar · Interaktif.pdf | Click/Space toggle; Tab focus; disabled ones. | 36×20 track, 16 knob; on Forest / off Line; focus ring visible; disabled inert. | Desktop | Not checked | No transition (Unspecified) |  |
+| I-02 | RadioCard keyboard and states | Radio · Cara Terima.pdf | Arrow keys within the group; Tab out; click; disabled card. | Single selection; arrows move/select; selected = Light Leaf + Forest border; disabled inert; icon slot visible. | Desktop, 375 | Not checked | Icon slot Estimated; padding Estimated |  |
+| I-03 | QuantityStepper boundaries | Stepper · Jumlah Bibit.pdf | Press −/+ at min/max; ArrowUp/Down in the field; out-of-range and invalid-config examples; disabled. | Buttons disable at boundaries; steps clamp; out-of-range shown unchanged until pressed; invalid config disables buttons; 44 px buttons. | Desktop, 375 | Not checked | Typing unsupported; min-1 vs 10–200 business conflict unresolved |  |
+| I-04 | SegmentedControl behavior and narrow overflow | Segmen · Periode Laporan.pdf | Arrow keys; click; 220 px container; disabled option. | Selection moves with arrows; Forest selected segment; behavior of overflow in the narrow container recorded. | Desktop, 320 | Not checked | Overflow behavior Unspecified (no scrolling implemented) |  |
+| I-05 | Tabs behavior and narrow overflow | Tab · Buku Kas.pdf | Arrows/Home/End; Tab into panel; disabled tab; 224 px container. | Roving focus, automatic activation, panels switch, Forest underline; overflow recorded. | Desktop, 320 | Not checked | Overflow Unspecified |  |
+
+## 3. C-03 Selection and overlays
+Playground section: *C-03*.
+
+| ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
+|---|---|---|---|---|---|---|---|---|
+| S-01 | Select open/close, keyboard, chevron | Dropdown · Bulan / Filter Bibit / Jenis Bibit | Open with click/Enter/Space/arrows; typeahead; Escape; outside click; focus return. | Panel same width as trigger, selected row Light Leaf + check; Escape/outside close; focus returns to the trigger. | Desktop, 375 | Not checked | Chevron does not flip when open (PDF shows up chevron) |  |
+| S-02 | Select small viewport and long list | same | Open the 30-item list near the viewport bottom, in the narrow box, and at 320 px. | Panel stays within the viewport (collision padding), scrolls, never clipped. | Desktop, 320 | Not checked | Not exercised before |  |
+| S-03 | Popover placement and dismissal | popover.tsx | Open each side example near viewport edges; Escape; outside click. | Flips/shifts at edges; focus enters content and returns to trigger. | Desktop, 375 | Not checked | — |  |
+| S-04 | Calendar rendering and keyboard | Kalender · Tanggal Ambil.pdf | Compare with the PDF; arrow/Page/Home/End keys; enabled vs disabled navigation. | 320 px panel, 40×34 cells, Forest selected day, Line-colored disabled days, Monday-first Indonesian labels; month keys disabled when navigation is off. | Desktop | Not checked | DayPicker v10 class names unverified; range-middle and nav styling provisional |  |
+| S-05 | DatePicker flow | same | Open, pick, reopen; keyboard open/close; disabled trigger. | Selecting closes and returns focus; value shown in Indonesian long format; cannot be cleared. | Desktop, 375 | Not checked | No clearing (requirement open) |  |
+| S-06 | DateRangePopover draft/commit | Popover · Rentang Kustom.pdf | Pick presets; edit fields; Apply, Cancel, Escape, outside click; clear a field; set from after to. | Only Terapkan commits (complete range, from ≤ to; otherwise disabled); other dismissals discard; onApply log matches. | Desktop, 375 | Not checked | Native date-field format differs from the PDF; no arbitrary disabled dates; preset chips ~40 px hit area |  |
+| S-07 | Modal behavior | Tandai Lunas / Konfirmasi Hapus (modal) finals | Open each modal; Tab cycling; Escape; outside click; locked variant; long content. | Focus trapped and restored; scroll locked; locked variant ignores Escape/outside; 480 px max width; content scrolls. | Desktop, 375 | Not checked | Scrim color Estimated |  |
+| S-08 | BottomSheet behavior | Tandai Lunas (sheet) / Konfirmasi Hapus (sheet) finals | Open both sheets at 375 px; scroll the long one; Escape; backdrop click. | Bottom-aligned, top radius 24, handle decorative, max 90dvh, safe-area padding; same focus behavior as Modal. | 375 (device preferred) | Not checked | No drag/swipe; 90dvh provisional |  |
+
+## 4. C-04 Shared components
+Playground section: *C-04*.
+
+| ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
+|---|---|---|---|---|---|---|---|---|
+| H-01 | Logo rendering | Komponen Halaman Publik / Admin | View sizes and the inverse tone; zoom 200%. | Circular crop of the approved JPEG, 36/40 px marks, readable name/tagline, no distortion. | Desktop | Not checked | Raster 1024 px JPEG; inverse tone Estimated |  |
+| H-02 | WhatsAppButton and URL | Sistem Visual §04 | Read the printed URLs; try the guarded click. | `https://wa.me/<digits>?text=<encoded>`; no href for missing/invalid; new-tab attributes present (DevTools). | Desktop | Not checked | URL format not re-checked against WhatsApp docs; icon size Estimated |  |
+| H-03 | StatusBadge mappings | Sistem Visual §04; admin finals | Compare each label's color with the references; check the unknown example. | All 11 labels map as documented; unknown renders neutral. | Desktop | Not checked | Draf (one reference); Katalog badge inconsistency resolved in favor of DS |  |
+
+## 5. C-05 Public components
+Playground section: *C-05* (use the iframe frames for viewport behavior).
+
+| ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
+|---|---|---|---|---|---|---|---|---|
+| P-01 | SiteHeader presentation and navigation | Komponen Halaman Publik | At 1440/1024 and 768/390 frames compare with the PDF; Tab through links; check active underline and `aria-current`. | ≥1024 inline nav + WhatsApp button (81 px); below: logo + menu button (63 px); 1200 px content alignment. | 390, 768, 1024, 1440 | Not checked | Tablet uses mobile presentation (provisional); underline Estimated; not sticky |  |
+| P-02 | MobileMenu interaction | Menu · Website Mobile.pdf | In the 390 px frame open/close; Tab cycling; Escape; choose a link; scroll in a short frame; invalid-phone variant. | Full-screen dialog; X in header position; focus trapped/restored; link closes; button hidden for invalid phone. | 390, 320 | Not checked | Menu PDF header lacks the logo mark (conflict); active style provisional |  |
+| P-03 | SiteFooter responsive layout | Komponen Halaman Publik | Frames at 390 and 1440. | Mobile 2-column grid; desktop brand + 4 columns; Forest Deep 50 px band; link without href absent. | 390, 1024, 1440 | Not checked | Column proportions and paddings Estimated |  |
+| P-04 | FloatingWhatsApp positioning and chooser | Sistem Visual §04 | Open the three floating frames at 375 and 1440; scroll; open the chooser. | 56 px circle 16 px from edges (32 px right at ≥1024); fixed on scroll; chooser lists valid contacts only; none renders nothing; safe-area offset on device. | 375, 1440 | Not checked | Desktop offset/chooser look Estimated; overlap with forms/overlays unresolved |  |
+| P-05 | ProductCard fidelity and crops | Sistem Visual §04; Katalog finals | Check the tall/wide/4:3 placeholders, long text, 2-column vs 4-column. | 140 px image height with cover crop; border/radius 16; text wraps; badge matches the label; whole card is one link. | 320, 375, 1440 | Not checked | Typography sizes Estimated; no shadow |  |
+| P-06 | ArticleCard fidelity and crops | Komponen Halaman Publik; Daftar Artikel final | Same as P-05 for the article cards. | 160 px image; overline/title/excerpt/arrow hierarchy; long text wraps. | 320, 375, 1440 | Not checked | Body padding Estimated; no date |  |
+| P-07 | TestimonialCard, StepItem, SectionMarker | Komponen Halaman Publik | Compare with the sheet; check star rendering. | Cream card (white override works), 40 px avatar initials, stars Harvest Ink; 36 px step circle; 28×24 marker tile. | Desktop, 375 | Not checked | Lucide stars vs glyph Estimated |  |
+
+## 6. C-06 Administrative components
+Playground section: *C-06*.
+
+| ID | Item | Reference | Procedure | Expected | Viewport | Status | Known limitation | Observations |
+|---|---|---|---|---|---|---|---|---|
+| A-01 | AdminSidebar dimensions and fidelity | Komponen Admin.pdf; Dashboard final | Compare at 100% with the PDF/final; measure the width. | 248 px, 215 px items 48 px high, overlines, active Light Leaf/Forest semibold, account card. | Desktop | Not checked | Item radius/icon size Estimated |  |
+| A-02 | Admin navigation active states and icons | Komponen Admin; Navigasi Bawah PDFs | Compare active/inactive items in sidebar and bottom nav; compare icons with the references. | Active appearance matches the PDF; icon choices acceptable. | Desktop, 375 | Not checked | Sidebar pill vs bottom-nav pill conflict; icon matches judged, not compared side by side |  |
+| A-03 | Sidebar scrolling | admin-sidebar.tsx | Use the long-groups sidebar (560 px high). | Nav area scrolls; logo and account card stay fixed. | Desktop | Not checked | — |  |
+| A-04 | AdminBottomNav touch targets, safe area, narrow screens | Navigasi Bawah · Admin Mobile.pdf | Tap items on a device/simulator; widths 360/320/240 and 5 items. | Items ≥ 44 px tall and wide; pill 56×32; labels truncate; bottom padding respects the safe area. | 320, 375 (device) | Not checked | 91 px bar height Estimated; pill vs finals conflict |  |
+| A-05 | StatCard fidelity and overflow | Komponen Admin.pdf; Dashboard/Ringkasan finals | Frames at 375 and 1440; long label/value cases. | Desktop 20 px padding, h1 value, icon tile; compact card on mobile without icon; highlight Forest; long text wraps without breaking the card. | 375, 1024, 1440 | Not checked | Mobile sizes Estimated; tablet Unspecified |  |
+
+## Recorded design conflicts and unresolved specifications (not checks)
+Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

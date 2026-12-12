@@ -339,6 +339,9 @@ Classification of every component documented in the design-system PDFs and the i
 
 **Phase 3 completion status:** implementation-complete for every component documented in the design-system PDFs and this inventory; finals-only patterns above are deferred or blocked as classified. **Not runtime-verified**; verification is Phase 4.
 
+## Playground
+Every component and the foundation tokens can be inspected at `/dev/components` (local environment only; see `ARCHITECTURE.md` § Phase 4 playground). Manual verification is tracked in `COMPONENT_VERIFICATION.md`.
+
 ## Callout (Phase 3 follow-up; implemented, **not runtime-verified**) — `ui/callout.tsx`
 - Refs (no standalone specification exists; everything below is read from finals at full size): `public/desktop/Formulir Pemesanan · Kirim ke Alamat · Desktop.png` (and the mobile order-form variants; icon + text), `admin/desktop/Admin · Katalog Bibit · Konfirmasi Hapus (modal).png` and `admin/mobile/Admin Mobile · Katalog · Konfirmasi Hapus (sheet).png` (title + text, no icon), `public/desktop/Katalog · Desktop.png` ("Butuh rekomendasi?" box: the same Sky panel with a title, body and a button — the button/section layout is page content, not part of the component).
 - API: `CalloutProps = Omit<ComponentProps<'div'>, 'title'> & { title?: string; showIcon?: boolean; children: ReactNode }`. No variants: only the Sky (info) tone appears in the references.

@@ -1,0 +1,129 @@
+import {
+    BookOpen, ChartNoAxesColumn, Download, ImageIcon, LayoutDashboard, Plus,
+    SlidersHorizontal, Sprout, Wallet,
+} from 'lucide-react';
+import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
+import { AdminSidebar } from '@/components/admin/admin-sidebar';
+import type { AdminNavigationGroup, AdminNavigationItem } from '@/components/admin/navigation';
+import { StatCard } from '@/components/admin/stat-card';
+import { placeholderText } from '@/components/dev/fixtures';
+import {
+    Example,
+    NavigationGuard,
+    ShowcaseSection,
+    ViewportFrame,
+} from '@/components/dev/showcase-section';
+
+const link = (name: string) => `/dev/components?fixture=${name}`;
+
+export const sidebarGroups: AdminNavigationGroup[] = [
+    { title: 'Ringkasan', items: [{ label: 'Dashboard', href: link('dashboard'), icon: <LayoutDashboard />, active: true }] },
+    {
+        title: 'Buku kas usaha',
+        items: [
+            { label: 'Catat penjualan', href: link('catat'), icon: <Plus /> },
+            { label: 'Riwayat transaksi', href: link('riwayat'), icon: <Wallet /> },
+            { label: 'Pengeluaran', href: link('pengeluaran'), icon: <Download /> },
+            { label: 'Laporan keuangan', href: link('laporan'), icon: <ChartNoAxesColumn /> },
+        ],
+    },
+    {
+        title: 'Konten website',
+        items: [
+            { label: 'Katalog bibit', href: link('katalog'), icon: <Sprout /> },
+            { label: 'Artikel', href: link('artikel'), icon: <BookOpen /> },
+            { label: 'Galeri & testimoni', href: link('galeri'), icon: <ImageIcon /> },
+            { label: 'Pengaturan kontak', href: link('kontak'), icon: <SlidersHorizontal /> },
+        ],
+    },
+];
+
+const longGroups: AdminNavigationGroup[] = [
+    ...sidebarGroups,
+    { title: 'Grup tambahan (uji pengguliran)', items: Array.from({ length: 8 }, (_, index) => ({ label: `Tujuan contoh ${index + 1} ${placeholderText.short}`, href: link(`extra-${index}`), icon: <Sprout /> })) },
+];
+
+export const bottomItems: AdminNavigationItem[] = [
+    { label: 'Ringkasan', href: link('b-ringkasan'), icon: <LayoutDashboard />, active: true },
+    { label: 'Buku kas', href: link('b-kas'), icon: <Wallet /> },
+    { label: 'Konten', href: link('b-konten'), icon: <Sprout /> },
+    { label: 'Akun', href: link('b-akun'), icon: <SlidersHorizontal /> },
+];
+
+export function StatCardsFixture() {
+    return (
+        <div className="grid grid-cols-2 gap-3 p-3 lg:grid-cols-4 lg:gap-6">
+            <StatCard label="Pemasukan bulan ini" value="Rp18.450.000" description="Contoh catatan pembanding" icon={<Wallet />} />
+            <StatCard label="Pengeluaran bulan ini" value="Rp6.120.000" description="Contoh catatan lain" icon={<Download />} />
+            <StatCard tone="highlight" label="Laba bersih" value="Rp12.330.000" description="Kartu sorot" icon={<ChartNoAxesColumn />} />
+            <StatCard label="Belum dibayar" value="Rp9.250.000" icon={<Wallet />} />
+            <StatCard label={placeholderText.long} value="Rp123.456.789.012.345" description={placeholderText.long} icon={<Wallet />} className="col-span-2" />
+            <StatCard tone="highlight" label="Nilai tanpa spasi" value={placeholderText.unbroken} description={placeholderText.unbroken} />
+        </div>
+    );
+}
+
+export function SidebarFixture({ groups = sidebarGroups, account = true }: { groups?: AdminNavigationGroup[]; account?: boolean }) {
+    return (
+        <AdminSidebar
+            className="h-full"
+            groups={groups}
+            tagline="Panel admin"
+            accountName={account ? 'Nama Contoh' : undefined}
+            accountRole="Peran contoh"
+            accountInitials="NC"
+            onLogout={() => undefined}
+        />
+    );
+}
+
+export function AdminShowcase() {
+    return (
+        <ShowcaseSection
+            id="c06"
+            title="C-06 Administrative components"
+            reference="components/admin/* · Komponen Admin.pdf · Navigasi Bawah · Admin Mobile.pdf · admin desktop/mobile finals. Navigation and account data below are placeholder fixtures (no user, no logout request)."
+        >
+            <Example
+                title="AdminSidebar"
+                notes="Width must be 248 px (Komponen Admin + finals; the grid note says 260 — conflict recorded). Check: logo block, section overlines, 48 px items, active = Light Leaf + Forest semibold, account card, logout icon (does nothing here). Frames of 560 px height: the nav area must scroll when content is taller (second frame with extra groups)."
+                code={`<AdminSidebar groups={groups} tagline="Panel admin" accountName="…" accountInitials="NC" onLogout={…} />`}
+            >
+                <NavigationGuard>
+                    <div className="flex flex-wrap gap-6">
+                        <div className="h-[560px]"><SidebarFixture /></div>
+                        <div className="h-[560px]"><SidebarFixture groups={longGroups} /></div>
+                        <div className="h-[420px]"><SidebarFixture account={false} /></div>
+                    </div>
+                </NavigationGuard>
+            </Example>
+            <Example
+                title="AdminBottomNav"
+                notes="Active item = Light Leaf pill 56×32 behind the icon (design-system PDF; the finals show no pill — conflict). Check touch targets (≥ 44 px), label truncation at narrow widths and the bottom safe-area padding (device/simulator). Not fixed: placement is the future layout's job."
+                code={`<AdminBottomNav items={[{ label: 'Ringkasan', href, icon: <LayoutDashboard />, active: true }]} />`}
+            >
+                <NavigationGuard>
+                    <div className="flex flex-col gap-4">
+                        {[360, 320, 240].map((width) => (
+                            <div key={width} className="border border-dashed border-line" style={{ width }}>
+                                <AdminBottomNav items={bottomItems} />
+                            </div>
+                        ))}
+                        <div className="w-80 border border-dashed border-line">
+                            <AdminBottomNav items={[...bottomItems, { label: 'Item kelima panjang', href: link('b5'), icon: <Plus /> }]} />
+                        </div>
+                    </div>
+                </NavigationGuard>
+                <div className="mt-4"><ViewportFrame embedId="admin-nav" height={300} initialWidth={375} /></div>
+            </Example>
+            <Example
+                title="StatCard"
+                notes="≥1024: 20 px padding, h1 value, 36 px icon tile; below: compact card without icon (mobile finals). Highlight = Forest fill. Check long labels/values/unbroken text wrapping and equal heights inside the grid. Frames show the real breakpoint behavior."
+                code={`<StatCard label="…" value="Rp18.450.000" description="…" icon={<Wallet />} tone="highlight" />`}
+            >
+                <div className="rounded-control bg-surface-alt"><StatCardsFixture /></div>
+                <div className="mt-4"><ViewportFrame embedId="stat-cards" height={640} initialWidth={375} /></div>
+            </Example>
+        </ShowcaseSection>
+    );
+}
