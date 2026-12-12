@@ -12,8 +12,13 @@ import type { SampleProduct } from '@/components/public/sample-products';
 export type ProductDetailContent = {
     specifications: readonly { label: string; value: string }[];
     description: readonly string[];
-    /** Care-guide card of the final; shown only when a guide exists (the article page does not exist yet, so the card is not a link). */
-    careGuide?: { title: string; subtitle: string };
+    /** Care-guide card of the final; shown only when a guide exists. Its title/subtitle match the article of the same name, which `articleSlug` points to. */
+    careGuide?: {
+        title: string;
+        subtitle: string;
+        /** Article it leads to (a `sampleArticles` slug). */
+        articleSlug: string;
+    };
 };
 
 const awaitingPartnerData = 'Menunggu data mitra';
@@ -30,7 +35,7 @@ const kopiArabikaDetail: ProductDetailContent = {
         'Bibit Kopi Arabika hasil semai sendiri di kebun DikaFarm, Cilongok. Ditanam di polybag dengan campuran tanah dan pupuk organik, dirawat rutin hingga daun dan akarnya kuat. Cocok untuk lahan di ketinggian menengah hingga tinggi.',
         missingDescription,
     ],
-    careGuide: { title: 'Lihat Cara Perawatan Bibit', subtitle: 'Panduan merawat Kopi Arabika setelah dibeli' },
+    careGuide: { title: 'Lihat Cara Perawatan Bibit', subtitle: 'Panduan merawat Kopi Arabika setelah dibeli', articleSlug: 'cara-merawat-bibit-kopi-arabika' },
 };
 
 export function getProductDetail(item: SampleProduct): ProductDetailContent {

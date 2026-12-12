@@ -1,4 +1,5 @@
 import type { ArticleCardProps } from '@/components/public/article-card';
+import { article as articleRoute } from '@/routes';
 
 /**
  * TEMPORARY PRESENTATION DATA shared by the Homepage and the article pages
@@ -25,3 +26,8 @@ export function findSampleArticle(slug: string | undefined): SampleArticle | und
 
 /** Label of the teaser action in the finals. */
 export const articleActionLabel = 'Baca panduan';
+
+/** Detail page URL of an article (Wayfinder). */
+export function articleHref(item: SampleArticle): string {
+    return articleRoute.url({ slug: item.slug });
+}

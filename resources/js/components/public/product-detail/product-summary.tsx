@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { ArrowRight, BookOpen, Store, Truck } from 'lucide-react';
 import { Breadcrumb } from '@/components/public/breadcrumb';
 import { LinkAction } from '@/components/public/link-action';
@@ -12,6 +13,28 @@ import { catalog } from '@/routes';
 
 const noteIcons = { pickup: Store, delivery: Truck } as const;
 
+function CareGuideCard({ title, subtitle, href }: { title: string; subtitle: string; href?: string }) {
+    const classes = 'mt-4 flex items-center gap-4 rounded-control bg-surface-soft p-4';
+    const content = (
+        <>
+            <BookOpen aria-hidden="true" className="size-5 shrink-0 text-content" />
+            <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-label text-forest">{title}</span>
+                <span className="text-caption text-content-muted">{subtitle}</span>
+            </span>
+            <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-content" />
+        </>
+    );
+
+    return href ? (
+        <Link href={href} className={`${classes} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest`}>
+            {content}
+        </Link>
+    ) : (
+        <div className={classes}>{content}</div>
+    );
+}
+
 /**
  * First band of Detail Produk: two 588 px columns, 24 px apart. Left: breadcrumb,
  * 588 × 300 image and four 64 px thumbnails (only one photo exists, so the
@@ -23,6 +46,7 @@ export function ProductSummary({
     product,
     detail,
     orderHref,
+    careGuideHref,
     whatsAppPhone,
     whatsAppMessage,
 }: {
@@ -32,6 +56,8 @@ export function ProductSummary({
     orderHref?: string;
     whatsAppPhone?: string;
     whatsAppMessage?: string;
+    /** Article the care-guide card opens; the card is a plain block without it. */
+    careGuideHref?: string;
 }) {
     return (
         <section aria-labelledby="product-title" className="layout-container grid grid-cols-2 gap-6 pt-4 pb-8">
@@ -72,14 +98,11 @@ export function ProductSummary({
                     </WhatsAppButton>
                 </div>
                 {detail.careGuide ? (
-                    <div className="mt-4 flex items-center gap-4 rounded-control bg-surface-soft p-4">
-                        <BookOpen aria-hidden="true" className="size-5 shrink-0 text-content" />
-                        <div className="flex min-w-0 flex-1 flex-col">
-                            <span className="text-label text-forest">{detail.careGuide.title}</span>
-                            <span className="text-caption text-content-muted">{detail.careGuide.subtitle}</span>
-                        </div>
-                        <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-content" />
-                    </div>
+                    <CareGuideCard
+                        title={detail.careGuide.title}
+                        subtitle={detail.careGuide.subtitle}
+                        href={careGuideHref}
+                    />
                 ) : null}
                 <ul className="mt-5 flex flex-col gap-4">
                     {fulfilmentNotes.map((note) => {

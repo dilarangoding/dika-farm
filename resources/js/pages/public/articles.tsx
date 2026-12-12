@@ -5,7 +5,7 @@ import { ArticleGrid } from '@/components/public/article/article-grid';
 import { filterArticles } from '@/components/public/article/article-listing-content';
 import type { ArticleCategoryFilter } from '@/components/public/article/article-listing-content';
 import { ArticleListingIntro } from '@/components/public/article/article-listing-intro';
-import { sampleArticles } from '@/components/public/sample-articles';
+import { articleHref, sampleArticles } from '@/components/public/sample-articles';
 import { PublicLayout } from '@/layouts/public-layout';
 
 /**
@@ -22,7 +22,7 @@ export default function Articles() {
         <>
             <Head title="Artikel & Panduan" />
             <ArticleListingIntro query={query} onQueryChange={setQuery} category={category} onCategoryChange={setCategory} />
-            <ArticleGrid articles={filterArticles(sampleArticles, query, category)} />
+            <ArticleGrid articles={filterArticles(sampleArticles, query, category)} articleHref={articleHref} />
         </>
     );
 }

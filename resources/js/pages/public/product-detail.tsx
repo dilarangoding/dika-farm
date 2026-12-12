@@ -4,6 +4,7 @@ import { getProductDetail } from '@/components/public/product-detail/product-det
 import { ProductInfoSections } from '@/components/public/product-detail/product-info-sections';
 import { ProductSummary } from '@/components/public/product-detail/product-summary';
 import { RelatedProducts } from '@/components/public/product-detail/related-products';
+import { articleHref, findSampleArticle } from '@/components/public/sample-articles';
 import { findSampleProduct, sampleProducts } from '@/components/public/sample-products';
 import { primaryWhatsAppPhone, publicSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
@@ -23,6 +24,8 @@ export default function ProductDetail({ slug }: { slug: string }) {
         return null;
     }
 
+    const detail = getProductDetail(product);
+    const careArticle = findSampleArticle(detail.careGuide?.articleSlug);
     const related = sampleProducts.filter((item) => item.slug !== slug).slice(0, 2);
 
     return (
@@ -30,12 +33,13 @@ export default function ProductDetail({ slug }: { slug: string }) {
             <Head title={product.name} />
             <ProductSummary
                 product={product}
-                detail={getProductDetail(product)}
+                detail={detail}
+                careGuideHref={careArticle ? articleHref(careArticle) : undefined}
                 orderHref={order({ query: { produk: product.slug } }).url}
                 whatsAppPhone={primaryWhatsAppPhone(publicSite)}
                 whatsAppMessage={publicSite.whatsAppMessage}
             />
-            <ProductInfoSections detail={getProductDetail(product)} />
+            <ProductInfoSections detail={detail} />
             <RelatedProducts products={related} />
         </>
     );

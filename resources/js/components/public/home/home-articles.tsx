@@ -1,9 +1,9 @@
 import { ArticleCard } from '@/components/public/article-card';
 import { SectionHeading } from '@/components/public/section-heading';
-import { articleActionLabel, sampleArticles } from '@/components/public/sample-articles';
+import { articleActionLabel, articleHref, sampleArticles } from '@/components/public/sample-articles';
 import { samplePhoto } from '@/components/public/sample-products';
 
-/** The first two shared sample articles as ArticleCards. */
+/** The first two shared sample articles as ArticleCards linking to their detail pages. */
 export function HomeArticles() {
     return (
         <section aria-labelledby="home-articles-title" className="layout-container pt-10">
@@ -16,6 +16,7 @@ export function HomeArticles() {
                             imageSrc={samplePhoto}
                             imageAlt=""
                             actionLabel={articleActionLabel}
+                            href={articleHref(article)}
                             {...article}
                         />
                     </li>

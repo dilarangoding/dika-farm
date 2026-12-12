@@ -83,6 +83,8 @@ Source `pages/public/order.tsx`, route `order` (`/pemesanan`), references: both 
 - **Galeri & Testimoni (5G)** — `pages/public/gallery.tsx`, route `gallery` (`/galeri`), reference `Galeri & Testimoni · Desktop.png`; sections: intro with chips, photo grid, testimonials band. Missing: gallery photographs (4 of 6 tiles are empty as in the final), real testimonials, confirmed tile categories.
 - **Lokasi & Kontak (5J)** — `pages/public/contact.tsx`, route `contact` (`/kontak`), reference `Lokasi & Kontak · Desktop.png`; sections: intro, map placeholder + location card, contact cards, fulfilment cards. Missing production content: WhatsApp numbers, Instagram handle/URL, address, hours, directions URL, map (all from `publicSite`, currently empty).
 
+- **Daftar Artikel (5H)** — `pages/public/articles.tsx`, route `articles` (`/artikel`), reference `Daftar Artikel · Desktop.png`: intro with search and chips, four-card grid. **Baca Artikel (5I)** — `pages/public/article-detail.tsx`, route `article` (`/artikel/{slug}`), reference `Baca Artikel · Desktop.png`: reading column and product CTA band. Missing: published article content (only the first article has a body), article photography (one photo reused), dates/authors/reading times for the other three, a related-articles block (not in the final).
+
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
 

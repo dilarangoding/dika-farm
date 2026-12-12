@@ -267,5 +267,21 @@ Open `/kontak` at 1440 px beside `Lokasi & Kontak · Desktop.png`. To see popula
 | C-06 | Cross-links | About "Lihat lokasi kebun" opens `/kontak`; order form pickup panel shows "Lokasi kebun / Alamat belum tersedia". | Not checked |
 | C-07 | Overflow, console, title | No horizontal scroll; no console errors; title "Lokasi & Kontak - …". | Not checked |
 
+## Phase 5H/5I Articles and Kontak diagnosis (implemented by static review, **awaiting manual verification**)
+Required once: `php artisan wayfinder:generate` (or restart `npm run dev`). If `/kontak` still shows Not Found: `php artisan route:clear && php artisan optimize:clear`, restart `composer run dev`, hard-reload, and report the exact URL in the address bar (the static investigation found `/kontak` correct; see `ARCHITECTURE.md` § Kontak "Not Found" investigation).
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| R-01 | `/kontak` from header, mobile menu, footer Menu and About's "Lihat lokasi kebun" | All open the Lokasi & Kontak page; no Not Found; no React key warning in the console. | Not checked |
+| R-02 | `/artikel` | Cream intro 81–345 (search + 4 chips), four 288 px cards with 16 px gaps (cards keep their own heights), "Artikel" underlined. | Not checked |
+| R-03 | Listing filters | "kopi" → 2 cards; chip "Info aren" → 1; "Info kopi" → 1; no match → one-line message. | Not checked |
+| R-04 | Card links | Every card (listing and Homepage) opens its own article. | Not checked |
+| R-05 | `/artikel/cara-merawat-bibit-kopi-arabika` | 720 px column: breadcrumb, overline, h1, meta, 720 × 200 cover, lead, h2s, Light Leaf steps box (numbered list), Cream band with a 164 px card, "Lihat Detail Bibit" and disabled "Pesan via WA". "Artikel" underlined. | Not checked |
+| R-06 | Other article slugs | e.g. `/artikel/jadwal-penyiraman-bibit-di-musim-kemarau`: heading and cover, "Isi lengkap artikel ini belum tersedia.", no meta, no product band. | Not checked |
+| R-07 | `/artikel/unknown` | 404. | Not checked |
+| R-08 | Care guide link | Product detail Kopi Arabika: the "Lihat Cara Perawatan Bibit" card opens the care article; other products have no such card. | Not checked |
+| R-09 | Full public flow | Click through all six nav entries and the footer Menu; every link works; Katalog Bibit stays active on product detail and order form. | Not checked |
+| R-10 | Overflow, console, titles | No horizontal scroll at 1440/1280/1024; no console errors; titles "Artikel & Panduan - …" and "{article title} - …". | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.
