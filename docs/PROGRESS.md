@@ -128,3 +128,9 @@ All components documented in the design-system PDFs and `COMPONENTS.md` are impl
 
 - Restored the approved header tagline ("Pembibitan Cilongok sejak 2007") and footer description as presentation fallbacks when business settings are null, empty or whitespace. Reference copy stays separate from server-provided business settings; configured text takes precedence across all public pages and the mobile menu.
 - Verified: scoped lint, TypeScript and production build; desktop/mobile browser rendering with configured DEMO text retained. No backend or authentication tests were run (presentation mapping only).
+
+## Nursery process illustrations — 2026-12-12
+
+- Filled the three empty image slots on Profil & Alur with distinct generated illustrations: coffee seedlings in a sowing tray, transplanting a seedling into a black polybag, and healthy seedlings ready to plant. Generated with the built-in imagegen tool; project assets are `resources/images/nursery-sowing.png`, `nursery-transplanting.png` and `nursery-ready-seedlings.png`.
+- Kept the existing responsive card layout; added descriptive alt text, lazy loading, intrinsic dimensions and a visible illustration disclosure. These images do not represent documentary photographs of DikaFarm.
+- Verified: scoped lint, TypeScript, production build, desktop/mobile browser rendering and successful loading of all three assets. Backend tests were not run (static assets and presentation only).

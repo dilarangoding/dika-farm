@@ -5,7 +5,7 @@ import {
 import { SectionHeading } from '@/components/public/section-heading';
 import { StepItem } from '@/components/public/step-item';
 
-/** Highlight figures (Forest left rule) and the "Alur pembibitan" section: three labelled photo slots with a step under each. */
+/** Highlight figures and three illustrated nursery steps. */
 export function AboutHighlightsAndProcess() {
     return (
         <>
@@ -45,9 +45,15 @@ export function AboutHighlightsAndProcess() {
                 <ol className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-4">
                     {aboutProcess.steps.map((step, index) => (
                         <li key={step.title}>
-                            <div className="grid h-30 place-items-center rounded-hero bg-surface-soft text-label text-forest">
-                                {step.photoLabel}
-                            </div>
+                            <img
+                                src={step.image}
+                                alt={step.imageAlt}
+                                width={1536}
+                                height={1024}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-30 w-full rounded-hero bg-surface-soft object-cover"
+                            />
                             <div className="mt-3 border-t border-line pt-5">
                                 <StepItem
                                     className="gap-4"
@@ -59,6 +65,9 @@ export function AboutHighlightsAndProcess() {
                         </li>
                     ))}
                 </ol>
+                <p className="mt-3 text-caption text-content-muted">
+                    Gambar merupakan ilustrasi tahapan pembibitan.
+                </p>
             </section>
         </>
     );
