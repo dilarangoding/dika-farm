@@ -7,7 +7,7 @@ Single place for discovery status, the decision inventory, database-design block
 | Item | State |
 |---|---|
 | Phase 9A (audit and requirements discovery) | **Complete** (static inspection only; nothing run; the design PNGs/PDFs were not re-opened, see Audit §9) |
-| Phase 9B (stakeholder decisions) | Not started; requires explicit authorization |
+| Phase 9B (stakeholder decisions) | Authorized together with 9C–9F. Consolidated into `DECISION_REGISTER.md` (28 business decisions, 6 technical decisions resolved). **Waiting for the stakeholder's single approval/exceptions reply**; 9C–9F not started. Original design images could not be opened (see register §0) |
 | Database schema / ERD | **Not started and not yet possible**: P0 decisions below are unanswered |
 | Backend code, migrations, auth, storage, validation | None created; `User` model and starter migrations only |
 | Decisions confirmed by a stakeholder | **0 of 48** stakeholder questions below (plus six technical decisions, §4). Section 3 recommendations are not decisions. |
