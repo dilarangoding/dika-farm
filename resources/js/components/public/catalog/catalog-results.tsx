@@ -42,7 +42,7 @@ export function CatalogResults({
                 />
             </div>
             {products.length > 0 ? (
-                <ul className="mt-4 grid grid-cols-6 gap-3">
+                <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
                     {products.map((product) => (
                         <li key={product.slug} className="flex">
                             <ProductCard className="flex-1" imageSrc={samplePhoto} imageAlt="" href={productHref(product)} {...product} />

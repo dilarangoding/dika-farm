@@ -55,7 +55,7 @@ export function HomeCategories({ catalogHref }: { catalogHref?: string }) {
     return (
         <section aria-labelledby="home-categories-title" className="layout-container pt-10">
             <SectionHeading id="home-categories-title" number="01" overline="Kategori bibit" title="Cari sesuai kebutuhan kebun" />
-            <ul className="mt-5 grid grid-cols-4 gap-3">
+            <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {seedCategories.map((category) => (
                     <li key={category.name}>
                         <CategoryCard href={catalogHref} {...category} />

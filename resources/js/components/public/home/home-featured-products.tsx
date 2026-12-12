@@ -22,7 +22,7 @@ export function HomeFeaturedProducts({ catalogHref }: { catalogHref?: string }) 
                 title="Bibit andalan DikaFarm"
                 action={<LinkAction href={catalogHref} variant="outline">Lihat semua</LinkAction>}
             />
-            <ul className="mt-5 grid grid-cols-4 gap-3">
+            <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {featuredProducts.map((product) => (
                     <li key={product.slug} className="flex">
                         <ProductCard

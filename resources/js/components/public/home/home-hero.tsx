@@ -31,7 +31,7 @@ export function HomeHero({
     return (
         <section
             aria-labelledby="home-hero-title"
-            className="relative isolate flex min-h-180 items-end overflow-hidden bg-forest-deep"
+            className="relative isolate flex min-h-150 items-end overflow-hidden bg-forest-deep lg:min-h-180"
         >
             {imageSrc ? (
                 <>
@@ -39,16 +39,16 @@ export function HomeHero({
                     <div className="absolute inset-0 -z-10 bg-linear-to-t from-forest-deep/80 to-transparent" />
                 </>
             ) : null}
-            <div className="layout-container w-full pb-14">
-                <h1 id="home-hero-title" className="text-display-desktop text-white">
+            <div className="layout-container w-full pb-6 lg:pb-14">
+                <h1 id="home-hero-title" className="text-h2 font-extrabold text-white lg:text-display-desktop">
                     Solusi bibit
                     <br />
                     <span className="text-harvest">produktif Anda</span>
                 </h1>
-                <p className="mt-4 max-w-136 text-body-lg text-white">
+                <p className="mt-4 max-w-136 text-body text-white lg:text-body-lg">
                     Bibit Kopi Arabika, Aren, dan tanaman kayu yang kami semai dan rawat sendiri sejak 2007. Pesan cukup lewat WhatsApp.
                 </p>
-                <div className="mt-6 flex gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                     <LinkAction href={catalogHref} variant="accent">Lihat Katalog</LinkAction>
                     <WhatsAppButton
                         phone={whatsAppPhone}
@@ -60,12 +60,12 @@ export function HomeHero({
                         Tanya via WhatsApp
                     </WhatsAppButton>
                 </div>
-                <ul className="mt-5 flex border-t border-white/20 pt-5">
+                <ul className="mt-5 grid grid-cols-3 gap-3 border-t border-white/20 pt-5 lg:flex lg:gap-0">
                     {heroHighlights.map((item) => {
                         const Icon = highlightIcons[item.icon];
 
                         return (
-                            <li key={item.label} className="flex w-54 flex-col gap-2.5">
+                            <li key={item.label} className="flex flex-col gap-2.5 lg:w-54">
                                 <Icon aria-hidden="true" className="size-5 text-harvest" />
                                 <span className="text-caption font-semibold text-white">{item.label}</span>
                             </li>

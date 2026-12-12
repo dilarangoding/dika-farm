@@ -14,11 +14,11 @@ export function HomeCta({
     return (
         <section aria-labelledby="home-cta-title" className="layout-container py-10">
             <div className="rounded-hero bg-forest-deep p-6">
-                <h2 id="home-cta-title" className="text-h2 text-white">Siap menanam? Pesan bibit sekarang</h2>
+                <h2 id="home-cta-title" className="text-h3 text-white lg:text-h2">Siap menanam? Pesan bibit sekarang</h2>
                 <p className="mt-3 text-body text-white">
                     Isi formulir singkat, pesan langsung terkirim ke WhatsApp Pak Sutaryo atau Wisnu Handika. Harga partai besar bisa dibicarakan.
                 </p>
-                <div className="mt-4 flex gap-3">
+                <div className="mt-4 flex flex-col items-start gap-3 md:flex-row">
                     <LinkAction href={orderFormHref} variant="accent">Isi Formulir Pemesanan</LinkAction>
                     <WhatsAppButton phone={whatsAppPhone} message={whatsAppMessage}>Chat WhatsApp</WhatsAppButton>
                 </div>

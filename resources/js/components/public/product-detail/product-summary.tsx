@@ -60,7 +60,7 @@ export function ProductSummary({
     careGuideHref?: string;
 }) {
     return (
-        <section aria-labelledby="product-title" className="layout-container grid grid-cols-2 gap-6 pt-4 pb-8">
+        <section aria-labelledby="product-title" className="layout-container grid grid-cols-1 gap-6 pt-4 pb-8 lg:grid-cols-2">
             <div>
                 <Breadcrumb
                     items={[
@@ -81,10 +81,10 @@ export function ProductSummary({
             </div>
             <div>
                 <p className="text-overline text-leaf uppercase">{product.category}</p>
-                <h1 id="product-title" className="mt-2 text-h1 text-content">{product.name}</h1>
+                <h1 id="product-title" className="mt-2 text-h2 text-content lg:text-h1">{product.name}</h1>
                 <StatusBadge domain="availability" status={product.availability} className="mt-2" />
                 <p className="mt-4 flex items-baseline gap-2">
-                    <span className="text-h1 text-forest">{formatRupiah(product.unitPrice)}</span>
+                    <span className="text-h2 text-forest lg:text-h1">{formatRupiah(product.unitPrice)}</span>
                     <span className="text-caption text-content-muted">/ {sampleProductUnit} · harga satuan dasar</span>
                 </p>
                 <div className="mt-3.5 flex flex-col gap-3">
@@ -92,7 +92,7 @@ export function ProductSummary({
                     <WhatsAppButton
                         phone={whatsAppPhone}
                         message={whatsAppMessage}
-                        className="relative w-full [&>svg]:absolute [&>svg]:left-5"
+                        className="relative h-auto min-h-12 w-full px-12 py-3 text-center whitespace-normal [&>svg]:absolute [&>svg]:left-5"
                     >
                         Hubungi via WhatsApp untuk Harga Partai Besar
                     </WhatsAppButton>
