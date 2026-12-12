@@ -85,6 +85,9 @@ Source `pages/public/order.tsx`, route `order` (`/pemesanan`), references: both 
 
 - **Daftar Artikel (5H)** — `pages/public/articles.tsx`, route `articles` (`/artikel`), reference `Daftar Artikel · Desktop.png`: intro with search and chips, four-card grid. **Baca Artikel (5I)** — `pages/public/article-detail.tsx`, route `article` (`/artikel/{slug}`), reference `Baca Artikel · Desktop.png`: reading column and product CTA band. Missing: published article content (only the first article has a body), article photography (one photo reused), dates/authors/reading times for the other three, a related-articles block (not in the final).
 
+## Phase 6 — Public Mobile (implemented by static review, awaiting manual verification)
+All nine public pages (ten finals; the order form's two states share one implementation) have responsive mobile layouts in the same components, reference files in `final-desain/public/mobile/`. Details, conflicts and provisional tablet behavior: `ARCHITECTURE.md` § Phase 6. Missing assets and production content are unchanged (photography, specs, article bodies, testimonials, contact/location data).
+
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
 

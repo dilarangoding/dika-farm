@@ -283,5 +283,24 @@ Required once: `php artisan wayfinder:generate` (or restart `npm run dev`). If `
 | R-09 | Full public flow | Click through all six nav entries and the footer Menu; every link works; Katalog Bibit stays active on product detail and order form. | Not checked |
 | R-10 | Overflow, console, titles | No horizontal scroll at 1440/1280/1024; no console errors; titles "Artikel & Panduan - …" and "{article title} - …". | Not checked |
 
+## Phase 6 Public Mobile (implemented by static review, **awaiting manual verification**)
+Use the browser's responsive mode or the playground frame widths (320/375/390/768/1024/1440). Compare each page at 360–390 px with its mobile final (`final-desain/public/mobile/`) and at 1440 px with the desktop final. Pages: `/`, `/katalog-bibit`, `/katalog-bibit/kopi-arabika`, `/pemesanan` (both methods), `/tentang-kami`, `/galeri`, `/artikel`, `/artikel/cara-merawat-bibit-kopi-arabika`, `/kontak`.
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| M-01 | Shell (every page) | 63 px header with logo + tagline and menu button; menu lists all six destinations with the active one in Forest, closes on link/X/Escape; footer 2 columns; floating button bottom-right (not on the order form). | Not checked |
+| M-02 | No horizontal overflow | No horizontal scrollbar at 320, 360, 375, 390, 768, 1024, 1440 on any page (do not hide it with CSS). | Not checked |
+| M-03 | Homepage | Hero 600 px with wrapped actions and 3 highlights; 2-column categories and products; stacked steps, article cards, testimonials; CTA buttons stacked. | Not checked |
+| M-04 | Katalog | Chips wrap to a second row; "N bibit ditemukan" + Status pill; 2-column grid; callout with auto-width button (disabled). Filtering still works. | Not checked |
+| M-05 | Detail Produk | One column; 328 × 300 image, four 76 px thumbnails; wrapped WhatsApp button; specification card then description; related cards 2-up. | Not checked |
+| M-06 | Formulir (pickup, delivery) | Fields 48 px; two method cards side by side; panel full width; recipient cards (disabled without contacts); switching methods keeps name, quantity, address, date; date popover fits the viewport at 320. | Not checked |
+| M-07 | Tentang Kami | Intro stacked (text then photo); highlights 2 columns; three labelled slots each with a step; hours panel with the button below. | Not checked |
+| M-08 | Galeri | Chips wrap; 2-column tiles (156 px); testimonials stacked on Light Leaf; filtering works. | Not checked |
+| M-09 | Daftar / Baca Artikel | Single-column cards; reading column with 22 px title, 14 px body, steps box; product CTA keeps the 164 px card beside stacked actions. | Not checked |
+| M-10 | Kontak | Map placeholder, location card, three stacked contact cards, two stacked fulfilment cards. | Not checked |
+| M-11 | Tablet (provisional) | At 768: 32 px margins, no layout breakage, 4-column product/gallery grids, 2-column article grid. | Not checked |
+| M-12 | Desktop regression | Each page at 1440 and 1280 still matches its desktop final (see the lists in § Phase 5x checks and `ARCHITECTURE.md` § Phase 6 "Desktop regression risks"). | Not checked |
+| M-13 | Console | No browser console errors or React warnings on any page and width. | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.
