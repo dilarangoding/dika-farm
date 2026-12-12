@@ -1,6 +1,7 @@
 import { usePage } from '@inertiajs/react';
 import { useMemo } from 'react';
 import type { FloatingWhatsAppContact } from '@/components/public/floating-whatsapp';
+import { publicBrandReference } from '@/config/public-brand-reference';
 import { home } from '@/routes';
 import type { SharedSite } from '@/types/domain';
 import { buildWhatsAppUrl, isValidWhatsAppPhone } from '@/lib/whatsapp';
@@ -9,8 +10,8 @@ import { buildWhatsAppUrl, isValidWhatsAppPhone } from '@/lib/whatsapp';
  * Content of the shared public shell that is not navigation. Built from the
  * server-provided `site` shared prop (SharedSite, BusinessSettings) by
  * `toPublicSiteContent`; the layout, header, footer and contact/about pages
- * read it through `useSite()`. A missing value stays `undefined` and the
- * components render their neutral "belum tersedia" state (never a fake link).
+ * read it through `useSite()`. Empty brand copy uses the approved design
+ * reference; other missing values keep their unavailable state (never a fake link).
  * The development playground passes its own local fixtures (components/dev/fixtures.ts).
  */
 export type PublicSiteContent = {
@@ -64,7 +65,7 @@ export type PublicDisplayContact = {
 
 const unavailableLine = 'Belum tersedia';
 
-/** Maps the shared `site` prop (null = nothing configured) to the shell content. */
+/** Maps shared settings to shell content, retaining reference brand copy when empty. */
 export function toPublicSiteContent(
     site: SharedSite | null | undefined,
 ): PublicSiteContent {
@@ -87,8 +88,9 @@ export function toPublicSiteContent(
 
     return {
         homeHref: home().url,
-        tagline: site?.tagline ?? undefined,
-        description: site?.description ?? undefined,
+        tagline: site?.tagline?.trim() || publicBrandReference.tagline,
+        description:
+            site?.description?.trim() || publicBrandReference.description,
         locationName: site?.locationName ?? undefined,
         address: site?.address ?? undefined,
         hours: site?.hours ?? undefined,

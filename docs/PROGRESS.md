@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** Phase 10 — Backend Implementation and Integration implemented (all six batches). Automated verification completed on 2026-12-12 after fixing the reported failures: 138 tests pass (922 assertions), PHPStan passes with a 512 MB memory limit, TypeScript and frontend formatting/lint pass, and the production build succeeds. Browser, visual and manual workflow verification remain pending; no next phase is authorized. Details and setup commands: `docs/requirements/PHASE_10_CHECKPOINT.md`.
+**Current phase:** Phase 10 — Backend Implementation and Integration implemented (all six batches). Automated verification completed on 2026-12-12 after fixing the reported failures: 142 tests pass (1,180 assertions), PHPStan passes with a 512 MB memory limit, TypeScript and frontend formatting/lint pass, and the production build succeeds. Browser, visual and manual workflow verification remain pending; no next phase is authorized. Details and setup commands: `docs/requirements/PHASE_10_CHECKPOINT.md`.
 
 Runtime fixes: framework-dependent support tests boot Laravel; concurrency tests migrate and clean their isolated MySQL schema; expense deletion/restoration writes complete audit metadata atomically; paid transactions reject each protected financial field; report and request types match their actual data; CSV injection coverage uses a formula at the start of an exported cell; frontend form typing, image attribute validation and repository formatting are corrected. Original `docs/ui/` references remain unchanged.
 
@@ -22,6 +22,12 @@ Runtime fixes: framework-dependent support tests boot Laravel; concurrency tests
 | 9B–9F Design and planning         | Complete (documentation only); entry point `docs/requirements/PHASE_10_IMPLEMENTATION_PROMPT.md`                                                                                                                                                                                                                                                                |
 | 9A Backend discovery audit        | Complete (static inspection only; nothing run); 48 stakeholder questions OPEN, 0 confirmed; database design blocked by B1–B7 (`requirements/DISCOVERY_CHECKPOINT.md`)                                                                                                                                                                                           |
 | 5C.1 Inline WhatsApp buttons      | Implemented by static review; awaiting manual verification (`COMPONENT_VERIFICATION.md` § Phase 5C.1)                                                                                                                                                                                                                                                           |
+
+## Local demo data — 2026-12-12
+
+Authorized local database population completed with `php artisan db:seed --no-interaction`. `LocalSampleSeeder` now creates 12 labelled demo products (12 stored sample photos), 8 articles (7 published, 1 draft), 9 gallery photos (8 visible), 6 fictional testimonials, 3 inactive contacts, 36 transactions over the preceding 70 days, 24 payments, 3 refunds, 6 financial corrections and 28 expenses (one soft-deleted). All 37 media files use the existing nursery photo as clearly labelled sample imagery. Existing business settings are filled only where blank; existing administrator credentials and business records are preserved. No schema reset or dependency change.
+
+`php artisan db:seed` can be rerun without duplicating demo records; financial records use stable submission tokens. Both seeders refuse non-local environments. Contacts have no fabricated WhatsApp numbers and stay inactive until verified contact details are supplied. A fresh local database without an administrator receives an account with a random password; use the existing administrator management commands to set access. Tests cover complete related data, media availability, financial consistency, repeatability, preservation of existing data and the environment boundary. Verification passed: 142 tests (1,180 assertions), PHPStan and Pint. Browser/visual checks and a frontend rebuild are not part of this data-only task.
 
 ## Completed
 
@@ -117,3 +123,8 @@ All components documented in the design-system PDFs and `COMPONENTS.md` are impl
 - Updated only the admin login presentation to match the supplied desktop and mobile references: full-height photo panel and centered form on desktop, photo header and stacked form on mobile, responsive typography, supporting copy and password helper.
 - Kept email authentication as explicitly requested; password recovery remains unavailable with administrator guidance. Connected field descriptions and password validation errors for accessibility.
 - Verified: TypeScript, scoped login lint, production build and browser screenshots at 1440 × 900 and 360 × 688. Authentication tests were not run (presentation-only change).
+
+## Public header and footer brand copy — 2026-12-12
+
+- Restored the approved header tagline ("Pembibitan Cilongok sejak 2007") and footer description as presentation fallbacks when business settings are null, empty or whitespace. Reference copy stays separate from server-provided business settings; configured text takes precedence across all public pages and the mobile menu.
+- Verified: scoped lint, TypeScript and production build; desktop/mobile browser rendering with configured DEMO text retained. No backend or authentication tests were run (presentation mapping only).

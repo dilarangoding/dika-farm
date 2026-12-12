@@ -1,0 +1,109 @@
+<?php
+
+use App\Enums\PaymentStatus;
+use App\Models\Article;
+use App\Models\BusinessSettings;
+use App\Models\Contact;
+use App\Models\Expense;
+use App\Models\GalleryPhoto;
+use App\Models\Payment;
+use App\Models\PaymentRefund;
+use App\Models\Product;
+use App\Models\ProductImage;
+use App\Models\Testimonial;
+use App\Models\Transaction;
+use App\Models\TransactionCorrection;
+use App\Models\User;
+use App\Reports\ReportQuery;
+use App\Reports\ReportRange;
+use App\Support\ArticleDocument;
+use Carbon\CarbonImmutable;
+use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\LocalSampleSeeder;
+use Illuminate\Support\Facades\Storage;
+
+test('local demo seeding populates every business module with consistent records and real image files', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-12 10:00:00', 'Asia/Jakarta'));
+    $this->app->instance('env', 'local');
+    Storage::fake('public');
+    $admin = User::factory()->create();
+    $password = $admin->password;
+    BusinessSettings::current()->update(['address' => 'Alamat asli pemilik']);
+    $expense = Expense::factory()->create(['created_by' => $admin->id]);
+
+    $this->seed(DatabaseSeeder::class);
+
+    expect(User::count())->toBe(1);
+    expect($admin->fresh()->password)->toBe($password);
+    expect(BusinessSettings::current()->address)->toBe('Alamat asli pemilik');
+    $this->assertModelExists($expense);
+    $this->assertDatabaseCount('products', 12);
+    expect(Product::visible()->count())->toBe(10);
+    expect(Product::whereNotNull('archived_at')->count())->toBe(1);
+    $this->assertDatabaseCount('product_images', 12);
+    $this->assertDatabaseCount('articles', 8);
+    expect(Article::published()->count())->toBe(7);
+    expect(GalleryPhoto::where('is_visible', true)->count())->toBe(8);
+    $this->assertDatabaseCount('testimonials', 6);
+    $this->assertDatabaseCount('contacts', 3);
+    expect(Contact::onSite()->count())->toBe(0);
+    $this->assertDatabaseCount('transactions', 36);
+    $this->assertDatabaseCount('transaction_corrections', 6);
+    $this->assertDatabaseCount('payment_refunds', 3);
+    expect(Payment::whereNotNull('voided_at')->count())->toBe(3);
+    expect(Transaction::where('order_status', 'dibatalkan')->count())->toBe(6);
+    expect(Transaction::wherePaymentStatus(PaymentStatus::Belum)->count())->toBe(12);
+    expect(Transaction::wherePaymentStatus(PaymentStatus::Sebagian)->count())->toBe(12);
+    expect(Transaction::wherePaymentStatus(PaymentStatus::Lunas)->count())->toBe(6);
+    $this->assertDatabaseCount('expenses', 29);
+    expect(Expense::onlyTrashed()->count())->toBe(1);
+
+    foreach (Transaction::withPaidAmounts()->with('items')->get() as $transaction) {
+        expect((int) $transaction->items->sum('line_total'))->toBe($transaction->items_total);
+        expect($transaction->outstanding())->toBeGreaterThanOrEqual(0);
+        expect($transaction->effectivePaid())->toBeLessThanOrEqual($transaction->total_amount);
+    }
+    foreach (Article::all() as $article) {
+        expect(ArticleDocument::normalize($article->body))->toEqual($article->body);
+    }
+    $paths = [...ProductImage::pluck('path'), ...Article::pluck('cover_path'), ...GalleryPhoto::pluck('path')];
+    Storage::disk('public')->assertExists($paths);
+
+    $report = (new ReportQuery(new ReportRange('monthly', '2026-12-01', '2026-12-31')))->report();
+    expect($report['stats']['omzet'])->toBeGreaterThan(0);
+    expect($report['stats']['cashReceived'])->toBeGreaterThan(0);
+    expect($report['stats']['expenses'])->toBeGreaterThan(0);
+});
+
+test('running the local demo seeder again preserves records and does not duplicate financial history', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-12 10:00:00', 'Asia/Jakarta'));
+    $this->app->instance('env', 'local');
+    Storage::fake('public');
+    $this->seed(DatabaseSeeder::class);
+    $models = [User::class, Product::class, ProductImage::class, Article::class, Contact::class, GalleryPhoto::class, Testimonial::class, Transaction::class, Payment::class, PaymentRefund::class, TransactionCorrection::class, Expense::class];
+    $counts = array_map(fn (string $model) => $model::count(), $models);
+    $transaction = Transaction::firstOrFail();
+    $transaction->update(['note' => 'Catatan yang telah diubah pemilik']);
+    $product = Product::firstOrFail();
+    $product->update(['base_price' => 99000]);
+
+    $this->seed(DatabaseSeeder::class);
+
+    expect(array_map(fn (string $model) => $model::count(), $models))->toBe($counts);
+    expect($transaction->fresh()->note)->toBe('Catatan yang telah diubah pemilik');
+    expect($product->fresh()->base_price)->toBe(99000);
+    Storage::disk('public')->assertExists('products/demo-bibit-0.jpg');
+});
+
+test('demo seeding leaves non-local environments untouched', function (string $seeder) {
+    Storage::fake('public');
+    $this->app->instance('env', 'production');
+
+    $this->seed($seeder);
+
+    $this->assertDatabaseCount('users', 0);
+    $this->assertDatabaseCount('products', 0);
+    $this->assertDatabaseCount('transactions', 0);
+    expect(BusinessSettings::current()->tagline)->toBeNull();
+    expect(Storage::disk('public')->allFiles())->toBeEmpty();
+})->with([DatabaseSeeder::class, LocalSampleSeeder::class]);
