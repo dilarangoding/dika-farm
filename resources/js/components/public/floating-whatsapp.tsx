@@ -30,8 +30,10 @@ const buttonClasses =
  * (Sistem Visual §04), always rendered by the consumer's public layout. One
  * valid contact: an anchor straight to the chat. Several: a button opening a
  * small Popover list of chat links, as the design describes ("the visitor
- * chooses the chat destination"). Renders nothing when no contact has a valid
- * number. Not hidden on scroll or overlays (no visibility rule is specified).
+ * chooses the chat destination"). Not hidden on scroll or overlays (no visibility rule is specified).
+ * Without a valid contact it stays visible as a disabled button with the same
+ * look (the approved composition keeps the control); it opens and navigates
+ * nowhere.
  */
 export function FloatingWhatsApp({
     contacts,
@@ -46,7 +48,16 @@ export function FloatingWhatsApp({
     });
 
     if (validContacts.length === 0) {
-        return null;
+        return (
+            <button
+                type="button"
+                disabled
+                aria-label={`${label} (belum tersedia)`}
+                className={cn(buttonClasses, 'cursor-not-allowed', className)}
+            >
+                <WhatsAppIcon className="size-7" />
+            </button>
+        );
     }
 
     if (validContacts.length === 1) {
