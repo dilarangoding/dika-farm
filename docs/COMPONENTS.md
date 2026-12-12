@@ -178,6 +178,44 @@ Static review only: no type check, lint, build, browser, screen-reader or visual
 - Example: `<Modal><ModalTrigger asChild><Button>Tandai lunas</Button></ModalTrigger><ModalContent><DialogHeader><DialogTitle>Tandai lunas</DialogTitle><DialogDescription>…</DialogDescription></DialogHeader>…<DialogFooter><DialogClose asChild><Button variant="outline">Batal</Button></DialogClose><Button>Simpan sebagai lunas</Button></DialogFooter></ModalContent></Modal>`.
 - Not built (out of scope): confirmation/deletion dialog wrappers, the pink trash icon tile and info callout seen in Konfirmasi Hapus (page content), responsive switching.
 
+## C-04 — Shared application components (implemented, **not runtime-verified**)
+Static review only. **Generic UI primitives vs shared components:** `components/ui/*` are DikaFarm-agnostic (no brand, copy or domain); `components/shared/*` carry DikaFarm identity and presentation conventions (the logo, the WhatsApp action, status-label mappings) but still hold no backend dependency, workflow, persistence or authorization logic, and they are built from the `ui` primitives (`Badge`, `buttonClassName`, brand icons). Nothing from `ui` was moved or changed.
+
+### Logo — `shared/logo.tsx`, asset `resources/images/dikafarm-logo.jpg`
+- **Asset (found, not generated):** the DikaFarm logo exists only inside the design-system PDFs, as one embedded 1024 × 1024 JPEG (fully opaque, sage-green square with the round logo). It is byte-for-byte the embedded image stream, extracted with `pdfimages -j` from `design-system/Komponen Admin.pdf` (identical pixels are embedded in `Sistem Visual — DikaFarm.pdf` and `Komponen Halaman Publik.pdf`). It was not redrawn, regenerated or taken from a screenshot. The designs show it cropped to a circle, which the component reproduces with `rounded-full`. **Limitations / owner action:** there is no standalone source file (vector or original export), the image is a compressed JPEG, and no dark-background or mark-only variant exists; the owner should confirm this image is the approved logo and supply the master file if available.
+- **Verified sizes (PDF vector data):** mark 36 px in the public header (mobile and desktop), 40 px in the footer and the admin sidebar. Name "DikaFarm" Forest, tagline Muted caption (12/18), 12 px gap — mark/text gap and name sizes read from the finals (name 16 px semibold in header, ~18 px in sidebar/footer: Estimated).
+- API: `LogoProps = Omit<ComponentProps<'div'>, 'children'> & { size?: 'md' | 'lg'; tagline?: string; tone?: 'default' | 'inverse' }`. `md` = 36 px mark + `text-body-lg` semibold name; `lg` = 40 px mark + `text-h3` name. `tone="inverse"` = white name for the photo panels of the login designs (`Panel Foto.png`, mobile Login) — Estimated from small-scale views. Name text is fixed ("DikaFarm"); the tagline is a prop ("Pembibitan Cilongok sejak 2007", "Panel admin").
+- a11y: the image is decorative (`alt=""`); the visible name is the accessible name. Not a link by itself.
+- Example: `<Logo tagline="Pembibitan Cilongok sejak 2007" />`, `<Logo size="lg" tagline="Panel admin" />`.
+- Not built: mark-only, wordmark-only and dark variants (not documented).
+
+### WhatsAppButton — `shared/whatsapp-button.tsx`, `lib/whatsapp.ts`
+- Refs: Sistem Visual §04 (button "Pesan via WhatsApp", green #177E46, white text, icon before the label), Komponen Halaman Publik (header "Chat WhatsApp"). Styling comes from `buttonClassName('whatsapp', className)` (48 px high, 12 radius); the glyph is the official `WhatsAppIcon` (20 px — Estimated; the sheet does not state the icon size inside buttons).
+- API: `WhatsAppButtonProps = Omit<ComponentProps<'a'>, 'href' | 'children'> & { phone: string; message?: string; newTab?: boolean (default true); children: ReactNode }`. `buildWhatsAppUrl(phone, message?)` → `https://wa.me/<digits>[?text=<encoded>]` (click-to-chat format; the format was not re-verified against WhatsApp's site in this task). It strips non-digits only; the phone must already include the country code (no country code is guessed); no digits → no `href`.
+- Behavior/a11y: a real `<a>`; new tab adds `target="_blank"` and `rel="noopener noreferrer"`; the visible label is the accessible name; keyboard/focus from the Button styles (provisional focus ring). The "opens in a new tab" cue is not announced (no copy was added). Disabled state is not applicable to a link and is not styled.
+- Hardcoded: nothing (no number, message, product or order text). Example: `<WhatsAppButton phone={contact.phone} message={`Halo, saya ingin memesan ${product}`}>Pesan via WhatsApp</WhatsAppButton>`.
+- Not built: FloatingWhatsApp (C-05). The brand-color question (Ink vs official black) does not affect this button: the glyph is white on the permitted green.
+
+### StatusBadge — `shared/status-badge.tsx`
+- API: `<StatusBadge domain="availability" status="Terbatas" />` — `domain: 'availability' | 'payment' | 'order' | 'article'`, `status` typed to the exact labels of that domain (generic), plus other Badge props except `tone`/`children`. Label = visible text. Unknown runtime status → neutral Badge with the raw text (not a success/failure look).
+- Presentation only: no enums, lifecycle, transitions, payment/inventory rules or validation. Labels are design evidence, not confirmed backend statuses.
+
+| Domain | Label | Tone → colors (Badge) | Dot | Border | Source | Class |
+|---|---|---|---|---|---|---|
+| availability | Tersedia | leaf → Light Leaf / Forest | Forest | none | Sistem Visual §04; admin Katalog bibit list; public Katalog/Detail | Verified |
+| availability | Terbatas | harvest → Harvest Light / Harvest Ink | same as text | none | Sistem Visual §04; admin Katalog bibit, Dashboard "Stok perlu perhatian" | Verified |
+| availability | Masa Semai | sky → Sky Light / Sky | same as text | none | Sistem Visual §04; admin Katalog bibit | Verified |
+| availability | Habis | clay → Clay Light / Clay | same as text | none | Sistem Visual §04; admin Dashboard | Verified |
+| payment | Lunas | leaf | Forest | none | Sistem Visual §04; admin Riwayat Transaksi | Verified |
+| payment | DP | harvest | Harvest Ink | none | Sistem Visual §04; admin Riwayat, Dashboard | Verified |
+| payment | Belum Dibayar | clay | Clay | none | Sistem Visual §04; admin Riwayat, Dashboard | Verified |
+| order | Disiapkan | sky | Sky | none | Sistem Visual §04; admin Riwayat ("Pesanan" column) | Verified |
+| order | Selesai | neutral → Cream / Muted | Muted | 1 px Line | Sistem Visual §04; admin Riwayat | Verified |
+| article | Terbit | leaf | Forest | none | admin Artikel (desktop + mobile) | Verified (finals only) |
+| article | Draf | sky | Sky | none | admin Mobile · Artikel | Verified (one reference; desktop list shows only "Terbit") |
+
+Domains are scoped because sky is used for Masa Semai (availability), Disiapkan (order) and Draf (article); equal tones do not imply equal meaning. **Conflict (not resolved):** in `public/desktop/Katalog · Desktop.png` the product-card badges all read "Tersedia" yet are drawn in harvest, sky and clay tones (apparent placeholder text in the mock; the same page also shows leaf). The mapping follows the design-system sheet (label ↔ tone), not those cards. **Ambiguities:** no status badge is documented for orders-in-other-states, article states beyond Terbit/Draf, or public order statuses; nothing was invented. "Tampil/Tidak" next to catalog switches and the filter-chip counts are not badges.
+
 ### C-01 corrections (post-C-01)
 1. Font weight 500 added to the Plus Jakarta Sans config in `vite.config.ts` (Bunny serves `plus-jakarta-sans` 500 — checked in the Bunny CSS API); used only by the unselected Chip.
 2. Chip hit area extended to 44 px without changing its 36 px visual height.
@@ -205,9 +243,9 @@ Static review only: no type check, lint, build, browser, screen-reader or visual
 ## shared/
 | Component | Purpose | Notes | Source | Pri |
 |---|---|---|---|---|
-| Logo / BrandMark | Round logo + "DikaFarm" + tagline | Asset file U | Komponen Halaman Publik, Komponen Admin | P1 |
-| WhatsAppButton | Button whatsapp variant bound to a contact | Two contacts: Pak Sutaryo 0813 2735 7697, Wisnu Handika 0882 1502 1518 (V, DS) | Sistem Visual §04 | P1 |
-| StatusBadge mappings | Domain → Badge tone (availability, payment, order) | Mapping of Disiapkan/Selesai U | Sistem Visual §04 | P2 |
+| Logo *(C-04 done)* | Round logo + "DikaFarm" + tagline | Asset file U | Komponen Halaman Publik, Komponen Admin | P1 |
+| WhatsAppButton *(C-04 done)* | Button whatsapp variant bound to a contact | Two contacts: Pak Sutaryo 0813 2735 7697, Wisnu Handika 0882 1502 1518 (V, DS) | Sistem Visual §04 | P1 |
+| StatusBadge *(C-04 done)* | Domain → Badge tone (availability, payment, order) | Mapping of Disiapkan/Selesai U | Sistem Visual §04 | P2 |
 | PriceDisplay / date formatting | "Rp5.000 / polybag", "7 Des 2026" | Indonesian locale | DS; finals | P2 |
 
 ## public/

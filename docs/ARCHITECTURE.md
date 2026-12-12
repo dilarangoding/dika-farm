@@ -59,6 +59,11 @@ Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`
 - Shared style/helpers outside component files: `ui/trigger-styles.ts` (Select/DatePicker/DateRangePopover trigger look), `lib/date.ts` (local-date parsing/formatting; no UTC).
 - No new design tokens or tailwind-merge entries; C-01/C-02 components unchanged. The `.lucide` stroke rule applies to the Lucide icons in triggers and dialogs.
 
+## C-04 notes
+- `components/shared/` now exists (Logo, WhatsAppButton, StatusBadge): application-specific presentation built from `ui` primitives, no backend dependencies. `lib/whatsapp.ts` holds the click-to-chat URL builder for reuse by later components.
+- New folder `resources/images/` (Laravel's conventional location, imported through Vite) holds the logo. This is a new directory under `resources/`, not a new base folder; flagged here for visibility.
+- No dependencies added; no changes to C-01–C-03 or to tokens.
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

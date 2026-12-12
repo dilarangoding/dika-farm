@@ -53,7 +53,7 @@ H2–Label tracking: **U** (assume none). Instrument Sans was replaced in Phase 
 Admin desktop: sidebar 260 + content (V). Admin mobile: bottom navigation (V). Admin tablet behavior: **U**.
 
 ## Icons (V)
-24 px line icons, 1.75 px stroke, rounded caps/joins, Ink (White on dark buttons). Always paired with text in buttons/menus except floating WhatsApp. Set (31): WhatsApp, Instagram, Lokasi, Jam, Cari, Filter, Menu, Tutup, Panah Kanan, Kembali, Chevron Bawah, Bibit, Kirim, Ambil di Lokasi, Kalender, Bintang, Galeri, Artikel, Dashboard, Buku Kas, Laporan, Tambah, Ubah, Hapus, Unduh, Centang, Info, Pengaturan, Keluar, Buah, Pohon. Chevron Atas (dropdowns) and Panah Kiri/Kalender nav: used but not in the set (E). Logo: round green/orange "DIKAFARM" badge (file not provided as a separate asset: **U**).
+24 px line icons, 1.75 px stroke, rounded caps/joins, Ink (White on dark buttons). Always paired with text in buttons/menus except floating WhatsApp. Set (31): WhatsApp, Instagram, Lokasi, Jam, Cari, Filter, Menu, Tutup, Panah Kanan, Kembali, Chevron Bawah, Bibit, Kirim, Ambil di Lokasi, Kalender, Bintang, Galeri, Artikel, Dashboard, Buku Kas, Laporan, Tambah, Ubah, Hapus, Unduh, Centang, Info, Pengaturan, Keluar, Buah, Pohon. Chevron Atas (dropdowns) and Panah Kiri/Kalender nav: used but not in the set (E). Logo: round green/orange "DIKAFARM" badge, available only as the 1024 px image embedded in the design PDFs (extracted unchanged to `resources/images/dikafarm-logo.jpg` in C-04; no standalone master file: **U**). Mark sizes 36 px (header) and 40 px (footer, admin sidebar): **V**.
 
 ## Voice
 Plain Indonesian; badges always carry text, never color alone (V).
