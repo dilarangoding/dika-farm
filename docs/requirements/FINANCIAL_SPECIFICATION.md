@@ -12,6 +12,16 @@ Defines every financial figure the application shows, the exact calculation, and
 - **Payment status (derived)** for a non-cancelled transaction: `EP = 0` → *Belum dibayar*; `0 < EP < total` → *DP/Sebagian*; `EP = total` → *Lunas*. A cancelled transaction shows *Dibatalkan* and has no payment status. (`EP > total` is impossible by invariant I3.) The existing badge labels map: Lunas, DP (partial), Belum Dibayar.
 - Percentages are computed from integers and rounded half away from zero **at presentation only**.
 
+## 1a. Clarifications approved for Phase 10 (effective-payment interpretation)
+
+Approved by the owner at Phase 10 authorization and binding for implementation and tests:
+
+- **Effective paid amount = Σ valid (non-voided) payments − Σ valid (non-voided) refunds.** `Outstanding = total − effective paid`; payment status is derived from effective paid only.
+- **Payment after refund is allowed.** A buyer who received a refund may pay again, provided effective paid never exceeds the transaction total (the refund restores room for a new payment). A cancelled transaction never accepts payments.
+- **Invariants:** payment and refund amounts are positive integers; a refund cannot exceed the refundable balance of its payment (payment amount − its valid refunds); effective paid never becomes negative and never exceeds the total; a payment with valid refunds cannot be voided; a voided payment cannot be refunded.
+- **Void ≠ refund.** A void marks an incorrectly recorded payment as never received (it leaves Kas diterima). A refund is real money returned (it stays in Kas diterima of its payment date and appears under Pengembalian on the refund date). A refund reduces net cash and effective paid but **does not reduce Omzet**; Omzet changes only through the transaction correction or cancellation rules of §3.
+- **Consistency:** Dashboard, reports, CSV and PDF exports read the same `ReportQuery`; all financial mutations run in database transactions with row locks (`transactions` → `payments` → `payment_refunds`).
+
 ## 2. Metrics
 
 | Metric (label) | Definition | Date basis | Includes | Excludes |
