@@ -26,7 +26,7 @@ export default function Order() {
         <>
             <Head title="Formulir Pemesanan" />
             <OrderIntro product={product} />
-            <OrderForm initialProduct={initialProduct} contacts={publicSite.contacts} onProductChange={setProduct} />
+            <OrderForm initialProduct={initialProduct} contacts={publicSite.contacts} displayContacts={publicSite.displayContacts} onProductChange={setProduct} />
         </>
     );
 }

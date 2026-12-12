@@ -1,3 +1,4 @@
+import type { PublicDisplayContact } from '@/config/public-site';
 import { Store, Truck } from 'lucide-react';
 import { useState } from 'react';
 import { buildOrderMessage, estimateTotal, orderCopy, orderQuantityRules, receivingMethods, unavailableRecipients } from '@/components/public/order/order-content';
@@ -27,16 +28,21 @@ const legendClass = 'mb-2 text-label text-content';
  * panels read the same state. Nothing is submitted or stored: the final action
  * is a WhatsApp link to the chosen recipient with a provisionally worded
  * message (disabled when no valid contact is configured; the recipient cards
- * then stay as disabled, unselected presentation cards). The page reports the
+ * then show the final's display contacts as selectable cards, and only the
+ * send button stays unavailable). The page reports the
  * selected product upward only for the breadcrumb.
  */
 export function OrderForm({
     initialProduct,
     contacts,
+    displayContacts = [],
     onProductChange,
 }: {
     initialProduct: SampleProduct;
+    /** Verified destinations (actionable). */
     contacts: readonly FloatingWhatsAppContact[];
+    /** Display-only recipients of the final, used for the cards while no verified contact exists; they never build a link. */
+    displayContacts?: readonly PublicDisplayContact[];
     onProductChange: (product: SampleProduct) => void;
 }) {
     const [name, setName] = useState('');
@@ -145,6 +151,18 @@ export function OrderForm({
                                       onChange={() => setRecipientIndex(index)}
                                   />
                               ))
+                            : displayContacts.length > 0
+                              ? displayContacts.map((contact, index) => (
+                                    <RadioCard
+                                        key={contact.name}
+                                        name="recipient"
+                                        value={String(index)}
+                                        title={contact.name}
+                                        description={contact.phone}
+                                        checked={recipientIndex === index}
+                                        onChange={() => setRecipientIndex(index)}
+                                    />
+                                ))
                             : unavailableRecipients.map((contact, index) => (
                                   <RadioCard
                                       key={index}

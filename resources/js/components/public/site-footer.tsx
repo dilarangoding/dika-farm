@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 export type SiteFooterSocialLink = {
     /** Accessible name, e.g. "Instagram". */
     label: string;
-    /** Links without an href are not rendered. */
+    /** A link without an href is still drawn (the approved composition keeps both icons) but as a non-interactive element with an "unavailable" accessible name. */
     href?: string;
     /** Icon element, e.g. `<InstagramIcon className="size-5" />`. */
     icon: ReactNode;
@@ -27,7 +27,8 @@ export type SiteFooterProps = Omit<ComponentProps<'footer'>, 'children'> & {
  * copyright band. Mobile: brand block, then a 2-column grid of columns;
  * desktop (`lg`): brand in 4 of 12 columns and the columns in 4 × 2. All
  * business content (contact, address, hours, links, social URLs) comes from
- * the consumer.
+ * the consumer. Social buttons without a verified `href` stay visible as inert
+ * icons (the approved footer always shows both).
  */
 export function SiteFooter({
     description,
@@ -37,8 +38,6 @@ export function SiteFooter({
     className,
     ...props
 }: SiteFooterProps) {
-    const visibleSocialLinks = socialLinks.filter((link) => link.href);
-
     return (
         <footer
             className={cn('border-t border-line bg-surface-alt', className)}
@@ -52,19 +51,29 @@ export function SiteFooter({
                             {description}
                         </p>
                     ) : null}
-                    {visibleSocialLinks.length > 0 ? (
+                    {socialLinks.length > 0 ? (
                         <ul className="mt-4 flex gap-2">
-                            {visibleSocialLinks.map((link) => (
+                            {socialLinks.map((link) => (
                                 <li key={link.label}>
-                                    <a
-                                        href={link.href}
-                                        aria-label={link.label}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="grid size-10 place-items-center rounded-full bg-primary text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
-                                    >
-                                        {link.icon}
-                                    </a>
+                                    {link.href ? (
+                                        <a
+                                            href={link.href}
+                                            aria-label={link.label}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="grid size-10 place-items-center rounded-full bg-primary text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                                        >
+                                            {link.icon}
+                                        </a>
+                                    ) : (
+                                        <span
+                                            role="img"
+                                            aria-label={`${link.label}, belum tersedia`}
+                                            className="grid size-10 place-items-center rounded-full bg-primary text-white"
+                                        >
+                                            {link.icon}
+                                        </span>
+                                    )}
                                 </li>
                             ))}
                         </ul>

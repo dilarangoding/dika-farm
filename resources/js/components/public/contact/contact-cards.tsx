@@ -52,9 +52,10 @@ function ContactCard({ kind, title, description, href }: Omit<ContactCardData, '
 
 /**
  * "Hubungi kami": WhatsApp contacts then Instagram, from the public-site
- * configuration. Missing entries keep their card as neutral, non-interactive
- * slots (two WhatsApp + one Instagram, the final's composition); a WhatsApp
- * link is generated only for a valid number.
+ * configuration. Verified contacts become links (a WhatsApp link only for a
+ * valid number). Without them the cards show the final's display values
+ * (`displayContacts`, the Instagram handle) as non-interactive blocks; with no
+ * values at all they fall back to neutral slots (two WhatsApp + one Instagram).
  */
 export function ContactCards({ site }: { site: PublicSiteContent }) {
     const instagram = site.socialLinks.find((link) => link.platform === 'instagram');
@@ -67,12 +68,19 @@ export function ContactCards({ site }: { site: PublicSiteContent }) {
                   description: contact.description,
                   href: buildWhatsAppUrl(contact.phone, site.whatsAppMessage),
               }))
-            : [0, 1].map((slot) => ({
-                  key: `wa-${slot}`,
-                  kind: 'whatsapp' as const,
-                  title: unavailableText.whatsAppTitle,
-                  description: unavailableText.whatsAppDescription,
-              }));
+            : site.displayContacts.length > 0
+              ? site.displayContacts.map((contact) => ({
+                    key: contact.name,
+                    kind: 'whatsapp' as const,
+                    title: `WhatsApp ${contact.name}`,
+                    description: `${contact.phone} · ${contact.role}`,
+                }))
+              : [0, 1].map((slot) => ({
+                    key: `wa-${slot}`,
+                    kind: 'whatsapp' as const,
+                    title: unavailableText.whatsAppTitle,
+                    description: unavailableText.whatsAppDescription,
+                }));
     const instagramCard: ContactCardData = instagram
         ? {
               key: 'instagram',
