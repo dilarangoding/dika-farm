@@ -8,6 +8,7 @@ The single editable manual verification record for Phase 4. `docs/PROGRESS.md` l
 | User-confirmed overall manual inspection | The user opened the playground, inspected components C-01 to C-06 and confirmed the overall implementation works satisfactorily; no runtime failures were reported. This is a **general confirmation only**. |
 | Phase 4C manual reinspection | The user manually reinspected the Phase 4C corrections and confirmed they work satisfactorily. Recorded as a general confirmation; the 4C rows below were not individually marked `Passed`. |
 | Phase 5A manual inspection | The user manually inspected PublicLayout and confirmed it works satisfactorily (general confirmation; rows L-01–L-08 remain `Not checked`). |
+| Phase 5B manual inspection | The user manually inspected the Homepage and confirmed it works satisfactorily (general confirmation; rows H-01–H-13 remain `Not checked`). |
 | Individually verified procedures | **None recorded.** All 45 numbered checks below remain `Not checked` (the table statuses were deliberately not changed by the overall confirmation). Mark a row `Passed` only after performing its procedure. |
 | Previously known defects, now corrected in Phase 4C | B-04 Badge height, B-06 Chip touch target, S-01 Select chevron, S-06 preset-chip target, H-02/P-02/P-04 WhatsApp invalid input. **Corrected, awaiting manual reinspection** (section "Phase 4C corrections" below). Phase 4C changes were made by static review only. |
 | Accepted visual deviations | DateRangePopover native date-field format differs from the PDF's "1 Sep 2026" (see below). Other documented deviations stay as listed in `COMPONENTS.md`. |
@@ -157,6 +158,26 @@ Open `/` (local) at a 1440 px-wide window, next to `docs/ui/final-desain/public/
 | H-11 | Footer / floating button | Footer shows an empty Cream area and an empty Forest Deep band; no floating button (no contacts). | Not checked |
 | H-12 | Overflow and console | No horizontal scrollbar at 1440, 1280, 1024; no browser console errors; page title "Beranda - …". | Not checked |
 | H-13 | Responsive sanity | Below 1024 px the header switches to the menu; the sections are not yet adapted (Phase 6). | Not checked |
+
+## Phase 5C Katalog Bibit desktop (implemented by static review, **awaiting manual verification**)
+Open `/katalog-bibit` at 1440 px beside `Katalog · Desktop.png`. If the page fails with a missing `catalog` export, refresh the Wayfinder helpers (restart `npm run dev` or run `php artisan wayfinder:generate`). Photographs, badge tones and WhatsApp controls are expected to differ.
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| K-01 | Header/footer alignment, active item | "Katalog Bibit" underlined, "Beranda" not; 1200 px edges aligned. | Not checked |
+| K-02 | Page heading | Breadcrumb (Beranda is a link), Forest h1 28 px, supporting line; Cream band 81–345. | Not checked |
+| K-03 | Search and chips | Field 560 × 48 with icon and placeholder; chips 36 px pills, "Semua" selected; Tab/Space/Enter work, visible focus. | Not checked |
+| K-04 | Status filter | Pill "Status: Semua" with funnel icon, no chevron; opens a list of 5 options; keyboard works. | Not checked |
+| K-05 | Product grid | 6 columns × 190 px, 12 px gaps, cards ≈ 269 px, image 140 px; cards are not links and not focusable. | Not checked |
+| K-06 | Badge mapping | All six cards show "Tersedia" in Leaf (the final's other tones are a documented conflict). | Not checked |
+| K-07 | Result count | "6 bibit ditemukan" updates for each of: typing "aren" (1), chip "Kayu" (3), chip "Lainnya" (0), Status ≠ Semua (0), combinations. | Not checked |
+| K-08 | Empty results | A one-line message replaces the grid; count says 0; clearing restores 6. | Not checked |
+| K-09 | No pagination | None shown (none in the final). | Not checked |
+| K-10 | Callout | Sky Light panel, 159 px high, title/text as in the final; **no button** without a configured contact. | Not checked |
+| K-11 | Homepage → catalog | On `/`: "Lihat Katalog", "Lihat semua", the four category tiles and the nav item open `/katalog-bibit`; product cards, articles and "Isi Formulir Pemesanan" stay inert/disabled. | Not checked |
+| K-12 | Homepage regression | `/` still matches the accepted layout; the four product cards are unchanged (all "Tersedia" Leaf). | Not checked |
+| K-13 | Overflow, console | No horizontal scrollbar at 1440/1280/1024; no console errors; title "Katalog Bibit - …". | Not checked |
+| K-14 | Existing Selects | Playground Selects still show their chevron (`showChevron` default). | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

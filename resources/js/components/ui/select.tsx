@@ -20,6 +20,8 @@ export type SelectProps = {
     placeholder?: string;
     /** Optional leading icon in the trigger (e.g. a calendar). */
     icon?: ReactNode;
+    /** Trailing chevron; defaults to true. Hide it only where a design shows a chevron-less trigger (Katalog "Status" filter). */
+    showChevron?: boolean;
     /** Submitted with native forms (Radix renders a hidden native select). */
     name?: string;
     required?: boolean;
@@ -45,6 +47,7 @@ export function Select({
     onValueChange,
     placeholder,
     icon,
+    showChevron = true,
     name,
     required,
     disabled,
@@ -74,12 +77,14 @@ export function Select({
                 <span className="min-w-0 flex-1 truncate">
                     <SelectPrimitive.Value placeholder={placeholder} />
                 </span>
-                <SelectPrimitive.Icon asChild>
-                    <ChevronDown
-                        aria-hidden="true"
-                        className="group-data-[state=open]:rotate-180"
-                    />
-                </SelectPrimitive.Icon>
+                {showChevron ? (
+                    <SelectPrimitive.Icon asChild>
+                        <ChevronDown
+                            aria-hidden="true"
+                            className="group-data-[state=open]:rotate-180"
+                        />
+                    </SelectPrimitive.Icon>
+                ) : null}
             </SelectPrimitive.Trigger>
             <SelectPrimitive.Portal>
                 <SelectPrimitive.Content

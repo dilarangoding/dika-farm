@@ -1,14 +1,18 @@
 import { HomeAction } from '@/components/public/home/home-action';
-import { featuredProducts, homePhotoPlaceholder } from '@/components/public/home/home-content';
+import { homePhotoPlaceholder } from '@/components/public/home/home-content';
 import { SectionHeading } from '@/components/public/home/section-heading';
 import { ProductCard } from '@/components/public/product-card';
+import { sampleProducts } from '@/components/public/sample-products';
+
+/** The Homepage shows the first four shared sample products (the final lists Kopi Arabika, Aren, Mahoni, Dukuh). */
+const featuredProducts = sampleProducts.slice(0, 4);
 
 /**
  * Featured products: four ProductCards in a 4-column grid. Cards have no
  * destination yet (product detail is not implemented), so they render as plain
- * blocks. Availability is "Tersedia" for all: the final shows that label in
- * three different tones, which the documented StatusBadge mapping does not
- * allow (see docs/COMPONENTS.md, C-04).
+ * blocks. Data: components/public/sample-products.ts (shared with the
+ * catalog). The final shows "Tersedia" in several tones; the documented
+ * StatusBadge mapping (label drives tone) is kept (docs/COMPONENTS.md, C-04).
  */
 export function HomeFeaturedProducts({ catalogHref }: { catalogHref?: string }) {
     return (
@@ -27,7 +31,6 @@ export function HomeFeaturedProducts({ catalogHref }: { catalogHref?: string }) 
                             className="flex-1"
                             imageSrc={homePhotoPlaceholder}
                             imageAlt=""
-                            availability="Tersedia"
                             {...product}
                         />
                     </li>

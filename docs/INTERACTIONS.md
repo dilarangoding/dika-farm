@@ -32,4 +32,6 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 
 **Phase 5B (not runtime-verified):** Homepage actions whose destination does not exist yet are disabled buttons or plain blocks, never `#` links; each becomes a link when its page is implemented. No carousel, hover or scroll behavior was added.
 
+**Phase 5C (provisional, not runtime-verified):** Katalog search filters on the product name as you type (case-insensitive); category chips (single selection, `aria-pressed`) and the Status select combine with it; the count line updates; nothing is stored in the URL; no pagination. Homepage catalog actions and the category tiles now navigate to `/katalog-bibit`.
+
 Global: no animation/transition specs exist; hover specs are absent from all sheets. Disabled styling is only shown for the stepper and calendar days.

@@ -1,3 +1,4 @@
+import { catalog } from '@/routes';
 import placeholderPhoto from '../../../../images/placeholder-photo.svg';
 
 /**
@@ -18,7 +19,7 @@ export const homePhotoPlaceholder = placeholderPhoto;
 export const homeDestinations: {
     catalog?: string;
     orderForm?: string;
-} = {};
+} = { catalog: catalog().url };
 
 export const heroHighlights = [
     { icon: 'sprout', label: 'Disemai sendiri di kebun' },
@@ -31,13 +32,6 @@ export const seedCategories = [
     { icon: 'apple', tint: 'bg-harvest-light', name: 'Buah', examples: 'Dukuh' },
     { icon: 'tree', tint: 'bg-surface-alt', name: 'Kayu', examples: 'Mahoni, Mangklid' },
     { icon: 'plus', tint: 'bg-sky-light', name: 'Lainnya', examples: 'Tanya stok via WA' },
-] as const;
-
-export const featuredProducts = [
-    { category: 'Perkebunan', name: 'Bibit Kopi Arabika', price: 'Rp5.000 / polybag' },
-    { category: 'Perkebunan', name: 'Bibit Aren', price: 'Rp8.000 / polybag' },
-    { category: 'Kayu', name: 'Bibit Mahoni', price: 'Rp3.000 / polybag' },
-    { category: 'Buah', name: 'Bibit Dukuh', price: 'Rp15.000 / polybag' },
 ] as const;
 
 export const nurserySteps = [

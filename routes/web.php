@@ -4,6 +4,7 @@ use App\Http\Controllers\Dev\ComponentPlaygroundController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'public/home')->name('home');
+Route::inertia('/katalog-bibit', 'public/catalog')->name('catalog');
 
 /*
  * Development-only component playground. Guarded twice: the route is only

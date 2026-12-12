@@ -349,6 +349,8 @@ Katalog.layout = (page: ReactNode) => <PublicLayout>{page}</PublicLayout>;
 ```
 Full description, limitations and deferred decisions: `ARCHITECTURE.md` § Phase 5A.
 
+**Phase 5C adjustment:** `Select` accepts `showChevron` (default true); only the Katalog "Status" filter hides it. Everything else is reused as is (Input, Chip, ProductCard, WhatsAppButton).
+
 **Phase 5B adjustment:** `ProductCard` and `ArticleCard` accept an optional `href`; without it they render a plain `div` (no link, no focus ring) so a card for a not-yet-existing destination is not a dead link. With `href` nothing changed. Homepage-specific pieces live in `components/public/home/` (see `ARCHITECTURE.md` § Phase 5B) and are not reusable components.
 
 ## Playground

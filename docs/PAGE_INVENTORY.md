@@ -59,6 +59,19 @@ Section headers: SectionMarker, 8 px gap, h2 22 px, 20 px to content (V).
 - **Unavailable destinations:** Lihat Katalog, Lihat semua, 4 category tiles (→ Katalog; category filtering is not defined), Isi Formulir Pemesanan, 4 product cards (→ Detail Produk), 2 article cards (→ Baca Artikel).
 - **Accepted/known deviations:** availability badges all "Tersedia" in Leaf (final shows Leaf/Harvest/Sky variants of the same label, see COMPONENTS C-04); stars use the accepted Lucide Star; disabled actions are dimmed; WhatsApp controls and footer content absent (see ARCHITECTURE § Phase 5B); photographs absent.
 
+## Phase 5C — Katalog Bibit desktop (implemented, awaiting manual verification)
+Source `pages/public/catalog.tsx`, route `catalog` (`/katalog-bibit`), reference `Katalog · Desktop.png` (1440 × 1234; header 0–81, footer ≈ 919–1234). Sections in order (V = measured, E = estimated):
+| Section | Background | Content |
+|---|---|---|
+| Intro band (81–345, V) | Cream | breadcrumb "Beranda / Katalog Bibit" (caption); h1 "Katalog Bibit" (28 px, Forest); supporting line; search field 560 × 48 (V) with Search icon and placeholder "Cari nama bibit, mis. aren"; chips Semua (selected), Perkebunan, Buah, Kayu, Lainnya; padding 24 top / 20 bottom (V) |
+| Results | white | "6 bibit ditemukan" (caption) left, "Status: Semua" pill (156 × 36, V) right; 20 px below the band, 16 px to the grid (V); 6 columns × 190 px, 12 px gaps (V), card 269 px high (V, ProductCard 270) |
+| Callout | white, 32 px above (E), 40 below (V) | Sky Light panel 1200 × 159 (V): "Butuh ratusan bibit?", text, "Tanya harga partai besar" (WhatsApp button) |
+| Floating WhatsApp | – | present in the final (absent here until a contact is configured) |
+- **Temporary data:** 6 sample products in `sample-products.ts` (Kopi Arabika, Aren, Mahoni, Dukuh, Mangklid, Sengon), all "Tersedia". The final draws the same label in Leaf/Harvest/Sky/Clay; the design-system mapping (label → tone) is kept (documented conflict, COMPONENTS C-04).
+- **Missing assets:** 6 product photographs (one shared photo in the final); `placeholder-photo.svg` in use.
+- **Unavailable destinations:** product detail (cards are plain blocks).
+- **Deviations:** photographs; badge tones; WhatsApp button and floating button absent without a configured contact; "Status" option list, empty-state message and category/status behavior are provisional; the callout is a local panel, not `Callout`.
+
 ## Phase 5A shell findings (desktop finals, 1440 px)
 - Header (81 px, Logo + tagline, six links, green "Chat WhatsApp" button), footer (Cream with 4 columns + Forest Deep band) and 1200 px content edges are identical on all 10 finals; the active item is underlined and Forest-colored.
 - Floating WhatsApp (56 px circle, 32 px from the right edge) is present on Baca Artikel, Beranda, Daftar Artikel, Detail Produk, Galeri & Testimoni, Katalog, Lokasi & Kontak, Profil & Alur; **absent on both Formulir Pemesanan finals**.

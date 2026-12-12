@@ -18,7 +18,7 @@ Mandatory sequence. Never advance automatically; each phase (and each page) need
 
 Phase 4 status: the playground and the verification checklist (`COMPONENT_VERIFICATION.md`) are implemented. The user gave a general confirmation that the components work satisfactorily; individual checks are not recorded as passed. Phase 4C (component corrections and stabilization) is implemented and awaits manual reinspection (`COMPONENT_VERIFICATION.md` § Phase 4C). Phase 5 requires explicit authorization.
 
-Phase 5A (PublicLayout) was manually inspected by the user and confirmed working satisfactorily (general confirmation). Phase 5B (Beranda desktop) is implemented by static review and awaits manual verification; Phase 5C (Katalog Bibit desktop) is not authorized.
+Phase 5A (PublicLayout) was manually inspected by the user and confirmed working satisfactorily (general confirmation). Phase 5B (Beranda desktop) was manually inspected by the user and confirmed working satisfactorily (general confirmation). Phase 5C (Katalog Bibit desktop) is implemented by static review and awaits manual verification; Phase 5D (Product Detail) is not authorized.
 
 Status note: Phase 3 component implementation is complete for the design-system-documented inventory (C-01–C-06, not runtime-verified); see `COMPONENTS.md` for the final reconciliation and `PROGRESS.md` for the verification backlog. Phase 4 requires explicit authorization.
 
