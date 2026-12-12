@@ -80,7 +80,8 @@ Source `pages/public/order.tsx`, route `order` (`/pemesanan`), references: both 
 
 ## Public Desktop Batch 2
 - **Tentang Kami (5F)** — `pages/public/about.tsx`, route `about` (`/tentang-kami`), reference `Profil & Alur Pembibitan · Desktop.png`; sections: intro band with photo, highlights, "Alur pembibitan", service-hours panel. Missing: process photographs (labelled placeholders kept), owner-confirmed copy and figures, service hours (config).
-- Galeri & Testimoni (5G) and Kontak (5J): see their sections below once implemented.
+- **Galeri & Testimoni (5G)** — `pages/public/gallery.tsx`, route `gallery` (`/galeri`), reference `Galeri & Testimoni · Desktop.png`; sections: intro with chips, photo grid, testimonials band. Missing: gallery photographs (4 of 6 tiles are empty as in the final), real testimonials, confirmed tile categories.
+- Kontak (5J): see below once implemented.
 
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.

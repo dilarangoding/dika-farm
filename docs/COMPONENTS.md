@@ -329,7 +329,7 @@ Classification of every component documented in the design-system PDFs and the i
 | Logo, WhatsAppButton, StatusBadge | Implemented (C-04) |
 | SiteHeader, MobileMenu, SiteFooter, FloatingWhatsApp, ProductCard, ArticleCard, TestimonialCard, StepItem, SectionMarker | Implemented (C-05) |
 | AdminSidebar, AdminBottomNav, StatCard | Implemented (C-06) |
-| GalleryCard | Deferred to page slicing (Galeri & Testimoni, single-page pattern) |
+| GalleryCard | **Implemented in Phase 5G** (`public/gallery-card.tsx`): `imageSrc?`, `imageAlt`, `caption`, `className`; 156 px image block (radius 16) or a Light Leaf block, 12 px muted caption; static (no lightbox/hover). Playground example in the C-05 section. |
 | Breadcrumb, hero, category cards, stats band, CTA band, spec table, gallery grid (public) | Not independent reusable components (page sections); deferred to page slicing |
 | PriceDisplay / date formatting (shared) | Not applicable as a component: `lib/date.ts` has date helpers; price strings are formatted by the consumer until repeated use justifies a utility |
 | Admin page header, filter bar, form sections, photo upload (admin) | Deferred to page slicing (finals only, composed from existing primitives) |

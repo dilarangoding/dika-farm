@@ -150,6 +150,13 @@ Phase 5C was manually inspected and accepted by the user (general confirmation; 
 - **Shared config extended (flat, all empty in production):** `PublicSiteContent` gained `locationName`, `address`, `hours`, `directionsUrl`, and optional `handle`/`description` on `socialLinks`. The hours panel reads `publicSite.hours` ("Jam layanan belum tersedia" without it).
 - **Disabled action:** "Lihat lokasi kebun" opens the contact page; it stays disabled until that page exists (connected in the Kontak commit).
 
+## Public Desktop Batch 2 — Phase 5G Galeri & Testimoni (implemented by static review; awaiting manual verification)
+- **Route/page:** `Route::inertia('/galeri', 'public/gallery')->name('gallery')`; `pages/public/gallery.tsx`; reference `Galeri & Testimoni · Desktop.png` (1440 × 1154); `<Head title="Galeri & Testimoni" />`. The nav entry "Galeri" (footer "Galeri & Testimoni") is activated.
+- **Sections (V):** Cream intro band 81–277 (breadcrumb, h1, line, chips Semua/Semai/Polybag/Kegiatan kebun); white grid of six `GalleryCard`s (190 px columns, 12 px gaps, 156 px image blocks, captions below); Light Leaf band 515–840 with marker "02 Kata pembeli", h2 and three white `TestimonialCard`s (392 px, 170 px high). Floating WhatsApp present in the final.
+- **New reusable component:** `GalleryCard` (see `COMPONENTS.md`), deferred since Phase 3 and now justified by the repeated tile pattern. Playground example added.
+- **Gallery interaction (provisional):** category chip = local state, exact match against each tile's `category`; no URL sync, no lightbox/carousel. The final does not state tile categories, so the assignment in `gallery-content.ts` is provisional. Photos appear on tiles 1 and 4 only, as in the final (`hero.jpg`); the other tiles are empty Light Leaf blocks as drawn.
+- **Shared data:** `components/public/sample-testimonials.ts` (three records) now feeds this page and the Homepage (first two); the Homepage's own copy was removed. Names are placeholders ("Nama Pembeli"); the quotes are design-reference samples, not real testimonials.
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

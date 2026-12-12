@@ -41,8 +41,3 @@ export const guideArticles = [
     { category: 'Panduan perawatan', title: 'Cara merawat bibit Kopi Arabika setelah dibeli', excerpt: 'Langkah penyiraman, naungan, dan pemupukan di minggu-minggu pertama.' },
     { category: 'Info aren', title: 'Menanam aren: jarak tanam dan pemupukan awal', excerpt: 'Panduan singkat menyiapkan lahan dan lubang tanam untuk bibit aren.' },
 ] as const;
-
-export const buyerTestimonials = [
-    { quote: 'Bibit kopinya sehat dan seragam. Pak Sutaryo juga sabar menjelaskan cara tanamnya.', name: 'Nama Pembeli', description: 'Petani kopi · Purwokerto' },
-    { quote: 'Pesan 500 bibit aren untuk lahan di Cilacap. Dikirim rapi dan ongkirnya dibicarakan jelas di WhatsApp.', name: 'Nama Relasi', description: 'Pebisnis perkebunan · Cilacap' },
-] as const;

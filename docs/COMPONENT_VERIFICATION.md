@@ -240,5 +240,19 @@ Open `/tentang-kami` at 1440 px beside `Profil & Alur Pembibitan · Desktop.png`
 | A-05 | Hours panel | Cream 88 px panel: clock, "Jam layanan", "Jam layanan belum tersedia" (no config), disabled "Lihat lokasi kebun" until Kontak exists. | Not checked |
 | A-06 | Overflow, console, title | No horizontal scroll; no console errors; title "Profil & Alur Pembibitan - …". | Not checked |
 
+## Phase 5G Galeri & Testimoni desktop (implemented by static review, **awaiting manual verification**)
+Open `/galeri` at 1440 px beside `Galeri & Testimoni · Desktop.png`.
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| G-01 | Header, nav | "Galeri" underlined in the header; footer Menu shows "Galeri & Testimoni" as a link. | Not checked |
+| G-02 | Intro band | Cream 81–277; breadcrumb, h1, line, four chips with "Semua" selected. | Not checked |
+| G-03 | Grid | Six 190 px columns (12 px gaps), 156 px tiles, captions 12 px muted; photos on tiles 1 and 4, others empty Light Leaf. | Not checked |
+| G-04 | Filtering | Semai → 1 tile; Polybag → 3; Kegiatan kebun → 2; Semua → 6 (provisional categories). | Not checked |
+| G-05 | Testimonials | Light Leaf band; marker 02, h2, three white cards 392 px wide with stars, quote, initials, name, line. | Not checked |
+| G-06 | Homepage regression | `/` testimonials unchanged (first two records). | Not checked |
+| G-07 | Playground | GalleryCard example renders (with/without photo, long caption). | Not checked |
+| G-08 | Overflow, console, title | No horizontal scroll; no console errors; title "Galeri & Testimoni - …". | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

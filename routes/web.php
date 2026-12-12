@@ -9,6 +9,7 @@ Route::inertia('/katalog-bibit', 'public/catalog')->name('catalog');
 Route::get('/katalog-bibit/{slug}', ProductDetailController::class)->name('product');
 Route::inertia('/pemesanan', 'public/order')->name('order');
 Route::inertia('/tentang-kami', 'public/about')->name('about');
+Route::inertia('/galeri', 'public/gallery')->name('gallery');
 
 /*
  * Development-only component playground. Guarded twice: the route is only

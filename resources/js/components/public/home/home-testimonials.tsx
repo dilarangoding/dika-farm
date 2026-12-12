@@ -1,4 +1,4 @@
-import { buyerTestimonials } from '@/components/public/home/home-content';
+import { sampleTestimonials } from '@/components/public/sample-testimonials';
 import { SectionHeading } from '@/components/public/section-heading';
 import { TestimonialCard } from '@/components/public/testimonial-card';
 
@@ -8,8 +8,8 @@ export function HomeTestimonials() {
         <section aria-labelledby="home-testimonials-title" className="layout-container pt-12">
             <SectionHeading id="home-testimonials-title" number="05" overline="Kata pembeli" title="Dipercaya petani & relasi" />
             <ul className="mt-5 grid grid-cols-2 gap-3">
-                {buyerTestimonials.map((testimonial) => (
-                    <li key={testimonial.name} className="flex">
+                {sampleTestimonials.slice(0, 2).map((testimonial) => (
+                    <li key={testimonial.quote} className="flex">
                         <TestimonialCard className="flex-1" rating={5} {...testimonial} />
                     </li>
                 ))}

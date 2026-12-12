@@ -1,5 +1,6 @@
 import { InstagramIcon } from '@/components/ui/brand-icons';
 import { ArticleCard } from '@/components/public/article-card';
+import { GalleryCard } from '@/components/public/gallery-card';
 import { FloatingWhatsApp } from '@/components/public/floating-whatsapp';
 import { MobileMenu } from '@/components/public/mobile-menu';
 import { ProductCard } from '@/components/public/product-card';
@@ -121,6 +122,17 @@ export function PublicShowcase() {
             >
                 <NavigationGuard><div className="rounded-control bg-surface-alt"><CardsFixture /></div></NavigationGuard>
                 <div className="mt-4"><ViewportFrame embedId="cards" height={720} initialWidth={375} /></div>
+            </Example>
+            <Example
+                title="GalleryCard"
+                notes="Static tile: 156 px image block (radius 16) + 12 px muted caption; fills its cell (190 px in the desktop grid). Without a photo a Light Leaf block keeps the place. Not interactive (no lightbox in the finals)."
+                code={`<GalleryCard imageSrc={src} imageAlt="" caption="Bibit kopi umur 6 bulan" />`}
+            >
+                <div className="grid max-w-3xl grid-cols-3 gap-3">
+                    <GalleryCard imageSrc={placeholderImage(380, 312, 'foto')} imageAlt="" caption="Tile with a photo (fixture)" />
+                    <GalleryCard imageAlt="" caption="Tile without a photo" />
+                    <GalleryCard imageSrc={placeholderImage(380, 312, 'foto')} imageAlt="" caption={placeholderText.long} />
+                </div>
             </Example>
             <Example
                 title="TestimonialCard, StepItem, SectionMarker"
