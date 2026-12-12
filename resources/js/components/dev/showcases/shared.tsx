@@ -13,8 +13,14 @@ import {
 const destinations: [string, string, string | undefined][] = [
     ['Valid fixture + message with special characters', '+62 000-0000-0001', 'Halo, saya mau pesan 10 bibit & tanya harga?'],
     ['Valid fixture without message', devPhoneA, undefined],
-    ['Missing (empty string)', '', undefined],
-    ['Invalid (no digits)', 'abc', 'x'],
+    ['Valid fixture with grouping characters', '(+62) 000.0000.0002', undefined],
+    ['Invalid: empty string', '', undefined],
+    ['Invalid: no digits', 'abc', 'x'],
+    ['Invalid: letters mixed in', '62abc0000000001', undefined],
+    ['Invalid: national format (leading 0)', '0812 0000 0000', undefined],
+    ['Invalid: too short', '+62 123', undefined],
+    ['Invalid: too long (16 digits)', '6200000000000001', undefined],
+    ['Invalid: "+" not at the start', '62+0000000001', undefined],
 ];
 
 export function SharedShowcase() {
@@ -51,7 +57,7 @@ export function SharedShowcase() {
             </Example>
             <Example
                 title="WhatsAppButton and URL generation"
-                notes="FICTIONAL numbers only. Clicks are blocked by the playground guard and the target URL is reported (nothing is opened or sent). A missing/invalid destination renders an anchor WITHOUT href (non-navigable) — the public components hide the control instead. Expected: https://wa.me/<digits>?text=<URL-encoded message>."
+                notes="FICTIONAL numbers only. Clicks are blocked by the playground guard and the target URL is reported (nothing is opened or sent). Contract (lib/whatsapp.ts): optional leading +, 8–15 digits, first digit 1–9, separators space . - ( ) allowed. A missing/invalid destination renders NOTHING (no dead anchor), like SiteHeader, MobileMenu and FloatingWhatsApp; its row below then shows only the explanation and 'undefined'. Expected for valid ones: https://wa.me/<digits>?text=<URL-encoded message>. Syntax check only: a valid number is not proven to be registered with WhatsApp."
                 code={`<WhatsAppButton phone={contact.phone} message="Halo…">Pesan via WhatsApp</WhatsAppButton>`}
             >
                 <NavigationGuard>

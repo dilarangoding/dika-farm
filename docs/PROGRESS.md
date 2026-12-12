@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06 + Callout), **not runtime-verified**. Phase 4: component playground **implemented** (route `/dev/components`, local environment only) and verification checklist prepared; **manual verification not started** (user task). Phase 5 not authorized.
+**Current phase:** Phase 4C — component corrections (implemented, awaiting manual reinspection); earlier: Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06 + Callout), **not runtime-verified**. Phase 4: component playground **implemented** (route `/dev/components`, local environment only) and verification checklist prepared; **manual verification not started** (user task). Phase 4C implemented (static review only), reinspection pending. Phase 5 not authorized.
 
 | Phase | Status |
 |---|---|
@@ -8,7 +8,8 @@
 | 1 Design System Discovery | Complete |
 | 2 Design Tokens | Complete (not runtime-verified) |
 | 3 Reusable Components | Implementation-complete: C-01–C-06 implemented (implementation-complete for the documented inventory), **not runtime-verified** |
-| 4 Component Playground | Implemented (not run); manual verification: Not checked |
+| 4 Component Playground | Implemented; user confirmed overall manual inspection (general only; the 45 individual checks remain `Not checked`) |
+| 4C Component corrections | Implemented by static review; awaiting manual reinspection (`COMPONENT_VERIFICATION.md` § Phase 4C) |
 
 ## Completed
 - Phase 0: repository inspected; `AGENTS.md` project rules, `CLAUDE.md`, `docs/*`, `docs/ui/README.md`, skill `dikafarm-design-system` (`.agents/skills/` + `.claude/skills/`).
@@ -27,6 +28,8 @@
 - Phase 3 follow-up: reusable `Callout` (`ui/callout.tsx`) implemented from the finals (Sky info tone, optional icon/title); the info-callout gap is closed. C-06 decisions recorded (248 px sidebar token kept, bottom-nav pill kept, AdminBottomNav positioning left to AdminLayout, separate public/admin nav types, tablet provisional, Akun deferred).
 - Phase 4: playground (`routes/web.php` local-only route, `pages/dev/components.tsx`, `components/dev/*`) and `COMPONENT_VERIFICATION.md` created. Not run, not runtime-verified.
 - Infrastructure: local MySQL 8.4 via Docker Compose; `.env` switched to MySQL; existing migrations applied to the new database and the Laravel connection confirmed (`php artisan db:show`). Independent of the UI roadmap.
+- Local runtime fix: restarted `composer run dev` after confirming the running server inherited the old `DB_CONNECTION=sqlite` while `.env` already selected MySQL. MySQL connectivity and the existing `sessions` table confirmed; `/dev/components` returned HTTP 200 after restart. This verifies HTTP availability only; visual and interaction checks remain pending.
+- Phase 4C: playground route now also refuses non-local requests (controller check, 404) and the route-cache implications are documented; navigation guard extended to middle-click and the floating-WhatsApp iframes (+ iframe sandbox); WhatsApp phone contract (`lib/whatsapp.ts`) and `WhatsAppButton` renders nothing for invalid numbers; Select chevron rotates when open; Badge heights 24/26 px; Chip is a real 44 px box with a 36/32 px pill (additive `size` prop); DateRangePopover native date format retained as an accepted deviation. Not run, not runtime-verified. Deferred items unchanged.
 
 ## Not verified
 No build, dev server, lint, format, type check, test or browser check has been run for Phase 2 or C-01 (both phases prohibited it). C-01 components were only reviewed statically; Tailwind class generation, tailwind-merge behavior with custom tokens, `aria-invalid:` variants, focus styles and visual fidelity need manual verification. Tailwind 4.3.5 supports the `--text-*--font-weight/--letter-spacing` theme keys (checked in the installed package source), but the generated CSS and font loading have not been exercised.

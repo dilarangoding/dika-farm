@@ -65,7 +65,7 @@ export function Select({
                 id={id}
                 className={cn(
                     triggerClasses,
-                    'data-[placeholder]:text-content-muted',
+                    'group data-[placeholder]:text-content-muted',
                     className,
                 )}
                 {...ariaProps}
@@ -75,7 +75,10 @@ export function Select({
                     <SelectPrimitive.Value placeholder={placeholder} />
                 </span>
                 <SelectPrimitive.Icon asChild>
-                    <ChevronDown aria-hidden="true" />
+                    <ChevronDown
+                        aria-hidden="true"
+                        className="group-data-[state=open]:rotate-180"
+                    />
                 </SelectPrimitive.Icon>
             </SelectPrimitive.Trigger>
             <SelectPrimitive.Portal>

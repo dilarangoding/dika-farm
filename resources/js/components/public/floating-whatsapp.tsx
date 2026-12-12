@@ -6,14 +6,14 @@ import { cn } from '@/lib/utils';
 export type FloatingWhatsAppContact = {
     /** Name shown in the chooser, e.g. a person or team. */
     label: string;
-    /** Number in international format (see buildWhatsAppUrl). */
+    /** Number in international format (contract in lib/whatsapp.ts). */
     phone: string;
     /** Optional extra line, e.g. the number as it should be displayed. */
     description?: string;
 };
 
 export type FloatingWhatsAppProps = {
-    /** Chat destinations supplied by the app; entries without digits are ignored. */
+    /** Chat destinations supplied by the app; entries with an invalid number (see lib/whatsapp.ts) are ignored. */
     contacts: readonly FloatingWhatsAppContact[];
     /** Optional prefilled message, URL-encoded for you. */
     message?: string;

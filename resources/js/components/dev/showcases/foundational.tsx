@@ -54,7 +54,7 @@ export function FoundationalShowcase() {
             </Example>
             <Example
                 title="Badge — tones, height check"
-                notes="Backlog: Sistem Visual shows 24 px tall badges (26 px for Selesai, which has a border). Here every tone has a border, so all are expected to measure 26 px. The guide boxes are 24 px (dashed) and 26 px (solid) tall; the numbers below are measured."
+                notes="Corrected in Phase 4C: filled tones have no border and should measure 24 px; neutral (Selesai) keeps its Line border and should measure 26 px, as on the Sistem Visual sheet. The guide boxes are 24 px (dashed) and 26 px (solid) tall; the numbers below are measured."
                 code={`<Badge tone="clay">Habis</Badge>`}
             >
                 <div className="flex flex-wrap items-center gap-3">
@@ -93,10 +93,10 @@ export function FoundationalShowcase() {
             </Example>
             <Example
                 title="Chip — selected, unselected, disabled, hit areas"
-                notes="Visual height 36 px; the interactive area should be 44 px (5 px above/below the padding box). Tick 'Show hit areas' to outline the extended area (dashed red) and look for overlap between chips in adjacent rows (rows here have 8 px vertical gap = no overlap expected; the tight rows below have 2 px gap = overlap expected). Unselected label should be weight 500."
+                notes="Corrected in Phase 4C: the button's own box is 44 px high (the touch target, real layout, no pseudo-element) and the pill inside stays 36 px (32 px for size=compact). Tick 'Show hit areas' to outline the 44 px button boxes (dashed red): they tile without overlapping, even in wrapped rows with no vertical gap (the pills then sit 8 px apart). Click in the transparent band above/below a pill: it should activate that chip only. Focus ring should hug the pill. Unselected label should be weight 500."
                 code={`<Chip selected={value === 'a'} onClick={() => setValue('a')}>Semua</Chip>`}
             >
-                <style>{`.dev-hit button::before{outline:1px dashed #A4452F}`}</style>
+                <style>{`.dev-hit button{outline:1px dashed #A4452F}`}</style>
                 <label className="mb-3 flex items-center gap-2 text-caption">
                     <input type="checkbox" checked={showHitAreas} onChange={(event) => setShowHitAreas(event.target.checked)} />
                     Show hit areas
@@ -109,16 +109,16 @@ export function FoundationalShowcase() {
                         <Chip disabled>Disabled</Chip>
                         <Chip disabled selected>Disabled selected</Chip>
                     </div>
-                    <p className="mt-4 text-caption text-content-muted">Wrapped rows with 8 px gap:</p>
-                    <div className="mt-1 flex max-w-xs flex-wrap gap-2">
+                    <p className="mt-4 text-caption text-content-muted">Wrapped rows (gap-x-2 gap-y-0: boxes touch, pills 8 px apart):</p>
+                    <div className="mt-1 flex max-w-xs flex-wrap gap-x-2">
                         {chipLabels.concat(['Bibit kopi', 'Bibit aren', 'Bibit mahoni']).map((label) => (
                             <Chip key={label}>{label}</Chip>
                         ))}
                     </div>
-                    <p className="mt-4 text-caption text-content-muted">Tight rows (2 px gap, overlap expected):</p>
-                    <div className="mt-1 flex max-w-xs flex-wrap gap-x-2 gap-y-0.5">
+                    <p className="mt-4 text-caption text-content-muted">Compact size (32 px pill, still a 44 px box):</p>
+                    <div className="mt-1 flex max-w-xs flex-wrap gap-x-2">
                         {chipLabels.concat(['Bibit kopi', 'Bibit aren']).map((label) => (
-                            <Chip key={label}>{label}</Chip>
+                            <Chip key={label} size="compact">{label}</Chip>
                         ))}
                     </div>
                 </div>

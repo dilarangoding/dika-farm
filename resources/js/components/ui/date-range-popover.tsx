@@ -116,11 +116,11 @@ export function DateRangePopover({
             >
                 <h2 className="text-h3 text-content">{title}</h2>
                 {presets.length > 0 ? (
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-2.5 -mb-1.5 flex flex-wrap gap-x-2">
                         {presets.map((preset) => (
                             <Chip
                                 key={preset.label}
-                                className="h-8"
+                                size="compact"
                                 selected={
                                     isSameDay(draft.from, preset.range.from) &&
                                     isSameDay(draft.to, preset.range.to)

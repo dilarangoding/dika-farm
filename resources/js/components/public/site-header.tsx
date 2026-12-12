@@ -13,7 +13,7 @@ export type SiteHeaderProps = {
     tagline?: string;
     /** When set, the logo links here. */
     homeHref?: string;
-    /** WhatsApp action ("Chat WhatsApp"); omitted when missing or without digits. */
+    /** WhatsApp action ("Chat WhatsApp"); omitted when missing or invalid (see lib/whatsapp.ts). */
     whatsAppPhone?: string;
     whatsAppMessage?: string;
     whatsAppLabel?: string;

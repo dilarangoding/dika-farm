@@ -93,7 +93,7 @@ export function ViewportFrame({
                 {viewportWidths.map((value) => (
                     <Chip
                         key={value}
-                        className="h-8"
+                        size="compact"
                         selected={value === width}
                         onClick={() => setWidth(value)}
                     >

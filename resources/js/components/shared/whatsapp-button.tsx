@@ -7,7 +7,7 @@ export type WhatsAppButtonProps = Omit<
     ComponentProps<'a'>,
     'href' | 'children'
 > & {
-    /** Destination number in international format (see buildWhatsAppUrl). Supplied by the app. */
+    /** Destination number in international format (contract in lib/whatsapp.ts). Supplied by the app. */
     phone: string;
     /** Optional prefilled message; URL-encoded for you. Supplied by the app. */
     message?: string;
@@ -21,7 +21,8 @@ export type WhatsAppButtonProps = Omit<
  * Link styled as the WhatsApp button (green, official glyph before the label).
  * Renders an anchor to the WhatsApp click-to-chat URL, so it keeps link
  * semantics and keyboard behavior. It contains no phone number or message of
- * its own. If `phone` has no digits the anchor gets no `href`.
+ * its own. If `phone` is invalid (see lib/whatsapp.ts) nothing is rendered:
+ * an anchor without a destination would look actionable and do nothing.
  */
 export function WhatsAppButton({
     phone,
@@ -32,9 +33,15 @@ export function WhatsAppButton({
     rel,
     ...props
 }: WhatsAppButtonProps) {
+    const href = buildWhatsAppUrl(phone, message);
+
+    if (href === undefined) {
+        return null;
+    }
+
     return (
         <a
-            href={buildWhatsAppUrl(phone, message)}
+            href={href}
             {...(newTab
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : { rel })}

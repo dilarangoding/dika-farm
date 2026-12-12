@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 export type MobileMenuProps = {
     items: readonly NavigationItem[];
     tagline?: string;
-    /** WhatsApp action at the bottom of the menu; omitted when the phone has no digits. */
+    /** WhatsApp action at the bottom of the menu; omitted when the phone is missing or invalid (see lib/whatsapp.ts). */
     whatsAppPhone?: string;
     whatsAppMessage?: string;
     whatsAppLabel?: string;

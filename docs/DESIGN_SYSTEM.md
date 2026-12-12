@@ -20,7 +20,7 @@ Source: `ui/design-system/Sistem Visual — DikaFarm.pdf` (v1.0, Desember 2026) 
 | clay / clay-light | | #A4452F / #F6E1DA | Habis, Belum Dibayar, error |
 | whatsapp | WhatsApp | #177E46 | WhatsApp button only |
 
-Status colors are for badges and messages only (V). Modal/sheet scrim (final designs): **Estimated** Forest Deep (#0F3523) at 70% (exact fit to sampled pixels over white and cream); used as `bg-forest-deep/70` in `DialogOverlay`, not a token. Chart colors (green/gold bars): **U** in system, seen in finals. Badge colors (read from the rendered sheet in C-01): Disiapkan = Sky Light/Sky, Selesai = Cream with Line border/Muted; all badges have a leading dot.
+Status colors are for badges and messages only (V). Modal/sheet scrim (final designs): **Estimated** Forest Deep (#0F3523) at 70% (exact fit to sampled pixels over white and cream); used as `bg-forest-deep/70` in `DialogOverlay`, not a token. Chart colors (green/gold bars): **U** in system, seen in finals. Badge colors (read from the rendered sheet in C-01): Disiapkan = Sky Light/Sky, Selesai = Cream with Line border/Muted; all badges have a leading dot. Badge height: 24 px filled, 26 px neutral (bordered).
 
 ## Typography (V)
 Font: **Plus Jakarta Sans**, single family; minimum size 12 px.
