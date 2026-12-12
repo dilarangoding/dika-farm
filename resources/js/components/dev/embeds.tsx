@@ -3,6 +3,7 @@ import { AdminBottomNav } from '@/components/admin/admin-bottom-nav';
 import { NavigationGuard } from '@/components/dev/showcase-section';
 import { AdminMobileHeadersFixture, bottomItems, StatCardsFixture } from '@/components/dev/showcases/admin';
 import { PublicLayoutPreview } from '@/components/dev/showcases/public-layout';
+import { DateRangeNarrowFixture } from '@/components/dev/showcases/date-and-overlays';
 import { CardsFixture, FooterFixture, floatingEmbeds, HeaderFixture } from '@/components/dev/showcases/public';
 
 /**
@@ -24,9 +25,13 @@ export function renderEmbed(id: string): ReactNode {
         case 'floating-multi':
             return <NavigationGuard placement="before"><div className="h-[200vh] p-4 text-caption text-content-muted">Tap the button to open the chooser.{floating.multi}</div></NavigationGuard>;
         case 'floating-none':
-            return <NavigationGuard placement="before"><div className="p-4 text-caption text-content-muted">No valid contact: nothing should render.{floating.none}</div></NavigationGuard>;
+            return <NavigationGuard placement="before"><div className="p-4 text-caption text-content-muted">No valid contact: the button stays visible but disabled.{floating.none}</div></NavigationGuard>;
         case 'public-layout-short':
             return <PublicLayoutPreview variant="short" />;
+        case 'public-layout-unavailable':
+            return <PublicLayoutPreview variant="short" unavailable />;
+        case 'date-range-narrow':
+            return <DateRangeNarrowFixture />;
         case 'public-layout-long':
             return <PublicLayoutPreview variant="long" />;
         case 'admin-nav':

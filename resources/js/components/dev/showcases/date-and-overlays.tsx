@@ -14,7 +14,7 @@ import { Modal, ModalContent, ModalTrigger } from '@/components/ui/modal';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select } from '@/components/ui/select';
 import type { DateRangeValue } from '@/lib/date';
-import { Example, ShowcaseSection } from '@/components/dev/showcase-section';
+import { Example, NavigationGuard, ShowcaseSection, ViewportFrame } from '@/components/dev/showcase-section';
 
 const months = [
     { value: '2026-12', label: 'Desember 2026' },
@@ -117,7 +117,7 @@ export function DateAndOverlaysShowcase() {
             </Example>
             <Example
                 title="DateRangePopover"
-                notes="Draft vs committed: change presets/fields, then Cancel / Escape / outside click must discard; only Terapkan commits and only for a complete range with from ≤ to (otherwise Terapkan is disabled). KNOWN: native date fields show the browser's date format, unlike the PDF's '1 Sep 2026'; no calendar grid (none in the reference)."
+                notes="Draft vs committed: change presets/fields, then Cancel / Escape / outside click must discard; only Terapkan commits and only for a complete range with from ≤ to (otherwise Terapkan is disabled; an inverted range is never swapped). Dari and Sampai are DatePicker triggers ('1 Sep 2026'); each opens the shared Calendar with month navigation in a nested popover: picking a day closes only that calendar, the panel stays open, Escape closes the calendar first and focus returns to its field. The second example has min 1 Sep / max 31 Dec (days outside are greyed out) and no applied value. Test the inverted case: set Dari after Sampai. Narrow (320 px) frame below."
                 code={`<DateRangePopover aria-label="Periode" value={range} onApply={setRange} presets={[{ label: '7 hari', range: last7 }]} />`}
             >
                 <div className="flex flex-col gap-3">
@@ -126,6 +126,12 @@ export function DateAndOverlaysShowcase() {
                     <p className="text-caption text-content-muted">Committed: {committed ? `${committed.from.toDateString()} – ${committed.to.toDateString()}` : '—'}</p>
                     <ul className="text-caption text-content-muted">{log.map((entry, index) => <li key={index}>{entry}</li>)}</ul>
                 </div>
+            </Example>
+            <Example
+                title="DateRangePopover and DatePicker at 320 px"
+                notes="Real viewport frame: the panel fits 288 px, the Dari/Sampai triggers stay usable and the nested calendar (cells shrink below 360 px) stays inside the viewport."
+            >
+                <ViewportFrame embedId="date-range-narrow" height={560} initialWidth={320} />
             </Example>
             <Example
                 title="Modal"
@@ -196,5 +202,20 @@ export function DateAndOverlaysShowcase() {
                 </div>
             </Example>
         </ShowcaseSection>
+    );
+}
+
+/** Embed fixture (320 px frame): the corrected range popover and a DatePicker with local state. */
+export function DateRangeNarrowFixture() {
+    const [committed, setCommitted] = useState<DateRangeValue | undefined>({ from: d(9, 1), to: d(11, 30) });
+    const [date, setDate] = useState<Date | undefined>(undefined);
+
+    return (
+        <NavigationGuard>
+            <div className="flex flex-col gap-3 p-4">
+                <DateRangePopover aria-label="Periode contoh" value={committed} onApply={setCommitted} presets={[{ label: '3 bulan', range: { from: d(9, 1), to: d(11, 30) } }, { label: '30 hari', range: { from: d(11, 7), to: d(12, 6) } }]} />
+                <DatePicker aria-label="Tanggal contoh" value={date} onChange={setDate} placeholder="Pilih tanggal" calendarProps={{ defaultMonth: fixedMonth }} />
+            </div>
+        </NavigationGuard>
     );
 }

@@ -1,4 +1,4 @@
-import { devLayoutCurrentPath, devLayoutNavigation, devLayoutSite } from '@/components/dev/fixtures';
+import { devLayoutCurrentPath, devLayoutNavigation, devLayoutSite, devLayoutSiteUnavailable } from '@/components/dev/fixtures';
 import { Example, NavigationGuard, ShowcaseSection, ViewportFrame } from '@/components/dev/showcase-section';
 import { PublicLayout } from '@/layouts/public-layout';
 
@@ -32,10 +32,10 @@ function LayoutPreviewContent({ variant }: { variant: 'short' | 'long' }) {
 }
 
 /** Embed content: the real PublicLayout with fixture configuration. Navigation is blocked by the guard. */
-export function PublicLayoutPreview({ variant }: { variant: 'short' | 'long' }) {
+export function PublicLayoutPreview({ variant, unavailable = false }: { variant: 'short' | 'long'; unavailable?: boolean }) {
     return (
         <NavigationGuard placement="before">
-            <PublicLayout navigation={devLayoutNavigation} site={devLayoutSite} currentPath={devLayoutCurrentPath}>
+            <PublicLayout navigation={devLayoutNavigation} site={unavailable ? devLayoutSiteUnavailable : devLayoutSite} currentPath={devLayoutCurrentPath}>
                 <LayoutPreviewContent variant={variant} />
             </PublicLayout>
         </NavigationGuard>
@@ -55,6 +55,12 @@ export function PublicLayoutShowcase() {
                 code={`Page.layout = (page) => <PublicLayout>{page}</PublicLayout>;`}
             >
                 <ViewportFrame embedId="public-layout-short" height={760} initialWidth={1440} />
+            </Example>
+            <Example
+                title="PublicLayout — no verified destination (Phase 8.1)"
+                notes="Production state while contacts are unconfirmed: the header shows the tagline, the footer shows all five groups and both social icons, the header 'Chat WhatsApp' button and the floating button are visible but disabled (accessible name 'Chat WhatsApp (belum tersedia)'), nothing navigates. Fake fixture values only. Direct URL: /dev/components?only=public-layout-unavailable"
+            >
+                <ViewportFrame embedId="public-layout-unavailable" height={760} initialWidth={1440} />
             </Example>
             <Example
                 title="PublicLayout — long page"

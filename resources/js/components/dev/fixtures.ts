@@ -59,10 +59,28 @@ export const devLayoutSite = {
         { label: 'Kontak A (fixture)', phone: devPhoneA, description: '0000 0000 0001' },
         { label: 'Kontak B (fixture)', phone: devPhoneB },
     ],
-    socialLinks: [{ platform: 'instagram', href: '/dev/fixture/instagram' }],
+    displayContacts: [],
+    socialLinks: [{ platform: 'instagram', href: '/dev/fixture/instagram' }, { platform: 'whatsapp' }],
     footerColumns: [
         { title: 'Kontak', lines: ['Baris kontak contoh 1', '0000 0000 0001', 'Baris kontak contoh 2', '0000 0000 0002'] },
         { title: 'Alamat kebun', lines: ['Alamat contoh, RT 0 RW 0, Kecamatan Contoh'] },
         { title: 'Jam layanan', lines: ['Hari contoh', '00.00–00.00'] },
     ],
+} as const;
+
+/**
+ * Layout fixture with NO verified destination: display values only (as the
+ * production configuration while contacts are unconfirmed). Header and inline
+ * WhatsApp buttons, the footer social icons and the floating button are
+ * visible but unavailable. Names and numbers are fake and never build links.
+ */
+export const devLayoutSiteUnavailable = {
+    homeHref: '/dev/fixture/beranda',
+    tagline: 'Tagline contoh (fixture)',
+    description: 'Teks deskripsi contoh (fixture). Bukan konten bisnis.',
+    copyright: '© 0000 Fixture · Tempat contoh',
+    contacts: [],
+    displayContacts: [{ name: 'Kontak A (fixture)', phone: '0000 0000 0001', role: 'Peran contoh' }],
+    socialLinks: [{ platform: 'instagram' }, { platform: 'whatsapp' }],
+    footerColumns: devLayoutSite.footerColumns,
 } as const;
