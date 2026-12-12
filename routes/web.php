@@ -11,6 +11,7 @@ Route::inertia('/pemesanan', 'public/order')->name('order');
 Route::inertia('/tentang-kami', 'public/about')->name('about');
 Route::inertia('/galeri', 'public/gallery')->name('gallery');
 Route::inertia('/kontak', 'public/contact')->name('contact');
+Route::inertia('/artikel', 'public/articles')->name('articles');
 
 /*
  * Development-only component playground. Guarded twice: the route is only

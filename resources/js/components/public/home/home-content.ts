@@ -36,8 +36,3 @@ export const nurserySteps = [
     { title: 'Pindah tanam ke polybag', description: 'Kecambah yang kuat dipindah ke polybag berisi tanah dan pupuk organik agar akarnya kokoh.' },
     { title: 'Rawat hingga siap tanam', description: 'Disiram, disiangi, dan dipupuk rutin. Siap jual di umur sekitar 3–6 bulan, tergantung jenis bibit.' },
 ] as const;
-
-export const guideArticles = [
-    { category: 'Panduan perawatan', title: 'Cara merawat bibit Kopi Arabika setelah dibeli', excerpt: 'Langkah penyiraman, naungan, dan pemupukan di minggu-minggu pertama.' },
-    { category: 'Info aren', title: 'Menanam aren: jarak tanam dan pemupukan awal', excerpt: 'Panduan singkat menyiapkan lahan dan lubang tanam untuk bibit aren.' },
-] as const;
