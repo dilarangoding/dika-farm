@@ -8,6 +8,14 @@ use RuntimeException;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Page tests assert Inertia props, not built assets (the manifest may be stale or absent).
+        $this->withoutVite();
+    }
+
     /**
      * Refuse to run against anything except the isolated MySQL test schema,
      * before any trait (RefreshDatabase etc.) can touch a database.
