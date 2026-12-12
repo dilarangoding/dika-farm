@@ -4,6 +4,8 @@
  * exists; such items are shown but unavailable (no fake routes, no `#`).
  * Connecting a module = setting its `href` here. Icons are mapped in the layout.
  */
+import { dashboard } from '@/routes/admin';
+
 export type AdminIconName =
     | 'dashboard'
     | 'add'
@@ -27,7 +29,7 @@ export type AdminNavigationGroupEntry = {
 };
 
 export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
-    { title: 'Ringkasan', items: [{ label: 'Dashboard', icon: 'dashboard' }] },
+    { title: 'Ringkasan', items: [{ label: 'Dashboard', href: dashboard().url, icon: 'dashboard' }] },
     {
         title: 'Buku kas usaha',
         items: [

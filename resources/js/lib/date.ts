@@ -63,3 +63,8 @@ export function formatDateRange(range: DateRangeValue, locale = 'id-ID'): string
 
     return `${(sameYear ? withoutYear : withYear).format(range.from)} – ${withYear.format(range.to)}`;
 }
+
+/** "6 Desember 2026" (no weekday), as shown in the administrative forms. */
+export function formatMediumDate(date: Date, locale = 'id-ID'): string {
+    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+}

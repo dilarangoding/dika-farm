@@ -12,8 +12,8 @@ export type DatePickerProps = {
     value?: Date;
     onChange: (date: Date) => void;
     placeholder?: string;
-    /** `start` (default): calendar icon first and a trailing chevron. `end`: calendar icon at the right, no chevron (Formulir Pemesanan "Rencana tanggal & jam ambil"). */
-    iconPosition?: 'start' | 'end';
+    /** `start` (default): calendar icon first and a trailing chevron. `end`: calendar icon at the right, no chevron (Formulir Pemesanan "Rencana tanggal & jam ambil"). `none`: text only, no icons (the administrative forms and the Tandai lunas modal). */
+    iconPosition?: 'start' | 'end' | 'none';
     disabled?: boolean;
     /** Text shown for the selected date; defaults to e.g. "Senin, 7 Desember 2026". */
     formatDate?: (date: Date) => string;
@@ -69,9 +69,9 @@ export function DatePicker({
                     </span>
                     {iconPosition === 'start' ? (
                         <ChevronDown aria-hidden="true" className="text-content" />
-                    ) : (
+                    ) : iconPosition === 'end' ? (
                         <CalendarIcon aria-hidden="true" className="text-content" />
-                    )}
+                    ) : null}
                 </button>
             </PopoverTrigger>
             <PopoverContent className="w-80">

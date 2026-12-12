@@ -302,5 +302,17 @@ Use the browser's responsive mode or the playground frame widths (320/375/390/76
 | M-12 | Desktop regression | Each page at 1440 and 1280 still matches its desktop final (see the lists in § Phase 5x checks and `ARCHITECTURE.md` § Phase 6 "Desktop regression risks"). | Not checked |
 | M-13 | Console | No browser console errors or React warnings on any page and width. | Not checked |
 
+## Phase 7A Admin (implemented by static review, **awaiting manual verification**)
+Local environment only. Refresh Wayfinder first (`php artisan wayfinder:generate`, or restart `npm run dev`). Inspect at 1440 px beside `final-desain/admin/desktop/`. URLs: `/admin`, `/admin/penjualan/baru`, `/admin/transaksi`; with `APP_ENV` other than `local` all three must return 404.
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| AD-01 | Shell | 248 px sidebar (sticky, own scroll), Cream content with 40 px side padding; groups Ringkasan / Buku kas usaha / Konten website; account card "Pak Sutaryo / Pemilik" without logout; only Dashboard, Catat penjualan and Riwayat transaksi are links, other items look identical but are inert. | Not checked |
+| AD-02 | Active state | Dashboard active on `/admin`; Catat penjualan and Riwayat transaksi active on their pages. | Not checked |
+| AD-03 | Dashboard layout | Header with two actions (first disabled), four stat cards in a row, "Belum lunas" card (6 rows) beside the 380 px column with ranking bars and two stock rows. | Not checked |
+| AD-04 | Dashboard data | Caption "6 transaksi · sisa tagihan Rp12.250.000"; badges DP (Harvest) / Belum Dibayar (Clay); Terbatas / Habis badges. | Not checked |
+| AD-05 | Tandai lunas overlay | Click "Tandai lunas" on Bu Rina: 480 px modal over a dark scrim, amounts Rp2.500.000 / Rp1.000.000 / Rp1.500.000, date field (6 Desember 2026, popover works), note field, Batal closes, save disabled; Escape and X close; focus returns to the trigger. | Not checked |
+| AD-06 | Console | No console errors or React warnings. | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

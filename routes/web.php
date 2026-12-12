@@ -3,6 +3,7 @@
 use App\Http\Controllers\ArticleDetailController;
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
 use App\Http\Controllers\ProductDetailController;
+use App\Http\Middleware\EnsureLocalEnvironment;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'public/home')->name('home');
@@ -25,4 +26,20 @@ Route::get('/artikel/{slug}', ArticleDetailController::class)->name('article');
  */
 if (app()->environment('local')) {
     Route::get('/dev/components', ComponentPlaygroundController::class)->name('dev.components');
+}
+
+/*
+ * TEMPORARY administrative preview (Phase 7A): authentication and
+ * authorization do not exist yet, so these routes are registered only in the
+ * local environment and also refused per request by EnsureLocalEnvironment.
+ * This is environment gating, not authorization; replace it with real
+ * authentication and role checks during backend integration.
+ */
+if (app()->environment('local')) {
+    Route::middleware(EnsureLocalEnvironment::class)
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::inertia('/', 'admin/dashboard')->name('dashboard');
+        });
 }
