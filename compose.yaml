@@ -14,10 +14,12 @@ services:
             MYSQL_USER: ${DB_USERNAME:-dikafarm}
             MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
             MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+            DB_TEST_DATABASE: ${DB_TEST_DATABASE:-dikafarm_testing}
         ports:
             - '127.0.0.1:${DB_PORT:-3306}:3306'
         volumes:
             - mysql-data:/var/lib/mysql
+            - ./database/mysql-init:/docker-entrypoint-initdb.d:ro
         healthcheck:
             test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
             interval: 5s
