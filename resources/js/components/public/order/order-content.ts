@@ -40,6 +40,16 @@ export const orderCopy = {
     footnote: 'Pembayaran dan ongkos kirim disepakati langsung di WhatsApp.',
 } as const;
 
+/**
+ * Recipient cards shown while no WhatsApp contact is configured: the group keeps
+ * its place and composition, but the cards are disabled, never selected and
+ * carry no number or link (neutral wording, not business data).
+ */
+export const unavailableRecipients = [
+    { label: 'Kontak WhatsApp', description: 'Belum tersedia' },
+    { label: 'Kontak WhatsApp', description: 'Belum tersedia' },
+] as const;
+
 export type OrderValues = {
     name: string;
     product: SampleProduct;

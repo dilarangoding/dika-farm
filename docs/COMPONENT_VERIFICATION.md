@@ -223,7 +223,7 @@ Open `/pemesanan?produk=kopi-arabika` at 1440 px beside both Formulir finals. Re
 | F-07 | Pickup panel | Cream panel: pin, "Kebun DikaFarm", address, disabled "Buka di Google Maps", date field with calendar icon at the right, one-line Sky callout. | Not checked |
 | F-08 | Delivery panel | Cream panel: "Alamat lengkap pengiriman" 96 px textarea, two-line Sky callout. | Not checked |
 | F-09 | State kept | Type an address and pick a date; switch methods back and forth: both values and all other fields are preserved. | Not checked |
-| F-10 | Notes, recipients, submit | Notes textarea 96 px; without contacts: no "Kirim pesan ke" and a disabled green button + footnote; with contacts: two recipient cards (first selected) and a working link whose `wa.me` text contains the filled fields. | Not checked |
+| F-10 | Notes, recipients, submit | Notes textarea 96 px; without contacts: "Kirim pesan ke" with two disabled, unselected cards ("Kontak WhatsApp / Belum tersedia") and a disabled green button + footnote; with contacts: two recipient cards (first selected) and a working link whose `wa.me` text contains the filled fields. | Not checked |
 | F-11 | Flow | Homepage → Katalog → Detail → Formulir; Homepage "Isi Formulir Pemesanan" opens `/pemesanan`; no dead links. | Not checked |
 | F-12 | Existing components | Playground: RadioCard stacked and DatePicker `iconPosition="end"` examples render; existing RadioCard/DatePicker examples unchanged. | Not checked |
 | F-13 | Overflow, console | No horizontal scroll at 1440/1280/1024; no console errors; title "Formulir Pemesanan - …". | Not checked |

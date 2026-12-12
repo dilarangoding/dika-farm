@@ -1,6 +1,6 @@
 import { Store, Truck } from 'lucide-react';
 import { useState } from 'react';
-import { buildOrderMessage, estimateTotal, orderCopy, orderQuantityRules, receivingMethods } from '@/components/public/order/order-content';
+import { buildOrderMessage, estimateTotal, orderCopy, orderQuantityRules, receivingMethods, unavailableRecipients } from '@/components/public/order/order-content';
 import type { ReceivingMethod } from '@/components/public/order/order-content';
 import { DeliveryPanel, PickupPanel } from '@/components/public/order/order-method-panel';
 import { findSampleProduct, sampleProducts, sampleProductUnit } from '@/components/public/sample-products';
@@ -26,7 +26,8 @@ const legendClass = 'mb-2 text-label text-content';
  * state; values survive switching between pickup and delivery because both
  * panels read the same state. Nothing is submitted or stored: the final action
  * is a WhatsApp link to the chosen recipient with a provisionally worded
- * message (disabled when no valid contact is configured). The page reports the
+ * message (disabled when no valid contact is configured; the recipient cards
+ * then stay as disabled, unselected presentation cards). The page reports the
  * selected product upward only for the breadcrumb.
  */
 export function OrderForm({
@@ -128,24 +129,36 @@ export function OrderForm({
                         onChange={(event) => setNotes(event.target.value)}
                     />
                 </div>
-                {contacts.length > 0 ? (
-                    <fieldset>
-                        <legend className={legendClass}>Kirim pesan ke</legend>
-                        <div className="grid grid-cols-2 gap-3">
-                            {contacts.map((contact, index) => (
-                                <RadioCard
-                                    key={contact.phone}
-                                    name="recipient"
-                                    value={String(index)}
-                                    title={contact.label}
-                                    description={contact.description}
-                                    checked={recipientIndex === index}
-                                    onChange={() => setRecipientIndex(index)}
-                                />
-                            ))}
-                        </div>
-                    </fieldset>
-                ) : null}
+                <fieldset>
+                    <legend className={legendClass}>Kirim pesan ke</legend>
+                    <div className="grid grid-cols-2 gap-3">
+                        {contacts.length > 0
+                            ? contacts.map((contact, index) => (
+                                  <RadioCard
+                                      key={contact.phone}
+                                      name="recipient"
+                                      value={String(index)}
+                                      title={contact.label}
+                                      description={contact.description}
+                                      checked={recipientIndex === index}
+                                      onChange={() => setRecipientIndex(index)}
+                                  />
+                              ))
+                            : unavailableRecipients.map((contact, index) => (
+                                  <RadioCard
+                                      key={index}
+                                      name="recipient"
+                                      value={String(index)}
+                                      title={contact.label}
+                                      description={contact.description}
+                                      checked={false}
+                                      disabled
+                                      onChange={() => undefined}
+                                      className="has-disabled:opacity-80"
+                                  />
+                              ))}
+                    </div>
+                </fieldset>
                 <div>
                     <WhatsAppButton phone={contacts[recipientIndex]?.phone} message={message} className="h-13 w-full">
                         Kirim Pesanan via WhatsApp
