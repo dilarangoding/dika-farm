@@ -34,13 +34,15 @@ if (app()->environment('local')) {
  * authorization do not exist yet, so these routes are registered only in the
  * local environment and also refused per request by EnsureLocalEnvironment.
  * This is environment gating, not authorization; replace it with real
- * authentication and role checks during backend integration.
+ * authentication and role checks during backend integration. `/admin/masuk`
+ * (Phase 8) is the login presentation only: it submits nothing.
  */
 if (app()->environment('local')) {
     Route::middleware(EnsureLocalEnvironment::class)
         ->prefix('admin')
         ->name('admin.')
         ->group(function () {
+            Route::inertia('/masuk', 'admin/login')->name('login');
             Route::inertia('/', 'admin/dashboard')->name('dashboard');
             Route::inertia('/penjualan/baru', 'admin/sales-create')->name('sales');
             Route::inertia('/transaksi', 'admin/transactions')->name('transactions');
