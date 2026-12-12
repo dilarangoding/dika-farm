@@ -317,6 +317,9 @@ Local environment only. Refresh Wayfinder first (`php artisan wayfinder:generate
 | AD-09 | Navigation flow | Dashboard ↔ Riwayat ↔ Catat penjualan links work; no link leads to a 404; unavailable items are inert; no "Detail Transaksi" exists (no design). | Not checked |
 | AD-10 | Non-local environment | With `APP_ENV=production` (scratch copy) the three admin URLs return 404 (do not cache routes in this working copy). | Not checked |
 | AD-11 | Pengeluaran | `/admin/pengeluaran`: sidebar item active; tabs (middle active, Laporan inert until the reports commit); summary card with a six-segment bar and legend; six table rows with colored category dots; right panel with seven chips (Polybag selected), date "6 Desember 2026", nominal "Rp" placeholder; save disabled; edit icons disabled. | Not checked |
+| AD-12 | Laporan keuangan | `/admin/laporan-keuangan` opens in Bulanan: header with two disabled export buttons; tabs (last active); segments (Mingguan disabled); "November 2026" date select; four stat cards (third Forest); chart with five week groups, week 2 tooltip showing Rp4.650.000 / Rp1.250.000; recap card total Rp16.470.000; weekly table with total row; hover/Tab over bars moves the tooltip. | Not checked |
+| AD-13 | Report periods | Harian (7 days, only Sab 5 full color, tooltip), Tahunan (12 months, 0–20 jt axis, quarter table, total Rp149.470.000), Kustom (range button 1 Sep – 30 Nov 2026; popover with presets, Dari/Sampai, Batal/Terapkan; Terapkan changes the label only; chart with three months). | Not checked |
+| AD-14 | Buku Kas navigation | Tabs and sidebar switch between Riwayat, Pengeluaran and Laporan; Dashboard "Catat pengeluaran" opens Pengeluaran; no link 404s. | Not checked |
 | AD-06 | Console | No console errors or React warnings. | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)
