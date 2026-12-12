@@ -64,6 +64,10 @@ Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`
 - New folder `resources/images/` (Laravel's conventional location, imported through Vite) holds the logo. This is a new directory under `resources/`, not a new base folder; flagged here for visibility.
 - No dependencies added; no changes to C-01–C-03 or to tokens.
 
+## C-05 notes
+- `components/public/` now exists (SiteHeader, MobileMenu, SiteFooter, FloatingWhatsApp, ProductCard, ArticleCard, TestimonialCard, StepItem, SectionMarker + the `NavigationItem` type). Props are component-local types; no shared domain model, API client or data fetching. Internal links use Inertia `Link` with consumer-supplied `href`s; no routes were created and the welcome page is unchanged.
+- One existing line changed: `layout-container` in `app.css` (see `COMPONENTS.md` §C-05). No dependencies added.
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

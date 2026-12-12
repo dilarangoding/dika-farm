@@ -216,6 +216,69 @@ Static review only. **Generic UI primitives vs shared components:** `components/
 
 Domains are scoped because sky is used for Masa Semai (availability), Disiapkan (order) and Draf (article); equal tones do not imply equal meaning. **Conflict (not resolved):** in `public/desktop/Katalog · Desktop.png` the product-card badges all read "Tersedia" yet are drawn in harvest, sky and clay tones (apparent placeholder text in the mock; the same page also shows leaf). The mapping follows the design-system sheet (label ↔ tone), not those cards. **Ambiguities:** no status badge is documented for orders-in-other-states, article states beyond Terbit/Draf, or public order statuses; nothing was invented. "Tampil/Tidak" next to catalog switches and the filter-chip counts are not badges.
 
+## C-05 — Public website components (implemented, **not runtime-verified**)
+Static review only. All in `resources/js/components/public/`; no new dependencies; navigation/destination data is always supplied by the consumer (no routes, URLs, phone numbers, addresses or copy are hardcoded; the only built-in strings are neutral Indonesian aria labels with overrides). Internal links use Inertia's `Link`. Hover and animation: none (Unspecified). Focus ring = 2 px Forest outline (provisional).
+
+**Approved C-04 decisions recorded:** the unchanged JPEG extracted from the design PDF is the approved logo implementation asset (no vector master required, no redrawing); StatusBadge domain mappings stay as documented; the public Katalog badge-color inconsistency is resolved in favor of the design-system mappings (the label drives the tone).
+
+**Inventory reconciliation.** Built: SiteHeader, MobileMenu, SiteFooter (+ `SiteFooterColumn`), FloatingWhatsApp, ProductCard, ArticleCard, TestimonialCard, StepItem, SectionMarker (the last two are listed in `Komponen Halaman Publik.pdf` and in this inventory, so they were included although the batch brief named only the first set). **Deferred: GalleryCard** — gallery tiles (image block 190 px wide ≈ 156 px high, radius 16, 12 px muted caption, a Light Leaf block when there is no image) appear only on the Galeri & Testimoni page (desktop and mobile), not in a design-system PDF and not on Beranda; they are page-specific until a second use exists, so they belong to that page's slicing task. Not built (page sections, not components): hero, category cards, CTA band, stats, breadcrumb.
+
+**Responsive architecture.** One API per component. SiteHeader switches presentation at `lg` (≥1024): below it the logo + MobileMenu button, from it inline navigation + WhatsApp button, both driven by the same `items` array. Tablet (768–1023) has no design: it uses the mobile presentation (Estimated). Cards fill their grid cell, so 2-column mobile and 4/5-column desktop catalogs need no variants. Footer rearranges with grid utilities.
+
+**Container adjustment (existing code, smallest change).** `layout-container` in `resources/css/app.css` now has `max-width: calc(var(--container-page) + 2 * var(--grid-margin))` so the *content* is 1200 px wide (header/footer logo sits at x = 120 on a 1440 canvas in the references) instead of 1136 px; margins at smaller widths are unchanged. Desktop page margin remains provisional.
+
+### SiteHeader — `public/site-header.tsx`, `public/navigation.ts`
+- Refs: Komponen Halaman Publik (mobile 360 × 63, desktop 1440 × 81; logo 36 px; desktop button 187 × 48 at the container's right edge), Beranda/Katalog finals.
+- API: `items: NavigationItem[] ({label, href, active?})`, `tagline?`, `homeHref?`, `whatsAppPhone?`, `whatsAppMessage?`, `whatsAppLabel` ("Chat WhatsApp"), `className`.
+- Presentation: mobile — logo + hamburger (44 px target), 63 px high; desktop — logo left; nav (`text-label`, 28 px gaps) + WhatsApp button right, 81 px high; both with a Line bottom border (Estimated; the PDF's mobile header looks slightly shadowed). Active item: `aria-current="page"`, Forest text + 2 px underline (underline seen in the Katalog final, not in the component sheet: Estimated).
+- a11y: `<header>`, `<nav aria-label="Navigasi utama">` list; WhatsApp action omitted when the phone is missing or has no digits. Not sticky (unspecified).
+- Reuses: Logo, WhatsAppButton, MobileMenu, `buildWhatsAppUrl`.
+- Example: `<SiteHeader homeHref={home} tagline="Pembibitan Cilongok sejak 2007" items={navItems} whatsAppPhone={contact.phone} />`.
+
+### MobileMenu — `public/mobile-menu.tsx`
+- Refs: Menu · Website Mobile.pdf; `Overlay · Menu Mobile.png`. The overlay covers the whole screen, so it is a **modal full-screen dialog** on the shared Radix Dialog (focus trap, Escape, focus return to the menu button, scroll lock), not an inline disclosure.
+- API: `items`, `tagline?`, `whatsAppPhone?`, `whatsAppMessage?`, `whatsAppLabel`, `openLabel` ("Buka menu"), `closeLabel` ("Tutup menu"), `title` ("Menu"), `className`.
+- Behavior: hamburger opens; an X in the same header position closes; choosing a link closes it (and navigates); list items 60 px high with Line dividers, semibold `text-body-lg`; full-width WhatsApp button at the bottom. No animation, swipe or outside-click area (full screen).
+- **Conflict:** the Menu PDF's header shows only the name and tagline (no logo mark) while the component sheet and finals show the mark; the shared Logo (with mark) is used. The active item style (Forest text, `aria-current`) is not documented: provisional.
+- Example: rendered inside SiteHeader; standalone `<MobileMenu items={navItems} className="lg:hidden" />`.
+
+### SiteFooter and SiteFooterColumn — `public/site-footer.tsx`
+- Refs: Komponen Halaman Publik (mobile and desktop footers), Beranda desktop final. **Verified:** Cream area with Line top border; logo 40 px; blurb; 40 px Forest circular social buttons with a 8 px gap; columns with a title and muted lines (line pitch 22 px); Forest Deep copyright band 50 px high, centered white caption.
+- API: `SiteFooter({ description?, socialLinks?: {label, href?, icon}[], copyright, children, ...footer props })`; `SiteFooterColumn({ title, children })`. The consumer supplies the columns' lines/links (contact, address, hours, menu), the social URLs and the copyright string. Social links without an `href` are not rendered; they open in a new tab with `rel="noopener noreferrer"`.
+- Responsive: mobile = brand block, then 2 columns × n rows; desktop (`lg`) = 12-column grid, brand 4 columns, link columns 2 columns each (column proportions Estimated). Padding top 40/56 px (mobile/desktop) and the heading size are Estimated from the references.
+- a11y: `<footer>`, column titles are `h2` (adjust if the page's heading outline requires), social links have `aria-label`s.
+- Example: `<SiteFooter description="…" socialLinks={[{ label: 'Instagram', href: ig, icon: <InstagramIcon className="size-5" /> }]} copyright="© 2026 DikaFarm · Cilongok, Banyumas"><SiteFooterColumn title="Kontak">…</SiteFooterColumn></SiteFooter>`.
+
+### FloatingWhatsApp — `public/floating-whatsapp.tsx`
+- Refs: Sistem Visual §04 ("Tombol WhatsApp mengambang": bottom right, 16 px from the edge, always visible on public pages, tap → choose the chat destination); Beranda and Katalog finals. **Verified:** 56 × 56 green (#177E46) circle, white glyph, 16 px from the right edge on mobile.
+- API: `contacts: {label, phone, description?}[]`, `message?`, `label` ("Chat WhatsApp", the accessible name), `className`. **Deviation from the batch brief (single `phone`):** the design system documents a chooser between two contacts, so several valid contacts open a small Popover list of chat anchors; exactly one valid contact is a plain anchor; none renders nothing. Contact data stays with the app.
+- Details: `fixed`, `right-4`, `bottom: max(1rem, env(safe-area-inset-bottom))`, `z-40` (below dialogs); desktop `lg:right-8` (Estimated from the Beranda desktop final; bottom offset and the chooser's look — Popover above the button, name + optional description — are Estimated). Shadow `shadow-floating` (Estimated: the design system lists it for floating elements). Glyph 28 px (Estimated). Official brand glyph, white on the permitted green.
+- a11y: icon-only button/anchor with `aria-label`; chooser entries are real anchors. Visible at all times (no scroll rule specified). **Unresolved:** overlap with in-page content, forms or the bottom sheet's actions (the finals show it over cards; z-index sits below Dialog overlays).
+- Example: `<FloatingWhatsApp contacts={[{ label: 'Pak Sutaryo', phone: p1, description: d1 }, { label: 'Wisnu Handika', phone: p2 }]} message={msg} />`.
+
+### ProductCard — `public/product-card.tsx`
+- Refs: Sistem Visual §04 "Kartu produk (mobile, 2 kolom)" (164 × 270: image 162 × 140, border Line, radius 16, 12 px body padding), Katalog desktop/mobile and Beranda finals. Same card on mobile and desktop; **image height is fixed at 140 px** (not a ratio), width fills the cell.
+- API: `href`, `imageSrc`, `imageAlt`, `category`, `name`, `price` (preformatted), `availability` (typed to the four availability labels), `className`. The whole card is one link (no nested interactive elements); the badge is the C-04 StatusBadge (availability domain).
+- Typography: category overline (Leaf, caps), name and price `text-label` (Ink / Forest) — sizes Estimated from the finals (the sheet gives no type spec for the card). No shadow (the references show border only).
+- Not included: price formatting, stock rules, cart/order actions, filtering. Example: `<ProductCard href={url} imageSrc={src} imageAlt="Bibit Kopi Arabika" category="Perkebunan" name="Bibit Kopi Arabika" price="Rp5.000 / polybag" availability="Tersedia" />`.
+
+### ArticleCard — `public/article-card.tsx`
+- Refs: Komponen Halaman Publik (300 × 372, image 298 × 160), Daftar Artikel and Beranda finals. Image height 160 px; body padding 16 (Estimated); overline (Leaf), title `text-h3`, excerpt `text-body` muted, arrow action in Forest. The designs show **no date** on the card, so none is supported.
+- API: `href`, `imageSrc`, `imageAlt`, `category`, `title`, `excerpt`, `actionLabel` (required: no default copy invented), `className`. Whole card is one link; no heading element is rendered because the heading level depends on the page.
+- Example: `<ArticleCard href={url} imageSrc={src} imageAlt="" category="Panduan perawatan" title="…" excerpt="…" actionLabel="Baca panduan" />`.
+
+### TestimonialCard — `public/testimonial-card.tsx`
+- Refs: Komponen Halaman Publik (300 × 192, padding 20, 40 px avatar), Beranda and Galeri & Testimoni finals. API: `quote`, `name`, `description?`, `rating?` (1–5; stars omitted when absent), `initials?` (default from the name), `ratingLabel?`, `className`. Default background Cream (sheet and Beranda); the Galeri final places white cards on a Light Leaf section → pass `className="bg-surface"`.
+- Semantics: `<figure>`/`<blockquote>`/`<figcaption>`; stars are an `img` role with a label ("Peringkat n dari 5"). Stars are Lucide `Star` filled in Harvest Ink at 14 px (Estimated; the designs use a text glyph). No names, photos, quotes or ratings are supplied by the component.
+- Example: `<TestimonialCard rating={5} quote="…" name="…" description="Petani kopi · Purwokerto" />`.
+
+### StepItem and SectionMarker — `public/step-item.tsx`, `public/section-marker.tsx`
+- Refs: Komponen Halaman Publik; Beranda ("Alur pembibitan", "01 KATEGORI BIBIT"). StepItem: 36 px Light Leaf circle + number, title `text-h3`, description muted. SectionMarker: 28 × 24 Forest tile with a white bold number + Forest overline (tile radius 4 and overline color Estimated).
+- API: `StepItem({ number, title, description })`; `SectionMarker({ number, children })`. Decorative parts are `aria-hidden`.
+
+### Missing assets and limitations (C-05)
+No product, article, testimonial or gallery imagery exists in the repository (the photographs appear only inside the design images and were not extracted); cards take `imageSrc` from the consumer. Instagram URL, phone numbers, address and hours are consumer data. The public Katalog badge inconsistency follows the approved rule above.
+
 ### C-01 corrections (post-C-01)
 1. Font weight 500 added to the Plus Jakarta Sans config in `vite.config.ts` (Bunny serves `plus-jakarta-sans` 500 — checked in the Bunny CSS API); used only by the unselected Chip.
 2. Chip hit area extended to 44 px without changing its 36 px visual height.
@@ -251,15 +314,15 @@ Domains are scoped because sky is used for Masa Semai (availability), Disiapkan 
 ## public/
 | Component | Anatomy | Responsive | Source | Pri |
 |---|---|---|---|---|
-| SiteHeader | Logo+tagline; mobile: hamburger → MobileMenu; desktop: nav (Beranda, Katalog Bibit, Profil & Alur, Galeri, Artikel, Lokasi & Kontak; active = Forest) + "Chat WhatsApp" button | mobile <1024? breakpoint U (E: lg) | Komponen Halaman Publik; Menu · Website Mobile | P1 |
-| MobileMenu | full-width list, Line dividers, close icon; final overlay adds Chat WhatsApp button | mobile only | Menu · Website Mobile; finals Overlay | P1 |
-| SiteFooter | Brand + blurb + Instagram/WhatsApp icon buttons, columns Kontak / Alamat kebun / Jam layanan / Menu, Forest Deep copyright band | mobile 2-col grid, desktop 4 cols + brand | Komponen Halaman Publik | P1 |
-| FloatingWhatsApp | fixed bottom-right, 16 from edge, always visible on public pages; tap → choose contact | contact chooser UI U | Sistem Visual §04 | P1 |
-| ProductCard | image, overline category, name, price/polybag, availability badge | mobile 2-col | Sistem Visual §04; finals | P1 |
-| ArticleCard | image, overline category, title, excerpt, "Baca panduan →" | – | Komponen Halaman Publik | P2 |
-| TestimonialCard | 5 stars (Harvest), quote, avatar initials, name, role · city | – | Komponen Halaman Publik | P2 |
-| StepItem | numbered circle (Light Leaf), title, description | – | Komponen Halaman Publik | P2 |
-| SectionMarker | Forest number tile "01" + Overline | – | Komponen Halaman Publik | P2 |
+| SiteHeader *(C-05 done)* | Logo+tagline; mobile: hamburger → MobileMenu; desktop: nav (Beranda, Katalog Bibit, Profil & Alur, Galeri, Artikel, Lokasi & Kontak; active = Forest) + "Chat WhatsApp" button | mobile <1024? breakpoint U (E: lg) | Komponen Halaman Publik; Menu · Website Mobile | P1 |
+| MobileMenu *(C-05 done)* | full-width list, Line dividers, close icon; final overlay adds Chat WhatsApp button | mobile only | Menu · Website Mobile; finals Overlay | P1 |
+| SiteFooter *(C-05 done)* | Brand + blurb + Instagram/WhatsApp icon buttons, columns Kontak / Alamat kebun / Jam layanan / Menu, Forest Deep copyright band | mobile 2-col grid, desktop 4 cols + brand | Komponen Halaman Publik | P1 |
+| FloatingWhatsApp *(C-05 done)* | fixed bottom-right, 16 from edge, always visible on public pages; tap → choose contact | contact chooser UI U | Sistem Visual §04 | P1 |
+| ProductCard *(C-05 done)* | image, overline category, name, price/polybag, availability badge | mobile 2-col | Sistem Visual §04; finals | P1 |
+| ArticleCard *(C-05 done)* | image, overline category, title, excerpt, "Baca panduan →" | – | Komponen Halaman Publik | P2 |
+| TestimonialCard *(C-05 done)* | 5 stars (Harvest), quote, avatar initials, name, role · city | – | Komponen Halaman Publik | P2 |
+| StepItem *(C-05 done)* | numbered circle (Light Leaf), title, description | – | Komponen Halaman Publik | P2 |
+| SectionMarker *(C-05 done)* | Forest number tile "01" + Overline | – | Komponen Halaman Publik | P2 |
 | Breadcrumb, stats band, CTA band, info callout, gallery tile, spec table | seen in finals; DS U | – | finals | P3 |
 
 ## admin/

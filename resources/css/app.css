@@ -125,7 +125,7 @@
 
 @utility layout-container {
     margin-inline: auto;
-    max-width: var(--container-page);
+    max-width: calc(var(--container-page) + 2 * var(--grid-margin));
     padding-inline: var(--grid-margin);
 }
 

@@ -72,7 +72,7 @@ Single stylesheet, Tailwind v4 `@theme`; no JS config. Naming: colors `--color-<
 | Shadow | `shadow-card` (0 4 16 · 10%), `shadow-floating` (0 8 24 · 20%) | offsets/blur/alpha **V**; color **provisional** black; spread 0 assumed |
 | Breakpoints | Tailwind defaults kept: `md` 768 (tablet), `lg` 1024 (desktop) | **V** — defaults equal the documented thresholds |
 | Containers | `max-w-page` 1200, `w-sidebar` 260 | **V** |
-| Grid | `--grid-columns/--grid-margin/--grid-gutter` on `:root` (4/16/12 → 8/32/16 → 12/–/24); utilities `layout-container`, `layout-grid` | columns/margin/gutter **V**; desktop page margin **U** (provisional 32, inherited from tablet) |
+| Grid | `--grid-columns/--grid-margin/--grid-gutter` on `:root` (4/16/12 → 8/32/16 → 12/–/24); utilities `layout-container`, `layout-grid` | columns/margin/gutter **V**; desktop page margin **U** (provisional 32, inherited from tablet); since C-05 `layout-container` gives a 1200 px *content* width (max-width = 1200 + 2 × margin), matching the references' logo position |
 | Base | `body` background `surface`, color `content` | **V** (white page background, Ink text) |
 
 Not tokenized (kept unresolved): focus ring (**E**, Forest 2 px from open dropdown), hover/pressed colors (**U**), disabled styling (**U**), modal scrim (**U**), chart colors (**U**), dark mode (**U**; no dark tokens), badge tone names stay component-level (`leaf/harvest/sky/clay/neutral`), not tokens, logo asset (**U**), transition/animation (**U**).
