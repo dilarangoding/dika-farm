@@ -1,42 +1,85 @@
-import { Head } from '@inertiajs/react';
-import { useState } from 'react';
+import { Head, router } from '@inertiajs/react';
+import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AdminCard } from '@/components/admin/admin-card';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { BukuKasMobileHeader, BukuKasTabs } from '@/components/admin/buku-kas-tabs';
-import { sampleTransactions } from '@/components/admin/sample-transactions';
-import { filterHistory, historyPageSize, monthOptions } from '@/components/admin/transactions/history-content';
-import type { StatusChip } from '@/components/admin/transactions/history-content';
 import { HistoryCards } from '@/components/admin/transactions/history-cards';
 import { HistoryPagination } from '@/components/admin/transactions/history-pagination';
 import { HistoryTable } from '@/components/admin/transactions/history-table';
 import { HistoryToolbar } from '@/components/admin/transactions/history-toolbar';
-import { MarkPaidModal } from '@/components/admin/transactions/mark-paid-modal';
-import type { SampleTransaction } from '@/components/admin/sample-transactions';
+import { PaymentDialog } from '@/components/admin/transactions/payment-dialog';
+import { businessToday } from '@/components/admin/transactions/transaction-format';
+import type { HistoryStatus, MonthOption, TransactionCounts, TransactionFilters, TransactionRow } from '@/components/admin/transactions/transaction-types';
 import { LinkAction } from '@/components/public/link-action';
 import { AdminLayout } from '@/layouts/admin-layout';
-import { sales } from '@/routes/admin';
+import { sales, transactions as transactionsRoute } from '@/routes/admin';
+import type { Paginated } from '@/types/domain';
+
+const searchDelay = 300;
 
 /**
- * Riwayat transaksi (route `admin.transactions`, `/admin/transaksi`, local
- * development preview only), following Admin · Riwayat Transaksi.png. Search,
- * status chip and page are local state (provisional); the visible rows are
- * derived from the shared `sampleTransactions`. No row opens a detail view:
- * the finals draw none (only an unavailable edit icon). Below `lg` the table
- * becomes transaction cards (Admin Mobile · Riwayat Transaksi.png) over the
- * same filtered rows; unpaid cards open the Tandai lunas sheet (saves nothing).
+ * Riwayat transaksi (route `admin.transactions`), following Admin · Riwayat
+ * Transaksi.png. Search, status chip, month and page are applied by the
+ * server through query parameters (`router.get`, state and scroll preserved,
+ * history replaced). Rows open the transaction detail; "Tandai lunas" opens
+ * the payment dialog prefilled with the outstanding amount. Below `lg` the
+ * table becomes transaction cards over the same rows.
  */
-export default function Transactions() {
-    const [query, setQuery] = useState('');
-    const [chip, setChip] = useState<StatusChip>('Semua');
-    const [month, setMonth] = useState('12');
-    const [page, setPage] = useState(1);
-    const [settling, setSettling] = useState<SampleTransaction>();
+export default function Transactions({
+    transactions,
+    filters,
+    counts,
+    months,
+}: {
+    transactions: Paginated<TransactionRow>;
+    filters: TransactionFilters;
+    counts: TransactionCounts;
+    months: MonthOption[];
+}) {
+    const [query, setQuery] = useState(filters.q);
+    const [settling, setSettling] = useState<TransactionRow>();
 
-    const filtered = filterHistory(sampleTransactions, query, chip);
-    const pageCount = Math.max(1, Math.ceil(filtered.length / historyPageSize));
-    const currentPage = Math.min(page, pageCount);
-    const visible = filtered.slice((currentPage - 1) * historyPageSize, currentPage * historyPageSize);
+    const visit = useCallback(
+        (next: { q?: string; status?: HistoryStatus; month?: string; page?: number }) => {
+            const q = (next.q ?? query).trim();
+            const status = next.status ?? filters.status;
+            const month = next.month ?? filters.month;
+            const params: Record<string, string | number> = {};
+
+            if (q !== '') {
+                params.q = q;
+            }
+
+            if (status !== 'semua') {
+                params.status = status;
+            }
+
+            if (month !== '') {
+                params.month = month;
+            }
+
+            if (next.page !== undefined && next.page > 1) {
+                params.page = next.page;
+            }
+
+            router.get(transactionsRoute().url, params, { preserveState: true, preserveScroll: true, replace: true });
+        },
+        [query, filters.status, filters.month],
+    );
+
+    useEffect(() => {
+        if (query.trim() === filters.q) {
+            return;
+        }
+
+        const timer = setTimeout(() => visit({ q: query }), searchDelay);
+
+        return () => clearTimeout(timer);
+    }, [query, filters.q, visit]);
+
+    const page = transactions.page;
+    const monthLabel = filters.month === '' ? 'Semua bulan' : (months.find((option) => option.value === filters.month)?.label ?? filters.month);
 
     return (
         <>
@@ -50,29 +93,40 @@ export default function Transactions() {
             />
             <div className="mt-5 max-lg:hidden"><BukuKasTabs active="transactions" /></div>
             <HistoryToolbar
-                all={sampleTransactions}
                 query={query}
-                onQueryChange={(value) => { setQuery(value); setPage(1); }}
-                chip={chip}
-                onChipChange={(value) => { setChip(value); setPage(1); }}
-                month={month}
-                onMonthChange={setMonth}
+                onQueryChange={setQuery}
+                status={filters.status}
+                onStatusChange={(status) => visit({ status })}
+                counts={counts}
+                month={filters.month}
+                months={months}
+                onMonthChange={(month) => visit({ month })}
             />
-            <HistoryCards
-                transactions={visible}
-                total={filtered.length}
-                monthLabel={monthOptions.find((option) => option.value === month)?.label ?? ''}
-                onMarkPaid={setSettling}
-            />
+            <HistoryCards transactions={transactions.data} total={page.total} monthLabel={monthLabel} onMarkPaid={setSettling} />
             <AdminCard className="mt-5 max-lg:hidden" aria-label="Daftar transaksi">
-                {visible.length > 0 ? (
-                    <HistoryTable transactions={visible} />
+                {transactions.data.length > 0 ? (
+                    <HistoryTable transactions={transactions.data} onMarkPaid={setSettling} />
                 ) : (
                     <p className="py-6 text-center text-body text-content-muted">Tidak ada transaksi yang cocok dengan pencarian atau filter ini.</p>
                 )}
             </AdminCard>
-            <MarkPaidModal transaction={settling} onClose={() => setSettling(undefined)} />
-            <HistoryPagination shown={visible.length} total={filtered.length} page={currentPage} pageCount={pageCount} onPageChange={setPage} />
+            {settling ? (
+                <PaymentDialog
+                    key={settling.id}
+                    transactionId={settling.id}
+                    buyer={settling.buyer}
+                    outstanding={settling.outstanding}
+                    today={businessToday()}
+                    onClose={() => setSettling(undefined)}
+                />
+            ) : null}
+            <HistoryPagination
+                shown={transactions.data.length}
+                total={page.total}
+                page={page.current}
+                pageCount={page.last}
+                onPageChange={(next) => visit({ page: next })}
+            />
         </>
     );
 }

@@ -19,6 +19,8 @@ const statusTones = {
         Lunas: 'leaf',
         DP: 'harvest',
         'Belum Dibayar': 'clay',
+        /** A cancelled transaction (or a voided payment record) has no payment status. */
+        Dibatalkan: 'neutral',
     },
     order: {
         Disiapkan: 'sky',

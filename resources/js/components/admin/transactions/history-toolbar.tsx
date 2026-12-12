@@ -1,34 +1,36 @@
 import { Calendar, Search } from 'lucide-react';
 import { ResponsiveText } from '@/components/admin/responsive-text';
-import { chipCount, monthOptions, statusChips } from '@/components/admin/transactions/history-content';
-import type { StatusChip } from '@/components/admin/transactions/history-content';
-import type { SampleTransaction } from '@/components/admin/sample-transactions';
+import { allMonths, statusChips } from '@/components/admin/transactions/history-content';
+import type { HistoryStatus, MonthOption, TransactionCounts } from '@/components/admin/transactions/transaction-types';
 import { Chip } from '@/components/ui/chip';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 
 /**
  * Search field (300 px), status chips with counts and the month select (208 px,
- * right). The month choice does not filter (see history-content.ts). Mobile
- * (Admin Mobile · Riwayat Transaksi.png): full-width search, one scrolling row
- * of chips ("Belum" for Belum Dibayar) and no month select: the final prints
- * the month as plain text above the list (see HistoryCards).
+ * right). The filters are applied by the server; the counts follow the search
+ * and the month. Mobile (Admin Mobile · Riwayat Transaksi.png): full-width
+ * search, one scrolling row of chips ("Belum" for Belum Dibayar) and the month
+ * select below (the final prints the month as plain text; here it is a working
+ * filter).
  */
 export function HistoryToolbar({
-    all,
     query,
     onQueryChange,
-    chip,
-    onChipChange,
+    status,
+    onStatusChange,
+    counts,
     month,
+    months,
     onMonthChange,
 }: {
-    all: readonly SampleTransaction[];
     query: string;
     onQueryChange: (value: string) => void;
-    chip: StatusChip;
-    onChipChange: (value: StatusChip) => void;
+    status: HistoryStatus;
+    onStatusChange: (value: HistoryStatus) => void;
+    counts: TransactionCounts;
     month: string;
+    months: readonly MonthOption[];
     onMonthChange: (value: string) => void;
 }) {
     return (
@@ -45,19 +47,19 @@ export function HistoryToolbar({
                 />
             </div>
             <div role="group" aria-label="Status pembayaran" className="-mx-4 flex gap-x-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
-                {statusChips.map((name) => (
-                    <Chip key={name} selected={name === chip} onClick={() => onChipChange(name)} className="shrink-0">
-                        {name === 'Belum Dibayar' ? <ResponsiveText mobile="Belum" desktop={name} /> : name} · {chipCount(all, name)}
+                {statusChips.map((chip) => (
+                    <Chip key={chip.value} selected={chip.value === status} onClick={() => onStatusChange(chip.value)} className="shrink-0">
+                        {chip.label === chip.mobileLabel ? chip.label : <ResponsiveText mobile={chip.mobileLabel} desktop={chip.label} />} · {counts[chip.value]}
                     </Chip>
                 ))}
             </div>
             <Select
                 aria-label="Bulan"
-                className="ml-auto hidden h-11 w-52 lg:flex"
+                className="h-11 w-full lg:ml-auto lg:w-52"
                 icon={<Calendar aria-hidden="true" className="text-content" />}
-                options={monthOptions}
-                value={month}
-                onValueChange={onMonthChange}
+                options={[{ value: allMonths, label: 'Semua bulan' }, ...months]}
+                value={month === '' ? allMonths : month}
+                onValueChange={(value) => onMonthChange(value === allMonths ? '' : value)}
             />
         </div>
     );

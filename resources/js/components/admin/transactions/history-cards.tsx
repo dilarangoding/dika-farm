@@ -1,17 +1,19 @@
-import { formatItems, formatRupiah, formatShortDate } from '@/components/admin/sample-transactions';
-import type { SampleTransaction } from '@/components/admin/sample-transactions';
+import { Link } from '@inertiajs/react';
+import { show } from '@/actions/App/Http/Controllers/Admin/TransactionController';
+import { RowPaymentBadge } from '@/components/admin/transactions/history-table';
+import { formatIsoShortDate, formatItemSummary, receivingLabels } from '@/components/admin/transactions/transaction-format';
+import type { TransactionRow } from '@/components/admin/transactions/transaction-types';
 import { StatusBadge } from '@/components/shared/status-badge';
+import { Button } from '@/components/ui/button';
+import { formatRupiah } from '@/lib/currency';
 
 /**
  * Mobile composition of Riwayat transaksi (Admin Mobile · Riwayat
  * Transaksi.png): a month line with the count, then one card per transaction
  * (buyer and total, items, "date · receiving", payment and order badges).
- * Shown below `lg` instead of the table. The month text is the select's
- * label: the final prints "Desember 2026" while listing November rows, so its
- * semantics stay unresolved (it does not filter). Cards of unpaid and DP
- * transactions open the "Tandai lunas" sheet (the final shows that sheet over
- * this list but draws no trigger: making the whole card the trigger is
- * provisional); paid cards are static. No detail view is drawn.
+ * Shown below `lg` instead of the table. The card opens the transaction
+ * detail; a separate "Tandai lunas" button (the Tandai lunas sheet) appears
+ * while something is outstanding.
  */
 export function HistoryCards({
     transactions,
@@ -19,10 +21,10 @@ export function HistoryCards({
     monthLabel,
     onMarkPaid,
 }: {
-    transactions: readonly SampleTransaction[];
+    transactions: readonly TransactionRow[];
     total: number;
     monthLabel: string;
-    onMarkPaid: (transaction: SampleTransaction) => void;
+    onMarkPaid: (transaction: TransactionRow) => void;
 }) {
     return (
         <section aria-label="Daftar transaksi" className="mt-4 lg:hidden">
@@ -34,41 +36,32 @@ export function HistoryCards({
                 <ul className="mt-3 flex flex-col gap-3">
                     {transactions.map((item) => {
                         const details = [
-                            formatShortDate(item.date),
-                            item.receiving,
-                            ...(item.payment === 'DP' ? [`Dibayar ${formatRupiah(item.paid ?? 0)}`] : []),
+                            formatIsoShortDate(item.date),
+                            receivingLabels[item.receiving],
+                            ...(item.paymentStatus === 'sebagian' ? [`Dibayar ${formatRupiah(item.paid)}`] : []),
+                            ...(item.outstanding > 0 ? [`Sisa ${formatRupiah(item.outstanding)}`] : []),
                         ].join(' · ');
-                        const content = (
-                            <>
-                                <span className="flex items-baseline justify-between gap-3">
-                                    <span className="text-label text-content">{item.buyer}</span>
-                                    <span className="text-label whitespace-nowrap text-content">{formatRupiah(item.total)}</span>
-                                </span>
-                                <span className="mt-1 block text-body text-content">{formatItems(item)}</span>
-                                <span className="mt-1 block text-body text-content-muted">{details}</span>
-                                <span className="mt-2 flex flex-wrap gap-2">
-                                    <StatusBadge domain="payment" status={item.payment} />
-                                    <StatusBadge domain="order" status={item.order} />
-                                </span>
-                            </>
-                        );
-                        const cardClasses = 'block w-full rounded-card border border-line bg-surface p-4 text-left';
 
                         return (
-                            <li key={item.id}>
-                                {item.payment === 'Lunas' ? (
-                                    <div className={cardClasses}>{content}</div>
-                                ) : (
-                                    <button
-                                        type="button"
-                                        aria-haspopup="dialog"
-                                        onClick={() => onMarkPaid(item)}
-                                        className={`${cardClasses} cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest`}
-                                    >
-                                        <span className="sr-only">Tandai lunas. </span>
-                                        {content}
-                                    </button>
-                                )}
+                            <li key={item.id} className="rounded-card border border-line bg-surface p-4">
+                                <Link href={show.url(item.id)} className="block rounded-thumb focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">
+                                    <span className="flex items-baseline justify-between gap-3">
+                                        <span className="text-label text-content">{item.buyer}</span>
+                                        <span className="text-label whitespace-nowrap text-content">{formatRupiah(item.total)}</span>
+                                    </span>
+                                    {item.phone ? <span className="mt-1 block text-caption text-content-muted">{item.phone}</span> : null}
+                                    <span className="mt-1 block text-body text-content">{formatItemSummary(item.items)}</span>
+                                    <span className="mt-1 block text-body text-content-muted">{details}</span>
+                                    <span className="mt-2 flex flex-wrap gap-2">
+                                        <RowPaymentBadge row={item} />
+                                        {item.orderStatus !== 'dibatalkan' ? <StatusBadge domain="order" status={item.orderStatus === 'selesai' ? 'Selesai' : 'Disiapkan'} /> : null}
+                                    </span>
+                                </Link>
+                                {item.outstanding > 0 ? (
+                                    <Button variant="outline" className="mt-3 w-full" aria-haspopup="dialog" onClick={() => onMarkPaid(item)}>
+                                        Tandai lunas<span className="sr-only"> {item.buyer}</span>
+                                    </Button>
+                                ) : null}
                             </li>
                         );
                     })}

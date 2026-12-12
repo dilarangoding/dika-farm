@@ -1,201 +1,173 @@
-import type { ReactNode } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { AdminCard } from '@/components/admin/admin-card';
+import { AdminField } from '@/components/admin/admin-field';
 import { ResponsiveText } from '@/components/admin/responsive-text';
 import { MoneyInput } from '@/components/admin/sales/money-input';
-import { mobilePaymentOptions, mobileReceivingOptions, orderOptions, paymentOptions, saleProductOptions, saleReceivingOptions, saleSubtotal } from '@/components/admin/sales/sale-content';
-import type { SaleItem, SaleReceiving } from '@/components/admin/sales/sale-content';
-import type { OrderStatus, PaymentStatus } from '@/components/admin/sample-transactions';
+import { orderOptions, paymentOptions, saleReceivingOptions, saleSubtotal } from '@/components/admin/sales/sale-content';
+import { parseIsoDate, toIsoDate } from '@/components/admin/transactions/transaction-format';
+import type { ReceivingMethod, SaleFormData, SaleFormItem, SaleFormMode, SaleOrderChoice, SalePaymentChoice, SaleProductOption } from '@/components/admin/transactions/transaction-types';
 import { Button } from '@/components/ui/button';
 import { DatePicker } from '@/components/ui/date-picker';
 import { Input } from '@/components/ui/input';
+import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { RadioCard } from '@/components/ui/radio-card';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Select } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 import { formatRupiah } from '@/lib/currency';
 import { formatMediumDate } from '@/lib/date';
 
-const labelClass = 'text-label text-content';
-const helperClass = 'mt-2 text-caption text-content-muted';
 const fillSegments = 'flex w-full [&>label]:flex-1';
 
-function Field({ id, label, helper, children }: { id: string; label: string; helper?: ReactNode; children: ReactNode }) {
-    return (
-        <div>
-            <label htmlFor={id} className={labelClass}>{label}</label>
-            <div className="mt-2">{children}</div>
-            {helper ? <p className={helperClass}>{helper}</p> : null}
-        </div>
-    );
+/** What every card of the sale form receives: the form values, a typed field setter and the server's validation messages. */
+export type SaleFieldsProps = {
+    data: SaleFormData;
+    setField: <K extends keyof SaleFormData>(key: K, value: SaleFormData[K]) => void;
+    errors: Record<string, string | undefined>;
+    /** Business date of today: the latest date a transaction or payment may carry. */
+    today: string;
+};
+
+export function productOptionLabel(product: SaleProductOption): string {
+    return product.archived ? `${product.name} (diarsipkan)` : product.name;
 }
 
-export function BuyerCard({
-    date, onDateChange, buyer, onBuyerChange, whatsApp, onWhatsAppChange,
-}: {
-    date: Date; onDateChange: (value: Date) => void;
-    buyer: string; onBuyerChange: (value: string) => void;
-    whatsApp: string; onWhatsAppChange: (value: string) => void;
-}) {
+export function BuyerCard({ data, setField, errors, today, mode }: SaleFieldsProps & { mode: SaleFormMode }) {
+    const showBuyer = mode !== 'correct';
+
     return (
         <AdminCard aria-labelledby="sale-buyer-title">
-            <h2 id="sale-buyer-title" className="text-h3 text-content"><span className="max-lg:hidden">1. </span>Pembeli</h2>
+            <h2 id="sale-buyer-title" className="text-h3 text-content"><span className="max-lg:hidden">1. </span>{showBuyer ? 'Pembeli' : 'Tanggal transaksi'}</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
-                <Field id="sale-date" label="Tanggal transaksi" helper="Tanggal harga disepakati">
-                    <DatePicker id="sale-date" iconPosition="none" value={date} onChange={onDateChange} formatDate={formatMediumDate} />
-                </Field>
-                <Field id="sale-buyer" label="Nama pembeli" helper={<ResponsiveText mobile="Perorangan atau nama usaha" desktop="Nama orang atau kelompok tani" />}>
-                    <Input id="sale-buyer" value={buyer} onChange={(event) => onBuyerChange(event.target.value)} />
-                </Field>
-                <Field id="sale-whatsapp" label="Nomor WhatsApp" helper={<ResponsiveText mobile="Untuk mengirim nota" desktop="Untuk pengingat pembayaran" />}>
-                    <Input id="sale-whatsapp" inputMode="tel" placeholder="Contoh: 0812 3456 7890" value={whatsApp} onChange={(event) => onWhatsAppChange(event.target.value)} />
-                </Field>
+                <AdminField id="sale-date" label="Tanggal transaksi" helper="Tanggal harga disepakati" error={errors.transaction_date}>
+                    <DatePicker
+                        id="sale-date"
+                        iconPosition="none"
+                        value={parseIsoDate(data.transaction_date)}
+                        onChange={(date) => {
+                            const iso = toIsoDate(date);
+
+                            if (data.paid_on === data.transaction_date) {
+                                setField('paid_on', iso);
+                            }
+
+                            setField('transaction_date', iso);
+                        }}
+                        formatDate={formatMediumDate}
+                        calendarProps={{ disabled: { after: parseIsoDate(today) } }}
+                    />
+                </AdminField>
+                {showBuyer ? (
+                    <>
+                        <AdminField id="sale-buyer" label="Nama pembeli" helper={<ResponsiveText mobile="Perorangan atau nama usaha" desktop="Nama orang atau kelompok tani" />} error={errors.buyer_name}>
+                            <Input id="sale-buyer" value={data.buyer_name} onChange={(event) => setField('buyer_name', event.target.value)} aria-invalid={Boolean(errors.buyer_name)} />
+                        </AdminField>
+                        <AdminField id="sale-whatsapp" label="Nomor WhatsApp (opsional)" helper={<ResponsiveText mobile="Untuk mengirim nota" desktop="Untuk pengingat pembayaran" />} error={errors.buyer_phone}>
+                            <Input id="sale-whatsapp" inputMode="tel" placeholder="Contoh: 0812 3456 7890" value={data.buyer_phone} onChange={(event) => setField('buyer_phone', event.target.value)} aria-invalid={Boolean(errors.buyer_phone)} />
+                        </AdminField>
+                    </>
+                ) : null}
             </div>
         </AdminCard>
     );
 }
 
-export function ItemsCard({
-    items, onItemChange, onAddItem, onRemoveItem, shipping, onShippingChange,
-}: {
-    items: readonly SaleItem[];
-    onItemChange: (id: number, patch: Partial<Omit<SaleItem, 'id'>>) => void;
-    onAddItem: () => void;
-    onRemoveItem: (id: number) => void;
-    shipping: number;
-    onShippingChange: (value: number) => void;
-}) {
+export function ItemsCard({ data, setField, errors, products }: SaleFieldsProps & { products: readonly SaleProductOption[] }) {
+    const options = products.map((product) => ({ value: String(product.id), label: productOptionLabel(product) }));
+    const items = data.items;
+
+    const changeItem = (key: string, patch: Partial<Omit<SaleFormItem, 'key'>>) => {
+        setField('items', items.map((item) => (item.key === key ? { ...item, ...patch } : item)));
+    };
+    const chooseProduct = (key: string, productId: string) => {
+        const product = products.find((candidate) => String(candidate.id) === productId);
+
+        changeItem(key, { product_id: productId, ...(product ? { unit_price: product.price } : {}) });
+    };
+    const addItem = () => {
+        setField('items', [...items, { key: crypto.randomUUID(), product_id: '', quantity: 1, unit_price: 0 }]);
+    };
+    const removeItem = (key: string) => {
+        if (items.length > 1) {
+            setField('items', items.filter((item) => item.key !== key));
+        }
+    };
+
     return (
         <AdminCard aria-labelledby="sale-items-title">
             <h2 id="sale-items-title" className="text-h3 text-content"><span className="max-lg:hidden">2. </span><ResponsiveText mobile="Bibit" desktop="Bibit yang dibeli" /></h2>
-            <div className="mt-4 overflow-x-auto max-lg:hidden">
-                <div className="min-w-168">
-                    <div className="flex gap-3 text-label text-content" aria-hidden="true">
-                        <span className="flex-1">Jenis bibit</span>
-                        <span className="w-35">Jumlah (polybag)</span>
-                        <span className="w-35">Harga satuan</span>
-                        <span className="w-33 text-right">Subtotal</span>
-                        <span className="w-6" />
-                    </div>
-                    <ul className="mt-2 flex flex-col gap-2">
-                        {items.map((item, index) => (
-                            <li key={item.id} className="flex items-center gap-3">
+            <ul className="mt-4 flex flex-col gap-3">
+                {items.map((item, index) => {
+                    const productError = errors[`items.${index}.product_id`];
+                    const quantityError = errors[`items.${index}.quantity`];
+                    const priceError = errors[`items.${index}.unit_price`];
+                    const unit = products.find((product) => String(product.id) === item.product_id)?.unit ?? 'polybag';
+
+                    return (
+                        <li key={item.key} className="rounded-control border border-line p-3">
+                            <AdminField id={`sale-product-${item.key}`} label={`Jenis bibit baris ${index + 1}`} error={productError}>
                                 <Select
-                                    aria-label={`Jenis bibit baris ${index + 1}`}
-                                    className="h-11 min-w-0 flex-1"
-                                    options={saleProductOptions}
-                                    value={item.slug}
-                                    onValueChange={(slug) => onItemChange(item.id, { slug })}
+                                    id={`sale-product-${item.key}`}
+                                    options={options}
+                                    placeholder="Pilih bibit"
+                                    value={item.product_id}
+                                    onValueChange={(productId) => chooseProduct(item.key, productId)}
+                                    aria-invalid={Boolean(productError)}
                                 />
-                                <Input
-                                    aria-label={`Jumlah baris ${index + 1}`}
-                                    inputMode="numeric"
-                                    className="h-11 w-35"
-                                    value={item.quantity > 0 ? String(item.quantity) : ''}
-                                    placeholder="0"
-                                    onChange={(event) => onItemChange(item.id, { quantity: Number(event.target.value.replace(/\D/g, '')) || 0 })}
-                                />
-                                <MoneyInput
-                                    aria-label={`Harga satuan baris ${index + 1}`}
-                                    className="h-11 w-35"
-                                    value={item.unitPrice}
-                                    onValueChange={(unitPrice) => onItemChange(item.id, { unitPrice })}
-                                />
-                                <span className="w-33 text-right text-label text-content">{formatRupiah(saleSubtotal(item))}</span>
-                                <button
-                                    type="button"
-                                    aria-label={`Hapus baris ${index + 1}`}
-                                    disabled={items.length === 1}
-                                    onClick={() => onRemoveItem(item.id)}
-                                    className="grid size-6 shrink-0 cursor-pointer place-items-center text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50"
-                                >
-                                    <Trash2 aria-hidden="true" className="size-5" />
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                    <div className="mt-3 flex items-center gap-3 border-t border-line pt-3">
-                        <Button variant="link" className="gap-2" onClick={onAddItem}>
-                            <Plus aria-hidden="true" className="size-5" />
-                            Tambah bibit lain
-                        </Button>
-                        <div className="mr-42 ml-auto flex items-center gap-3">
-                            <label htmlFor="sale-shipping" className={labelClass}>Ongkos kirim (disepakati)</label>
-                            <MoneyInput id="sale-shipping" className="h-11 w-35" value={shipping} onValueChange={onShippingChange} />
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div className="mt-4 lg:hidden">
-                <ul className="flex flex-col gap-3">
-                    {items.map((item, index) => (
-                        <li key={item.id} className="rounded-control border border-line p-3">
-                            <Select
-                                aria-label={`Jenis bibit baris ${index + 1}`}
-                                options={saleProductOptions}
-                                value={item.slug}
-                                onValueChange={(slug) => onItemChange(item.id, { slug })}
-                            />
-                            <div className="mt-3 grid grid-cols-2 gap-3">
-                                <div>
-                                    <label htmlFor={`sale-quantity-m-${item.id}`} className="text-caption text-content-muted">Jumlah (polybag)</label>
-                                    <Input
-                                        id={`sale-quantity-m-${item.id}`}
-                                        inputMode="numeric"
-                                        className="mt-1"
-                                        value={item.quantity > 0 ? String(item.quantity) : ''}
-                                        placeholder="0"
-                                        onChange={(event) => onItemChange(item.id, { quantity: Number(event.target.value.replace(/\D/g, '')) || 0 })}
+                            </AdminField>
+                            <div className="mt-3 grid gap-3 md:grid-cols-2">
+                                <AdminField id={`sale-quantity-${item.key}`} label={`Jumlah (${unit})`} error={quantityError}>
+                                    <QuantityStepper
+                                        id={`sale-quantity-${item.key}`}
+                                        min={1}
+                                        value={item.quantity}
+                                        onChange={(quantity) => changeItem(item.key, { quantity })}
+                                        aria-invalid={Boolean(quantityError)}
+                                        decrementLabel={`Kurangi jumlah baris ${index + 1}`}
+                                        incrementLabel={`Tambah jumlah baris ${index + 1}`}
                                     />
-                                </div>
-                                <div>
-                                    <label htmlFor={`sale-price-m-${item.id}`} className="text-caption text-content-muted">Harga satuan</label>
-                                    <MoneyInput id={`sale-price-m-${item.id}`} className="mt-1" value={item.unitPrice} onValueChange={(unitPrice) => onItemChange(item.id, { unitPrice })} />
-                                </div>
+                                </AdminField>
+                                <AdminField id={`sale-price-${item.key}`} label="Harga satuan" error={priceError}>
+                                    <MoneyInput id={`sale-price-${item.key}`} value={item.unit_price} onValueChange={(unitPrice) => changeItem(item.key, { unit_price: unitPrice })} aria-invalid={Boolean(priceError)} />
+                                </AdminField>
                             </div>
                             <div className="mt-3 flex items-center justify-between gap-3">
                                 <p className="text-body text-content-muted">
-                                    {item.quantity.toLocaleString('id-ID')} × {formatRupiah(item.unitPrice)}
+                                    {Number.isFinite(item.quantity) ? item.quantity.toLocaleString('id-ID') : 0} × {formatRupiah(item.unit_price)}
                                     <span className="mt-0.5 block text-label text-content">{formatRupiah(saleSubtotal(item))}</span>
                                 </p>
                                 <button
                                     type="button"
                                     aria-label={`Hapus baris ${index + 1}`}
                                     disabled={items.length === 1}
-                                    onClick={() => onRemoveItem(item.id)}
+                                    onClick={() => removeItem(item.key)}
                                     className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <Trash2 aria-hidden="true" className="size-5" />
                                 </button>
                             </div>
                         </li>
-                    ))}
-                </ul>
-                <button
-                    type="button"
-                    onClick={onAddItem}
-                    className="mt-3 flex h-12 w-full cursor-pointer items-center justify-center rounded-control border border-dashed border-line text-label text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
-                >
-                    + Tambah bibit
-                </button>
-                <div className="mt-4">
-                    <label htmlFor="sale-shipping-m" className={labelClass}>Ongkos kirim (disepakati)</label>
-                    <MoneyInput id="sale-shipping-m" className="mt-2" value={shipping} onValueChange={onShippingChange} />
-                </div>
-            </div>
+                    );
+                })}
+            </ul>
+            {errors.items ? <p role="alert" className="mt-2 text-caption text-error">{errors.items}</p> : null}
+            <Button variant="link" className="mt-3 gap-2" onClick={addItem}>
+                <Plus aria-hidden="true" className="size-5" />
+                Tambah bibit lain
+            </Button>
+            <AdminField id="sale-shipping" label="Ongkos kirim (disepakati)" helper="Kosongkan bila tidak ada ongkos kirim" error={errors.delivery_charge} className="mt-4 border-t border-line pt-4 md:max-w-xs">
+                <MoneyInput id="sale-shipping" value={data.delivery_charge} onValueChange={(value) => setField('delivery_charge', value)} aria-invalid={Boolean(errors.delivery_charge)} />
+            </AdminField>
         </AdminCard>
     );
 }
 
-export function ReceivingCard({
-    receiving, onReceivingChange, address, onAddressChange, deliveryDate, onDeliveryDateChange,
-}: {
-    receiving: SaleReceiving; onReceivingChange: (value: SaleReceiving) => void;
-    address: string; onAddressChange: (value: string) => void;
-    deliveryDate?: Date; onDeliveryDateChange: (value: Date) => void;
-}) {
+export function ReceivingCard({ data, setField, errors }: SaleFieldsProps) {
+    const delivery = data.receiving_method === 'delivery';
+
     return (
-        <AdminCard aria-labelledby="sale-receiving-title" className="max-lg:hidden">
-            <h2 id="sale-receiving-title" className="text-h3 text-content">3. Penerimaan</h2>
+        <AdminCard aria-labelledby="sale-receiving-title">
+            <h2 id="sale-receiving-title" className="text-h3 text-content"><span className="max-lg:hidden">3. </span>Penerimaan</h2>
             <fieldset className="mt-4">
                 <legend className="sr-only">Cara penerimaan</legend>
                 <div className="grid gap-3 md:grid-cols-2">
@@ -206,142 +178,94 @@ export function ReceivingCard({
                             value={option.value}
                             title={option.title}
                             description={option.description}
-                            checked={receiving === option.value}
-                            onChange={() => onReceivingChange(option.value)}
+                            checked={data.receiving_method === option.value}
+                            onChange={() => setField('receiving_method', option.value as ReceivingMethod)}
                         />
                     ))}
                 </div>
             </fieldset>
-            {receiving === 'delivery' ? (
-                <div className="mt-4 grid gap-4 md:grid-cols-2">
-                    <Field id="sale-address" label="Alamat kirim" helper="Sesuai yang dikirim pembeli di WhatsApp">
-                        <Input id="sale-address" value={address} onChange={(event) => onAddressChange(event.target.value)} />
-                    </Field>
-                    <Field id="sale-delivery-date" label="Estimasi jadwal kirim" helper="Bisa diubah kalau jadwal bergeser">
-                        <DatePicker id="sale-delivery-date" iconPosition="none" value={deliveryDate} onChange={onDeliveryDateChange} />
-                    </Field>
-                </div>
-            ) : null}
+            {errors.receiving_method ? <p role="alert" className="mt-2 text-caption text-error">{errors.receiving_method}</p> : null}
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {delivery ? (
+                    <AdminField id="sale-address" label="Alamat kirim" helper="Sesuai yang dikirim pembeli di WhatsApp" error={errors.delivery_address}>
+                        <Textarea id="sale-address" rows={2} value={data.delivery_address} onChange={(event) => setField('delivery_address', event.target.value)} aria-invalid={Boolean(errors.delivery_address)} />
+                    </AdminField>
+                ) : null}
+                <AdminField id="sale-schedule" label={delivery ? 'Estimasi jadwal kirim (opsional)' : 'Estimasi jadwal ambil (opsional)'} helper="Bisa diubah kalau jadwal bergeser" error={errors.scheduled_date}>
+                    <DatePicker
+                        id="sale-schedule"
+                        iconPosition="none"
+                        value={data.scheduled_date === '' ? undefined : parseIsoDate(data.scheduled_date)}
+                        onChange={(date) => setField('scheduled_date', toIsoDate(date))}
+                        formatDate={formatMediumDate}
+                    />
+                    {data.scheduled_date !== '' ? (
+                        <Button variant="link" className="mt-1 h-11" onClick={() => setField('scheduled_date', '')}>Kosongkan tanggal</Button>
+                    ) : null}
+                </AdminField>
+            </div>
         </AdminCard>
     );
 }
 
-export function PaymentCard({
-    payment, onPaymentChange, order, onOrderChange, deposit, onDepositChange, note, onNoteChange,
-}: {
-    payment: PaymentStatus; onPaymentChange: (value: PaymentStatus) => void;
-    order: OrderStatus; onOrderChange: (value: OrderStatus) => void;
-    deposit: number; onDepositChange: (value: number) => void;
-    note: string; onNoteChange: (value: string) => void;
-}) {
+/** Card 4. Payment inputs exist only when creating: later payments go through "Catat pembayaran" on the detail page. */
+export function PaymentCard({ data, setField, errors, today, mode }: SaleFieldsProps & { mode: SaleFormMode }) {
+    const creating = mode === 'create';
+
     return (
-        <AdminCard aria-labelledby="sale-payment-title" className="max-lg:hidden">
-            <h2 id="sale-payment-title" className="text-h3 text-content">4. Pembayaran &amp; status pesanan</h2>
+        <AdminCard aria-labelledby="sale-payment-title">
+            <h2 id="sale-payment-title" className="text-h3 text-content">
+                <span className="max-lg:hidden">4. </span>
+                {creating ? <>Pembayaran &amp; status pesanan</> : 'Status pesanan & catatan'}
+            </h2>
             <div className="mt-4 grid gap-4 md:grid-cols-7">
-                <div className="md:col-span-4">
-                    <p id="sale-payment-label" className={labelClass}>Status pembayaran</p>
-                    <SegmentedControl
-                        aria-labelledby="sale-payment-label"
-                        className={`mt-2 ${fillSegments}`}
-                        options={paymentOptions}
-                        value={payment}
-                        onChange={(value) => onPaymentChange(value as PaymentStatus)}
-                    />
-                </div>
-                <div className="md:col-span-3">
-                    <p id="sale-order-label" className={labelClass}>Status pesanan</p>
+                {creating ? (
+                    <div className="md:col-span-4">
+                        <p id="sale-payment-label" className="text-label text-content">Status pembayaran</p>
+                        <SegmentedControl
+                            aria-labelledby="sale-payment-label"
+                            className={`mt-2 ${fillSegments}`}
+                            options={paymentOptions}
+                            value={data.payment_status}
+                            onChange={(value) => setField('payment_status', value as SalePaymentChoice)}
+                        />
+                        {errors.payment_status ? <p role="alert" className="mt-2 text-caption text-error">{errors.payment_status}</p> : null}
+                    </div>
+                ) : null}
+                <div className={creating ? 'md:col-span-3' : 'md:col-span-4'}>
+                    <p id="sale-order-label" className="text-label text-content">Status pesanan</p>
                     <SegmentedControl
                         aria-labelledby="sale-order-label"
                         className={`mt-2 ${fillSegments}`}
                         options={orderOptions}
-                        value={order}
-                        onChange={(value) => onOrderChange(value as OrderStatus)}
+                        value={data.order_status}
+                        onChange={(value) => setField('order_status', value as SaleOrderChoice)}
                     />
+                    {errors.order_status ? <p role="alert" className="mt-2 text-caption text-error">{errors.order_status}</p> : null}
                 </div>
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-                {payment === 'DP' ? (
-                    <Field id="sale-deposit" label="Nominal DP" helper="Uang yang sudah diterima">
-                        <MoneyInput id="sale-deposit" value={deposit} onValueChange={onDepositChange} />
-                    </Field>
+                {creating && data.payment_status === 'dp' ? (
+                    <AdminField id="sale-deposit" label="Nominal DP" helper="Uang yang sudah diterima" error={errors.deposit_amount}>
+                        <MoneyInput id="sale-deposit" value={data.deposit_amount} onValueChange={(value) => setField('deposit_amount', value)} aria-invalid={Boolean(errors.deposit_amount)} />
+                    </AdminField>
                 ) : null}
-                <Field id="sale-note" label="Catatan / bukti transfer (opsional)" helper="Tulis singkat saja">
-                    <Input id="sale-note" value={note} onChange={(event) => onNoteChange(event.target.value)} />
-                </Field>
+                {creating && data.payment_status !== 'belum' ? (
+                    <AdminField id="sale-paid-on" label="Tanggal diterima" helper="Hari uang diterima" error={errors.paid_on}>
+                        <DatePicker
+                            id="sale-paid-on"
+                            iconPosition="none"
+                            value={parseIsoDate(data.paid_on)}
+                            onChange={(date) => setField('paid_on', toIsoDate(date))}
+                            formatDate={formatMediumDate}
+                            calendarProps={{ disabled: { after: parseIsoDate(today) } }}
+                        />
+                    </AdminField>
+                ) : null}
+                <AdminField id="sale-note" label="Catatan / bukti transfer (opsional)" helper="Tulis singkat saja" error={errors.note}>
+                    <Input id="sale-note" value={data.note} onChange={(event) => setField('note', event.target.value)} aria-invalid={Boolean(errors.note)} />
+                </AdminField>
             </div>
-        </AdminCard>
-    );
-}
-
-/**
- * Mobile composition of cards 3 and 4 (Admin Mobile · Catat Penjualan.png):
- * one card with Penerimaan (Ambil / Kirim), the schedule date, Pembayaran
- * (Lunas / DP / Belum), the deposit, Status pesanan and the note. It shares
- * every value with the desktop cards (the form state is the parent's), only
- * the presentation differs. Unlike the desktop, the pickup state is drawn: an
- * "Estimasi jadwal ambil" date (same state as the delivery date). The desktop
- * keeps its pickup state without extra fields, as before.
- */
-export function ReceivingPaymentMobileCard({
-    receiving, onReceivingChange, address, onAddressChange, deliveryDate, onDeliveryDateChange,
-    payment, onPaymentChange, order, onOrderChange, deposit, onDepositChange, note, onNoteChange,
-}: {
-    receiving: SaleReceiving; onReceivingChange: (value: SaleReceiving) => void;
-    address: string; onAddressChange: (value: string) => void;
-    deliveryDate?: Date; onDeliveryDateChange: (value: Date) => void;
-    payment: PaymentStatus; onPaymentChange: (value: PaymentStatus) => void;
-    order: OrderStatus; onOrderChange: (value: OrderStatus) => void;
-    deposit: number; onDepositChange: (value: number) => void;
-    note: string; onNoteChange: (value: string) => void;
-}) {
-    return (
-        <AdminCard aria-label="Penerimaan dan pembayaran" className="flex flex-col gap-4 lg:hidden">
-            <div>
-                <p id="sale-receiving-label-m" className={labelClass}>Penerimaan</p>
-                <SegmentedControl
-                    aria-labelledby="sale-receiving-label-m"
-                    className={`mt-2 ${fillSegments}`}
-                    options={mobileReceivingOptions}
-                    value={receiving}
-                    onChange={(value) => onReceivingChange(value as SaleReceiving)}
-                />
-            </div>
-            {receiving === 'delivery' ? (
-                <Field id="sale-address-m" label="Alamat kirim" helper="Sesuai yang dikirim pembeli di WhatsApp">
-                    <Input id="sale-address-m" value={address} onChange={(event) => onAddressChange(event.target.value)} />
-                </Field>
-            ) : null}
-            <Field id="sale-schedule-m" label={receiving === 'delivery' ? 'Estimasi jadwal kirim' : 'Estimasi jadwal ambil'} helper="Bisa diubah kalau jadwal bergeser">
-                <DatePicker id="sale-schedule-m" iconPosition="none" value={deliveryDate} onChange={onDeliveryDateChange} />
-            </Field>
-            <div>
-                <p id="sale-payment-label-m" className={labelClass}>Pembayaran</p>
-                <SegmentedControl
-                    aria-labelledby="sale-payment-label-m"
-                    className={`mt-2 ${fillSegments}`}
-                    options={mobilePaymentOptions}
-                    value={payment}
-                    onChange={(value) => onPaymentChange(value as PaymentStatus)}
-                />
-            </div>
-            {payment === 'DP' ? (
-                <Field id="sale-deposit-m" label="Uang muka (DP)" helper="Sisa dicatat sebagai tagihan">
-                    <MoneyInput id="sale-deposit-m" value={deposit} onValueChange={onDepositChange} />
-                </Field>
-            ) : null}
-            <div>
-                <p id="sale-order-label-m" className={labelClass}>Status pesanan</p>
-                <SegmentedControl
-                    aria-labelledby="sale-order-label-m"
-                    className={`mt-2 ${fillSegments}`}
-                    options={orderOptions}
-                    value={order}
-                    onChange={(value) => onOrderChange(value as OrderStatus)}
-                />
-            </div>
-            <Field id="sale-note-m" label="Catatan / bukti transfer" helper="Opsional, tulis singkat">
-                <Input id="sale-note-m" value={note} onChange={(event) => onNoteChange(event.target.value)} />
-            </Field>
         </AdminCard>
     );
 }

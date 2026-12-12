@@ -1,34 +1,49 @@
 import { AdminCard } from '@/components/admin/admin-card';
 import { AdminMobileActionBar } from '@/components/admin/admin-mobile-header';
-import { findSampleProduct } from '@/components/public/sample-products';
 import { saleSubtotal } from '@/components/admin/sales/sale-content';
-import type { SaleItem } from '@/components/admin/sales/sale-content';
-import type { PaymentStatus } from '@/components/admin/sample-transactions';
+import type { SaleFormItem, SaleFormMode, SaleProductOption } from '@/components/admin/transactions/transaction-types';
 import { LinkAction } from '@/components/public/link-action';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
 
+const submitLabels: Record<SaleFormMode, string> = {
+    create: 'Simpan transaksi',
+    edit: 'Simpan perubahan',
+    correct: 'Simpan koreksi',
+};
+
 /**
- * "Ringkasan" card (360 px): item lines, shipping, total, a Harvest box with
- * the received amount and the outstanding balance (shown unless the sale is
- * paid in full), "Simpan transaksi" and "Batal". **Nothing is saved**: the
- * save button is disabled (no persistence, no simulated success) until the
- * backend phase defines the submission. All figures are provisional display
- * arithmetic.
+ * Display figures of the summary. They are arithmetic previews of what was
+ * typed; the server computes and stores every total and status.
+ */
+export type SaleSummaryFigures = {
+    total: number;
+    /** Amount received so far; `undefined` hides the received / outstanding lines. */
+    paid?: number;
+    /** Label of the received line ("Sudah dibayar (DP)" / "Sudah dibayar"). */
+    paidLabel?: string;
+};
+
+/**
+ * "Ringkasan" card (360 px, from `lg`): item lines, delivery charge, total, a
+ * Harvest box with the received amount and the outstanding balance (when
+ * `paid` is known), the submit button and "Batal".
  */
 export function SaleSummary({
     items,
-    shipping,
-    total,
-    payment,
-    paid,
+    products,
+    deliveryCharge,
+    figures,
+    mode,
+    processing,
     cancelHref,
 }: {
-    items: readonly SaleItem[];
-    shipping: number;
-    total: number;
-    payment: PaymentStatus;
-    paid: number;
+    items: readonly SaleFormItem[];
+    products: readonly SaleProductOption[];
+    deliveryCharge: number;
+    figures: SaleSummaryFigures;
+    mode: SaleFormMode;
+    processing: boolean;
     cancelHref?: string;
 }) {
     return (
@@ -36,57 +51,54 @@ export function SaleSummary({
             <h2 id="sale-summary-title" className="text-h3 text-content">Ringkasan</h2>
             <ul className="mt-3 flex flex-col gap-2 border-b border-line pb-4 text-body text-content-muted">
                 {items.map((item) => (
-                    <li key={item.id} className="flex justify-between gap-3">
-                        <span>{findSampleProduct(item.slug)?.name.replace(/^Bibit /, '')} × {item.quantity.toLocaleString('id-ID')}</span>
+                    <li key={item.key} className="flex justify-between gap-3">
+                        <span>{products.find((product) => String(product.id) === item.product_id)?.name ?? 'Bibit belum dipilih'} × {Number.isFinite(item.quantity) ? item.quantity.toLocaleString('id-ID') : 0}</span>
                         <span>{formatRupiah(saleSubtotal(item))}</span>
                     </li>
                 ))}
-                <li className="flex justify-between gap-3"><span>Ongkos kirim</span><span>{formatRupiah(shipping)}</span></li>
+                <li className="flex justify-between gap-3"><span>Ongkos kirim</span><span>{formatRupiah(deliveryCharge)}</span></li>
             </ul>
             <p className="mt-4 flex items-center justify-between gap-3">
                 <span className="text-label text-content">Total</span>
-                <span className="text-h1 text-forest">{formatRupiah(total)}</span>
+                <span className="text-h1 text-forest">{formatRupiah(figures.total)}</span>
             </p>
-            {payment !== 'Lunas' ? (
+            {figures.paid !== undefined && figures.total > figures.paid ? (
                 <dl className="mt-4 flex flex-col gap-1 rounded-control bg-harvest-light p-4 text-body text-harvest-ink">
-                    {payment === 'DP' ? (
-                        <div className="flex justify-between"><dt>Sudah dibayar (DP)</dt><dd>{formatRupiah(paid)}</dd></div>
+                    {figures.paid > 0 ? (
+                        <div className="flex justify-between"><dt>{figures.paidLabel ?? 'Sudah dibayar'}</dt><dd>{formatRupiah(figures.paid)}</dd></div>
                     ) : null}
-                    <div className="flex justify-between font-semibold"><dt>Sisa tagihan</dt><dd>{formatRupiah(Math.max(0, total - paid))}</dd></div>
+                    <div className="flex justify-between font-semibold"><dt>Sisa tagihan</dt><dd>{formatRupiah(Math.max(0, figures.total - figures.paid))}</dd></div>
                 </dl>
             ) : null}
-            <Button className="mt-4 w-full" disabled>Simpan transaksi</Button>
+            <Button type="submit" className="mt-4 w-full" disabled={processing}>{submitLabels[mode]}</Button>
             <div className="mt-2 flex justify-center">
                 <LinkAction href={cancelHref} variant="link" className="h-12">Batal</LinkAction>
             </div>
-            <p className="mt-2 text-center text-caption text-content-muted">Transaksi masih bisa diubah dari Riwayat transaksi.</p>
+            {mode === 'create' ? <p className="mt-2 text-center text-caption text-content-muted">Transaksi masih bisa diubah dari Riwayat transaksi.</p> : null}
         </AdminCard>
     );
 }
 
 /**
- * Mobile summary and submit bar of "Catat penjualan" (final: "Total",
- * "Sisa setelah DP", full-width "Simpan transaksi"): sticks to the viewport
- * bottom in place of the bottom navigation. The outstanding line is shown
- * unless the sale is paid in full (it reads "Sisa tagihan" when nothing was
- * paid). **Nothing is saved**: the save button is disabled.
+ * Mobile summary and submit bar (below `lg`): sticks to the viewport bottom in
+ * place of the bottom navigation.
  */
-export function SaleMobileBar({ total, payment, paid }: { total: number; payment: PaymentStatus; paid: number }) {
+export function SaleMobileBar({ figures, mode, processing }: { figures: SaleSummaryFigures; mode: SaleFormMode; processing: boolean }) {
     return (
         <AdminMobileActionBar>
             <dl className="flex flex-col gap-0.5">
                 <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-body text-content-muted">Total</dt>
-                    <dd className="text-h3 text-content">{formatRupiah(total)}</dd>
+                    <dd className="text-h3 text-content">{formatRupiah(figures.total)}</dd>
                 </div>
-                {payment !== 'Lunas' ? (
+                {figures.paid !== undefined && figures.total > figures.paid ? (
                     <div className="flex items-baseline justify-between gap-3">
-                        <dt className="text-caption text-content-muted">{payment === 'DP' ? 'Sisa setelah DP' : 'Sisa tagihan'}</dt>
-                        <dd className="text-label text-harvest-ink">{formatRupiah(Math.max(0, total - paid))}</dd>
+                        <dt className="text-caption text-content-muted">Sisa tagihan</dt>
+                        <dd className="text-label text-harvest-ink">{formatRupiah(Math.max(0, figures.total - figures.paid))}</dd>
                     </div>
                 ) : null}
             </dl>
-            <Button className="mt-3 w-full" disabled>Simpan transaksi</Button>
+            <Button type="submit" className="mt-3 w-full" disabled={processing}>{submitLabels[mode]}</Button>
         </AdminMobileActionBar>
     );
 }

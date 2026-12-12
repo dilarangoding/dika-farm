@@ -1,76 +1,169 @@
+import { useForm } from '@inertiajs/react';
 import { useState } from 'react';
-import { BuyerCard, ItemsCard, PaymentCard, ReceivingCard, ReceivingPaymentMobileCard } from '@/components/admin/sales/sale-cards';
-import { initialSale, saleTotal, salePaid } from '@/components/admin/sales/sale-content';
-import type { SaleItem } from '@/components/admin/sales/sale-content';
+import { store } from '@/actions/App/Http/Controllers/Admin/SaleController';
+import { correct, update } from '@/actions/App/Http/Controllers/Admin/TransactionController';
+import { AdminCard } from '@/components/admin/admin-card';
+import { AdminField } from '@/components/admin/admin-field';
+import { BuyerCard, ItemsCard, PaymentCard, ReceivingCard } from '@/components/admin/sales/sale-cards';
+import type { SaleFieldsProps } from '@/components/admin/sales/sale-cards';
+import { saleTotal } from '@/components/admin/sales/sale-content';
 import { SaleMobileBar, SaleSummary } from '@/components/admin/sales/sale-summary';
-import { findSampleProduct } from '@/components/public/sample-products';
+import type { SaleSummaryFigures } from '@/components/admin/sales/sale-summary';
+import type { SaleFormData, SaleFormMode, SaleProductOption, TransactionDetail } from '@/components/admin/transactions/transaction-types';
+import { Callout } from '@/components/ui/callout';
+import { Input } from '@/components/ui/input';
 
-/**
- * Local state of "Catat penjualan baru": every field of the four cards plus the
- * summary live here, so switching receiving or payment states never resets
- * entered values. The desktop cards and the mobile cards (ReceivingPaymentMobileCard,
- * SaleMobileBar) read and write this same state, so a viewport change never
- * resets anything. Totals are recomputed on each render (provisional display
- * arithmetic). Nothing is submitted or stored.
- */
-export function SaleForm({ cancelHref }: { cancelHref?: string }) {
-    const [date, setDate] = useState(initialSale.date);
-    const [buyer, setBuyer] = useState(initialSale.buyer);
-    const [whatsApp, setWhatsApp] = useState(initialSale.whatsApp);
-    const [items, setItems] = useState<SaleItem[]>(initialSale.items);
-    const [nextId, setNextId] = useState(initialSale.items.length + 1);
-    const [shipping, setShipping] = useState(initialSale.shipping);
-    const [receiving, setReceiving] = useState(initialSale.receiving);
-    const [address, setAddress] = useState(initialSale.address);
-    const [deliveryDate, setDeliveryDate] = useState<Date | undefined>(initialSale.deliveryDate);
-    const [payment, setPayment] = useState(initialSale.payment);
-    const [order, setOrder] = useState(initialSale.order);
-    const [deposit, setDeposit] = useState(initialSale.deposit);
-    const [note, setNote] = useState(initialSale.note);
+/** Fields that have their own place in the form; any other server message is listed at the top. */
+const knownErrorKeys = new Set([
+    'submission_token', 'transaction_date', 'buyer_name', 'buyer_phone', 'receiving_method', 'delivery_address', 'scheduled_date',
+    'order_status', 'payment_status', 'deposit_amount', 'paid_on', 'note', 'delivery_charge', 'items', 'reason',
+]);
 
-    const total = saleTotal(items, shipping);
-    const paid = salePaid(payment, deposit, total);
+function initialData(mode: SaleFormMode, today: string, transaction: TransactionDetail | undefined): SaleFormData {
+    return {
+        submission_token: mode === 'create' ? crypto.randomUUID() : '',
+        transaction_date: transaction?.date ?? today,
+        buyer_name: transaction?.buyer ?? '',
+        buyer_phone: transaction?.phone ?? '',
+        receiving_method: transaction?.receiving ?? 'pickup',
+        delivery_address: transaction?.address ?? '',
+        scheduled_date: transaction?.scheduledDate ?? '',
+        order_status: transaction?.orderStatus === 'selesai' ? 'selesai' : 'disiapkan',
+        payment_status: 'belum',
+        deposit_amount: 0,
+        paid_on: today,
+        note: transaction?.note ?? '',
+        delivery_charge: transaction?.deliveryCharge ?? 0,
+        items: transaction
+            ? transaction.items.map((item) => ({ key: crypto.randomUUID(), product_id: String(item.productId), quantity: item.quantity, unit_price: item.unitPrice }))
+            : [{ key: crypto.randomUUID(), product_id: '', quantity: 1, unit_price: 0 }],
+        reason: '',
+    };
+}
 
-    const changeItem = (id: number, patch: Partial<Omit<SaleItem, 'id'>>) => {
-        setItems((current) =>
-            current.map((item) => {
-                if (item.id !== id) {
-                    return item;
-                }
+/** Payload of each mode: the exact fields the Form Requests accept. Totals and statuses are never sent. */
+function payloadOf(mode: SaleFormMode, data: SaleFormData): Record<string, unknown> {
+    const items = data.items.map((item) => ({ product_id: Number(item.product_id) || null, quantity: Number.isFinite(item.quantity) ? item.quantity : null, unit_price: item.unit_price }));
+    const lines = { transaction_date: data.transaction_date, delivery_charge: data.delivery_charge, items };
 
-                const priceFromProduct = patch.slug ? findSampleProduct(patch.slug)?.unitPrice : undefined;
+    if (mode === 'correct') {
+        return { reason: data.reason, ...lines };
+    }
 
-                return { ...item, ...patch, ...(priceFromProduct !== undefined ? { unitPrice: priceFromProduct } : {}) };
-            }),
-        );
+    const common = {
+        ...lines,
+        buyer_name: data.buyer_name,
+        buyer_phone: data.buyer_phone === '' ? null : data.buyer_phone,
+        receiving_method: data.receiving_method,
+        delivery_address: data.receiving_method === 'delivery' ? data.delivery_address : null,
+        scheduled_date: data.scheduled_date === '' ? null : data.scheduled_date,
+        order_status: data.order_status,
+        note: data.note === '' ? null : data.note,
     };
 
-    const addItem = () => {
-        setItems((current) => [...current, { id: nextId, slug: 'kopi-arabika', quantity: 0, unitPrice: findSampleProduct('kopi-arabika')?.unitPrice ?? 0 }]);
-        setNextId((current) => current + 1);
+    if (mode === 'edit') {
+        return common;
+    }
+
+    return {
+        ...common,
+        submission_token: data.submission_token,
+        payment_status: data.payment_status,
+        ...(data.payment_status === 'dp' ? { deposit_amount: data.deposit_amount } : {}),
+        ...(data.payment_status !== 'belum' ? { paid_on: data.paid_on } : {}),
+    };
+}
+
+/**
+ * One responsive form for "Catat penjualan baru" (`create`), "Ubah transaksi"
+ * (`edit`, no active payments: everything editable) and the correction of a
+ * transaction with payments (`correct`: reason, date, delivery charge and
+ * lines only). The cards and the summary share this state, so a viewport
+ * change never resets anything. The server computes every total and status;
+ * the summary only previews arithmetic.
+ */
+export function SaleForm({
+    mode,
+    products,
+    today,
+    transaction,
+    cancelHref,
+}: {
+    mode: SaleFormMode;
+    products: readonly SaleProductOption[];
+    today: string;
+    transaction?: TransactionDetail;
+    cancelHref?: string;
+}) {
+    const [initial] = useState(() => initialData(mode, today, transaction));
+    const form = useForm<SaleFormData>(initial);
+    const { data } = form;
+    const errors: Record<string, string | undefined> = form.errors;
+
+    const setField: SaleFieldsProps['setField'] = (key, value) => form.setData(key, value);
+    const fields: SaleFieldsProps = { data, setField, errors, today };
+
+    const total = saleTotal(data.items, data.delivery_charge);
+    const figures: SaleSummaryFigures =
+        mode === 'create'
+            ? {
+                  total,
+                  paid: data.payment_status === 'lunas' ? total : data.payment_status === 'dp' ? Math.min(data.deposit_amount, total) : 0,
+                  paidLabel: 'Sudah dibayar (DP)',
+              }
+            : mode === 'correct'
+              ? { total, paid: transaction?.effectivePaid ?? 0 }
+              : { total };
+
+    const otherErrors = Object.entries(errors).filter(([key, message]) => message && !knownErrorKeys.has(key) && !key.startsWith('items.'));
+
+    const submit = () => {
+        form.transform((current) => payloadOf(mode, current));
+
+        if (mode === 'create') {
+            form.post(store().url, { preserveScroll: true });
+        } else if (transaction && mode === 'edit') {
+            form.put(update.url(transaction.id), { preserveScroll: true });
+        } else if (transaction) {
+            form.put(correct.url(transaction.id), { preserveScroll: true });
+        }
     };
 
     return (
-        <form onSubmit={(event) => event.preventDefault()} className="mt-4 flex flex-col gap-4 lg:mt-6 lg:flex-row lg:items-start">
-            <div className="flex w-full min-w-0 flex-1 flex-col gap-4 max-lg:mb-0">
-                <BuyerCard date={date} onDateChange={setDate} buyer={buyer} onBuyerChange={setBuyer} whatsApp={whatsApp} onWhatsAppChange={setWhatsApp} />
-                <ItemsCard
-                    items={items}
-                    onItemChange={changeItem}
-                    onAddItem={addItem}
-                    onRemoveItem={(id) => setItems((current) => (current.length > 1 ? current.filter((item) => item.id !== id) : current))}
-                    shipping={shipping}
-                    onShippingChange={setShipping}
-                />
-                <ReceivingCard receiving={receiving} onReceivingChange={setReceiving} address={address} onAddressChange={setAddress} deliveryDate={deliveryDate} onDeliveryDateChange={setDeliveryDate} />
-                <PaymentCard payment={payment} onPaymentChange={setPayment} order={order} onOrderChange={setOrder} deposit={deposit} onDepositChange={setDeposit} note={note} onNoteChange={setNote} />
-                <ReceivingPaymentMobileCard
-                    receiving={receiving} onReceivingChange={setReceiving} address={address} onAddressChange={setAddress} deliveryDate={deliveryDate} onDeliveryDateChange={setDeliveryDate}
-                    payment={payment} onPaymentChange={setPayment} order={order} onOrderChange={setOrder} deposit={deposit} onDepositChange={setDeposit} note={note} onNoteChange={setNote}
-                />
+        <form
+            noValidate
+            onSubmit={(event) => {
+                event.preventDefault();
+                submit();
+            }}
+            className="mt-4 flex flex-col gap-4 lg:mt-6 lg:flex-row lg:items-start"
+        >
+            <div className="flex w-full min-w-0 flex-1 flex-col gap-4">
+                {otherErrors.length > 0 ? (
+                    <ul role="alert" className="flex flex-col gap-1 rounded-control bg-error-soft p-4 text-caption text-error">
+                        {otherErrors.map(([key, message]) => <li key={key}>{message}</li>)}
+                    </ul>
+                ) : null}
+                {mode === 'correct' ? (
+                    <>
+                        <Callout showIcon title="Koreksi transaksi">
+                            Transaksi ini sudah punya pembayaran. Perubahan tanggal, ongkos kirim dan bibit dicatat sebagai koreksi dan wajib disertai alasan. Total baru tidak boleh lebih rendah dari jumlah yang sudah dibayar.
+                        </Callout>
+                        <AdminCard aria-labelledby="sale-reason-title">
+                            <h2 id="sale-reason-title" className="text-h3 text-content">Alasan koreksi</h2>
+                            <AdminField id="sale-reason" label="Alasan" helper="Contoh: jumlah bibit salah catat" error={errors.reason} className="mt-4">
+                                <Input id="sale-reason" maxLength={255} value={data.reason} onChange={(event) => setField('reason', event.target.value)} aria-invalid={Boolean(errors.reason)} />
+                            </AdminField>
+                        </AdminCard>
+                    </>
+                ) : null}
+                <BuyerCard {...fields} mode={mode} />
+                <ItemsCard {...fields} products={products} />
+                {mode !== 'correct' ? <ReceivingCard {...fields} /> : null}
+                {mode !== 'correct' ? <PaymentCard {...fields} mode={mode} /> : null}
             </div>
-            <SaleSummary items={items} shipping={shipping} total={total} payment={payment} paid={paid} cancelHref={cancelHref} />
-            <SaleMobileBar total={total} payment={payment} paid={paid} />
+            <SaleSummary items={data.items} products={products} deliveryCharge={data.delivery_charge} figures={figures} mode={mode} processing={form.processing} cancelHref={cancelHref} />
+            <SaleMobileBar figures={figures} mode={mode} processing={form.processing} />
         </form>
     );
 }

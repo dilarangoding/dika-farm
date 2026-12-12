@@ -1,15 +1,28 @@
-import { Pencil } from 'lucide-react';
+import { Link, router } from '@inertiajs/react';
+import { show } from '@/actions/App/Http/Controllers/Admin/TransactionController';
 import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
-import { formatItems, formatRupiah, formatShortDate } from '@/components/admin/sample-transactions';
-import type { SampleTransaction } from '@/components/admin/sample-transactions';
+import { formatIsoShortDate, formatItemSummary, paymentBadgeLabel, receivingLabels } from '@/components/admin/transactions/transaction-format';
+import type { TransactionRow } from '@/components/admin/transactions/transaction-types';
 import { StatusBadge } from '@/components/shared/status-badge';
+import { Button } from '@/components/ui/button';
+import { buttonClassName } from '@/components/ui/button-styles';
+import { formatRupiah } from '@/lib/currency';
+
+/** Payment badge of a row: the derived status, or "Dibatalkan" for a cancelled transaction. */
+export function RowPaymentBadge({ row }: { row: TransactionRow }) {
+    return row.paymentStatus === null || row.orderStatus === 'dibatalkan' ? (
+        <StatusBadge domain="payment" status="Dibatalkan" />
+    ) : (
+        <StatusBadge domain="payment" status={paymentBadgeLabel(row.paymentStatus)} />
+    );
+}
 
 /**
- * Transaction table of Riwayat Transaksi. Rows are not links: the finals draw
- * no detail view, only an edit (pencil) icon, which is unavailable here (no
- * edit screen exists), so it renders as a disabled icon button.
+ * Transaction table of Riwayat transaksi. A row opens the transaction detail
+ * (the buyer name is the real link; clicking elsewhere on the row does the
+ * same). "Tandai lunas" appears while something is outstanding.
  */
-export function HistoryTable({ transactions }: { transactions: readonly SampleTransaction[] }) {
+export function HistoryTable({ transactions, onMarkPaid }: { transactions: readonly TransactionRow[]; onMarkPaid: (transaction: TransactionRow) => void }) {
     return (
         <AdminTable aria-label="Riwayat transaksi" className="max-lg:hidden">
             <thead>
@@ -26,31 +39,38 @@ export function HistoryTable({ transactions }: { transactions: readonly SampleTr
             </thead>
             <tbody>
                 {transactions.map((item) => (
-                    <tr key={item.id}>
-                        <AdminTd className="whitespace-nowrap">{formatShortDate(item.date)}</AdminTd>
+                    <tr key={item.id} className="cursor-pointer hover:bg-surface-alt" onClick={() => router.visit(show.url(item.id))}>
+                        <AdminTd className="whitespace-nowrap">{formatIsoShortDate(item.date)}</AdminTd>
                         <AdminTd>
-                            <p className="text-label text-content">{item.buyer}</p>
-                            {item.contact ? <p className="text-caption text-content-muted">{item.contact}</p> : null}
+                            <Link href={show.url(item.id)} onClick={(event) => event.stopPropagation()} className="rounded-thumb text-label text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">{item.buyer}</Link>
+                            {item.phone ? <p className="text-caption text-content-muted">{item.phone}</p> : null}
                         </AdminTd>
-                        <AdminTd className="max-w-52">{formatItems(item)}</AdminTd>
-                        <AdminTd className="whitespace-nowrap text-content-muted">{item.receiving}</AdminTd>
+                        <AdminTd className="max-w-52">{formatItemSummary(item.items)}</AdminTd>
+                        <AdminTd className="whitespace-nowrap text-content-muted">{receivingLabels[item.receiving]}</AdminTd>
                         <AdminTd align="right" className="text-label whitespace-nowrap">{formatRupiah(item.total)}</AdminTd>
                         <AdminTd>
-                            <StatusBadge domain="payment" status={item.payment} />
-                            {item.payment === 'DP' ? (
-                                <p className="mt-1 text-caption whitespace-nowrap text-content-muted">Dibayar {formatRupiah(item.paid ?? 0)}</p>
+                            <RowPaymentBadge row={item} />
+                            {item.orderStatus !== 'dibatalkan' && item.paymentStatus === 'sebagian' ? (
+                                <p className="mt-1 text-caption whitespace-nowrap text-content-muted">Dibayar {formatRupiah(item.paid)}</p>
+                            ) : null}
+                            {item.outstanding > 0 ? (
+                                <p className="mt-1 text-caption whitespace-nowrap text-content-muted">Sisa {formatRupiah(item.outstanding)}</p>
                             ) : null}
                         </AdminTd>
-                        <AdminTd><StatusBadge domain="order" status={item.order} /></AdminTd>
+                        <AdminTd>
+                            {item.orderStatus === 'dibatalkan' ? <span aria-hidden="true">-</span> : <StatusBadge domain="order" status={item.orderStatus === 'selesai' ? 'Selesai' : 'Disiapkan'} />}
+                        </AdminTd>
                         <AdminTd className="pr-0">
-                            <button
-                                type="button"
-                                disabled
-                                aria-label={`Ubah transaksi ${item.buyer} (belum tersedia)`}
-                                className="grid size-10 cursor-not-allowed place-items-center rounded-full text-content"
-                            >
-                                <Pencil aria-hidden="true" className="size-5" />
-                            </button>
+                            <div className="flex items-center justify-end gap-2" onClick={(event) => event.stopPropagation()}>
+                                {item.outstanding > 0 ? (
+                                    <Button variant="outline" className="h-10 px-4" onClick={() => onMarkPaid(item)} aria-haspopup="dialog">
+                                        Tandai lunas<span className="sr-only"> {item.buyer}</span>
+                                    </Button>
+                                ) : null}
+                                <Link href={show.url(item.id)} className={buttonClassName('link', 'h-10')}>
+                                    Detail<span className="sr-only"> transaksi {item.buyer}</span>
+                                </Link>
+                            </div>
                         </AdminTd>
                     </tr>
                 ))}
