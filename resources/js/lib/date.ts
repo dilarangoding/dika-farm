@@ -6,28 +6,6 @@
 
 export type DateRangeValue = { from: Date; to: Date };
 
-const pad = (value: number): string => String(value).padStart(2, '0');
-
-/** Local `yyyy-MM-dd`, the value format of `<input type="date">`. */
-export function toDateInputValue(date: Date | undefined): string {
-    return date
-        ? `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-        : '';
-}
-
-/** Parses a `yyyy-MM-dd` input value as a local date; empty/invalid gives undefined. */
-export function fromDateInputValue(value: string): Date | undefined {
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-
-    if (!match) {
-        return undefined;
-    }
-
-    const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-
-    return Number.isNaN(date.getTime()) ? undefined : date;
-}
-
 export function isSameDay(a: Date | undefined, b: Date | undefined): boolean {
     return (
         a !== undefined &&
@@ -67,4 +45,9 @@ export function formatDateRange(range: DateRangeValue, locale = 'id-ID'): string
 /** "6 Desember 2026" (no weekday), as shown in the administrative forms. */
 export function formatMediumDate(date: Date, locale = 'id-ID'): string {
     return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+}
+
+/** "1 Sep 2026": the compact textual date of the range fields (Popover · Rentang Kustom). Application-controlled, never the browser's numeric format. */
+export function formatCompactDate(date: Date, locale = 'id-ID'): string {
+    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
 }

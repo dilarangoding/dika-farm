@@ -2,15 +2,10 @@ import { Calendar as CalendarIcon, ChevronDown } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { Input } from '@/components/ui/input';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { triggerClasses } from '@/components/ui/trigger-styles';
-import {
-    formatDateRange,
-    fromDateInputValue,
-    isSameDay,
-    toDateInputValue,
-} from '@/lib/date';
+import { formatCompactDate, formatDateRange, isSameDay } from '@/lib/date';
 import type { DateRangeValue } from '@/lib/date';
 import { cn } from '@/lib/utils';
 
@@ -41,14 +36,30 @@ export type DateRangePopoverProps = {
 
 type Draft = { from?: Date; to?: Date };
 
+/** Day matchers that grey out days outside [earliest, latest]; a missing limit adds none. */
+function limits(earliest?: Date, latest?: Date) {
+    return [
+        ...(earliest ? [{ before: earliest }] : []),
+        ...(latest ? [{ after: latest }] : []),
+    ];
+}
+
 /**
  * Date-range filter (Popover · Rentang Kustom): trigger + panel with optional
  * preset chips, "from"/"to" date fields and Cancel/Apply. Edits go to a draft;
  * `onApply` fires only on Apply and only with a complete range where
- * from <= to. Cancel, Escape and outside click discard the draft. Presets are
- * supplied by the consumer. The reference shows no calendar grid, so the fields
- * are native date inputs (local dates, no UTC conversion). Labels default to
- * Indonesian and are configurable.
+ * from <= to (an inverted range is never swapped or corrected: Apply stays
+ * disabled). Cancel, Escape and outside click discard the draft. Presets are
+ * supplied by the consumer.
+ *
+ * The two fields are the shared DatePicker (Radix Popover + Calendar with
+ * month navigation, Indonesian, Monday first), shown as "1 Sep 2026" by
+ * `formatCompactDate`; no native date input or browser calendar is used. Each
+ * field opens its own nested popover: choosing a day updates the draft, closes
+ * only that calendar and keeps this panel open (nested Radix layers: Escape
+ * closes the calendar first, clicks inside it are not outside clicks of this
+ * panel). `min`/`max` grey out days (a field cannot go beyond the other one's
+ * draft value); they correct nothing. Labels default to Indonesian.
  */
 export function DateRangePopover({
     value,
@@ -138,48 +149,34 @@ export function DateRangePopover({
                     </div>
                 ) : null}
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
-                    <div className="flex flex-col gap-1">
-                        <label
-                            htmlFor={`${fieldId}-from`}
-                            className="text-caption text-content"
-                        >
+                    <div className="flex min-w-0 flex-col gap-1">
+                        <label htmlFor={`${fieldId}-from`} className="text-caption text-content">
                             {fromLabel}
                         </label>
-                        <Input
+                        <DatePicker
                             id={`${fieldId}-from`}
-                            type="date"
-                            className="h-10"
-                            value={toDateInputValue(draft.from)}
-                            min={toDateInputValue(min) || undefined}
-                            max={toDateInputValue(draft.to ?? max) || undefined}
-                            onChange={(event) =>
-                                setDraft((current) => ({
-                                    ...current,
-                                    from: fromDateInputValue(event.target.value),
-                                }))
-                            }
+                            iconPosition="none"
+                            className="h-10 px-3.5"
+                            placeholder="Pilih tanggal"
+                            value={draft.from}
+                            formatDate={formatCompactDate}
+                            onChange={(from) => setDraft((current) => ({ ...current, from }))}
+                            calendarProps={{ showNavigation: true, disabled: limits(min, draft.to ?? max) }}
                         />
                     </div>
-                    <div className="flex flex-col gap-1">
-                        <label
-                            htmlFor={`${fieldId}-to`}
-                            className="text-caption text-content"
-                        >
+                    <div className="flex min-w-0 flex-col gap-1">
+                        <label htmlFor={`${fieldId}-to`} className="text-caption text-content">
                             {toLabel}
                         </label>
-                        <Input
+                        <DatePicker
                             id={`${fieldId}-to`}
-                            type="date"
-                            className="h-10"
-                            value={toDateInputValue(draft.to)}
-                            min={toDateInputValue(draft.from ?? min) || undefined}
-                            max={toDateInputValue(max) || undefined}
-                            onChange={(event) =>
-                                setDraft((current) => ({
-                                    ...current,
-                                    to: fromDateInputValue(event.target.value),
-                                }))
-                            }
+                            iconPosition="none"
+                            className="h-10 px-3.5"
+                            placeholder="Pilih tanggal"
+                            value={draft.to}
+                            formatDate={formatCompactDate}
+                            onChange={(to) => setDraft((current) => ({ ...current, to }))}
+                            calendarProps={{ showNavigation: true, disabled: limits(draft.from ?? min, max) }}
                         />
                     </div>
                 </div>

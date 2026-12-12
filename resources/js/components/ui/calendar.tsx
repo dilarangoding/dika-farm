@@ -14,7 +14,9 @@ export type CalendarProps = DayPickerProps & {
  * `defaultMonth` / `onMonthChange`), `locale` and `timeZone` are plain
  * DayPicker props; no availability rule is built in. Defaults: Indonesian
  * locale, week starting Monday, no outside days, no navigation controls.
- * With navigation off, month changes by keyboard are disabled too.
+ * With navigation off, month changes by keyboard are disabled too. Cells are
+ * 40 px wide and shrink only when the viewport is narrower than 360 px, so a
+ * 7-column calendar still fits a popover at 320 px (provisional, no reference).
  */
 export function Calendar({
     showNavigation = false,
@@ -33,7 +35,7 @@ export function Calendar({
             showOutsideDays={showOutsideDays}
             hideNavigation={!showNavigation}
             disableNavigation={!showNavigation}
-            className={cn('w-fit p-5', className)}
+            className={cn('w-fit p-5 [--calendar-cell:min(2.5rem,calc((100vw_-_5rem)/7))]', className)}
             classNames={{
                 months: 'relative',
                 month: 'flex flex-col',
@@ -46,8 +48,8 @@ export function Calendar({
                     'grid size-6 cursor-pointer place-items-center rounded-thumb text-content focus-visible:outline-2 focus-visible:outline-forest',
                 chevron: 'size-4 fill-current',
                 month_grid: 'border-separate border-spacing-y-1.5',
-                weekday: 'h-6 w-10 text-center text-caption font-normal text-content-muted',
-                day: 'h-8.5 w-10 p-0 text-center text-body text-content',
+                weekday: 'h-6 w-(--calendar-cell) text-center text-caption font-normal text-content-muted',
+                day: 'h-8.5 w-(--calendar-cell) p-0 text-center text-body text-content',
                 day_button:
                     'size-full cursor-pointer rounded-thumb focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forest',
                 selected: '[&>button]:bg-primary [&>button]:text-white',
