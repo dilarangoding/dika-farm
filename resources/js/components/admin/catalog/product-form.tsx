@@ -1,19 +1,16 @@
-import { Link } from '@inertiajs/react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Link, router, useForm } from '@inertiajs/react';
+import { Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { archive, store, update } from '@/actions/App/Http/Controllers/Admin/CatalogController';
 import { AdminCard } from '@/components/admin/admin-card';
 import { AdminMobileActionBar } from '@/components/admin/admin-mobile-header';
 import { ResponsiveText } from '@/components/admin/responsive-text';
 import { AdminField, AdminToggleRow } from '@/components/admin/admin-field';
-import { availabilityHelp, availabilityOptions, catalogCategories, catalogExtraFields, catalogMeta } from '@/components/admin/catalog/catalog-content';
-import type { AvailabilityLabel } from '@/components/admin/catalog/catalog-content';
+import { availabilityHelp } from '@/components/admin/catalog/catalog-content';
 import { DeleteProductModal } from '@/components/admin/catalog/delete-product-modal';
+import { ProductPhotos } from '@/components/admin/catalog/product-photos';
 import { MoneyInput } from '@/components/admin/sales/money-input';
-import { awaitingPartnerDataText, getProductDetail } from '@/components/public/product-detail/product-detail-content';
-import { sampleArticles } from '@/components/public/sample-articles';
-import { samplePhoto, sampleProductUnit } from '@/components/public/sample-products';
-import type { SampleProduct } from '@/components/public/sample-products';
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { Chip } from '@/components/ui/chip';
@@ -21,166 +18,203 @@ import { Input } from '@/components/ui/input';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import type { AdminProduct, ArticleOption, Availability, AvailabilityOption } from '@/types/domain';
 
-const maxPhotos = 5;
-const maxDescription = 300;
+const maxShortDescription = 200;
+const noArticle = 'none';
 
-function specValue(product: SampleProduct, label: string): string {
-    const value = getProductDetail(product).specifications.find((row) => row.label === label)?.value ?? '';
+/** Save payload of the product form (the field names of `SaveProductRequest`). */
+export type ProductFormData = {
+    name: string;
+    category: string;
+    latin_name: string;
+    age_text: string;
+    height_text: string;
+    polybag_size: string;
+    short_description: string;
+    description: string;
+    benefit: string;
+    traits: string;
+    unit: string;
+    base_price: number;
+    availability: Availability;
+    is_listed: boolean;
+    is_featured: boolean;
+    show_bulk_whatsapp: boolean;
+    /** Article id as text; empty when no care article is linked. */
+    care_article_id: string;
+};
 
-    return value === awaitingPartnerDataText ? '' : value;
+/** Inertia form of the product page; lives in the page so its header can submit it. */
+export function useProductForm(product: AdminProduct | null, categories: readonly string[]) {
+    return useForm<ProductFormData>({
+        name: product?.name ?? '',
+        category: product?.category ?? categories[0] ?? '',
+        latin_name: product?.latin_name ?? '',
+        age_text: product?.age_text ?? '',
+        height_text: product?.height_text ?? '',
+        polybag_size: product?.polybag_size ?? '',
+        short_description: product?.short_description ?? '',
+        description: product?.description ?? '',
+        benefit: product?.benefit ?? '',
+        traits: product?.traits ?? '',
+        unit: product?.unit ?? 'polybag',
+        base_price: product?.base_price ?? 0,
+        availability: product?.availability ?? 'tersedia',
+        is_listed: product?.is_listed ?? true,
+        is_featured: product?.is_featured ?? false,
+        show_bulk_whatsapp: product?.show_bulk_whatsapp ?? true,
+        care_article_id: product?.care_article_id === null || product?.care_article_id === undefined ? '' : String(product.care_article_id),
+    });
+}
+
+export type ProductFormState = ReturnType<typeof useProductForm>;
+
+/** Saves a new product (server redirects to its edit page) or the existing one. */
+export function submitProductForm(form: ProductFormState, product: AdminProduct | null): void {
+    if (product) {
+        form.put(update.url(product.id), { preserveScroll: true });
+    } else {
+        form.post(store().url, { preserveScroll: true });
+    }
 }
 
 /**
  * Left column (Info dasar, Harga dan ketersediaan), right column (Foto bibit,
- * Tampilan di website, delete link) of "Ubah bibit". Every field is local state
- * initialised from the shared sample data (blank where the finals give no
- * value); nothing is saved. Photos: "Tambah" selects an image file and shows a
- * local preview only (no upload; the "JPG/PNG, max 2 MB" caption is displayed,
- * not enforced). Business rules for pricing, availability and publication are
- * not defined here. Below `lg` (Admin Mobile · Ubah Bibit.png) the two columns
- * dissolve (`max-lg:contents`) and the cards are ordered Foto, Info dasar,
- * Harga dan ketersediaan, Tampilan di website; the header's "Hapus" replaces
- * the bottom link, and a sticky Batal / Simpan bar replaces the page header
- * actions. The mobile final omits the "Satuan" field; it is kept in state and
- * shown from `md`.
+ * Tampilan di website, delete link) of "Ubah bibit" / "Tambah bibit". Fields
+ * bind to the Inertia `form` and show the server validation errors. Below `lg`
+ * (Admin Mobile · Ubah Bibit.png) the two columns dissolve (`max-lg:contents`)
+ * and the cards are ordered Foto, Info dasar, Harga dan ketersediaan,
+ * Tampilan di website; the header's "Hapus" replaces the bottom link, and a
+ * sticky Batal / Simpan bar replaces the page header actions. The mobile
+ * final omits the "Satuan" field; it is kept in state and shown from `md`.
+ * Photos have their own routes and need a saved product (`product` is `null`
+ * on the create page, where deleting does not apply either).
  */
 export function ProductForm({
+    form,
     product,
+    categories,
+    availabilities,
+    articles,
     cancelHref,
     mobileHeader,
 }: {
-    product: SampleProduct;
+    form: ProductFormState;
+    product: AdminProduct | null;
+    categories: readonly string[];
+    availabilities: readonly AvailabilityOption[];
+    articles: readonly ArticleOption[];
     /** Destination of the mobile "Batal" button. */
     cancelHref: string;
     /** Mobile task header; receives the action that opens the delete confirmation (the header's "Hapus"). */
     mobileHeader: (requestDelete: () => void) => ReactNode;
 }) {
-    const detail = getProductDetail(product);
-    const extra = catalogExtraFields[product.slug] ?? { latinName: '', polybagSize: '' };
-    const [name, setName] = useState(product.name.replace(/^Bibit /, ''));
-    const [latinName, setLatinName] = useState(extra.latinName);
-    const [age, setAge] = useState(specValue(product, 'Umur bibit'));
-    const [polybagSize, setPolybagSize] = useState(extra.polybagSize);
-    const [category, setCategory] = useState<string>(product.category);
-    const [description, setDescription] = useState(specValue(product, 'Umur bibit') ? detail.description[0] : '');
-    const [benefit, setBenefit] = useState(specValue(product, 'Manfaat'));
-    const [traits, setTraits] = useState(specValue(product, 'Karakteristik'));
-    const [price, setPrice] = useState(product.unitPrice);
-    const [unit, setUnit] = useState<string>(sampleProductUnit);
-    const [height, setHeight] = useState(specValue(product, 'Tinggi'));
-    const [availability, setAvailability] = useState<AvailabilityLabel>(product.availability);
-    const [showOnHome, setShowOnHome] = useState(catalogMeta[product.slug]?.visible ?? false);
-    const [showInCatalog, setShowInCatalog] = useState(catalogMeta[product.slug]?.visible ?? false);
-    const [bulkButton, setBulkButton] = useState(true);
-    const [article, setArticle] = useState(detail.careGuide?.articleSlug ?? '');
-    const [photos, setPhotos] = useState<string[]>([samplePhoto, samplePhoto, samplePhoto]);
+    const { data, setData, errors } = form;
     const [deleting, setDeleting] = useState(false);
-    const created = useRef<string[]>([]);
-    const fileInput = useRef<HTMLInputElement>(null);
+    const [archiving, setArchiving] = useState(false);
 
-    useEffect(() => () => created.current.forEach((url) => URL.revokeObjectURL(url)), []);
-
-    const addPhoto = (file: File | undefined) => {
-        if (file && photos.length < maxPhotos) {
-            const url = URL.createObjectURL(file);
-
-            created.current.push(url);
-            setPhotos((current) => [...current, url]);
+    const archiveProduct = () => {
+        if (product) {
+            router.post(archive.url(product.id), {}, { onStart: () => setArchiving(true), onFinish: () => setArchiving(false) });
         }
     };
 
     return (
-        <form onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-4 lg:mt-6 lg:flex-row lg:items-start">
+        <form
+            id="product-form"
+            noValidate
+            onSubmit={(event) => {
+                event.preventDefault();
+                submitProductForm(form, product);
+            }}
+            className="flex flex-col gap-4 lg:mt-6 lg:flex-row lg:items-start"
+        >
             {mobileHeader(() => setDeleting(true))}
             <div className="flex w-full min-w-0 flex-1 flex-col gap-4 max-lg:contents">
                 <AdminCard aria-labelledby="product-info-title" className="max-lg:order-2">
                     <h2 id="product-info-title" className="text-h3 text-content">Info dasar</h2>
                     <div className="mt-4 grid gap-x-4 gap-y-4 md:grid-cols-2">
-                        <AdminField id="product-name" label="Nama bibit" helper="Nama yang dikenal pembeli"><Input id="product-name" value={name} onChange={(event) => setName(event.target.value)} /></AdminField>
-                        <AdminField id="product-latin" label="Nama latin (opsional)" helper="Ditulis miring di halaman detail"><Input id="product-latin" value={latinName} onChange={(event) => setLatinName(event.target.value)} /></AdminField>
-                        <AdminField id="product-age" label="Umur bibit" helper="Umur saat siap tanam"><Input id="product-age" value={age} onChange={(event) => setAge(event.target.value)} /></AdminField>
-                        <AdminField id="product-polybag" label="Ukuran polybag" helper="Ukuran media tanam"><Input id="product-polybag" value={polybagSize} onChange={(event) => setPolybagSize(event.target.value)} /></AdminField>
+                        <AdminField id="product-name" label="Nama bibit" helper="Nama yang dikenal pembeli" error={errors.name}><Input id="product-name" value={data.name} onChange={(event) => setData('name', event.target.value)} aria-invalid={Boolean(errors.name)} /></AdminField>
+                        <AdminField id="product-latin" label="Nama latin (opsional)" helper="Ditulis miring di halaman detail" error={errors.latin_name}><Input id="product-latin" value={data.latin_name} onChange={(event) => setData('latin_name', event.target.value)} aria-invalid={Boolean(errors.latin_name)} /></AdminField>
+                        <AdminField id="product-age" label="Umur bibit" helper="Umur saat siap tanam" error={errors.age_text}><Input id="product-age" value={data.age_text} onChange={(event) => setData('age_text', event.target.value)} aria-invalid={Boolean(errors.age_text)} /></AdminField>
+                        <AdminField id="product-polybag" label="Ukuran polybag" helper="Ukuran media tanam" error={errors.polybag_size}><Input id="product-polybag" value={data.polybag_size} onChange={(event) => setData('polybag_size', event.target.value)} aria-invalid={Boolean(errors.polybag_size)} /></AdminField>
                     </div>
                     <fieldset className="mt-4">
                         <legend className="text-label text-content">Kategori</legend>
                         <div className="mt-1 flex flex-wrap gap-x-2">
-                            {catalogCategories.map((item) => <Chip key={item} selected={item === category} onClick={() => setCategory(item)}>{item}</Chip>)}
+                            {categories.map((item) => <Chip key={item} selected={item === data.category} onClick={() => setData('category', item)}>{item}</Chip>)}
                         </div>
+                        {errors.category ? <p role="alert" className="mt-2 text-caption text-error">{errors.category}</p> : null}
                     </fieldset>
-                    <AdminField className="mt-3" id="product-description" label="Deskripsi singkat" helper={`Tampil di halaman Detail Produk. ${description.length} dari ${maxDescription} karakter.`}>
-                        <Textarea id="product-description" rows={4} maxLength={maxDescription} className="h-30" value={description} onChange={(event) => setDescription(event.target.value)} />
+                    <AdminField className="mt-3" id="product-short-description" label="Deskripsi singkat" helper={`Tampil di halaman Detail Produk. ${data.short_description.length} dari ${maxShortDescription} karakter.`} error={errors.short_description}>
+                        <Textarea id="product-short-description" rows={4} maxLength={maxShortDescription} className="h-30" value={data.short_description} onChange={(event) => setData('short_description', event.target.value)} aria-invalid={Boolean(errors.short_description)} />
                     </AdminField>
-                    <AdminField className="mt-4" id="product-benefit" label="Manfaat" helper="Tampil di tabel spesifikasi halaman Detail Produk.">
-                        <Textarea id="product-benefit" rows={4} className="h-30" value={benefit} onChange={(event) => setBenefit(event.target.value)} />
+                    <AdminField className="mt-4" id="product-description" label="Deskripsi lengkap" helper="Penjelasan bibit di halaman Detail Produk." error={errors.description}>
+                        <Textarea id="product-description" rows={4} className="h-30" value={data.description} onChange={(event) => setData('description', event.target.value)} aria-invalid={Boolean(errors.description)} />
                     </AdminField>
-                    <AdminField className="mt-4" id="product-traits" label="Karakteristik" helper="Tampil di tabel spesifikasi halaman Detail Produk.">
-                        <Textarea id="product-traits" rows={4} className="h-30" value={traits} onChange={(event) => setTraits(event.target.value)} />
+                    <AdminField className="mt-4" id="product-benefit" label="Manfaat" helper="Tampil di tabel spesifikasi halaman Detail Produk." error={errors.benefit}>
+                        <Textarea id="product-benefit" rows={4} className="h-30" value={data.benefit} onChange={(event) => setData('benefit', event.target.value)} aria-invalid={Boolean(errors.benefit)} />
+                    </AdminField>
+                    <AdminField className="mt-4" id="product-traits" label="Karakteristik" helper="Tampil di tabel spesifikasi halaman Detail Produk." error={errors.traits}>
+                        <Textarea id="product-traits" rows={4} className="h-30" value={data.traits} onChange={(event) => setData('traits', event.target.value)} aria-invalid={Boolean(errors.traits)} />
                     </AdminField>
                 </AdminCard>
                 <AdminCard aria-labelledby="product-price-title" className="max-lg:order-3">
                     <h2 id="product-price-title" className="text-h3 text-content">Harga dan ketersediaan</h2>
                     <p className="mt-1 text-caption text-content-muted">Harga dasar dipakai otomatis saat mencatat penjualan. Harga akhir tetap bisa disepakati lewat WhatsApp.</p>
                     <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
-                        <AdminField id="product-price" label="Harga dasar" helper={<ResponsiveText mobile="Per polybag" desktop="Per satuan di sebelahnya" />}><MoneyInput id="product-price" value={price} onValueChange={setPrice} /></AdminField>
-                        <AdminField className="max-md:hidden" id="product-unit" label="Satuan" helper="Contoh: polybag, batang"><Input id="product-unit" value={unit} onChange={(event) => setUnit(event.target.value)} /></AdminField>
-                        <AdminField id="product-height" label="Tinggi bibit" helper={<ResponsiveText mobile="Saat siap kirim" desktop="Kisaran saat siap kirim" />}><Input id="product-height" value={height} onChange={(event) => setHeight(event.target.value)} /></AdminField>
+                        <AdminField id="product-price" label="Harga dasar" helper={<ResponsiveText mobile="Per polybag" desktop="Per satuan di sebelahnya" />} error={errors.base_price}><MoneyInput id="product-price" value={data.base_price} onValueChange={(value) => setData('base_price', value)} aria-invalid={Boolean(errors.base_price)} /></AdminField>
+                        <AdminField className="max-md:hidden" id="product-unit" label="Satuan" helper="Contoh: polybag, batang" error={errors.unit}><Input id="product-unit" value={data.unit} onChange={(event) => setData('unit', event.target.value)} aria-invalid={Boolean(errors.unit)} /></AdminField>
+                        <AdminField id="product-height" label="Tinggi bibit" helper={<ResponsiveText mobile="Saat siap kirim" desktop="Kisaran saat siap kirim" />} error={errors.height_text}><Input id="product-height" value={data.height_text} onChange={(event) => setData('height_text', event.target.value)} aria-invalid={Boolean(errors.height_text)} /></AdminField>
                     </div>
                     <div className="mt-4">
                         <p id="product-availability-label" className="text-label text-content">Status ketersediaan</p>
                         <SegmentedControl
                             aria-labelledby="product-availability-label"
                             className="mt-2 grid w-full grid-cols-2 md:flex [&>label]:flex-1"
-                            options={availabilityOptions.map((item) => ({ value: item, label: item }))}
-                            value={availability}
-                            onChange={(value) => setAvailability(value as AvailabilityLabel)}
+                            options={availabilities.map((item) => ({ value: item.value, label: item.label }))}
+                            value={data.availability}
+                            onChange={(value) => setData('availability', value as Availability)}
                         />
-                        {availabilityHelp[availability] ? <p className="mt-2 text-caption text-content-muted">{availabilityHelp[availability]}</p> : null}
+                        {availabilityHelp[data.availability] ? <p className="mt-2 text-caption text-content-muted">{availabilityHelp[data.availability]}</p> : null}
+                        {errors.availability ? <p role="alert" className="mt-2 text-caption text-error">{errors.availability}</p> : null}
                     </div>
                 </AdminCard>
             </div>
             <div className="flex w-full shrink-0 flex-col gap-4 max-lg:contents lg:w-90">
-                <AdminCard aria-labelledby="product-photos-title" className="max-lg:order-1">
-                    <div className="flex items-baseline justify-between"><h2 id="product-photos-title" className="text-h3 text-content">Foto bibit</h2><span className="text-caption text-content-muted">{photos.length} dari {maxPhotos}</span></div>
-                    <div className="relative mt-4">
-                        <img src={photos[0]} alt="Foto sampul bibit" className="h-41 w-full rounded-card object-cover lg:h-55" />
-                        <span className="absolute bottom-3 left-3 rounded-full bg-surface px-3 py-1 text-caption max-lg:hidden">Foto sampul</span>
-                    </div>
-                    <ul className="mt-3 grid grid-cols-3 gap-3">
-                        {photos.slice(1, 3).map((url, index) => <li key={`${url}-${index}`}><img src={url} alt={`Foto ${index + 2}`} className="h-19 w-full rounded-control object-cover" /></li>)}
-                        {photos.length < maxPhotos ? (
-                            <li>
-                                <button type="button" onClick={() => fileInput.current?.click()} className="grid h-19 w-full cursor-pointer place-items-center rounded-control border border-dashed border-line bg-surface-alt text-caption text-content-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">
-                                    <Plus aria-hidden="true" className="size-5 max-lg:hidden" /><ResponsiveText mobile="+ Foto" desktop="Tambah" />
-                                </button>
-                            </li>
-                        ) : null}
-                    </ul>
-                    <input ref={fileInput} type="file" accept="image/jpeg,image/png" className="sr-only" tabIndex={-1} aria-label="Pilih foto bibit" onChange={(event) => { addPhoto(event.target.files?.[0]); event.target.value = ''; }} />
-                    <p className="mt-3 text-caption text-content-muted max-lg:hidden">JPG atau PNG, maks. 2 MB. Foto pertama jadi sampul.</p>
-                </AdminCard>
+                <ProductPhotos productId={product?.id ?? null} images={product?.images ?? []} />
                 <AdminCard aria-labelledby="product-display-title" className="max-lg:order-4">
                     <h2 id="product-display-title" className="text-h3 text-content">Tampilan di website</h2>
                     <div className="mt-3 divide-y divide-line">
-                        <AdminToggleRow className="pb-3" id="toggle-home" title="Tampilkan di Beranda" description={'Masuk seksi "Bibit pilihan"'} checked={showOnHome} onCheckedChange={setShowOnHome} />
-                        <AdminToggleRow className="py-3" id="toggle-catalog" title="Tampil di katalog" description="Matikan untuk menyembunyikan sementara" checked={showInCatalog} onCheckedChange={setShowInCatalog} />
-                        <AdminToggleRow className="pt-3" id="toggle-bulk" title="Tombol WhatsApp harga partai besar" description="Tampil di halaman detail untuk pembeli grosir" checked={bulkButton} onCheckedChange={setBulkButton} />
+                        <AdminToggleRow className="pb-3" id="toggle-home" title="Tampilkan di Beranda" description={'Masuk seksi "Bibit pilihan"'} checked={data.is_featured} onCheckedChange={(checked) => setData('is_featured', checked)} />
+                        <AdminToggleRow className="py-3" id="toggle-catalog" title="Tampil di katalog" description="Matikan untuk menyembunyikan sementara" checked={data.is_listed} onCheckedChange={(checked) => setData('is_listed', checked)} />
+                        <AdminToggleRow className="pt-3" id="toggle-bulk" title="Tombol WhatsApp harga partai besar" description="Tampil di halaman detail untuk pembeli grosir" checked={data.show_bulk_whatsapp} onCheckedChange={(checked) => setData('show_bulk_whatsapp', checked)} />
                     </div>
-                    <AdminField className="mt-3" label="Artikel perawatan terkait" helper={'Dipakai tombol "Lihat Cara Perawatan Bibit"'}>
-                        <Select aria-label="Artikel perawatan terkait" options={sampleArticles.map((item) => ({ value: item.slug, label: item.title }))} value={article || undefined} onValueChange={setArticle} placeholder="Pilih artikel" />
+                    <AdminField className="mt-3" label="Artikel perawatan terkait" helper={'Dipakai tombol "Lihat Cara Perawatan Bibit"'} error={errors.care_article_id}>
+                        <Select
+                            aria-label="Artikel perawatan terkait"
+                            options={[{ value: noArticle, label: 'Tanpa artikel' }, ...articles.map((item) => ({ value: String(item.id), label: item.title }))]}
+                            value={data.care_article_id === '' ? noArticle : data.care_article_id}
+                            onValueChange={(value) => setData('care_article_id', value === noArticle ? '' : value)}
+                            placeholder="Pilih artikel"
+                            aria-invalid={Boolean(errors.care_article_id)}
+                        />
                     </AdminField>
                 </AdminCard>
-                <button type="button" onClick={() => setDeleting(true)} className="flex w-fit cursor-pointer items-center gap-2 px-1 text-label text-error max-lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
-                    <Trash2 aria-hidden="true" className="size-5" />Hapus bibit ini dari katalog
-                </button>
+                {product ? (
+                    <button type="button" onClick={() => setDeleting(true)} className="flex w-fit cursor-pointer items-center gap-2 px-1 text-label text-error max-lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
+                        <Trash2 aria-hidden="true" className="size-5" />Hapus bibit ini dari katalog
+                    </button>
+                ) : null}
             </div>
             <AdminMobileActionBar className="max-lg:order-5">
                 <div className="grid grid-cols-2 gap-3">
                     <Link href={cancelHref} className={buttonClassName('outline')}>Batal</Link>
-                    <Button disabled className="disabled:opacity-80">Simpan</Button>
+                    <Button type="submit" disabled={form.processing}>Simpan</Button>
                 </div>
             </AdminMobileActionBar>
-            <DeleteProductModal name={name} open={deleting} onOpenChange={setDeleting} />
+            {product ? <DeleteProductModal name={product.name} open={deleting} processing={archiving} onOpenChange={setDeleting} onConfirm={archiveProduct} /> : null}
         </form>
     );
 }

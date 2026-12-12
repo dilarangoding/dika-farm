@@ -8,14 +8,12 @@ import { Modal, ModalContent } from '@/components/ui/modal';
 /**
  * "Hapus bibit …?" confirmation (Admin · Konfirmasi Hapus (modal).png; mobile:
  * Katalog · Konfirmasi Hapus (sheet).png, the same dialog as a bottom sheet
- * below `lg`): clay
- * icon, title, consequence text, a Sky info callout suggesting to hide instead,
- * and Batal / Hapus bibit. **Nothing is deleted**: the destructive button is
- * disabled (no persistence, no simulated success). Its trigger is the red
- * "Hapus bibit ini dari katalog" link of the edit page; the final shows the
- * dialog over the list, which has no trigger of its own.
+ * below `lg`): clay icon, title, consequence text, a Sky info callout
+ * suggesting to hide instead, and Batal / Hapus bibit. Confirming calls
+ * `onConfirm` (the caller archives the product). Its trigger is the red
+ * "Hapus bibit ini dari katalog" link of the edit page.
  */
-export function DeleteProductModal({ name, open, onOpenChange }: { name: string; open: boolean; onOpenChange: (open: boolean) => void }) {
+export function DeleteProductModal({ name, open, processing = false, onOpenChange, onConfirm }: { name: string; open: boolean; processing?: boolean; onOpenChange: (open: boolean) => void; onConfirm: () => void }) {
     return (
         <Modal open={open} onOpenChange={onOpenChange}>
             <ModalContent sheetOnMobile aria-describedby="delete-product-description">
@@ -29,7 +27,7 @@ export function DeleteProductModal({ name, open, onOpenChange }: { name: string;
                 </Callout>
                 <DialogFooter className="max-lg:grid max-lg:grid-cols-2">
                     <DialogClose asChild><Button variant="outline">Batal</Button></DialogClose>
-                    <button type="button" disabled className={buttonClassName('primary', 'bg-clay disabled:opacity-80')}>Hapus bibit</button>
+                    <button type="button" disabled={processing} onClick={onConfirm} className={buttonClassName('primary', 'bg-clay disabled:opacity-80')}>Hapus bibit</button>
                 </DialogFooter>
             </ModalContent>
         </Modal>

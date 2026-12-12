@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Actions\Finance;
+
+use App\Models\Transaction;
+use App\Models\TransactionCorrection;
+use App\Models\TransactionItem;
+use App\Models\User;
+use App\Support\Rupiah;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Financial correction of a transaction (items, delivery charge, date) with a
+ * reason and a snapshot of the previous state. The new total can never be
+ * lower than what has already been effectively paid.
+ */
+class CorrectTransaction
+{
+    /**
+     * @param  array{transaction_date: string, delivery_charge: int|string, items: list<array<string, mixed>>}  $data
+     *
+     * @throws ValidationException
+     */
+    public function execute(Transaction $transaction, array $data, string $reason, User $actor): Transaction
+    {
+        return DB::transaction(function () use ($transaction, $data, $reason, $actor): Transaction {
+            /** @var Transaction $locked */
+            $locked = Transaction::query()->whereKey($transaction->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->isCancelled()) {
+                throw ValidationException::withMessages(['reason' => 'Transaksi yang dibatalkan tidak dapat dikoreksi.']);
+            }
+
+            $existing = TransactionItem::query()->where('transaction_id', $locked->id)->orderBy('position')->get();
+            $snapshots = $existing->mapWithKeys(fn (TransactionItem $item) => [$item->product_id => ['name' => $item->product_name, 'unit' => $item->unit]])->all();
+
+            $lines = TransactionLines::build($data['items'], $snapshots);
+            $deliveryCharge = (int) $data['delivery_charge'];
+            $total = TransactionLines::assertTotalWithinLimit($lines['items_total'], $deliveryCharge);
+
+            $effectivePaid = $locked->lockedEffectivePaid();
+
+            if ($total < $effectivePaid) {
+                throw ValidationException::withMessages([
+                    'items' => 'Total baru tidak boleh lebih kecil dari pembayaran efektif ('.Rupiah::format($effectivePaid).').',
+                ]);
+            }
+
+            TransactionCorrection::query()->create([
+                'transaction_id' => $locked->id,
+                'reason' => $reason,
+                'before_snapshot' => [
+                    'transaction_date' => $locked->transaction_date,
+                    'delivery_charge' => $locked->delivery_charge,
+                    'items' => $existing->map(fn (TransactionItem $item) => [
+                        'product_id' => $item->product_id,
+                        'product_name' => $item->product_name,
+                        'unit' => $item->unit,
+                        'quantity' => $item->quantity,
+                        'unit_price' => $item->unit_price,
+                    ])->all(),
+                ],
+                'before_total' => $locked->total_amount,
+                'after_total' => $total,
+                'corrected_by' => $actor->id,
+                'created_at' => now(),
+            ]);
+
+            TransactionItem::query()->where('transaction_id', $locked->id)->delete();
+            foreach ($lines['rows'] as $row) {
+                TransactionItem::query()->create(['transaction_id' => $locked->id, ...$row]);
+            }
+
+            $locked->forceFill([
+                'transaction_date' => $data['transaction_date'],
+                'items_total' => $lines['items_total'],
+                'delivery_charge' => $deliveryCharge,
+                'total_amount' => $total,
+                'updated_by' => $actor->id,
+            ])->save();
+
+            return $locked;
+        });
+    }
+}

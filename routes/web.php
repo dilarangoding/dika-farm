@@ -5,7 +5,11 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContactSettingsController;
+use App\Http\Controllers\Admin\ExpenseController;
+use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\Admin\SaleController;
+use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\ArticleDetailController;
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
 use App\Http\Controllers\Public\CatalogController as PublicCatalogController;
@@ -52,9 +56,26 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Pages below are replaced by real controllers in later batches.
         Route::inertia('/', 'admin/dashboard')->name('dashboard');
-        Route::inertia('/penjualan/baru', 'admin/sales-create')->name('sales');
-        Route::inertia('/transaksi', 'admin/transactions')->name('transactions');
-        Route::inertia('/pengeluaran', 'admin/expenses')->name('expenses');
+
+        Route::get('/penjualan/baru', [SaleController::class, 'create'])->name('sales');
+        Route::post('/penjualan', [SaleController::class, 'store'])->name('sales.store');
+
+        Route::get('/transaksi', [TransactionController::class, 'index'])->name('transactions');
+        Route::get('/transaksi/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
+        Route::get('/transaksi/{transaction}/ubah', [TransactionController::class, 'edit'])->name('transactions.edit');
+        Route::put('/transaksi/{transaction}', [TransactionController::class, 'update'])->name('transactions.update');
+        Route::put('/transaksi/{transaction}/koreksi', [TransactionController::class, 'correct'])->name('transactions.correct');
+        Route::post('/transaksi/{transaction}/pembatalan', [TransactionController::class, 'cancel'])->name('transactions.cancel');
+
+        Route::post('/transaksi/{transaction}/pembayaran', [PaymentController::class, 'store'])->name('transactions.payments.store');
+        Route::post('/pembayaran/{payment}/batal', [PaymentController::class, 'void'])->name('payments.void');
+        Route::post('/pembayaran/{payment}/pengembalian', [PaymentController::class, 'refund'])->name('payments.refund');
+        Route::post('/pengembalian/{refund}/batal', [PaymentController::class, 'voidRefund'])->name('refunds.void');
+
+        Route::get('/pengeluaran', [ExpenseController::class, 'index'])->name('expenses');
+        Route::post('/pengeluaran', [ExpenseController::class, 'store'])->name('expenses.store');
+        Route::put('/pengeluaran/{expense}', [ExpenseController::class, 'update'])->name('expenses.update');
+        Route::delete('/pengeluaran/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
         Route::inertia('/laporan-keuangan', 'admin/reports')->name('reports');
 
         Route::get('/katalog-bibit', [CatalogController::class, 'index'])->name('catalog');

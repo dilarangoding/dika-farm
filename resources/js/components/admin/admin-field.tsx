@@ -2,11 +2,12 @@ import type { ReactNode } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 
-/** Label, control and muted helper of the administrative forms (label 14 semibold, 8 px to the control, helper caption). */
+/** Label, control and muted helper of the administrative forms (label 14 semibold, 8 px to the control, helper caption; a validation `error` replaces the helper in the error colour). */
 export function AdminField({
     id,
     label,
     helper,
+    error,
     className,
     children,
 }: {
@@ -14,6 +15,8 @@ export function AdminField({
     id?: string;
     label: string;
     helper?: ReactNode;
+    /** Server validation message; replaces the helper while present. */
+    error?: string;
     className?: string;
     children: ReactNode;
 }) {
@@ -21,7 +24,7 @@ export function AdminField({
         <div className={className}>
             {id ? <label htmlFor={id} className="text-label text-content">{label}</label> : <p className="text-label text-content">{label}</p>}
             <div className="mt-2">{children}</div>
-            {helper ? <p className="mt-2 text-caption text-content-muted">{helper}</p> : null}
+            {error ? <p role="alert" className="mt-2 text-caption text-error">{error}</p> : helper ? <p className="mt-2 text-caption text-content-muted">{helper}</p> : null}
         </div>
     );
 }

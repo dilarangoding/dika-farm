@@ -1,4 +1,5 @@
 import type { SampleProduct } from '@/components/public/sample-products';
+import type { ProductDetailData } from '@/types/domain';
 
 /**
  * TEMPORARY PRESENTATION DATA for the product detail (Phase 5D). Only
@@ -7,7 +8,8 @@ import type { SampleProduct } from '@/components/public/sample-products';
  * from it and are design-reference samples, NOT confirmed product facts (the
  * final itself says "menunggu data mitra"). Every other product gets the
  * same rows with the final's own placeholder wording instead of invented
- * facts. Replace with page props from the backend phase.
+ * facts. Still imported by the admin catalog form (sample data), which is
+ * why it stays; the public page no longer uses it (except `fulfilmentNotes`).
  */
 export type ProductDetailContent = {
     specifications: readonly { label: string; value: string }[];
@@ -75,3 +77,17 @@ export const fulfilmentNotes = [
     { icon: 'pickup', text: 'Ambil di kebun Cilongok (janjian dulu via WhatsApp)' },
     { icon: 'delivery', text: 'Kirim se-Pulau Jawa, ongkir disepakati via WhatsApp' },
 ] as const;
+
+/** Specification rows of the public detail page: only rows with a value (null values are omitted). */
+export function specificationRows(product: ProductDetailData): { label: string; value: string }[] {
+    const rows: { label: string; value: string | null }[] = [
+        { label: 'Nama latin', value: product.latinName },
+        { label: 'Umur bibit', value: product.ageText },
+        { label: 'Tinggi', value: product.heightText },
+        { label: 'Ukuran polybag', value: product.polybagSize },
+        { label: 'Karakteristik', value: product.traits },
+        { label: 'Manfaat', value: product.benefit },
+    ];
+
+    return rows.flatMap((row) => (row.value ? [{ label: row.label, value: row.value }] : []));
+}

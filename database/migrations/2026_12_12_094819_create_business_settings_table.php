@@ -26,7 +26,7 @@ return new class extends Migration
             $table->unsignedInteger('order_max_quantity')->nullable();
             $table->unsignedInteger('order_quantity_step')->default(1);
             $table->foreignId('updated_by')->nullable()->constrained('users')->restrictOnDelete();
-            $table->timestamps();
+            $table->datetimes();
         });
 
         if (DB::getDriverName() === 'mysql') {

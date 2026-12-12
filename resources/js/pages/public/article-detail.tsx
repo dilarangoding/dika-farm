@@ -5,7 +5,7 @@ import { ArticleBody } from '@/components/public/article/article-body';
 import { ArticleProductCta } from '@/components/public/article/article-product-cta';
 import { findSampleArticle } from '@/components/public/sample-articles';
 import { findSampleProduct } from '@/components/public/sample-products';
-import { primaryWhatsAppPhone, publicSite } from '@/config/public-site';
+import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 
 /**
@@ -16,6 +16,7 @@ import { PublicLayout } from '@/layouts/public-layout';
  * prefix. The final shows no related-article list, so none is rendered.
  */
 export default function ArticleDetail({ slug }: { slug: string }) {
+    const site = useSite();
     const article = findSampleArticle(slug);
 
     if (!article) {
@@ -34,8 +35,8 @@ export default function ArticleDetail({ slug }: { slug: string }) {
                     product={product}
                     heading={detail.productHeading}
                     text={detail.productText}
-                    whatsAppPhone={primaryWhatsAppPhone(publicSite)}
-                    whatsAppMessage={publicSite.whatsAppMessage}
+                    whatsAppPhone={primaryWhatsAppPhone(site)}
+                    whatsAppMessage={site.whatsAppMessage}
                 />
             ) : null}
         </>

@@ -1,32 +1,46 @@
-import { Head, usePage } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { OrderForm } from '@/components/public/order/order-form';
 import { OrderIntro } from '@/components/public/order/order-intro';
-import { findSampleProduct, sampleProducts } from '@/components/public/sample-products';
-import { publicSite } from '@/config/public-site';
+import { useSharedSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 import { catalog } from '@/routes';
+import type { OrderProductOption, OrderQuantityRules } from '@/types/domain';
+
+type OrderProps = {
+    products: OrderProductOption[];
+    selectedSlug: string | null;
+    rules: OrderQuantityRules;
+    orderMessageTemplate: string | null;
+    openingMessageTemplate: string | null;
+};
 
 /**
  * Formulir Pemesanan (route `order`, `/pemesanan`), desktop first, following
  * both "Formulir Pemesanan" finals (pickup / delivery are one page with a
- * conditional panel). Product handoff (PROVISIONAL, frontend only): the detail
- * page links to `/pemesanan?produk=<slug>`; the slug preselects the product
- * once, on first render. Without a valid `produk`, the first sample product is
- * used, as the finals show one preselected. Not stored anywhere.
+ * conditional panel). The server resolves `?produk=<slug>` into `selectedSlug`,
+ * which preselects the product once, on first render; without one the first
+ * product is used, as the finals show one preselected. Nothing is stored or
+ * submitted: the form hands off to WhatsApp.
  */
-export default function Order() {
-    const { url } = usePage();
-    const slug = new URLSearchParams(url.split('?')[1] ?? '').get('produk') ?? undefined;
-    const initialProduct = findSampleProduct(slug) ?? sampleProducts[0];
-    const [product, setProduct] = useState(initialProduct);
+export default function Order({ products, selectedSlug, rules, orderMessageTemplate, openingMessageTemplate }: OrderProps) {
+    const site = useSharedSite();
+    const initialProduct = products.find((item) => item.slug === selectedSlug) ?? products[0];
+    const [product, setProduct] = useState<OrderProductOption | undefined>(initialProduct);
 
     return (
         <>
             <Head title="Formulir Pemesanan" />
             <OrderIntro product={product} />
-            <OrderForm initialProduct={initialProduct} contacts={publicSite.contacts} displayContacts={publicSite.displayContacts} onProductChange={setProduct} />
+            <OrderForm
+                products={products}
+                initialProduct={initialProduct}
+                rules={rules}
+                templates={{ orderMessageTemplate, openingMessageTemplate }}
+                contacts={site?.contacts ?? []}
+                onProductChange={setProduct}
+            />
         </>
     );
 }

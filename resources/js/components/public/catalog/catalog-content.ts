@@ -1,4 +1,5 @@
-import type { SampleProduct } from '@/components/public/sample-products';
+import { availabilityLabels } from '@/components/public/product-presentation';
+import type { ProductCardData } from '@/types/domain';
 
 /**
  * Catalog control options (Katalog · Desktop.png). Category chips are the ones
@@ -21,17 +22,17 @@ export type StatusFilter = (typeof statusFilterOptions)[number]['value'];
 
 /** Provisional rules: name contains the query (case-insensitive), exact category, exact availability. */
 export function filterProducts(
-    products: readonly SampleProduct[],
+    products: readonly ProductCardData[],
     query: string,
     category: CategoryFilter,
     status: StatusFilter,
-): SampleProduct[] {
+): ProductCardData[] {
     const needle = query.trim().toLowerCase();
 
     return products.filter(
         (product) =>
             product.name.toLowerCase().includes(needle) &&
             (category === 'Semua' || product.category === category) &&
-            (status === 'Semua' || product.availability === status),
+            (status === 'Semua' || availabilityLabels[product.availability] === status),
     );
 }

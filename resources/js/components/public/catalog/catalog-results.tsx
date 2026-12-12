@@ -2,9 +2,9 @@ import { Funnel } from 'lucide-react';
 import { statusFilterOptions } from '@/components/public/catalog/catalog-content';
 import type { StatusFilter } from '@/components/public/catalog/catalog-content';
 import { ProductCard } from '@/components/public/product-card';
-import { productHref, samplePhoto } from '@/components/public/sample-products';
-import type { SampleProduct } from '@/components/public/sample-products';
+import { toProductCardProps } from '@/components/public/product-presentation';
 import { Select } from '@/components/ui/select';
+import type { ProductCardData } from '@/types/domain';
 
 /**
  * Result count, "Status" filter and the 6-column product grid (190 px cards,
@@ -16,7 +16,7 @@ export function CatalogResults({
     status,
     onStatusChange,
 }: {
-    products: readonly SampleProduct[];
+    products: readonly ProductCardData[];
     status: StatusFilter;
     onStatusChange: (value: StatusFilter) => void;
 }) {
@@ -44,8 +44,8 @@ export function CatalogResults({
             {products.length > 0 ? (
                 <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
                     {products.map((product) => (
-                        <li key={product.slug} className="flex">
-                            <ProductCard className="flex-1" imageSrc={samplePhoto} imageAlt="" href={productHref(product)} {...product} />
+                        <li key={product.id} className="flex">
+                            <ProductCard className="flex-1" {...toProductCardProps(product)} />
                         </li>
                     ))}
                 </ul>

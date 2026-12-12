@@ -24,7 +24,7 @@ return new class extends Migration
             $table->boolean('is_featured')->default(false);
             // Foreign key to products is added in a later migration (circular reference).
             $table->unsignedBigInteger('promoted_product_id')->nullable();
-            $table->timestamps();
+            $table->datetimes();
 
             $table->index(['status', 'published_on']);
             $table->index('is_featured');

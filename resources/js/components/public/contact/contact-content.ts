@@ -2,7 +2,7 @@
  * Static copy of Lokasi & Kontak · Desktop.png (Phase 5J) plus the neutral
  * wording shown while the public-site configuration has no confirmed value.
  * Business details themselves (numbers, address, hours, handles) are NOT here:
- * they come from `publicSite` (config/public-site.ts).
+ * they come from the shared `site` prop (config/public-site.ts).
  */
 export const contactCopy = {
     intro: 'Mampir ke kebun atau tanya dulu lewat WhatsApp. Kami siap membantu memilih bibit.',

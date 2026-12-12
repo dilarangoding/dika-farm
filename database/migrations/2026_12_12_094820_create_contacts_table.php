@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('whatsapp_number', 15)->nullable()->unique();
             $table->boolean('is_active')->default(false);
             $table->unsignedSmallInteger('position')->default(0);
-            $table->timestamps();
+            $table->datetimes();
 
             $table->index(['is_active', 'position']);
         });

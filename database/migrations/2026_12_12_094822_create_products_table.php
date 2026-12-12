@@ -31,7 +31,7 @@ return new class extends Migration
             $table->foreignId('care_article_id')->nullable()->constrained('articles')->nullOnDelete();
             $table->dateTime('archived_at')->nullable();
             $table->foreignId('archived_by')->nullable()->constrained('users')->restrictOnDelete();
-            $table->timestamps();
+            $table->datetimes();
 
             $table->index(['archived_at', 'is_listed']);
             $table->index(['is_featured', 'featured_position']);

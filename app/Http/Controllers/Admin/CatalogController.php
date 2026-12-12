@@ -19,7 +19,7 @@ class CatalogController extends Controller
 {
     public function index(): Response
     {
-        $products = Product::query()->active()->orderByDesc('updated_at')->orderByDesc('id')->get();
+        $products = Product::query()->active()->with('images')->orderByDesc('updated_at')->orderByDesc('id')->get();
 
         return Inertia::render('admin/catalog', [
             'products' => $products->map(fn (Product $product) => [
@@ -28,6 +28,8 @@ class CatalogController extends Controller
                 'name' => $product->name,
                 'category' => $product->category->value,
                 'price' => $product->base_price,
+                'unit' => $product->unit,
+                'imageUrl' => MediaStorage::url($product->images->first()?->path),
                 'availability' => $product->availability->value,
                 'isListed' => $product->is_listed,
                 'isFeatured' => $product->is_featured,

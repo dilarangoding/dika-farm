@@ -1,22 +1,17 @@
+import { usePage } from '@inertiajs/react';
+import { useMemo } from 'react';
 import type { FloatingWhatsAppContact } from '@/components/public/floating-whatsapp';
 import { home } from '@/routes';
-import { isValidWhatsAppPhone } from '@/lib/whatsapp';
+import type { SharedSite } from '@/types/domain';
+import { buildWhatsAppUrl, isValidWhatsAppPhone } from '@/lib/whatsapp';
 
 /**
- * Content of the shared public shell that is not navigation.
- *
- * Two kinds of values live here and must stay apart:
- * - **Display fixtures** (tagline, description, address, hours, contact names,
- *   displayed numbers, Instagram handle, copyright): the sample content of the
- *   approved public finals. They keep every documented element visible (header
- *   tagline, the five footer groups, contact cards, order recipients). They are
- *   temporary design-reference values, NOT verified business information.
- * - **Verified actionable destinations** (`contacts`, `directionsUrl`,
- *   `socialLinks[].href`): used to build links (wa.me, maps, social). They are
- *   empty until the owner confirms them, so no control navigates to an
- *   unverified number or account. Displayed phone numbers are plain text and
- *   are never passed to `buildWhatsAppUrl`.
- * The backend phase decides where real values come from.
+ * Content of the shared public shell that is not navigation. Built from the
+ * server-provided `site` shared prop (SharedSite, BusinessSettings) by
+ * `toPublicSiteContent`; the layout, header, footer and contact/about pages
+ * read it through `useSite()`. A missing value stays `undefined` and the
+ * components render their neutral "belum tersedia" state (never a fake link).
+ * The development playground passes its own local fixtures (components/dev/fixtures.ts).
  */
 export type PublicSiteContent = {
     /** Destination of the logo links (the Beranda page), once it exists. */
@@ -67,57 +62,62 @@ export type PublicDisplayContact = {
     role: string;
 };
 
-/**
- * DESIGN-REFERENCE FIXTURES from the public finals (Lokasi & Kontak, footer of
- * every page). Single source: components read them through `publicSite`.
- * The footer shows the address without "Jawa Tengah" and the hours split into
- * days and time, as in the finals.
- */
-const referenceFixtures = {
-    tagline: 'Pembibitan Cilongok sejak 2007',
-    description: 'Solusi bibit produktif Anda. Pembibitan Kopi Arabika, Aren, dan bibit lainnya sejak 2007.',
-    locationName: 'Kebun DikaFarm',
-    addressShort: 'Desa Pernasidi RT 2 RW 4, Kec. Cilongok, Kab. Banyumas',
-    serviceDays: 'Senin–Minggu',
-    serviceTime: '07.00–17.00 WIB',
-    contacts: [
-        { name: 'Pak Sutaryo', phone: '0813 2735 7697', role: 'Pemilik' },
-        { name: 'Wisnu Handika', phone: '0882 1502 1518', role: 'Pengelola' },
-    ],
-    instagram: '@dikafarm_',
-    instagramAlso: 'Juga @wisnuuhandika',
-    copyright: '© 2026 DikaFarm · Cilongok, Banyumas',
-} as const;
+const unavailableLine = 'Belum tersedia';
 
-/** Display values restored from the finals; verified destinations stay empty (see the type's documentation). */
-export const publicSite: PublicSiteContent = {
-    homeHref: home().url,
-    tagline: referenceFixtures.tagline,
-    description: referenceFixtures.description,
-    locationName: referenceFixtures.locationName,
-    address: `${referenceFixtures.addressShort}, Jawa Tengah`,
-    hours: `${referenceFixtures.serviceDays}, ${referenceFixtures.serviceTime}`,
-    copyright: referenceFixtures.copyright,
-    contacts: [],
-    displayContacts: referenceFixtures.contacts,
-    socialLinks: [
-        { platform: 'instagram', handle: referenceFixtures.instagram, description: referenceFixtures.instagramAlso },
-        { platform: 'whatsapp' },
-    ],
-    footerColumns: [
-        {
-            title: 'Kontak',
-            lines: [
-                ...referenceFixtures.contacts.flatMap((contact) => [`WA ${contact.name}`, contact.phone]),
-                `Instagram ${referenceFixtures.instagram}`,
-            ],
-        },
-        { title: 'Alamat kebun', lines: [referenceFixtures.addressShort] },
-        { title: 'Jam layanan', lines: [referenceFixtures.serviceDays, referenceFixtures.serviceTime] },
-    ],
-};
+/** Maps the shared `site` prop (null = nothing configured) to the shell content. */
+export function toPublicSiteContent(site: SharedSite | null | undefined): PublicSiteContent {
+    const contacts = site?.contacts ?? [];
+    const instagramHandle = site?.instagram ? `@${site.instagram.handle}` : undefined;
+    const tiktokHandle = site?.tiktok ? `@${site.tiktok.handle}` : undefined;
+    const firstWhatsAppUrl = contacts[0] ? buildWhatsAppUrl(contacts[0].whatsapp) : undefined;
+    const contactLines = [
+        ...contacts.flatMap((contact) => [`WA ${contact.name}`, contact.display]),
+        ...(instagramHandle ? [`Instagram ${instagramHandle}`] : []),
+        ...(tiktokHandle ? [`TikTok ${tiktokHandle}`] : []),
+    ];
 
-/** Phone of the first contact with a valid number, or undefined when none is configured. */
+    return {
+        homeHref: home().url,
+        tagline: site?.tagline ?? undefined,
+        description: site?.description ?? undefined,
+        locationName: site?.locationName ?? undefined,
+        address: site?.address ?? undefined,
+        hours: site?.hours ?? undefined,
+        directionsUrl: site?.directionsUrl ?? undefined,
+        copyright: site?.copyright ?? '',
+        contacts: contacts.map((contact) => ({
+            label: contact.name,
+            phone: contact.whatsapp,
+            description: [contact.role, contact.display].filter(Boolean).join(' · ') || undefined,
+        })),
+        displayContacts: [],
+        socialLinks: [
+            { platform: 'instagram', href: site?.instagram?.url, handle: instagramHandle },
+            { platform: 'whatsapp', href: firstWhatsAppUrl },
+        ],
+        footerColumns: [
+            { title: 'Kontak', lines: contactLines.length > 0 ? contactLines : [unavailableLine] },
+            { title: 'Alamat kebun', lines: [site?.address ?? unavailableLine] },
+            { title: 'Jam layanan', lines: [site?.hours ?? unavailableLine] },
+        ],
+    };
+}
+
+/** The shared `site` prop as sent by the server; `null` when absent (treated as empty). */
+export function useSharedSite(): SharedSite | null {
+    const { site } = usePage().props;
+
+    return site ?? null;
+}
+
+/** Public shell content derived from the shared `site` prop. */
+export function useSite(): PublicSiteContent {
+    const site = useSharedSite();
+
+    return useMemo(() => toPublicSiteContent(site), [site]);
+}
+
+/** Phone of the first contact with a valid number (contacts are already ordered), or undefined when none is configured. */
 export function primaryWhatsAppPhone(site: PublicSiteContent): string | undefined {
     return site.contacts.find((contact) => isValidWhatsAppPhone(contact.phone))?.phone;
 }

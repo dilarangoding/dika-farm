@@ -13,8 +13,7 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             flash: Flash;
-            /** Present on public pages only. */
-            site?: SharedSite;
+            site?: SharedSite | null;
             [key: string]: unknown;
         };
     }

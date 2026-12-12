@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('path', 255)->unique();
             $table->string('alt_text', 160)->nullable();
             $table->unsignedSmallInteger('position');
-            $table->timestamps();
+            $table->datetimes();
 
             $table->index(['product_id', 'position']);
         });

@@ -1,10 +1,10 @@
 import type { ProductCardProps } from '@/components/public/product-card';
 import { formatRupiah } from '@/lib/currency';
 import { product as productRoute } from '@/routes';
-import heroPhoto from '../../../images/hero.jpg';
+import { samplePhoto } from '@/components/public/placeholder-photo';
 
-/** The one photograph supplied so far (resources/images/hero.jpg, 735 × 490). Used for the hero, product and article image slots until real photos exist. */
-export const samplePhoto = heroPhoto;
+/** Re-exported for the consumers that still import the placeholder photo from here. */
+export { samplePhoto };
 
 /**
  * TEMPORARY PRESENTATION DATA shared by the Homepage, the Katalog Bibit page,

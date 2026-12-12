@@ -6,13 +6,13 @@ import { SiteHeader } from '@/components/public/site-header';
 import { InstagramIcon, WhatsAppIcon } from '@/components/ui/brand-icons';
 import { publicNavigation, resolvePublicNavigation } from '@/config/public-navigation';
 import type { PublicNavigationEntry } from '@/config/public-navigation';
-import { primaryWhatsAppPhone, publicSite } from '@/config/public-site';
+import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import type { PublicSiteContent } from '@/config/public-site';
 
 export type PublicLayoutProps = {
     /** Page content; each page owns its sections, backgrounds, containers and spacing. */
     children: ReactNode;
-    /** Defaults to the production configuration; overridden only by development previews. */
+    /** Defaults to the shared `site` prop; overridden only by development previews. */
     navigation?: readonly PublicNavigationEntry[];
     site?: PublicSiteContent;
     /** Path used for the active navigation item; defaults to the current Inertia URL. */
@@ -43,11 +43,13 @@ const footerLinkClass =
 export function PublicLayout({
     children,
     navigation = publicNavigation,
-    site = publicSite,
+    site: siteOverride,
     currentPath,
     showFloatingWhatsApp = true,
 }: PublicLayoutProps) {
     const { url } = usePage();
+    const sharedSite = useSite();
+    const site = siteOverride ?? sharedSite;
     const items = resolvePublicNavigation(navigation, currentPath ?? url);
     const headerPhone = primaryWhatsAppPhone(site);
 

@@ -58,7 +58,7 @@ function ContactCard({ kind, title, description, href }: Omit<ContactCardData, '
  * values at all they fall back to neutral slots (two WhatsApp + one Instagram).
  */
 export function ContactCards({ site }: { site: PublicSiteContent }) {
-    const instagram = site.socialLinks.find((link) => link.platform === 'instagram');
+    const instagram = site.socialLinks.find((link) => link.platform === 'instagram' && link.handle);
     const whatsAppCards: ContactCardData[] =
         site.contacts.length > 0
             ? site.contacts.map((contact) => ({
