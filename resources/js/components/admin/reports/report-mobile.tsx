@@ -5,6 +5,7 @@ import { Select } from '@/components/ui/select';
 import { StatCard } from '@/components/admin/stat-card';
 import { paymentOptions, seedlingOptions } from '@/components/admin/reports/report-toolbar';
 import type { ReportData, ReportPeriod } from '@/components/admin/reports/report-fixtures';
+import { formatCompactDate } from '@/lib/date';
 import type { DateRangeValue } from '@/lib/date';
 import { formatRupiahCompact } from '@/lib/currency';
 
@@ -19,8 +20,6 @@ const mobilePeriodOptions: readonly { value: ReportPeriod; label: string }[] = [
 
 /** Text-only Select look of the final's "Semua bibit" / "Semua status" controls. */
 const textSelectClasses = 'h-11 w-auto gap-1 border-0 bg-transparent px-0 text-caption font-semibold text-forest';
-
-const shortDate = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** "3 bulan · 91 hari" (whole calendar months) or "12 hari": provisional display arithmetic for the custom range. */
 function describeRange({ from, to }: DateRangeValue): string {
@@ -83,7 +82,8 @@ export function ReportMobileToolbar({
                             iconPosition="none"
                             className="mt-2"
                             value={range.from}
-                            formatDate={(date) => shortDate.format(date)}
+                            formatDate={formatCompactDate}
+                            calendarProps={{ showNavigation: true }}
                             onChange={(from) => onRangeChange({ from, to: from > range.to ? from : range.to })}
                         />
                         <p className="mt-2 text-caption text-content-muted">Tanggal mulai</p>
@@ -95,8 +95,8 @@ export function ReportMobileToolbar({
                             iconPosition="none"
                             className="mt-2"
                             value={range.to}
-                            formatDate={(date) => shortDate.format(date)}
-                            calendarProps={{ disabled: { before: range.from } }}
+                            formatDate={formatCompactDate}
+                            calendarProps={{ showNavigation: true, disabled: { before: range.from } }}
                             onChange={(to) => onRangeChange({ from: range.from, to })}
                         />
                         <p className="mt-2 text-caption text-content-muted">Tanggal akhir</p>
