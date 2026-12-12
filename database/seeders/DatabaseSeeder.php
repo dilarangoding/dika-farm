@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
+        $this->call(LocalSampleSeeder::class);
+
         User::factory()->create([
             'name' => 'Admin Lokal',
             'email' => 'admin@dikafarm.test',

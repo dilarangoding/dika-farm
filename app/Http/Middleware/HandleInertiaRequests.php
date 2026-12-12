@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\BusinessSettings;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -43,6 +44,9 @@ class HandleInertiaRequests extends Middleware
                     ? $request->user()->only(['id', 'name', 'email'])
                     : null,
             ],
+            'site' => fn () => $request->is('admin', 'admin/*') || $request->is('dev/*')
+                ? null
+                : BusinessSettings::current()->toSharedSite(),
             'flash' => fn () => [
                 'success' => $request->session()->get('success'),
                 'error' => $request->session()->get('error'),
