@@ -61,14 +61,14 @@ export function ContactCards({ site }: { site: PublicSiteContent }) {
         site.contacts.length > 0
             ? site.contacts.map((contact) => ({
                   key: contact.phone,
-                  kind: 'whatsapp',
+                  kind: 'whatsapp' as const,
                   title: `WhatsApp ${contact.label}`,
                   description: contact.description,
                   href: buildWhatsAppUrl(contact.phone, site.whatsAppMessage),
               }))
             : [0, 1].map((slot) => ({
                   key: `wa-${slot}`,
-                  kind: 'whatsapp',
+                  kind: 'whatsapp' as const,
                   title: unavailableText.whatsAppTitle,
                   description: unavailableText.whatsAppDescription,
               }));
