@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { show } from '@/actions/App/Http/Controllers/Admin/TransactionController';
+import { HistoryRowActions } from '@/components/admin/transactions/history-row-actions';
 import { RowPaymentBadge } from '@/components/admin/transactions/history-table';
 import {
     formatIsoShortDate,
@@ -8,7 +9,6 @@ import {
 } from '@/components/admin/transactions/transaction-format';
 import type { TransactionRow } from '@/components/admin/transactions/transaction-types';
 import { StatusBadge } from '@/components/shared/status-badge';
-import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
 
 /**
@@ -95,20 +95,12 @@ export function HistoryCards({
                                         ) : null}
                                     </span>
                                 </Link>
-                                {item.outstanding > 0 ? (
-                                    <Button
-                                        variant="outline"
-                                        className="mt-3 w-full"
-                                        aria-haspopup="dialog"
-                                        onClick={() => onMarkPaid(item)}
-                                    >
-                                        Tandai lunas
-                                        <span className="sr-only">
-                                            {' '}
-                                            {item.buyer}
-                                        </span>
-                                    </Button>
-                                ) : null}
+                                <div className="mt-3">
+                                    <HistoryRowActions
+                                        transaction={item}
+                                        onMarkPaid={onMarkPaid}
+                                    />
+                                </div>
                             </li>
                         );
                     })}

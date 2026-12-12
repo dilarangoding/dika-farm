@@ -134,3 +134,8 @@ All components documented in the design-system PDFs and `COMPONENTS.md` are impl
 - Filled the three empty image slots on Profil & Alur with distinct generated illustrations: coffee seedlings in a sowing tray, transplanting a seedling into a black polybag, and healthy seedlings ready to plant. Generated with the built-in imagegen tool; project assets are `resources/images/nursery-sowing.png`, `nursery-transplanting.png` and `nursery-ready-seedlings.png`.
 - Kept the existing responsive card layout; added descriptive alt text, lazy loading, intrinsic dimensions and a visible illustration disclosure. These images do not represent documentary photographs of DikaFarm.
 - Verified: scoped lint, TypeScript, production build, desktop/mobile browser rendering and successful loading of all three assets. Backend tests were not run (static assets and presentation only).
+
+## Compact transaction detail action — 2026-12-12
+
+- Replaced the transaction history Detail text link with an Eye icon, retaining an accessible buyer-specific label, hover title and a 48 px target. Desktop rows and mobile cards share the same action component. Tandai lunas remains a text button as explicitly requested; navigation and payment callbacks are unchanged.
+- Verified: scoped lint, TypeScript and production build. Authenticated browser interaction and backend tests were not performed; the attempted unauthenticated browser preview did not render the administrative page.

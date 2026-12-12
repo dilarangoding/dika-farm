@@ -1,6 +1,7 @@
 import { Link, router } from '@inertiajs/react';
 import { show } from '@/actions/App/Http/Controllers/Admin/TransactionController';
 import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
+import { HistoryRowActions } from '@/components/admin/transactions/history-row-actions';
 import {
     formatIsoShortDate,
     formatItemSummary,
@@ -9,8 +10,6 @@ import {
 } from '@/components/admin/transactions/transaction-format';
 import type { TransactionRow } from '@/components/admin/transactions/transaction-types';
 import { StatusBadge } from '@/components/shared/status-badge';
-import { Button } from '@/components/ui/button';
-import { buttonClassName } from '@/components/ui/button-styles';
 import { formatRupiah } from '@/lib/currency';
 
 /** Payment badge of a row: the derived status, or "Dibatalkan" for a cancelled transaction. */
@@ -118,35 +117,10 @@ export function HistoryTable({
                             )}
                         </AdminTd>
                         <AdminTd className="pr-0">
-                            <div
-                                className="flex items-center justify-end gap-2"
-                                onClick={(event) => event.stopPropagation()}
-                            >
-                                {item.outstanding > 0 ? (
-                                    <Button
-                                        variant="outline"
-                                        className="h-10 px-4"
-                                        onClick={() => onMarkPaid(item)}
-                                        aria-haspopup="dialog"
-                                    >
-                                        Tandai lunas
-                                        <span className="sr-only">
-                                            {' '}
-                                            {item.buyer}
-                                        </span>
-                                    </Button>
-                                ) : null}
-                                <Link
-                                    href={show.url(item.id)}
-                                    className={buttonClassName('link', 'h-10')}
-                                >
-                                    Detail
-                                    <span className="sr-only">
-                                        {' '}
-                                        transaksi {item.buyer}
-                                    </span>
-                                </Link>
-                            </div>
+                            <HistoryRowActions
+                                transaction={item}
+                                onMarkPaid={onMarkPaid}
+                            />
                         </AdminTd>
                     </tr>
                 ))}
