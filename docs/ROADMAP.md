@@ -16,4 +16,6 @@ Mandatory sequence. Never advance automatically; each phase (and each page) need
 | 9 | Backend Discovery | Confirm business requirements, data models, authorization, workflows. |
 | 10 | Backend Implementation & Integration | Implement approved backend and integrate with frontend. |
 
+Status note: Phase 3 component implementation is complete for the design-system-documented inventory (C-01–C-06, not runtime-verified); see `COMPONENTS.md` for the final reconciliation and `PROGRESS.md` for the verification backlog. Phase 4 requires explicit authorization.
+
 Open decisions to resolve before the phase that needs them: `ARCHITECTURE.md` § Decisions required.

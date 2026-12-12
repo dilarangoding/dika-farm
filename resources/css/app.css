@@ -93,7 +93,7 @@
 
     /* Containers: max-w-page = 1200px content container, w-sidebar = 260px admin sidebar. */
     --container-page: 75rem;
-    --container-sidebar: 16.25rem;
+    --container-sidebar: 15.5rem;
 }
 
 /*

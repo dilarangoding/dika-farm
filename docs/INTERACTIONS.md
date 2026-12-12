@@ -26,4 +26,6 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 
 **Implemented in C-05 (not runtime-verified):** SiteHeader: inline nav ≥1024, MobileMenu below; active item via `aria-current`. MobileMenu: modal full-screen dialog (Radix Dialog: Escape, focus trap/return, link choice closes). FloatingWhatsApp: one contact = direct anchor, several = Popover chooser (design: "choose the chat destination"); renders nothing without a valid number. Cards are single links. Tablet behavior, header stickiness, chooser presentation and floating-button visibility rules remain Unspecified.
 
+**Implemented in C-06 (not runtime-verified):** AdminSidebar: links with `aria-current`, scrolling nav area, optional logout callback (no request). AdminBottomNav: link items with a Light Leaf pill on the active icon (design-system PDF; the finals show no pill — conflict). StatCard is static. Accountless states, the "Akun" destination, tablet behavior and the sidebar/bottom-nav switch remain Unspecified.
+
 Global: no animation/transition specs exist; hover specs are absent from all sheets. Disabled styling is only shown for the stepper and calendar days.

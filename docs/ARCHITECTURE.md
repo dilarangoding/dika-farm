@@ -68,6 +68,11 @@ Dependencies deferred (none installed in Phase 2): `@radix-ui/*`, `lucide-react`
 - `components/public/` now exists (SiteHeader, MobileMenu, SiteFooter, FloatingWhatsApp, ProductCard, ArticleCard, TestimonialCard, StepItem, SectionMarker + the `NavigationItem` type). Props are component-local types; no shared domain model, API client or data fetching. Internal links use Inertia `Link` with consumer-supplied `href`s; no routes were created and the welcome page is unchanged.
 - One existing line changed: `layout-container` in `app.css` (see `COMPONENTS.md` §C-05). No dependencies added.
 
+## C-06 notes
+- `components/admin/` now exists (AdminSidebar, AdminBottomNav, StatCard, `navigation.ts` types). Admin navigation is a separate type from the public one (icons and groups). No stores, contexts, API clients, routes or auth state; no dependencies added.
+- One token changed: `--container-sidebar` 260 → 248 px (see `COMPONENTS.md` §C-06 for the conflict).
+- Phase 3 is implementation-complete for the documented inventory (reconciliation in `COMPONENTS.md`).
+
 ## Version-control handling (applied after Phase 2; originally proposed)
 Current `.gitignore` ignores `/.agents`, `/.claude`, `/.codex`, `/.pi`, `/AGENTS.md`, `/CLAUDE.md`; the repo is not initialized. Generated/local: Boost-copied skills, `.mcp.json`, `.codex/config.toml`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.claude/settings.local.json`. Project-owned: `AGENTS.md` (project block outside the Boost block), `CLAUDE.md`, `docs/`, `.agents/skills/dikafarm-design-system/`, `.claude/skills/dikafarm-design-system/`.
 Applied change (also removed the `/boost.json` ignore, since it is shared Boost configuration):

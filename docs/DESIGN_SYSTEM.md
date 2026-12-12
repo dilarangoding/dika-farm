@@ -50,7 +50,7 @@ H2–Label tracking: **U** (assume none). Instrument Sans was replaced in Phase 
 | Mobile 360–767 | 4 | 16 | 12 |
 | Tablet 768–1023 | 8 | 32 | 16 |
 | Desktop ≥1024 | 12, container max 1200 | – | 24 |
-Admin desktop: sidebar 260 + content (V). Admin mobile: bottom navigation (V). Admin tablet behavior: **U**.
+Admin desktop: sidebar 248 (measured; the grid note says 260 — see Containers) + content. Admin mobile: bottom navigation (V). Admin tablet behavior: **U**.
 
 ## Icons (V)
 24 px line icons, 1.75 px stroke, rounded caps/joins, Ink (White on dark buttons). Always paired with text in buttons/menus except floating WhatsApp. Set (31): WhatsApp, Instagram, Lokasi, Jam, Cari, Filter, Menu, Tutup, Panah Kanan, Kembali, Chevron Bawah, Bibit, Kirim, Ambil di Lokasi, Kalender, Bintang, Galeri, Artikel, Dashboard, Buku Kas, Laporan, Tambah, Ubah, Hapus, Unduh, Centang, Info, Pengaturan, Keluar, Buah, Pohon. Chevron Atas (dropdowns) and Panah Kiri/Kalender nav: used but not in the set (E). Logo: round green/orange "DIKAFARM" badge, available only as the 1024 px image embedded in the design PDFs (extracted unchanged to `resources/images/dikafarm-logo.jpg` in C-04; no standalone master file: **U**). Mark sizes 36 px (header) and 40 px (footer, admin sidebar): **V**.
@@ -71,7 +71,7 @@ Single stylesheet, Tailwind v4 `@theme`; no JS config. Naming: colors `--color-<
 | Radius | `rounded-thumb`(8) `rounded-control`(12) `rounded-card`(16) `rounded-hero`(24); `rounded-full` | **V**; panel/modal radii **E**, not tokenized |
 | Shadow | `shadow-card` (0 4 16 · 10%), `shadow-floating` (0 8 24 · 20%) | offsets/blur/alpha **V**; color **provisional** black; spread 0 assumed |
 | Breakpoints | Tailwind defaults kept: `md` 768 (tablet), `lg` 1024 (desktop) | **V** — defaults equal the documented thresholds |
-| Containers | `max-w-page` 1200, `w-sidebar` 260 | **V** |
+| Containers | `max-w-page` 1200, `w-sidebar` 248 | page **V**; sidebar **Conflicting**: `Sistem Visual` text says 260, `Komponen Admin.pdf` and all desktop finals measure 248 → 248 used since C-06 (token changed from 16.25rem to 15.5rem) |
 | Grid | `--grid-columns/--grid-margin/--grid-gutter` on `:root` (4/16/12 → 8/32/16 → 12/–/24); utilities `layout-container`, `layout-grid` | columns/margin/gutter **V**; desktop page margin **U** (provisional 32, inherited from tablet); since C-05 `layout-container` gives a 1200 px *content* width (max-width = 1200 + 2 × margin), matching the references' logo position |
 | Base | `body` background `surface`, color `content` | **V** (white page background, Ink text) |
 

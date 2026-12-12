@@ -279,6 +279,66 @@ Static review only. All in `resources/js/components/public/`; no new dependencie
 ### Missing assets and limitations (C-05)
 No product, article, testimonial or gallery imagery exists in the repository (the photographs appear only inside the design images and were not extracted); cards take `imageSrc` from the consumer. Instagram URL, phone numbers, address and hours are consumer data. The public Katalog badge inconsistency follows the approved rule above.
 
+## C-06 — Administrative components (implemented, **not runtime-verified**)
+Static review only. All in `resources/js/components/admin/`; no dependencies added. Navigation data is supplied by the consumer: no routes, `href="#"` placeholders, permission filtering, user model or logout request exists. Internal links use Inertia `Link`. Hover/animation: none (Unspecified). Focus ring = 2 px Forest outline (provisional). Tablet admin behavior is **Unspecified**: `StatCard` uses the compact (mobile) presentation below `lg`; the sidebar/bottom-nav switch belongs to the future AdminLayout.
+
+**Approved C-05 decisions recorded:** TestimonialCard, StepItem and SectionMarker approved (documented in the design system); GalleryCard stays deferred to the Galeri page slicing; the multi-contact FloatingWhatsApp is approved; missing/invalid WhatsApp destinations never produce a misleading interactive control; the public header's tablet presentation stays provisional; the 1200 px content-container correction is approved pending visual verification; MobileMenu keeps the complete Logo; the Badge height discrepancy stays in the Phase 4 backlog; missing product/article/testimonial/gallery imagery stays documented.
+
+**Navigation architecture.** One item type for both presentations: `AdminNavigationItem { label, href, icon, active? }` and `AdminNavigationGroup { title?, items }` in `admin/navigation.ts`. It is separate from the public `NavigationItem` (which has no icon and no groups), so the two were not merged. Desktop and mobile expose different subsets, as documented:
+
+| Presentation | Destinations (verified from the references) | Icons (Lucide mapping) |
+|---|---|---|
+| AdminSidebar, group "Ringkasan" | Dashboard | `LayoutDashboard` |
+| AdminSidebar, group "Buku kas usaha" | Catat penjualan, Riwayat transaksi, Pengeluaran, Laporan keuangan | `Plus`, `Wallet`, `Download`, `ChartNoAxesColumn` |
+| AdminSidebar, group "Konten website" | Katalog bibit, Artikel, Galeri & testimoni, Pengaturan kontak | `Sprout`, `BookOpen`, `ImageIcon`, `SlidersHorizontal` |
+| AdminBottomNav (4 items) | Ringkasan, Buku kas, Konten, Akun | `LayoutDashboard`, `Wallet`, `Sprout`, `SlidersHorizontal` |
+
+The bottom navigation uses section-level destinations (the sub-pages are reached through tab rows on the pages), so it is not a subset of the sidebar list. "Akun" is a documented bottom-nav item with **no page design**: it is only a configurable item; no account page, route or interaction was created. No secondary navigation, More menu or overlay is documented.
+
+### AdminSidebar — `admin/admin-sidebar.tsx`
+- Refs: `Komponen Admin.pdf` (sidebar, nav-item states, user card), desktop finals (`Admin · Dashboard.png` and the other `Admin · …` desktop pages), `Sistem Visual — DikaFarm.pdf` §03 text.
+- **Width — Conflicting:** `Sistem Visual` states "admin: sidebar 260 + konten" (and Phase 2 tokenized 260), but `Komponen Admin.pdf` draws the sidebar 248 px wide and every desktop final measures 248 px including its 1 px right border. 248 is used (two measured sources against one text line) and `--container-sidebar` changed from 16.25rem to 15.5rem; resolve with the owner if 260 was intended.
+- **Verified (Komponen Admin + finals):** white background with a Line right border; logo block (logo 40 px, name + "Panel admin" caption, 24 px padding); section overlines "RINGKASAN", "BUKU KAS USAHA", "KONTEN WEBSITE" (caps, Muted); items 48 px high, 4 px apart, 16 px inset, icon + 8 px gap + label (item width 215 of 248); active item = Light Leaf fill, Forest semibold text; account card at the bottom (Cream, 36 px Forest avatar with initials, name, role, logout icon).
+- API: `groups: {title?, items}[]`, `tagline?`, `homeHref?`, `accountName?`, `accountRole?`, `accountInitials?`, `onLogout?`, `logoutLabel` ("Keluar"), `navigationLabel` ("Navigasi admin"), `className`. The account card shows when `accountName` is given; the avatar needs `accountInitials`; the logout icon button renders only with `onLogout` (no request is made).
+- Behavior: `<aside>` + `<nav aria-label>`; each titled group is a list labelled by its overline; active item has `aria-current="page"`; the nav area scrolls when taller than the sidebar (give it a height, e.g. `h-screen`, from the layout). No collapse, icon-only mode, submenus, counters or animation (none documented).
+- Reuses: Logo (`size="lg"`, `tagline`), Lucide icons supplied by the consumer. Estimated: item radius (`rounded-control`), icon size (24 px default), inactive text color (Ink), overline tracking.
+- Example: `<AdminSidebar tagline="Panel admin" groups={groups} accountName="…" accountRole="…" accountInitials="…" onLogout={handleLogout} />`.
+
+### AdminBottomNav — `admin/admin-bottom-nav.tsx`
+- Refs: `Navigasi Bawah · Admin Mobile.pdf`; mobile finals (e.g. `Admin Mobile · Ringkasan.png`, `Riwayat Transaksi`, `Artikel`).
+- **Conflict (active state):** the PDF draws the active item with a 56 × 32 Light Leaf pill behind the icon and Forest icon/label; the mobile finals show only Forest icon and label with no pill (inactive icons also look Muted there, Ink in the PDF). The design-system PDF is followed (pill; Ink icons, Muted labels).
+- API: `items: AdminNavigationItem[]`, `label` ("Navigasi admin"), `className`. Layout: white bar, 1 px Line top border, equal-width items (`flex-1 min-w-0`), 24 px icon, 12 px label (truncates on narrow screens), item ≥ 56 px high, 12 px top padding, bottom padding `max(0.75rem, env(safe-area-inset-bottom))`. The PDF bar is 91 px high (includes a bottom allowance: Estimated). It is not `fixed`; placement belongs to AdminLayout.
+- a11y: `<nav aria-label>`, links with `aria-current="page"`, whole item is the touch target (≥ 44 px).
+- Example: `<AdminBottomNav items={[{ label: 'Ringkasan', href: …, icon: <LayoutDashboard />, active: true }, …]} />`.
+
+### StatCard — `admin/stat-card.tsx`
+- Refs: `Komponen Admin.pdf` (270 × 156, 20 px padding, 36 px icon tile), desktop Dashboard and Laporan Keuangan finals (default and Forest "highlight" cards), `Admin Mobile · Ringkasan.png` / report finals (compact cards without icons). Same semantic card in both → one component.
+- API: `label`, `value` (presentation-ready string), `description?`, `icon?`, `tone?: 'default' | 'highlight'`, div attributes. No trend arrow or comparison fields (the "Naik 12% dari November" line is plain caption text), no formatting, no calculations, no data fetching.
+- Presentation: `lg` and up — 20 px padding, label `text-body` Muted, 36 px Light Leaf icon tile (Forest icon), value `text-h1` bold, caption note; below `lg` — 16 px padding, caption label, `text-body-lg` bold value, no icon (as in the mobile finals; sizes Estimated), the card fills its grid cell. Highlight: Forest fill, Light Leaf label/note, white value, Forest Deep icon tile. Radius 16, Line border, no shadow. Long values wrap (`break-words`).
+- Example: `<StatCard label="Pemasukan bulan ini" value="Rp18.450.000" description="Naik 12% dari November" icon={<Wallet />} />`.
+- Limitations: fixed 156 px height is not enforced (grids equalize heights); example numbers in the designs imply no metric definitions.
+
+### Phase 3 component inventory reconciliation (final)
+Classification of every component documented in the design-system PDFs and the inventory (`Implemented` / `Deferred to page slicing` / `Blocked by missing spec` / `Not an independent component`):
+
+| Item | Status |
+|---|---|
+| Button, Badge, Input, Textarea, Chip, icon mapping + brand icons | Implemented (C-01 + corrections) |
+| Switch, RadioCard, QuantityStepper, SegmentedControl, Tabs | Implemented (C-02) |
+| Select, Popover, Calendar, DatePicker, DateRangePopover, Modal, BottomSheet (+ Dialog parts) | Implemented (C-03) |
+| Logo, WhatsAppButton, StatusBadge | Implemented (C-04) |
+| SiteHeader, MobileMenu, SiteFooter, FloatingWhatsApp, ProductCard, ArticleCard, TestimonialCard, StepItem, SectionMarker | Implemented (C-05) |
+| AdminSidebar, AdminBottomNav, StatCard | Implemented (C-06) |
+| GalleryCard | Deferred to page slicing (Galeri & Testimoni, single-page pattern) |
+| Breadcrumb, hero, category cards, stats band, CTA band, spec table, gallery grid (public) | Not independent reusable components (page sections); deferred to page slicing |
+| PriceDisplay / date formatting (shared) | Not applicable as a component: `lib/date.ts` has date helpers; price strings are formatted by the consumer until repeated use justifies a utility |
+| Admin page header, filter bar, form sections, photo upload (admin) | Deferred to page slicing (finals only, composed from existing primitives) |
+| Data table / list rows, pagination, checkbox, progress/stacked bar, charts, rich-text toolbar/editor, toast | Blocked by missing design-system specifications (finals only); charts also by the deferred Recharts decision. Decide per feature at Phase 7/8 |
+| Info/alert callout (sky box on Konfirmasi Hapus, Katalog "Butuh rekomendasi?", Ubah Bibit) | **Genuine gap candidate:** recurring in public and admin finals, no design-system spec; needs an authorization decision |
+| Desktop login form, weekly report, account page | Blocked by missing designs (not components; page-level) |
+
+**Phase 3 completion status:** implementation-complete for every component documented in the design-system PDFs and this inventory; finals-only patterns above are deferred or blocked as classified. **Not runtime-verified**; verification is Phase 4.
+
 ### C-01 corrections (post-C-01)
 1. Font weight 500 added to the Plus Jakarta Sans config in `vite.config.ts` (Bunny serves `plus-jakarta-sans` 500 — checked in the Bunny CSS API); used only by the unselected Chip.
 2. Chip hit area extended to 44 px without changing its 36 px visual height.
@@ -328,9 +388,9 @@ No product, article, testimonial or gallery imagery exists in the repository (th
 ## admin/
 | Component | Anatomy | Source | Pri |
 |---|---|---|---|
-| AdminSidebar | 260 px; logo + "Panel admin"; groups RINGKASAN (Dashboard), BUKU KAS USAHA (Catat penjualan, Riwayat transaksi, Pengeluaran, Laporan keuangan), KONTEN WEBSITE (Katalog bibit, Artikel, Galeri & testimoni, Pengaturan kontak); items: active = Light Leaf bg + Forest text; user card (initials avatar, name, role, logout) | Komponen Admin | P1 |
-| AdminBottomNav | mobile; 4 items Ringkasan, Buku kas, Konten, Akun; selected = Light Leaf pill + Forest label | Navigasi Bawah · Admin Mobile | P1 |
-| StatCard | label, icon tile, large amount, delta note; highlighted variant (Forest fill) in finals | Komponen Admin; finals | P1 |
+| AdminSidebar *(C-06 done)* | 260 px; logo + "Panel admin"; groups RINGKASAN (Dashboard), BUKU KAS USAHA (Catat penjualan, Riwayat transaksi, Pengeluaran, Laporan keuangan), KONTEN WEBSITE (Katalog bibit, Artikel, Galeri & testimoni, Pengaturan kontak); items: active = Light Leaf bg + Forest text; user card (initials avatar, name, role, logout) | Komponen Admin | P1 |
+| AdminBottomNav *(C-06 done)* | mobile; 4 items Ringkasan, Buku kas, Konten, Akun; selected = Light Leaf pill + Forest label | Navigasi Bawah · Admin Mobile | P1 |
+| StatCard *(C-06 done)* | label, icon tile, large amount, delta note; highlighted variant (Forest fill) in finals | Komponen Admin; finals | P1 |
 | Page header, filter bar, data table/list rows, report chart cards, form sections, photo upload, rich-text editor | finals only, DS U | finals | P3 |
 
 ## Page-specific (not reusable)
