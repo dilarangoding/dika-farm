@@ -1,7 +1,7 @@
-import { Link } from '@inertiajs/react';
 import { Search } from 'lucide-react';
 import { categoryFilters } from '@/components/public/catalog/catalog-content';
 import type { CategoryFilter } from '@/components/public/catalog/catalog-content';
+import { Breadcrumb } from '@/components/public/breadcrumb';
 import { Chip } from '@/components/ui/chip';
 import { Input } from '@/components/ui/input';
 import { home } from '@/routes';
@@ -21,17 +21,7 @@ export function CatalogIntro({
     return (
         <section aria-labelledby="catalog-title" className="bg-surface-alt">
             <div className="layout-container pt-6 pb-5">
-                <nav aria-label="Breadcrumb" className="text-caption text-content-muted">
-                    <ol className="flex gap-1">
-                        <li>
-                            <Link href={home().url} className="rounded-thumb focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">
-                                Beranda
-                            </Link>
-                        </li>
-                        <li aria-hidden="true">/</li>
-                        <li aria-current="page">Katalog Bibit</li>
-                    </ol>
-                </nav>
+                <Breadcrumb items={[{ label: 'Beranda', href: home().url }, { label: 'Katalog Bibit' }]} />
                 <h1 id="catalog-title" className="mt-4 text-h1 text-forest">Katalog Bibit</h1>
                 <p className="mt-2 text-body text-content-muted">
                     Harga yang tertera adalah harga satuan dasar. Untuk pembelian partai besar, hubungi kami via WhatsApp.

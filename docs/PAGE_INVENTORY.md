@@ -72,6 +72,9 @@ Source `pages/public/catalog.tsx`, route `catalog` (`/katalog-bibit`), reference
 - **Unavailable destinations:** product detail (cards are plain blocks).
 - **Deviations:** photographs; badge tones; WhatsApp button and floating button absent without a configured contact; "Status" option list, empty-state message and category/status behavior are provisional; the callout is a local panel, not `Callout`.
 
+## Phase 5D — Detail Produk desktop (implemented, awaiting manual verification)
+Source `pages/public/product-detail.tsx`, route `product` (`/katalog-bibit/{slug}`), reference `Detail Produk · Desktop.png`. Sections: breadcrumb + gallery (left) / category, name, badge, price, "Pesan Sekarang", WhatsApp "Hubungi via WhatsApp untuk Harga Partai Besar", care-guide card, two fulfilment lines (right); Cream band "Spesifikasi" + "Deskripsi"; "Bibit lain yang mungkin cocok" (2 cards); footer; floating WhatsApp present in the final. Temporary data and deviations: `ARCHITECTURE.md` § Phase 5D. Missing: gallery photos 2–4, product photos, partner-supplied specifications and descriptions, article page for the care guide.
+
 ## Phase 5C.1 update
 Phase 5C accepted by the user. Inline WhatsApp buttons (header, mobile menu, Homepage hero/CTA, catalog callout) now stay visible as disabled buttons without a configured contact; they no longer count as deviations "absent". Only the floating button still hides. See `COMPONENTS.md` § Phase 5C.1.
 

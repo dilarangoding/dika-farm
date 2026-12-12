@@ -1,0 +1,99 @@
+import { ArrowRight, BookOpen, Store, Truck } from 'lucide-react';
+import { Breadcrumb } from '@/components/public/breadcrumb';
+import { LinkAction } from '@/components/public/link-action';
+import { fulfilmentNotes } from '@/components/public/product-detail/product-detail-content';
+import type { ProductDetailContent } from '@/components/public/product-detail/product-detail-content';
+import { samplePhoto, sampleProductUnit, shortProductName } from '@/components/public/sample-products';
+import type { SampleProduct } from '@/components/public/sample-products';
+import { StatusBadge } from '@/components/shared/status-badge';
+import { WhatsAppButton } from '@/components/shared/whatsapp-button';
+import { formatRupiah } from '@/lib/currency';
+import { catalog } from '@/routes';
+
+const noteIcons = { pickup: Store, delivery: Truck } as const;
+
+/**
+ * First band of Detail Produk: two 588 px columns, 24 px apart. Left: breadcrumb,
+ * 588 × 300 image and four 64 px thumbnails (only one photo exists, so the
+ * others are empty Light Leaf blocks and the thumbnails are not interactive).
+ * Right: category, name, availability, price, the two actions, the care-guide
+ * card (not a link: the article page does not exist) and fulfilment notes.
+ */
+export function ProductSummary({
+    product,
+    detail,
+    orderHref,
+    whatsAppPhone,
+    whatsAppMessage,
+}: {
+    product: SampleProduct;
+    detail: ProductDetailContent;
+    /** Order form destination; the button is disabled without it. */
+    orderHref?: string;
+    whatsAppPhone?: string;
+    whatsAppMessage?: string;
+}) {
+    return (
+        <section aria-labelledby="product-title" className="layout-container grid grid-cols-2 gap-6 pt-4 pb-8">
+            <div>
+                <Breadcrumb
+                    items={[
+                        { label: 'Katalog', href: catalog().url },
+                        { label: product.category },
+                        { label: shortProductName(product) },
+                    ]}
+                />
+                <img src={samplePhoto} alt="" className="mt-2 h-75 w-full rounded-hero object-cover" />
+                <ul className="mt-2 grid grid-cols-4 gap-2">
+                    <li className="h-16 overflow-hidden rounded-control border-2 border-forest">
+                        <img src={samplePhoto} alt="" className="size-full object-cover" />
+                    </li>
+                    {[1, 2, 3].map((slot) => (
+                        <li key={slot} aria-hidden="true" className="h-16 rounded-control bg-surface-soft" />
+                    ))}
+                </ul>
+            </div>
+            <div>
+                <p className="text-overline text-leaf uppercase">{product.category}</p>
+                <h1 id="product-title" className="mt-2 text-h1 text-content">{product.name}</h1>
+                <StatusBadge domain="availability" status={product.availability} className="mt-2" />
+                <p className="mt-4 flex items-baseline gap-2">
+                    <span className="text-h1 text-forest">{formatRupiah(product.unitPrice)}</span>
+                    <span className="text-caption text-content-muted">/ {sampleProductUnit} · harga satuan dasar</span>
+                </p>
+                <div className="mt-3.5 flex flex-col gap-3">
+                    <LinkAction href={orderHref} variant="primary" className="w-full">Pesan Sekarang</LinkAction>
+                    <WhatsAppButton
+                        phone={whatsAppPhone}
+                        message={whatsAppMessage}
+                        className="relative w-full [&>svg]:absolute [&>svg]:left-5"
+                    >
+                        Hubungi via WhatsApp untuk Harga Partai Besar
+                    </WhatsAppButton>
+                </div>
+                {detail.careGuide ? (
+                    <div className="mt-4 flex items-center gap-4 rounded-control bg-surface-soft p-4">
+                        <BookOpen aria-hidden="true" className="size-5 shrink-0 text-content" />
+                        <div className="flex min-w-0 flex-1 flex-col">
+                            <span className="text-label text-forest">{detail.careGuide.title}</span>
+                            <span className="text-caption text-content-muted">{detail.careGuide.subtitle}</span>
+                        </div>
+                        <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-content" />
+                    </div>
+                ) : null}
+                <ul className="mt-5 flex flex-col gap-4">
+                    {fulfilmentNotes.map((note) => {
+                        const Icon = noteIcons[note.icon];
+
+                        return (
+                            <li key={note.text} className="flex items-center gap-3.5 text-body text-content">
+                                <Icon aria-hidden="true" className="size-5 shrink-0" />
+                                {note.text}
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        </section>
+    );
+}

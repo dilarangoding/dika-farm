@@ -192,5 +192,22 @@ Supersedes the "WhatsApp absent" expectations in H-09, H-11 and K-10 (no contact
 | W-05 | Playground, WhatsAppButton and MobileMenu examples | Valid rows still produce links; missing/invalid rows and the "phone missing" examples show the disabled button; no navigation, no new tab. | Not checked |
 | W-06 | Accessibility | A disabled button is announced with "belum tersedia" (spot check with a screen reader, optional). | Not checked |
 
+## Phase 5D Detail Produk desktop (implemented by static review, **awaiting manual verification**)
+Open `/katalog-bibit/kopi-arabika` at 1440 px beside `Detail Produk · Desktop.png`. After pulling this commit refresh Wayfinder (`php artisan wayfinder:generate`, or restart `npm run dev`) so `product` exists in `@/routes`.
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| D-01 | Header/footer, active item | "Katalog Bibit" underlined; "Beranda" not. | Not checked |
+| D-02 | Columns | Left/right 588 px, 24 px gap; breadcrumb "Katalog / Perkebunan / Kopi Arabika" (only "Katalog" is a link). | Not checked |
+| D-03 | Gallery | 588 × 300 image, radius 24; 4 thumbnails 64 px high, first with Forest border, others empty. | Not checked |
+| D-04 | Summary | Overline, h1, Tersedia badge (Leaf), "Rp5.000" with "/ polybag · harga satuan dasar", 48 px buttons. | Not checked |
+| D-05 | Actions | "Pesan Sekarang" disabled (until Phase 5E commit); WhatsApp button visible/disabled (no contact), icon at the left. | Not checked |
+| D-06 | Care-guide card and notes | Light Leaf card (Kopi Arabika only), not clickable; two fulfilment lines with icons. | Not checked |
+| D-07 | Spesifikasi / Deskripsi | Cream band; white card with 4 rows and dividers; description with two paragraphs. | Not checked |
+| D-08 | Related products | Aren and Mahoni cards, 300 px wide; each opens its own detail. | Not checked |
+| D-09 | Other slugs and 404 | `/katalog-bibit/aren` shows Aren with placeholder spec rows and no care card; `/katalog-bibit/unknown` gives 404. | Not checked |
+| D-10 | Home/catalog links | Every product card on `/` and `/katalog-bibit` opens the matching product. | Not checked |
+| D-11 | Overflow, console, title | No horizontal scroll at 1440/1280/1024; no console errors; title "Bibit Kopi Arabika - …". | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

@@ -1,5 +1,5 @@
 import { Check, Sprout, Truck } from 'lucide-react';
-import { HomeAction } from '@/components/public/home/home-action';
+import { LinkAction } from '@/components/public/link-action';
 import { heroHighlights } from '@/components/public/home/home-content';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 
@@ -49,7 +49,7 @@ export function HomeHero({
                     Bibit Kopi Arabika, Aren, dan tanaman kayu yang kami semai dan rawat sendiri sejak 2007. Pesan cukup lewat WhatsApp.
                 </p>
                 <div className="mt-6 flex gap-3">
-                    <HomeAction href={catalogHref} variant="accent">Lihat Katalog</HomeAction>
+                    <LinkAction href={catalogHref} variant="accent">Lihat Katalog</LinkAction>
                     <WhatsAppButton
                         phone={whatsAppPhone}
                         message={whatsAppMessage}

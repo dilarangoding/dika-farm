@@ -5,11 +5,11 @@ import { buttonClassName } from '@/components/ui/button-styles';
 import type { ButtonVariant } from '@/components/ui/button-styles';
 
 /**
- * Homepage call-to-action. With a destination it is a real Inertia link;
+ * Call-to-action (Homepage, product detail). With a destination it is a real Inertia link;
  * without one (page not implemented yet) it is a disabled button, so an
  * unavailable action is never presented as working. No `#` links.
  */
-export function HomeAction({
+export function LinkAction({
     href,
     variant,
     className,

@@ -1,0 +1,51 @@
+import type { SampleProduct } from '@/components/public/sample-products';
+
+/**
+ * TEMPORARY PRESENTATION DATA for the product detail (Phase 5D). Only
+ * "Bibit Kopi Arabika" has detail content in the approved final
+ * (Detail Produk · Desktop.png); its specification and description are copied
+ * from it and are design-reference samples, NOT confirmed product facts (the
+ * final itself says "menunggu data mitra"). Every other product gets the
+ * same rows with the final's own placeholder wording instead of invented
+ * facts. Replace with page props from the backend phase.
+ */
+export type ProductDetailContent = {
+    specifications: readonly { label: string; value: string }[];
+    description: readonly string[];
+    /** Care-guide card of the final; shown only when a guide exists (the article page does not exist yet, so the card is not a link). */
+    careGuide?: { title: string; subtitle: string };
+};
+
+const awaitingPartnerData = 'Menunggu data mitra';
+const missingDescription = 'Deskripsi lengkap menyusul dari data mitra.';
+
+const kopiArabikaDetail: ProductDetailContent = {
+    specifications: [
+        { label: 'Umur bibit', value: '6–8 bulan' },
+        { label: 'Tinggi', value: '30–40 cm' },
+        { label: 'Karakteristik', value: 'Varietas dan ciri fisik menunggu data mitra' },
+        { label: 'Manfaat', value: 'Biji kopi bernilai jual tinggi untuk kebun dataran tinggi' },
+    ],
+    description: [
+        'Bibit Kopi Arabika hasil semai sendiri di kebun DikaFarm, Cilongok. Ditanam di polybag dengan campuran tanah dan pupuk organik, dirawat rutin hingga daun dan akarnya kuat. Cocok untuk lahan di ketinggian menengah hingga tinggi.',
+        missingDescription,
+    ],
+    careGuide: { title: 'Lihat Cara Perawatan Bibit', subtitle: 'Panduan merawat Kopi Arabika setelah dibeli' },
+};
+
+export function getProductDetail(item: SampleProduct): ProductDetailContent {
+    if (item.slug === 'kopi-arabika') {
+        return kopiArabikaDetail;
+    }
+
+    return {
+        specifications: ['Umur bibit', 'Tinggi', 'Karakteristik', 'Manfaat'].map((label) => ({ label, value: awaitingPartnerData })),
+        description: [missingDescription],
+    };
+}
+
+/** Fulfilment lines under the actions (same wording in the final for the product shown). */
+export const fulfilmentNotes = [
+    { icon: 'pickup', text: 'Ambil di kebun Cilongok (janjian dulu via WhatsApp)' },
+    { icon: 'delivery', text: 'Kirim se-Pulau Jawa, ongkir disepakati via WhatsApp' },
+] as const;

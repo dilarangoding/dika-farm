@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
+use App\Http\Controllers\ProductDetailController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'public/home')->name('home');
 Route::inertia('/katalog-bibit', 'public/catalog')->name('catalog');
+Route::get('/katalog-bibit/{slug}', ProductDetailController::class)->name('product');
 
 /*
  * Development-only component playground. Guarded twice: the route is only
