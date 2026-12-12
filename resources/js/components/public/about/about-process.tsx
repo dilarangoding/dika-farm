@@ -1,0 +1,37 @@
+import { aboutHighlights, aboutProcess } from '@/components/public/about/about-content';
+import { SectionHeading } from '@/components/public/section-heading';
+import { StepItem } from '@/components/public/step-item';
+
+/** Highlight figures (Forest left rule) and the "Alur pembibitan" section: three labelled photo slots with a step under each. */
+export function AboutHighlightsAndProcess() {
+    return (
+        <>
+            <section aria-label="Sekilas DikaFarm" className="layout-container pt-6">
+                <ul className="grid grid-cols-3 gap-3">
+                    {aboutHighlights.map((item) => (
+                        <li key={item.value} className="border-l border-forest pl-3">
+                            <p className="text-h2 text-forest">{item.value}</p>
+                            <p className="text-caption text-content-muted">{item.label}</p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            <section aria-labelledby="about-process-title" className="layout-container pt-10">
+                <SectionHeading id="about-process-title" number="02" overline="Alur pembibitan" title={aboutProcess.title} />
+                <p className="mt-2 text-body text-content-muted">{aboutProcess.subtitle}</p>
+                <ol className="mt-5 grid grid-cols-3 gap-4">
+                    {aboutProcess.steps.map((step, index) => (
+                        <li key={step.title}>
+                            <div className="grid h-30 place-items-center rounded-hero bg-surface-soft text-label text-forest">
+                                {step.photoLabel}
+                            </div>
+                            <div className="mt-3 border-t border-line pt-5">
+                                <StepItem className="gap-4" number={index + 1} title={step.title} description={step.description} />
+                            </div>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+        </>
+    );
+}

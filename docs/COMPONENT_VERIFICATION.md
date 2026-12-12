@@ -228,5 +228,17 @@ Open `/pemesanan?produk=kopi-arabika` at 1440 px beside both Formulir finals. Re
 | F-12 | Existing components | Playground: RadioCard stacked and DatePicker `iconPosition="end"` examples render; existing RadioCard/DatePicker examples unchanged. | Not checked |
 | F-13 | Overflow, console | No horizontal scroll at 1440/1280/1024; no console errors; title "Formulir Pemesanan - …". | Not checked |
 
+## Phase 5F Tentang Kami desktop (implemented by static review, **awaiting manual verification**)
+Open `/tentang-kami` at 1440 px beside `Profil & Alur Pembibitan · Desktop.png`. Refresh Wayfinder first (`php artisan wayfinder:generate`, or restart `npm run dev`).
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| A-01 | Header, nav | "Profil & Alur" underlined; footer Menu lists "Profil & Alur" as a link. | Not checked |
+| A-02 | Intro band | Cream 81–357; text column vertically centered against the 588 × 220 photo; breadcrumb, marker 01, h1, three-line text. | Not checked |
+| A-03 | Highlights | Three columns with a Forest left rule: 2007 / 3 tahap / Pulau Jawa. | Not checked |
+| A-04 | Process | Marker 02, h2, subtitle, three 120 px labelled slots (no photos), a Line rule and a step under each (16 px circle gap). | Not checked |
+| A-05 | Hours panel | Cream 88 px panel: clock, "Jam layanan", "Jam layanan belum tersedia" (no config), disabled "Lihat lokasi kebun" until Kontak exists. | Not checked |
+| A-06 | Overflow, console, title | No horizontal scroll; no console errors; title "Profil & Alur Pembibitan - …". | Not checked |
+
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

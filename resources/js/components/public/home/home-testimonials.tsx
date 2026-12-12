@@ -1,5 +1,5 @@
 import { buyerTestimonials } from '@/components/public/home/home-content';
-import { SectionHeading } from '@/components/public/home/section-heading';
+import { SectionHeading } from '@/components/public/section-heading';
 import { TestimonialCard } from '@/components/public/testimonial-card';
 
 /** Two TestimonialCards on the white page background (the component's Cream default). Sample text from the final, not real testimonials. */

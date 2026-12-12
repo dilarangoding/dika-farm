@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Apple, ArrowRight, Plus, Sprout, TreePine } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { SectionHeading } from '@/components/public/home/section-heading';
+import { SectionHeading } from '@/components/public/section-heading';
 import { seedCategories } from '@/components/public/home/home-content';
 import { cn } from '@/lib/utils';
 

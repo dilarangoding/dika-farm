@@ -1,5 +1,5 @@
 import type { NavigationItem } from '@/components/public/navigation';
-import { catalog, home } from '@/routes';
+import { about, catalog, home } from '@/routes';
 
 /**
  * One public navigation entry. `label` is the header/menu label;
@@ -20,7 +20,7 @@ export type PublicNavigationEntry = {
 export const publicNavigation: readonly PublicNavigationEntry[] = [
     { label: 'Beranda', href: home().url },
     { label: 'Katalog Bibit', href: catalog().url },
-    { label: 'Profil & Alur' },
+    { label: 'Profil & Alur', href: about().url },
     { label: 'Galeri', footerLabel: 'Galeri & Testimoni' },
     { label: 'Artikel' },
     { label: 'Lokasi & Kontak' },

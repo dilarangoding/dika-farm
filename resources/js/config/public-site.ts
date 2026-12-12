@@ -16,6 +16,14 @@ export type PublicSiteContent = {
     tagline?: string;
     /** Blurb under the footer logo. */
     description?: string;
+    /** Name of the garden/pickup location (e.g. the place pickups happen at). */
+    locationName?: string;
+    /** Single-line address of that location. */
+    address?: string;
+    /** Opening hours as display text. */
+    hours?: string;
+    /** Confirmed directions/maps destination; actions that use it stay disabled while it is missing. */
+    directionsUrl?: string;
     /** Bottom band text. Required by SiteFooter; empty renders an empty band. */
     copyright: string;
     /** Prefilled WhatsApp message. */
@@ -26,7 +34,14 @@ export type PublicSiteContent = {
      */
     contacts: readonly FloatingWhatsAppContact[];
     /** Footer social buttons; entries without `href` are not rendered. */
-    socialLinks: readonly { platform: 'instagram' | 'whatsapp'; href?: string }[];
+    socialLinks: readonly {
+        platform: 'instagram' | 'whatsapp';
+        href?: string;
+        /** Display text for contact cards, e.g. the account name. */
+        handle?: string;
+        /** Optional second line for contact cards. */
+        description?: string;
+    }[];
     /** Footer text columns (contact, address, hours …), lines as plain text. The Menu column comes from the navigation. */
     footerColumns: readonly { title: string; lines: readonly string[] }[];
 };

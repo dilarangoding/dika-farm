@@ -1,5 +1,5 @@
 import { LinkAction } from '@/components/public/link-action';
-import { SectionHeading } from '@/components/public/home/section-heading';
+import { SectionHeading } from '@/components/public/section-heading';
 import { ProductCard } from '@/components/public/product-card';
 import { productHref, samplePhoto, sampleProducts } from '@/components/public/sample-products';
 

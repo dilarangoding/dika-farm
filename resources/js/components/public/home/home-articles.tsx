@@ -1,6 +1,6 @@
 import { ArticleCard } from '@/components/public/article-card';
 import { guideArticles } from '@/components/public/home/home-content';
-import { SectionHeading } from '@/components/public/home/section-heading';
+import { SectionHeading } from '@/components/public/section-heading';
 import { samplePhoto } from '@/components/public/sample-products';
 
 /** Two ArticleCards; no destination yet (article pages are not implemented), so they render as plain blocks. */
