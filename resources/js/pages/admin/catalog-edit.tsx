@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { AdminMobileTaskHeader } from '@/components/admin/admin-mobile-header';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { catalogMeta } from '@/components/admin/catalog/catalog-content';
 import { ProductForm } from '@/components/admin/catalog/product-form';
@@ -15,7 +16,9 @@ import { catalog } from '@/routes/admin';
  * local development preview only), following Admin · Katalog Bibit · Ubah
  * Bibit.png. The slug is validated server-side (provisional). The Katalog bibit
  * sidebar item stays active through the path prefix. "Simpan perubahan" is
- * disabled: nothing is saved.
+ * disabled: nothing is saved. Below `lg` it is the mobile task screen (Admin
+ * Mobile · Ubah Bibit.png): back header with "Hapus", no bottom navigation, a
+ * sticky Batal / Simpan bar.
  */
 export default function CatalogEdit({ slug }: { slug: string }) {
     const product = findSampleProduct(slug);
@@ -45,9 +48,15 @@ export default function CatalogEdit({ slug }: { slug: string }) {
                     </>
                 }
             />
-            <ProductForm product={product} />
+            <ProductForm
+                product={product}
+                cancelHref={catalog().url}
+                mobileHeader={(requestDelete) => (
+                    <AdminMobileTaskHeader title={`Ubah bibit: ${name}`} backHref={catalog().url} backLabel="Kembali ke Katalog bibit" action={{ label: 'Hapus', tone: 'danger', onClick: requestDelete }} />
+                )}
+            />
         </>
     );
 }
 
-CatalogEdit.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;
+CatalogEdit.layout = (page: ReactNode) => <AdminLayout mobileNavigation={false}>{page}</AdminLayout>;

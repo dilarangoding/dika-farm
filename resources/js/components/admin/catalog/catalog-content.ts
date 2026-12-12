@@ -42,6 +42,9 @@ export const availabilityHelp: Partial<Record<AvailabilityLabel, string>> = {
 
 export const catalogNote = 'Status ketersediaan cukup dipilih: Tersedia, Terbatas, Masa Semai, atau Habis. Jumlah stok pasti tidak ditampilkan di website.';
 
+/** Wording of the mobile final. */
+export const catalogNoteMobile = 'Jumlah stok pasti tidak ditampilkan di website, cukup status ketersediaannya.';
+
 export function filterCatalog(
     products: readonly SampleProduct[],
     query: string,

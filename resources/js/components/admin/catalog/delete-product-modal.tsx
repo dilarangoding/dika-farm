@@ -6,7 +6,9 @@ import { DialogClose, DialogDescription, DialogFooter, DialogTitle } from '@/com
 import { Modal, ModalContent } from '@/components/ui/modal';
 
 /**
- * "Hapus bibit …?" confirmation (Admin · Konfirmasi Hapus (modal).png): clay
+ * "Hapus bibit …?" confirmation (Admin · Konfirmasi Hapus (modal).png; mobile:
+ * Katalog · Konfirmasi Hapus (sheet).png, the same dialog as a bottom sheet
+ * below `lg`): clay
  * icon, title, consequence text, a Sky info callout suggesting to hide instead,
  * and Batal / Hapus bibit. **Nothing is deleted**: the destructive button is
  * disabled (no persistence, no simulated success). Its trigger is the red
@@ -16,7 +18,7 @@ import { Modal, ModalContent } from '@/components/ui/modal';
 export function DeleteProductModal({ name, open, onOpenChange }: { name: string; open: boolean; onOpenChange: (open: boolean) => void }) {
     return (
         <Modal open={open} onOpenChange={onOpenChange}>
-            <ModalContent aria-describedby="delete-product-description">
+            <ModalContent sheetOnMobile aria-describedby="delete-product-description">
                 <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-error-soft text-error"><Trash2 className="size-5" /></span>
                 <DialogTitle>Hapus bibit {name}?</DialogTitle>
                 <DialogDescription id="delete-product-description">
@@ -25,7 +27,7 @@ export function DeleteProductModal({ name, open, onOpenChange }: { name: string;
                 <Callout title="Cuma ingin menyembunyikan sementara?">
                     Matikan "Tampil di katalog" di halaman Ubah bibit, datanya tetap aman.
                 </Callout>
-                <DialogFooter>
+                <DialogFooter className="max-lg:grid max-lg:grid-cols-2">
                     <DialogClose asChild><Button variant="outline">Batal</Button></DialogClose>
                     <button type="button" disabled className={buttonClassName('primary', 'bg-clay disabled:opacity-80')}>Hapus bibit</button>
                 </DialogFooter>
