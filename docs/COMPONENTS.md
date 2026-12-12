@@ -349,6 +349,8 @@ Katalog.layout = (page: ReactNode) => <PublicLayout>{page}</PublicLayout>;
 ```
 Full description, limitations and deferred decisions: `ARCHITECTURE.md` § Phase 5A.
 
+**Phase 5B adjustment:** `ProductCard` and `ArticleCard` accept an optional `href`; without it they render a plain `div` (no link, no focus ring) so a card for a not-yet-existing destination is not a dead link. With `href` nothing changed. Homepage-specific pieces live in `components/public/home/` (see `ARCHITECTURE.md` § Phase 5B) and are not reusable components.
+
 ## Playground
 Every component and the foundation tokens can be inspected at `/dev/components` (local environment only; see `ARCHITECTURE.md` § Phase 4 playground). Manual verification is tracked in `COMPONENT_VERIFICATION.md`.
 

@@ -30,4 +30,6 @@ Derived by viewing rendered PDFs in `ui/design-system/`. Each sheet shows static
 
 **Implemented in Phase 5A (not runtime-verified):** PublicLayout derives the active navigation item from the current Inertia URL (exact path or below it); the same resolved list drives desktop nav, mobile menu and footer. The FloatingWhatsApp button is shown on every layout page; the finals omit it only on the two Formulir Pemesanan pages (open decision for that page). Header is not sticky.
 
+**Phase 5B (not runtime-verified):** Homepage actions whose destination does not exist yet are disabled buttons or plain blocks, never `#` links; each becomes a link when its page is implemented. No carousel, hover or scroll behavior was added.
+
 Global: no animation/transition specs exist; hover specs are absent from all sheets. Disabled styling is only shown for the stepper and calendar days.

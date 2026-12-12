@@ -6,9 +6,8 @@ import { SiteHeader } from '@/components/public/site-header';
 import { InstagramIcon, WhatsAppIcon } from '@/components/ui/brand-icons';
 import { publicNavigation, resolvePublicNavigation } from '@/config/public-navigation';
 import type { PublicNavigationEntry } from '@/config/public-navigation';
-import { publicSite } from '@/config/public-site';
+import { primaryWhatsAppPhone, publicSite } from '@/config/public-site';
 import type { PublicSiteContent } from '@/config/public-site';
-import { isValidWhatsAppPhone } from '@/lib/whatsapp';
 
 export type PublicLayoutProps = {
     /** Page content; each page owns its sections, backgrounds, containers and spacing. */
@@ -47,9 +46,7 @@ export function PublicLayout({
 }: PublicLayoutProps) {
     const { url } = usePage();
     const items = resolvePublicNavigation(navigation, currentPath ?? url);
-    const headerPhone = site.contacts.find((contact) =>
-        isValidWhatsAppPhone(contact.phone),
-    )?.phone;
+    const headerPhone = primaryWhatsAppPhone(site);
 
     return (
         <div className="flex min-h-screen flex-col bg-surface">

@@ -7,6 +7,7 @@ The single editable manual verification record for Phase 4. `docs/PROGRESS.md` l
 |---|---|
 | User-confirmed overall manual inspection | The user opened the playground, inspected components C-01 to C-06 and confirmed the overall implementation works satisfactorily; no runtime failures were reported. This is a **general confirmation only**. |
 | Phase 4C manual reinspection | The user manually reinspected the Phase 4C corrections and confirmed they work satisfactorily. Recorded as a general confirmation; the 4C rows below were not individually marked `Passed`. |
+| Phase 5A manual inspection | The user manually inspected PublicLayout and confirmed it works satisfactorily (general confirmation; rows L-01–L-08 remain `Not checked`). |
 | Individually verified procedures | **None recorded.** All 45 numbered checks below remain `Not checked` (the table statuses were deliberately not changed by the overall confirmation). Mark a row `Passed` only after performing its procedure. |
 | Previously known defects, now corrected in Phase 4C | B-04 Badge height, B-06 Chip touch target, S-01 Select chevron, S-06 preset-chip target, H-02/P-02/P-04 WhatsApp invalid input. **Corrected, awaiting manual reinspection** (section "Phase 4C corrections" below). Phase 4C changes were made by static review only. |
 | Accepted visual deviations | DateRangePopover native date-field format differs from the PDF's "1 Sep 2026" (see below). Other documented deviations stay as listed in `COMPONENTS.md`. |
@@ -137,6 +138,25 @@ Playground section *Phase 5A PublicLayout*; full-size: `/dev/components?only=pub
 | L-06 | Below 1024 px. | Logo + menu button (63 px); MobileMenu shows the same six items with Katalog Bibit active; footer in 2 columns. | 390, 768 | Not checked |
 | L-07 | Keyboard: Tab through header, content, footer, floating button. | Logical order, visible focus rings, `main` is a landmark (inspect in the accessibility tree). | 1440 | Not checked |
 | L-08 | Click any nav/footer link. | Blocked by the guard; the destination is reported. | 1440 | Not checked |
+
+## Phase 5B Homepage desktop (implemented by static review, **awaiting manual verification**)
+Open `/` (local) at a 1440 px-wide window, next to `docs/ui/final-desain/public/desktop/Beranda · Desktop.png`. Photographs, WhatsApp controls and footer content are expected to differ (see `PAGE_INVENTORY.md` § Phase 5B).
+
+| ID | Check | Expected | Status |
+|---|---|---|---|
+| H-01 | Header alignment and active item | Same as the final; "Beranda" underlined; logo links to `/`. | Not checked |
+| H-02 | Section order | Hero, 01 Kategori bibit, 02 Produk unggulan, 03 Alur pembibitan, 04 Panduan perawatan, 05 Kata pembeli, CTA band, footer. | Not checked |
+| H-03 | Section spacing | Hero 720 px; 40 px above 01; 48 px between 01/02 and 04/05; 40 px around the CTA; Cream band 40 top / ≈56 bottom. | Not checked |
+| H-04 | Typography | H1 56/64 with the second line in Harvest; section h2 22 px; overlines as in the final. | Not checked |
+| H-05 | Backgrounds | White, Cream (03), Forest Deep (hero base, CTA). | Not checked |
+| H-06 | Grids | 4 × 291 px (12 px gaps) categories and products; 3 steps; 2 × 594 px articles and testimonials; 1200 px edges aligned with the header. | Not checked |
+| H-07 | Image slots | Product 140 px, article 160 px high, crop `object-cover`; flat placeholders expected; hero plain Forest Deep. | Not checked |
+| H-08 | Cards | Category tile (88 px band, 48 px circle, arrow), ProductCard, ArticleCard, TestimonialCard match the final apart from photos/badge tones. | Not checked |
+| H-09 | Buttons | "Lihat Katalog", "Lihat semua", "Isi Formulir Pemesanan" appear **dimmed and disabled** (no destination); WhatsApp buttons absent (no configured contact). | Not checked |
+| H-10 | Navigation | Only "Beranda" in header/menu/footer; no link leads to a 404; no `#` links. | Not checked |
+| H-11 | Footer / floating button | Footer shows an empty Cream area and an empty Forest Deep band; no floating button (no contacts). | Not checked |
+| H-12 | Overflow and console | No horizontal scrollbar at 1440, 1280, 1024; no browser console errors; page title "Beranda - …". | Not checked |
+| H-13 | Responsive sanity | Below 1024 px the header switches to the menu; the sections are not yet adapted (Phase 6). | Not checked |
 
 ## Recorded design conflicts and unresolved specifications (not checks)
 Sidebar width 248 (measured) vs 260 (text) · Bottom-nav pill (PDF) vs none (finals) · Menu PDF header without logo mark · Min quantity 1 vs 10–200 · Disabled calendar days 1–6 rule · Missing desktop login and weekly-report designs, `Panel Foto.png` / `Utama.png` ambiguity, missing Akun page · Tablet behavior · Loading/error/empty states · Brand-icon Ink usage. Details: `COMPONENTS.md`, `PAGE_INVENTORY.md`.

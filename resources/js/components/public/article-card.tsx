@@ -3,7 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export type ArticleCardProps = {
-    href: string;
+    /** Without it the card renders as a plain, non-interactive block (destination not available yet). */
+    href?: string;
     imageSrc: string;
     /** Describe the cover image, or pass "" if it is purely decorative. */
     imageAlt: string;
@@ -33,14 +34,12 @@ export function ArticleCard({
     actionLabel,
     className,
 }: ArticleCardProps) {
-    return (
-        <Link
-            href={href}
-            className={cn(
-                'flex flex-col overflow-hidden rounded-card border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
-                className,
-            )}
-        >
+    const classes = cn(
+        'flex flex-col overflow-hidden rounded-card border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
+        className,
+    );
+    const content = (
+        <>
             <img
                 src={imageSrc}
                 alt={imageAlt}
@@ -57,6 +56,14 @@ export function ArticleCard({
                     <ArrowRight aria-hidden="true" className="size-4" />
                 </span>
             </div>
+        </>
+    );
+
+    return href ? (
+        <Link href={href} className={classes}>
+            {content}
         </Link>
+    ) : (
+        <div className={classes}>{content}</div>
     );
 }

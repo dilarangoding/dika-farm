@@ -1,4 +1,6 @@
 import type { FloatingWhatsAppContact } from '@/components/public/floating-whatsapp';
+import { home } from '@/routes';
+import { isValidWhatsAppPhone } from '@/lib/whatsapp';
 
 /**
  * Content of the shared public shell that is not navigation. Every field is
@@ -31,8 +33,14 @@ export type PublicSiteContent = {
 
 /** Production values. Missing business content is intentionally empty (see docs/ARCHITECTURE.md, Phase 5A). */
 export const publicSite: PublicSiteContent = {
+    homeHref: home().url,
     copyright: '',
     contacts: [],
     socialLinks: [],
     footerColumns: [],
 };
+
+/** Phone of the first contact with a valid number, or undefined when none is configured. */
+export function primaryWhatsAppPhone(site: PublicSiteContent): string | undefined {
+    return site.contacts.find((contact) => isValidWhatsAppPhone(contact.phone))?.phone;
+}

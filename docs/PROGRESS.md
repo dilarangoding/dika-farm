@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** Phase 5A — PublicLayout (implemented by static review, awaiting manual verification); Phase 5B not authorized. Earlier: Phase 4C — component corrections (user manually reinspected and confirmed satisfactory); earlier: Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06 + Callout), **not runtime-verified**. Phase 4: component playground **implemented** (route `/dev/components`, local environment only) and verification checklist prepared; **manual verification not started** (user task). Phase 4C implemented (static review only), reinspection pending. Phase 5 not authorized.
+**Current phase:** Phase 5B — Beranda desktop (implemented by static review, awaiting manual verification); Phase 5C not authorized. Phase 5A PublicLayout: user manually inspected and confirmed it works satisfactorily. Earlier: Phase 4C — component corrections (user manually reinspected and confirmed satisfactory); earlier: Phase 3 — Reusable Components. Phase 3 component implementation complete (C-01 + corrections through C-06 + Callout), **not runtime-verified**. Phase 4: component playground **implemented** (route `/dev/components`, local environment only) and verification checklist prepared; **manual verification not started** (user task). Phase 4C implemented (static review only), reinspection pending. Phase 5 not authorized.
 
 | Phase | Status |
 |---|---|
@@ -10,7 +10,8 @@
 | 3 Reusable Components | Implementation-complete: C-01–C-06 implemented (implementation-complete for the documented inventory), **not runtime-verified** |
 | 4 Component Playground | Implemented; user confirmed overall manual inspection (general only; the 45 individual checks remain `Not checked`) |
 | 4C Component corrections | Implemented by static review; user manually reinspected and confirmed they work satisfactorily (general confirmation; individual procedures not marked Passed) |
-| 5A PublicLayout | Implemented by static review; awaiting manual verification (`COMPONENT_VERIFICATION.md` § Phase 5A) |
+| 5A PublicLayout | Implemented; user manually inspected and confirmed satisfactory (general confirmation; L-01–L-08 not individually marked Passed) |
+| 5B Beranda desktop | Implemented by static review; awaiting manual verification (`COMPONENT_VERIFICATION.md` § Phase 5B) |
 
 ## Completed
 - Phase 0: repository inspected; `AGENTS.md` project rules, `CLAUDE.md`, `docs/*`, `docs/ui/README.md`, skill `dikafarm-design-system` (`.agents/skills/` + `.claude/skills/`).
@@ -34,6 +35,9 @@
 
 - Phase 4C confirmation: the user manually reinspected the Phase 4C corrections and confirmed everything works satisfactorily. This is a general confirmation; it does not mark any individual technical or accessibility procedure as Passed.
 - Phase 5A: `PublicLayout` (`layouts/public-layout.tsx`) as a persistent Inertia layout composing the existing header, `main`, footer and floating WhatsApp; `config/public-navigation.ts` (single navigation list, active state from the Inertia URL, hrefs connected per page task) and `config/public-site.ts` (empty production content); dev preview in the playground (*Phase 5A PublicLayout*, `?only=public-layout-short|long`). No component changed, no dependency added, no route, page or backend work. Not run, not runtime-verified. Missing content and open decisions: `ARCHITECTURE.md` § Phase 5A.
+
+- Phase 5A confirmation: the user manually inspected PublicLayout and confirmed it works satisfactorily; recorded as a general confirmation only.
+- Phase 5B: Homepage at `/` (`pages/public/home.tsx`, `components/public/home/*`), route `home` now renders it; `welcome.tsx` removed; Beranda nav entry connected; `ProductCard`/`ArticleCard` `href` optional; placeholder image and temporary presentation data; unavailable destinations disabled. Not run, not runtime-verified. Details: `ARCHITECTURE.md` § Phase 5B, `PAGE_INVENTORY.md` § Phase 5B.
 
 ## Not verified
 No build, dev server, lint, format, type check, test or browser check has been run for Phase 2 or C-01 (both phases prohibited it). C-01 components were only reviewed statically; Tailwind class generation, tailwind-merge behavior with custom tokens, `aria-invalid:` variants, focus styles and visual fidelity need manual verification. Tailwind 4.3.5 supports the `--text-*--font-weight/--letter-spacing` theme keys (checked in the installed package source), but the generated CSS and font loading have not been exercised.

@@ -42,6 +42,23 @@ Paths relative to `ui/final-desain/`. Desktop = 1440 px wide; mobile = 360 px wi
 Public: SiteHeader + SiteFooter + FloatingWhatsApp on every page; page header with breadcrumb/overline; alternating White/Cream sections; Forest Deep CTA band.
 Admin: sidebar 260 + content (desktop), top bar + AdminBottomNav (mobile); page header with title + primary action; tab/segment rows; cards.
 
+## Phase 5B — Beranda desktop (implemented, awaiting manual verification)
+Source `pages/public/home.tsx`, route `home` (`/`), reference `Beranda · Desktop.png` (1440 × 3117; header 0–81, hero 81–801, footer 2803–3117). Sections in order (y in the final; **V** = measured from the PNG, **E** = estimated):
+| # | Section | Background | Layout | Notes |
+|---|---|---|---|---|
+| – | Hero | photo + scrim (V: 720 px high) | content bottom-aligned in the 1200 container; H1 display-desktop (white + Harvest line), body-lg text max ≈ 544 px (E), buttons "Lihat Katalog" (accent) + "Tanya via WhatsApp" (outline white), white/20 divider, 3 highlights (Sprout/Check/Truck, 216 px pitch V) | scrim strength E; bottom padding 56 (E) |
+| 01 | Kategori bibit | white, top padding 40 (V) | 4 columns, 12 px gap (V: 291 px cards), tile band 88 px + 48 px white icon circle, tints Light Leaf/Harvest Light/Cream/Sky Light | 155 px cards (V) |
+| 02 | Produk unggulan | white, 48 px above (V), 40 below (V) | header row with "Lihat semua" outline button; 4 ProductCards (4 columns, 12 gap) | |
+| 03 | Alur pembibitan | Cream, 40 top (V), 56 bottom (E) | 3 equal columns with Line top border, StepItem (16 px circle gap V) | |
+| 04 | Panduan perawatan | white, 40 top | 2 ArticleCards (594 px wide, 300 high V) | |
+| 05 | Kata pembeli | white, 48 above (V) | 2 TestimonialCards (170 px high V; component gives ≈ 158, E) | |
+| – | CTA band | Forest Deep, radius 24, padding 24 (V), 40 above/below (V) | h2, text, "Isi Formulir Pemesanan" (accent) + "Chat WhatsApp" (green) | |
+Section headers: SectionMarker, 8 px gap, h2 22 px, 20 px to content (V).
+- **Temporary presentation data:** all text, prices, product/category names, articles, testimonials and highlight claims are copied from the final into `home-content.ts` as design-reference samples, **not confirmed business data** (including prices, "sejak 2007", "se-Pulau Jawa", "Pak Sutaryo atau Wisnu Handika").
+- **Missing assets:** hero photograph, 4 product photographs, 2 article covers (all one shared photo in the final). Placeholders in use; supply files under `resources/images/` and pass them in (`HomeHero imageSrc`, `homePhotoPlaceholder` consumers).
+- **Unavailable destinations:** Lihat Katalog, Lihat semua, 4 category tiles (→ Katalog; category filtering is not defined), Isi Formulir Pemesanan, 4 product cards (→ Detail Produk), 2 article cards (→ Baca Artikel).
+- **Accepted/known deviations:** availability badges all "Tersedia" in Leaf (final shows Leaf/Harvest/Sky variants of the same label, see COMPONENTS C-04); stars use the accepted Lucide Star; disabled actions are dimmed; WhatsApp controls and footer content absent (see ARCHITECTURE § Phase 5B); photographs absent.
+
 ## Phase 5A shell findings (desktop finals, 1440 px)
 - Header (81 px, Logo + tagline, six links, green "Chat WhatsApp" button), footer (Cream with 4 columns + Forest Deep band) and 1200 px content edges are identical on all 10 finals; the active item is underlined and Forest-colored.
 - Floating WhatsApp (56 px circle, 32 px from the right edge) is present on Baca Artikel, Beranda, Daftar Artikel, Detail Produk, Galeri & Testimoni, Katalog, Lokasi & Kontak, Profil & Alur; **absent on both Formulir Pemesanan finals**.

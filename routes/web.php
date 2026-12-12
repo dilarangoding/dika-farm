@@ -3,7 +3,7 @@
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::inertia('/', 'public/home')->name('home');
 
 /*
  * Development-only component playground. Guarded twice: the route is only

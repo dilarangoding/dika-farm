@@ -4,8 +4,8 @@ import type { StatusBadgeProps } from '@/components/shared/status-badge';
 import { cn } from '@/lib/utils';
 
 export type ProductCardProps = {
-    /** Destination of the whole card (e.g. the product detail). */
-    href: string;
+    /** Destination of the whole card (e.g. the product detail). Without it the card renders as a plain, non-interactive block (destination not available yet). */
+    href?: string;
     imageSrc: string;
     /** Describe the photo, or pass "" if it is purely decorative. */
     imageAlt: string;
@@ -36,14 +36,12 @@ export function ProductCard({
     availability,
     className,
 }: ProductCardProps) {
-    return (
-        <Link
-            href={href}
-            className={cn(
-                'flex flex-col overflow-hidden rounded-card border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
-                className,
-            )}
-        >
+    const classes = cn(
+        'flex flex-col overflow-hidden rounded-card border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
+        className,
+    );
+    const content = (
+        <>
             <img
                 src={imageSrc}
                 alt={imageAlt}
@@ -61,6 +59,14 @@ export function ProductCard({
                     className="mt-1 self-start"
                 />
             </div>
+        </>
+    );
+
+    return href ? (
+        <Link href={href} className={classes}>
+            {content}
         </Link>
+    ) : (
+        <div className={classes}>{content}</div>
     );
 }
