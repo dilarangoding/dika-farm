@@ -8,7 +8,13 @@ import { formatShortDate } from '@/components/admin/sample-transactions';
 import { samplePhoto } from '@/components/public/sample-products';
 import { StatusBadge } from '@/components/shared/status-badge';
 
-/** Toolbar and article table of the Artikel listing (search by title, status chips with counts). Pencils are unavailable: the finals draw no edit screen other than the "Tulis artikel" editor. */
+/**
+ * Toolbar and article table of the Artikel listing (search by title, status
+ * chips with counts). Pencils are unavailable: the finals draw no edit screen
+ * other than the "Tulis artikel" editor. Below `lg` the rows become one card of
+ * article rows (Admin Mobile · Artikel.png: photo, title, "category · date",
+ * status badge; no pencil and no read count are drawn there).
+ */
 export function ArticleList() {
     const [query, setQuery] = useState('');
     const [status, setStatus] = useState('Semua');
@@ -25,7 +31,25 @@ export function ArticleList() {
                 onSelect={setStatus}
                 chips={['Semua', 'Terbit', 'Draf'].map((name) => ({ value: name, label: name, count: filterAdminArticles(adminArticles, '', name).length }))}
             />
-            <AdminCard className="mt-5" aria-label="Daftar artikel">
+            <AdminCard className="mt-4 px-4 py-0 lg:hidden" aria-label="Daftar artikel">
+                {rows.length > 0 ? (
+                    <ul className="divide-y divide-line">
+                        {rows.map((row) => (
+                            <li key={row.id} className="flex items-start gap-3 py-4">
+                                <img src={samplePhoto} alt="" className="size-16 shrink-0 rounded-control object-cover" />
+                                <div className="min-w-0">
+                                    <p className="text-label text-content">{row.title}</p>
+                                    <p className="mt-1 text-body text-content-muted">{row.category} · {row.published ? formatShortDate(row.published) : 'belum terbit'}</p>
+                                    <StatusBadge domain="article" status={row.status} className="mt-2" />
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="py-6 text-center text-body text-content-muted">Tidak ada artikel yang cocok dengan pencarian atau filter ini.</p>
+                )}
+            </AdminCard>
+            <AdminCard className="mt-5 max-lg:hidden" aria-label="Daftar artikel">
                 {rows.length > 0 ? (
                     <AdminTable aria-label="Daftar artikel">
                         <thead>

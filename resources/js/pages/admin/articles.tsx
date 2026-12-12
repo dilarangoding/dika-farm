@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { KontenMobileHeader } from '@/components/admin/konten-tabs';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ArticleList } from '@/components/admin/articles/article-list';
 import { buttonClassName } from '@/components/ui/button-styles';
@@ -11,6 +12,7 @@ export default function Articles() {
     return (
         <>
             <Head title="Artikel" />
+            <KontenMobileHeader active="articles" action={{ label: '+ Tulis', href: articleCreate().url }} />
             <AdminPageHeader
                 eyebrow="Konten website"
                 title="Artikel"

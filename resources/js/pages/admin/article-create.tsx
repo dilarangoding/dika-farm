@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { AdminMobileTaskHeader } from '@/components/admin/admin-mobile-header';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ArticleEditor } from '@/components/admin/articles/article-editor';
 import { Button } from '@/components/ui/button';
@@ -10,12 +11,15 @@ import { articles } from '@/routes/admin';
  * Tulis artikel (route `admin.articleCreate`, `/admin/artikel/baru`, local
  * development preview only), following Admin · Konten · Tulis Artikel.png. The
  * page shows the draft drawn in the final. "Simpan draf" and "Terbitkan" are
- * disabled: nothing is saved or published.
+ * disabled: nothing is saved or published. Below `lg` it is the mobile task
+ * screen (Admin Mobile · Tulis Artikel.png); its "Pratinjau" is shown
+ * unavailable (no preview exists).
  */
 export default function ArticleCreate() {
     return (
         <>
             <Head title="Tulis artikel" />
+            <AdminMobileTaskHeader title="Tulis artikel" backHref={articles().url} backLabel="Kembali ke Artikel" action={{ label: 'Pratinjau' }} />
             <AdminPageHeader
                 eyebrow={
                     <nav aria-label="Breadcrumb">
@@ -37,4 +41,4 @@ export default function ArticleCreate() {
     );
 }
 
-ArticleCreate.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;
+ArticleCreate.layout = (page: ReactNode) => <AdminLayout mobileNavigation={false}>{page}</AdminLayout>;
