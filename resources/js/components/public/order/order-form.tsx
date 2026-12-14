@@ -1,7 +1,6 @@
 import { Store, Truck } from 'lucide-react';
 import { useState } from 'react';
 import {
-    buildInquiryMessage,
     buildOrderMessage,
     estimateTotal,
     orderCopy,
@@ -80,20 +79,18 @@ export function OrderForm({
     const message =
         product === undefined
             ? undefined
-            : isInquiry
-              ? buildInquiryMessage(product, name, templates, notes)
-              : buildOrderMessage(
-                    {
-                        name,
-                        product,
-                        quantity,
-                        method,
-                        pickupDate,
-                        address,
-                        notes,
-                    },
-                    templates,
-                );
+            : buildOrderMessage(
+                  {
+                      name,
+                      product,
+                      quantity: isInquiry ? null : quantity,
+                      method,
+                      pickupDate,
+                      address,
+                      notes,
+                  },
+                  templates,
+              );
     const canSend =
         product !== undefined &&
         quantityError === null &&

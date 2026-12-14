@@ -1,5 +1,5 @@
-import { formatLongDate } from '@/lib/date';
 import { formatRupiah } from '@/lib/currency';
+import { formatLongDate } from '@/lib/date';
 import type { OrderProductOption, OrderQuantityRules } from '@/types/domain';
 
 export type ReceivingMethod = 'pickup' | 'delivery';
@@ -39,7 +39,7 @@ export const unavailableRecipients = [
 export type OrderValues = {
     name: string;
     product: OrderProductOption;
-    quantity: number;
+    quantity: number | null;
     method: ReceivingMethod;
     pickupDate?: Date;
     address: string;
@@ -85,79 +85,65 @@ export function validateQuantity(
     return null;
 }
 
-function methodLabel(method: ReceivingMethod): string {
-    return method === 'pickup' ? 'Ambil di Lokasi' : 'Kirim ke Alamat';
-}
-
-/**
- * WhatsApp order message. With `orderMessageTemplate` the placeholders
- * [nama bibit], [jumlah], [satuan], [nama], [metode], [alamat] and [tanggal]
- * are replaced (empty name, address or date become "-"); the notes, when
- * filled, are appended as a "Catatan" line. Without a template the built-in
- * wording is used (only filled fields are included, nothing is required).
- */
 export function buildOrderMessage(
     values: OrderValues,
     templates: OrderMessageTemplates,
 ): string {
+    const { product, quantity, method } = values;
     const name = values.name.trim();
+    const receivingMethod =
+        method === 'pickup' ? 'Ambil di Lokasi' : 'Kirim ke Alamat';
+    const address = method === 'delivery' ? values.address.trim() : '';
+    const pickupDate =
+        method === 'pickup' && values.pickupDate
+            ? formatLongDate(values.pickupDate)
+            : '';
     const notes = values.notes.trim();
-    const dateText = values.pickupDate ? formatLongDate(values.pickupDate) : '';
-    const address = values.address.trim();
+    const estimate = quantity === null ? '' : estimateTotal(product, quantity);
+    const isInquiry = quantity === null;
+    const template =
+        (isInquiry
+            ? templates.openingMessageTemplate
+            : templates.orderMessageTemplate
+        )?.trim() ||
+        (isInquiry
+            ? 'Halo DikaFarm, saya ingin menanyakan ketersediaan [nama bibit].'
+            : 'Halo DikaFarm, saya ingin memesan bibit.');
 
-    if (templates.orderMessageTemplate) {
-        const replacements: Record<string, string> = {
-            '[nama bibit]': values.product.name,
-            '[jumlah]': String(values.quantity),
-            '[satuan]': values.product.unit,
-            '[nama]': name || '-',
-            '[metode]': methodLabel(values.method),
-            '[alamat]': values.method === 'delivery' && address ? address : '-',
-            '[tanggal]':
-                values.method === 'pickup' && dateText ? dateText : '-',
-        };
-        const filled = Object.entries(replacements).reduce(
-            (text, [placeholder, value]) => text.split(placeholder).join(value),
-            templates.orderMessageTemplate,
-        );
+    const replacements = new Map([
+        ['[nama]', name],
+        ['[nama bibit]', product.name],
+        ['[jumlah]', quantity === null ? '' : String(quantity)],
+        ['[satuan]', isInquiry ? '' : product.unit],
+        ['[perkiraan]', estimate],
+        ['[metode]', receivingMethod],
+        ['[alamat]', address],
+        ['[tanggal]', pickupDate],
+        ['[catatan]', notes],
+    ]);
+    const opening = template.replace(/\[[^[\]\r\n]+\]/g, (placeholder) =>
+        replacements.has(placeholder)
+            ? replacements.get(placeholder) || '-'
+            : placeholder,
+    );
 
-        return notes ? `${filled}\nCatatan: ${notes}` : filled;
-    }
-
-    const lines = [
-        'Halo DikaFarm, saya ingin memesan bibit.',
-        name ? `Nama: ${name}` : null,
-        `Bibit: ${values.product.name}`,
-        `Jumlah: ${values.quantity} ${values.product.unit}`,
-        `Perkiraan: ${estimateTotal(values.product, values.quantity)}`,
-        values.method === 'pickup'
-            ? `Metode: Ambil di Lokasi${dateText ? ` (rencana ambil: ${dateText})` : ''}`
-            : `Metode: Kirim ke Alamat${address ? ` — ${address}` : ''}`,
-        notes ? `Catatan: ${notes}` : null,
+    const details = [
+        name && !template.includes('[nama]') && `Nama: ${name}`,
+        !template.includes('[nama bibit]') && `Bibit: ${product.name}`,
+        quantity !== null &&
+            (!template.includes('[jumlah]') ||
+                !template.includes('[satuan]')) &&
+            `Jumlah: ${quantity} ${product.unit}`,
+        estimate &&
+            !template.includes('[perkiraan]') &&
+            `Perkiraan: ${estimate}`,
+        !template.includes('[metode]') && `Metode: ${receivingMethod}`,
+        address && !template.includes('[alamat]') && `Alamat: ${address}`,
+        pickupDate &&
+            !template.includes('[tanggal]') &&
+            `Rencana ambil: ${pickupDate}`,
+        notes && !template.includes('[catatan]') && `Catatan: ${notes}`,
     ];
 
-    return lines.filter((line): line is string => line !== null).join('\n');
-}
-
-/**
- * Availability inquiry for `masa_semai` / `habis` products: no quantity or
- * price. `openingMessageTemplate` ([nama bibit], [nama]) is used when set.
- */
-export function buildInquiryMessage(
-    product: OrderProductOption,
-    name: string,
-    templates: OrderMessageTemplates,
-    notes: string,
-): string {
-    const buyer = name.trim();
-    const trimmedNotes = notes.trim();
-    const base = templates.openingMessageTemplate
-        ? templates.openingMessageTemplate
-              .split('[nama bibit]')
-              .join(product.name)
-              .split('[nama]')
-              .join(buyer || '-')
-        : `Halo DikaFarm, saya ingin menanyakan ketersediaan ${product.name}.${buyer ? `\nNama: ${buyer}` : ''}`;
-
-    return trimmedNotes ? `${base}\nCatatan: ${trimmedNotes}` : base;
+    return [opening, ...details].filter(Boolean).join('\n');
 }

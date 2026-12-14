@@ -146,3 +146,8 @@ All components documented in the design-system PDFs and `COMPONENTS.md` are impl
 
 - Removed narrative comments from tracked application code, stylesheets, scripts and configuration. Retained PHPDoc type annotations required by PHPStan and replaced the Vite triple-slash type directive with an import.
 - Verified with Pint, PHPStan, PHP syntax checks, TypeScript and `git diff --check`. Application tests and production build were not run.
+
+## WhatsApp order details — 2026-12-14
+
+- The public order form now adds details omitted by the configured WhatsApp template. Pickup includes the selected date and delivery includes the entered address. Availability inquiries include the receiving details while keeping quantity and price out of the message.
+- Verified the generated WhatsApp link text for pickup, delivery, custom templates, availability inquiries, and empty optional fields. TypeScript and scoped lint passed. The application test suite and production build were not run.
