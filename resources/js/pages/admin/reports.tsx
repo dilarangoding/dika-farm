@@ -205,22 +205,22 @@ export default function Reports({
                         <ReportMobileStats stats={report.stats} />
                         <ReportStatCards stats={report.stats} />
                         <div className="mt-4 flex flex-col gap-4 lg:mt-5 lg:flex-row lg:items-start">
-                            <ReportChart
-                                key={`${report.range.from}:${report.range.to}`}
-                                series={report.series}
-                            />
+                            <div className="flex min-w-0 flex-1 flex-col gap-4">
+                                <ReportChart
+                                    key={`${report.range.from}:${report.range.to}`}
+                                    series={report.series}
+                                />
+                                <ReportBreakdownCard
+                                    period={report.period}
+                                    breakdown={report.breakdown}
+                                />
+                            </div>
                             <ReportRecapCard recap={report.recap} />
                         </div>
                         <ReportMobileActions
                             csvHref={csvHref}
                             pdfHref={pdfHref}
                         />
-                        <div className="mt-5 max-lg:hidden">
-                            <ReportBreakdownCard
-                                period={report.period}
-                                breakdown={report.breakdown}
-                            />
-                        </div>
                         {report.quarters ? (
                             <ReportQuartersCard quarters={report.quarters} />
                         ) : null}

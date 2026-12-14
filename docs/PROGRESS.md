@@ -151,3 +151,8 @@ All components documented in the design-system PDFs and `COMPONENTS.md` are impl
 
 - The public order form now adds details omitted by the configured WhatsApp template. Pickup includes the selected date and delivery includes the entered address. Availability inquiries include the receiving details while keeping quantity and price out of the message.
 - Verified the generated WhatsApp link text for pickup, delivery, custom templates, availability inquiries, and empty optional fields. TypeScript and scoped lint passed. The application test suite and production build were not run.
+
+## Financial report layout — 2026-12-14
+
+- Moved the desktop period breakdown directly below the chart in the left column, beside the product recap on the right. The loading skeleton follows the same layout.
+- TypeScript, scoped lint, and `git diff --check` passed. Browser verification, application tests, and the production build were not run.
