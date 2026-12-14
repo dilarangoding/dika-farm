@@ -26,15 +26,9 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-/.agents/*
-!/.agents/skills/
-/.agents/skills/*
-!/.agents/skills/dikafarm-design-system/
+/.agents
 /.amp
-/.claude/*
-!/.claude/skills/
-/.claude/skills/*
-!/.claude/skills/dikafarm-design-system/
+/.claude
 /.codex
 /.code
 /.cursor
