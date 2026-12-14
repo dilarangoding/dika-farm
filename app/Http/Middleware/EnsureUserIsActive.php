@@ -7,9 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Rejects sessions of deactivated (soft-deleted) administrators.
- */
 class EnsureUserIsActive
 {
     public function handle(Request $request, Closure $next): Response

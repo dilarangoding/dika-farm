@@ -12,7 +12,6 @@ import {
 } from '@/components/dev/showcase-section';
 import { PublicLayout } from '@/layouts/public-layout';
 
-/** Neutral page content: a contained section and a full-width band, plus filler for the long variant. */
 function LayoutPreviewContent({ variant }: { variant: 'short' | 'long' }) {
     return (
         <>

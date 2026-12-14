@@ -4,7 +4,6 @@ import { formatMonthChange } from '@/components/admin/dashboard/dashboard-types'
 import type { DashboardMetrics } from '@/components/admin/dashboard/dashboard-types';
 import { formatReportAmount } from '@/components/admin/reports/report-types';
 
-/** Four StatCards in equal columns (266 px, 16 px gaps in the 1112 px content area). */
 export function DashboardStats({ metrics }: { metrics: DashboardMetrics }) {
     return (
         <section

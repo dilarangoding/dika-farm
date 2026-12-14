@@ -8,18 +8,14 @@ export type QuantityStepperProps = Omit<
 > & {
     value: number;
     onChange: (value: number) => void;
-    /** Technical defaults only, not business rules: min 0, no max (`null`/omitted = unbounded), step 1. */
+
     min?: number;
     max?: number | null;
     step?: number;
     disabled?: boolean;
-    /**
-     * `round` (default): 44 px circular buttons (Stepper · Jumlah Bibit.pdf).
-     * `square`: 48 px rounded-square buttons and a 48 px field with an 8 px gap
-     * (the Formulir Pemesanan finals, desktop and mobile). Behavior is identical.
-     */
+
     variant?: 'round' | 'square';
-    /** Field attributes (the value is submitted with forms when `name` is set). */
+
     id?: string;
     name?: string;
     'aria-label'?: string;
@@ -33,19 +29,6 @@ export type QuantityStepperProps = Omit<
 const buttonClasses =
     'grid shrink-0 cursor-pointer place-items-center bg-surface-soft text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50';
 
-/**
- * Controlled numeric stepper: decrement button, editable value field,
- * increment button (Stepper · Jumlah Bibit). Label and helper text are composed
- * by the consumer around it. The component never changes `value` by itself:
- * a button press calls `onChange` with the value moved by `step` and kept
- * within [min, max]; a button is disabled at its boundary. Typing into the
- * field calls `onChange` with the typed number UNCLAMPED (an emptied field
- * reports `NaN`, shown as an empty field), so the consumer validates the
- * value and shows its own error; ArrowUp/ArrowDown on the field step the
- * value like the buttons.
- * Invalid configuration (min > max, or a non-positive/non-finite step) disables
- * both buttons and keyboard stepping; the value is still displayed.
- */
 export function QuantityStepper({
     value,
     onChange,

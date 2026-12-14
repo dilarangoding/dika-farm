@@ -9,12 +9,12 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
 
 type ContactCardData = {
-    /** List key only; never passed to ContactCard. */
+
     key: string;
     kind: 'whatsapp' | 'instagram';
     title: string;
     description?: string;
-    /** Destination; cards without one are plain, non-interactive blocks. */
+
     href?: string;
 };
 
@@ -75,13 +75,6 @@ function ContactCard({
     );
 }
 
-/**
- * "Hubungi kami": WhatsApp contacts then Instagram, from the public-site
- * configuration. Verified contacts become links (a WhatsApp link only for a
- * valid number). Without them the cards show the final's display values
- * (`displayContacts`, the Instagram handle) as non-interactive blocks; with no
- * values at all they fall back to neutral slots (two WhatsApp + one Instagram).
- */
 export function ContactCards({ site }: { site: PublicSiteContent }) {
     const instagram = site.socialLinks.find(
         (link) => link.platform === 'instagram' && link.handle,

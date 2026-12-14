@@ -5,13 +5,6 @@ import { Input } from '@/components/ui/input';
 
 export type AdminToolbarChip = { value: string; label: string; count?: number };
 
-/**
- * Search field (300 px), filter chips with optional counts and an optional
- * trailing control (listing toolbars of Katalog bibit and Artikel). Mobile
- * (Admin Mobile · Katalog Bibit / Artikel): full-width search and one scrolling
- * chip row; the trailing control (the catalog's availability select) is not
- * drawn there and is hidden below `lg`.
- */
 export function AdminListToolbar({
     searchLabel,
     query,

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { SectionMarker } from '@/components/public/section-marker';
 
-/** Homepage section header: numbered overline + h2, with an optional action on the right. */
 export function SectionHeading({
     id,
     number,

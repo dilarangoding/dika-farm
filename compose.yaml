@@ -1,5 +1,3 @@
-# Local development database only. Laravel, Vite and PHP run natively on the host.
-# Credentials come from .env (see .env.example); nothing secret is stored here.
 name: dikafarm
 
 services:

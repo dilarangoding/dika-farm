@@ -13,12 +13,6 @@ import type {
 import { AdminLayout } from '@/layouts/admin-layout';
 import type { IsoDate } from '@/types/domain';
 
-/**
- * Ubah transaksi (route `admin.transactions.edit`). No design reference: it
- * reuses the sale form. `edit` (no active payments) changes everything;
- * `correct` (payments exist) only the date, delivery charge and lines, with a
- * required reason.
- */
 export default function TransactionEdit({
     transaction,
     products,

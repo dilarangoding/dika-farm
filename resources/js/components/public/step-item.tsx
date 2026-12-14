@@ -1,14 +1,13 @@
 import { cn } from '@/lib/utils';
 
 export type StepItemProps = {
-    /** Shown in the circle, e.g. 1. */
+
     number: number | string;
     title: string;
     description: string;
     className?: string;
 };
 
-/** Numbered process step (Komponen Halaman Publik; Beranda "Alur pembibitan"): Light Leaf circle, title, description. */
 export function StepItem({
     number,
     title,

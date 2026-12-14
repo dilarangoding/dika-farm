@@ -16,14 +16,6 @@ import type {
     AvailabilityOption,
 } from '@/types/domain';
 
-/**
- * Ubah bibit (route `admin.catalogEdit`) and Tambah bibit (route
- * `admin.catalog.create`, `product` is `null`), following Admin · Katalog
- * Bibit · Ubah Bibit.png; the create page reuses the same form. The Katalog
- * bibit sidebar item stays active through the path prefix. Below `lg` it is
- * the mobile task screen (Admin Mobile · Ubah Bibit.png): back header with
- * "Hapus" (edit only), no bottom navigation, a sticky Batal / Simpan bar.
- */
 export default function CatalogEdit({
     product,
     articles,

@@ -13,14 +13,14 @@ import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import type { PublicSiteContent } from '@/config/public-site';
 
 export type PublicLayoutProps = {
-    /** Page content; each page owns its sections, backgrounds, containers and spacing. */
+
     children: ReactNode;
-    /** Defaults to the shared `site` prop; overridden only by development previews. */
+
     navigation?: readonly PublicNavigationEntry[];
     site?: PublicSiteContent;
-    /** Path used for the active navigation item; defaults to the current Inertia URL. */
+
     currentPath?: string;
-    /** Set false on pages whose final omits the floating button (Formulir Pemesanan). Defaults to true. */
+
     showFloatingWhatsApp?: boolean;
 };
 
@@ -35,17 +35,6 @@ const socialPresentation = {
 const footerLinkClass =
     'rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest';
 
-/**
- * Shared shell of every public page: SiteHeader, a `main` landmark, SiteFooter
- * and the FloatingWhatsApp button. It composes existing components and holds
- * no page content: `main` imposes no container, padding or background, so a
- * page can mix full-width bands and `layout-container` sections itself.
- *
- * Pages opt in as a persistent Inertia layout (the shell survives visits):
- * `Page.layout = (page) => <PublicLayout>{page}</PublicLayout>`. Page titles
- * and descriptions belong to the page via Inertia's `<Head>` (the layout sets
- * none, so there is never a duplicate title).
- */
 export function PublicLayout({
     children,
     navigation = publicNavigation,

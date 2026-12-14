@@ -28,7 +28,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
 
-/** Repeatable sample business records for local development only. */
 class LocalSampleSeeder extends Seeder
 {
     public function run(): void

@@ -1,4 +1,4 @@
-/** Pulsing placeholder of the deferred `dashboard` prop, shaped like the stat grid and the cards below it. */
+
 export function DashboardSkeleton() {
     return (
         <div

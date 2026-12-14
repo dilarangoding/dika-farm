@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('status', 10)->default('draft');
             $table->date('published_on')->nullable();
             $table->boolean('is_featured')->default(false);
-            // Foreign key to products is added in a later migration (circular reference).
+
             $table->unsignedBigInteger('promoted_product_id')->nullable();
             $table->datetimes();
 

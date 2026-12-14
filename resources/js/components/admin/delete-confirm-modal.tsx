@@ -9,12 +9,6 @@ import {
 } from '@/components/ui/dialog';
 import { Modal, ModalContent } from '@/components/ui/modal';
 
-/**
- * Delete confirmation (the Konfirmasi Hapus modal, a bottom sheet below `lg`):
- * clay icon, title, consequence text and Batal / confirm button. Confirming
- * calls `onConfirm`; the caller sends the DELETE request. Mount it while a
- * deletion is pending.
- */
 export function DeleteConfirmModal({
     title,
     description,

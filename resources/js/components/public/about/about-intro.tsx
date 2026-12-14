@@ -4,7 +4,6 @@ import { samplePhoto } from '@/components/public/placeholder-photo';
 import { SectionMarker } from '@/components/public/section-marker';
 import { home } from '@/routes';
 
-/** Cream band: text column (breadcrumb, marker, h1, intro) vertically centered next to a 588 × 220 photo (Profil final, 81–357). */
 export function AboutIntro() {
     return (
         <section aria-labelledby="about-title" className="bg-surface-alt">

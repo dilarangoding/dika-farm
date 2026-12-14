@@ -6,7 +6,6 @@ import { Chip } from '@/components/ui/chip';
 import { Input } from '@/components/ui/input';
 import { home } from '@/routes';
 
-/** Cream band: breadcrumb, h1, supporting line, search field and category chips (Katalog final, 81–345). */
 export function CatalogIntro({
     query,
     onQueryChange,

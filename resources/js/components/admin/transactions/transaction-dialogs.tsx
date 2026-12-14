@@ -25,10 +25,6 @@ import { RadioCard } from '@/components/ui/radio-card';
 import { formatRupiah } from '@/lib/currency';
 import { formatMediumDate } from '@/lib/date';
 
-/**
- * Dialog with a single required reason: voids a payment record or a refund
- * record (`url` is the Wayfinder URL of the action). Mount only while open.
- */
 export function ReasonDialog({
     title,
     description,
@@ -103,7 +99,6 @@ export function ReasonDialog({
     );
 }
 
-/** "Kembalikan dana" dialog of one active payment. Mount only while open. */
 export function RefundDialog({
     payment,
     today,
@@ -225,12 +220,6 @@ type ResolutionState = {
 };
 type CancelFormData = { reason: string; resolutions: ResolutionState[] };
 
-/**
- * "Batalkan transaksi" dialog: a required reason plus one resolution per
- * active payment, either "Batalkan catatan (void)" (the payment was recorded
- * by mistake) or "Dikembalikan ke pembeli (refund)" (the money really went
- * back). Mount only while open.
- */
 export function CancelTransactionDialog({
     transactionId,
     activePayments,

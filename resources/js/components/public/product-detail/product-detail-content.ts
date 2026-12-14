@@ -1,6 +1,5 @@
 import type { ProductDetailData } from '@/types/domain';
 
-/** Static page copy and specification rows of the public product detail. */
 export const fulfilmentNotes = [
     {
         icon: 'pickup',
@@ -12,7 +11,6 @@ export const fulfilmentNotes = [
     },
 ] as const;
 
-/** Specification rows of the public detail page: only rows with a value (null values are omitted). */
 export function specificationRows(
     product: ProductDetailData,
 ): { label: string; value: string }[] {

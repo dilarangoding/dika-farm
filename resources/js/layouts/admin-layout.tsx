@@ -37,7 +37,6 @@ const icons: Record<AdminIconName, ReactNode> = {
     account: <UserRound />,
 };
 
-/** Two-letter avatar text from a display name. */
 export function initialsOf(name: string): string {
     return name
         .split(/\s+/)
@@ -53,7 +52,6 @@ function pathOf(url: string): string {
     return path === '' ? '/' : path;
 }
 
-/** True when the current path is the item's path or lies below it, so nested pages keep their module active. */
 function isActive(href: string, currentPath: string): boolean {
     const hrefPath = pathOf(href);
     const path = pathOf(currentPath);

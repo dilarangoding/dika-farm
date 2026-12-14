@@ -28,7 +28,6 @@ const messages: Record<number, { title: string; description: string }> = {
     },
 };
 
-/** Error page for 403/404/419/500/503 (rendered by the exception handler outside local/testing). */
 export default function ErrorPage({ status }: { status: number }) {
     const message = messages[status] ?? messages[500];
 

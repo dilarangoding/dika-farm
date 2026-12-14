@@ -3,18 +3,9 @@ import type { ComponentProps } from 'react';
 import { Dialog, DialogOverlay, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
-/** Bottom-aligned dialog presentation. Root and trigger are the shared Dialog ones. */
 export const BottomSheet = Dialog;
 export const BottomSheetTrigger = DialogTrigger;
 
-/**
- * Full-width panel pinned to the bottom with rounded top corners and a
- * decorative handle (Tandai Lunas / Konfirmasi Hapus sheets). Scrolls when
- * taller than 90% of the viewport and keeps the bottom padding above the
- * device safe area. The handle is not interactive: there is no drag or swipe
- * (unspecified); close it through DialogClose/DialogCloseButton, Escape or the
- * backdrop. Compose DialogHeader/DialogTitle/DialogDescription/DialogFooter inside.
- */
 export function BottomSheetContent({
     className,
     children,

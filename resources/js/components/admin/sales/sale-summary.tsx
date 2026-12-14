@@ -16,23 +16,14 @@ const submitLabels: Record<SaleFormMode, string> = {
     correct: 'Simpan koreksi',
 };
 
-/**
- * Display figures of the summary. They are arithmetic previews of what was
- * typed; the server computes and stores every total and status.
- */
 export type SaleSummaryFigures = {
     total: number;
-    /** Amount received so far; `undefined` hides the received / outstanding lines. */
+
     paid?: number;
-    /** Label of the received line ("Sudah dibayar (DP)" / "Sudah dibayar"). */
+
     paidLabel?: string;
 };
 
-/**
- * "Ringkasan" card (360 px, from `lg`): item lines, delivery charge, total, a
- * Harvest box with the received amount and the outstanding balance (when
- * `paid` is known), the submit button and "Batal".
- */
 export function SaleSummary({
     items,
     products,
@@ -120,10 +111,6 @@ export function SaleSummary({
     );
 }
 
-/**
- * Mobile summary and submit bar (below `lg`): sticks to the viewport bottom in
- * place of the bottom navigation.
- */
 export function SaleMobileBar({
     figures,
     mode,

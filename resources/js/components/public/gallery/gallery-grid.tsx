@@ -1,7 +1,6 @@
 import { GalleryCard } from '@/components/public/gallery-card';
 import type { PublicGalleryPhoto } from '@/components/public/content-types';
 
-/** Six-column grid of GalleryCards (190 px, 12 px gaps). Captions describe the tiles, so photos carry empty alt text. */
 export function GalleryGrid({
     photos,
 }: {

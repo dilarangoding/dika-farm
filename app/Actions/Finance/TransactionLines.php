@@ -5,10 +5,6 @@ namespace App\Actions\Finance;
 use App\Models\Product;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Builds sale lines with server-computed line totals and product snapshots.
- * Totals are never taken from the client.
- */
 final class TransactionLines
 {
     public const MAX_AMOUNT = 9_999_999_999_999;

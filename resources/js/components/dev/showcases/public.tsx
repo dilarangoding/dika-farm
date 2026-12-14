@@ -23,7 +23,6 @@ import {
     ViewportFrame,
 } from '@/components/dev/showcase-section';
 
-/** Pieces reused by the page and by the iframe embeds. */
 export function HeaderFixture() {
     return (
         <SiteHeader

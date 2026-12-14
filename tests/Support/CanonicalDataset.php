@@ -10,11 +10,6 @@ use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\User;
 
-/**
- * The canonical dataset of docs/requirements/FINANCIAL_SPECIFICATION.md §4
- * (generation date 2026-12-12). Every figure of the specification is asserted
- * against this data.
- */
 final class CanonicalDataset
 {
     /** @var array<string, Product> */

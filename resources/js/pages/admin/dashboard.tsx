@@ -24,16 +24,6 @@ import {
 import { LinkAction } from '@/components/public/link-action';
 import { AdminLayout, initialsOf } from '@/layouts/admin-layout';
 
-/**
- * Dashboard (route `admin.dashboard`, `/admin`), following Admin ·
- * Dashboard.png: greeting header with two actions, four StatCards, the "Belum
- * lunas" table and two side cards. `greetingName` arrives immediately; the
- * aggregates (`dashboard`) are a deferred prop, so a pulsing skeleton shows
- * until they load. "Tandai lunas" opens the payment dialog prefilled with the
- * outstanding amount. Below `lg` the page shows the mobile composition (Admin
- * Mobile · Ringkasan.png) from `DashboardMobileSections`; both share the same
- * props and dialog state.
- */
 export default function Dashboard({
     greetingName,
     dashboard,

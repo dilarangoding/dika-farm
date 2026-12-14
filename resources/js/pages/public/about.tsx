@@ -7,12 +7,6 @@ import { AboutHighlightsAndProcess } from '@/components/public/about/about-proce
 import { useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 
-/**
- * Tentang Kami (route `about`, `/tentang-kami`; navigation label "Profil &
- * Alur"), desktop first, following Profil & Alur Pembibitan · Desktop.png.
- * Copy and figures are temporary presentation data (about-content.ts); hours
- * come from the shared `site` prop.
- */
 export default function About() {
     const site = useSite();
 

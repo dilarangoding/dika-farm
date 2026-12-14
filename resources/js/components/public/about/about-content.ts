@@ -3,13 +3,6 @@ import sowingIllustration from '../../../../images/nursery-sowing.png';
 import transplantingIllustration from '../../../../images/nursery-transplanting.png';
 import readySeedlingsIllustration from '../../../../images/nursery-ready-seedlings.png';
 
-/**
- * TEMPORARY PRESENTATION DATA for "Tentang Kami" (Profil & Alur Pembibitan.png,
- * Phase 5F). The copy, the three highlight figures ("2007", "3 tahap",
- * "Pulau Jawa") and the process descriptions are design-reference samples, NOT
- * confirmed business facts or statistics. Process images are generated
- * illustrations, not documentary photographs of DikaFarm.
- */
 export const aboutIntro = {
     overline: 'Tentang DikaFarm',
     title: 'Berawal dari hobi, tumbuh jadi pembibitan',
@@ -53,7 +46,6 @@ export const aboutProcess = {
     ],
 } as const;
 
-/** Destinations of this page's actions; "Lihat lokasi kebun" opens the contact page. */
 export const aboutDestinations: { location?: string } = {
     location: contact().url,
 };

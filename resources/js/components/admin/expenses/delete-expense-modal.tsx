@@ -14,11 +14,6 @@ import {
 import { Modal, ModalContent } from '@/components/ui/modal';
 import { Textarea } from '@/components/ui/textarea';
 
-/**
- * "Hapus pengeluaran …?" confirmation (same dialog as the product deletion,
- * a bottom sheet below `lg`) with a required reason. Mount it only while open;
- * `onClose` closes it, `onDeleted` runs after a successful delete.
- */
 export function DeleteExpenseModal({
     expense,
     onClose,

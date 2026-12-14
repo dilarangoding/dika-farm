@@ -1,9 +1,5 @@
-/**
- * Static copy of Lokasi & Kontak · Desktop.png (Phase 5J) plus the neutral
- * wording shown while the public-site configuration has no confirmed value.
- * Business details themselves (numbers, address, hours, handles) are NOT here:
- * they come from the shared `site` prop (config/public-site.ts).
- */
+
+
 export const contactCopy = {
     intro: 'Mampir ke kebun atau tanya dulu lewat WhatsApp. Kami siap membantu memilih bibit.',
     contactsTitle: 'Hubungi kami',
@@ -23,7 +19,6 @@ export const fulfilmentOptions = [
     },
 ] as const;
 
-/** Shown in place of missing configuration (not business data). */
 export const unavailableText = {
     location: 'Lokasi kebun',
     address: 'Alamat belum tersedia',

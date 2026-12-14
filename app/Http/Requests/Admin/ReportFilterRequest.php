@@ -8,9 +8,6 @@ use App\Reports\ReportRange;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * Query parameters shared by the report page and its exports.
- */
 class ReportFilterRequest extends FormRequest
 {
     public function authorize(): bool

@@ -38,7 +38,6 @@ import { AdminLayout } from '@/layouts/admin-layout';
 import { reports } from '@/routes/admin';
 import { exportMethod } from '@/routes/admin/reports';
 
-/** Desktop and secondary figures of the report; a figure the active filter does not apply to shows "–" with a short note. */
 function ReportStatCards({ stats }: { stats: ReportStats }) {
     return (
         <>

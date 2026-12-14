@@ -2,9 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * Derived from the effective paid amount; never stored.
- */
 enum PaymentStatus: string
 {
     case Belum = 'belum';

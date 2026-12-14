@@ -10,14 +10,6 @@ import {
 } from '@/components/ui/dialog';
 import { Modal, ModalContent } from '@/components/ui/modal';
 
-/**
- * "Hapus bibit …?" confirmation (Admin · Konfirmasi Hapus (modal).png; mobile:
- * Katalog · Konfirmasi Hapus (sheet).png, the same dialog as a bottom sheet
- * below `lg`): clay icon, title, consequence text, a Sky info callout
- * suggesting to hide instead, and Batal / Hapus bibit. Confirming calls
- * `onConfirm` (the caller archives the product). Its trigger is the red
- * "Hapus bibit ini dari katalog" link of the edit page.
- */
 export function DeleteProductModal({
     name,
     open,

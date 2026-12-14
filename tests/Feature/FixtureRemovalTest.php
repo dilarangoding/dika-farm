@@ -1,9 +1,5 @@
 <?php
 
-/*
- * Guards the rule "no presentation fixture ships in production code paths":
- * the deleted fixture modules must not be imported by pages or layouts.
- */
 test('no page or layout imports a presentation fixture module', function () {
     $forbidden = ['sample-articles', 'sample-testimonials', 'sample-transactions', 'sample-expenses', 'report-fixtures', 'sample-products'];
     $offenders = [];

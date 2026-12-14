@@ -4,20 +4,10 @@ import { id } from 'react-day-picker/locale';
 import { cn } from '@/lib/utils';
 
 export type CalendarProps = DayPickerProps & {
-    /** Show month navigation. Off by default: the reference shows none. */
+
     showNavigation?: boolean;
 };
 
-/**
- * React DayPicker styled for DikaFarm (Kalender · Tanggal Ambil). Selection
- * mode, selected value, `disabled` matchers, displayed month (`month` /
- * `defaultMonth` / `onMonthChange`), `locale` and `timeZone` are plain
- * DayPicker props; no availability rule is built in. Defaults: Indonesian
- * locale, week starting Monday, no outside days, no navigation controls.
- * With navigation off, month changes by keyboard are disabled too. Cells are
- * 40 px wide and shrink only when the viewport is narrower than 360 px, so a
- * 7-column calendar still fits a popover at 320 px (provisional, no reference).
- */
 export function Calendar({
     showNavigation = false,
     locale = id,

@@ -13,14 +13,6 @@ import { Chip } from '@/components/ui/chip';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 
-/**
- * Search field (300 px), status chips with counts and the month select (208 px,
- * right). The filters are applied by the server; the counts follow the search
- * and the month. Mobile (Admin Mobile · Riwayat Transaksi.png): full-width
- * search, one scrolling row of chips ("Belum" for Belum Dibayar) and the month
- * select below (the final prints the month as plain text; here it is a working
- * filter).
- */
 export function HistoryToolbar({
     query,
     onQueryChange,

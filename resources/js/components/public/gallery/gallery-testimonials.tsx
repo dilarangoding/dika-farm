@@ -2,7 +2,6 @@ import type { TestimonialData } from '@/components/public/content-types';
 import { SectionHeading } from '@/components/public/section-heading';
 import { TestimonialCard } from '@/components/public/testimonial-card';
 
-/** Light Leaf band with white TestimonialCards (392 px, 12 px gaps); a neutral line while there are none. */
 export function GalleryTestimonials({
     testimonials,
 }: {

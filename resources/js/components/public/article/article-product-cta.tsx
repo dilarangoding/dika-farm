@@ -8,10 +8,6 @@ import { SectionMarker } from '@/components/public/section-marker';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import type { ProductCardData } from '@/types/domain';
 
-/**
- * Cream band "Bibit di artikel ini": a 164 px ProductCard next to a short text and two 544 px actions
- * ("Lihat Detail Bibit", "Pesan via WA"), vertically centered, inside the 720 px column. The WhatsApp button is disabled without a valid contact.
- */
 export function ArticleProductCta({
     product,
     heading,

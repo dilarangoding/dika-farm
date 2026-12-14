@@ -5,7 +5,6 @@ import type { TransactionRow } from '@/components/admin/transactions/transaction
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
 
-/** Compact transaction actions shared by the desktop table and mobile cards. */
 export function HistoryRowActions({
     transaction,
     onMarkPaid,

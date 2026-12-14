@@ -2,14 +2,8 @@
 
 return [
 
-    /*
-    | Business timezone. Instants are stored in UTC; business dates (DATE
-    | columns) are Asia/Jakarta calendar dates. All "today" and cutoff logic
-    | goes through App\Support\BusinessDate.
-    */
     'timezone' => 'Asia/Jakarta',
 
-    /* Disk used for uploaded images (products, articles, gallery). */
     'media_disk' => env('DIKAFARM_MEDIA_DISK', 'public'),
 
     'media' => [

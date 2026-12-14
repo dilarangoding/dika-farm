@@ -4,7 +4,6 @@ import { expenses, reports, sales, transactions } from '@/routes/admin';
 
 type BukuKasPage = 'transactions' | 'expenses' | 'reports';
 
-/** The three Buku Kas pages as link tabs (shared by Riwayat, Pengeluaran and Laporan). `active` marks the current page. Short labels below `lg` (Riwayat, Pengeluaran, Laporan). */
 export function BukuKasTabs({
     active,
     className,
@@ -40,7 +39,6 @@ export function BukuKasTabs({
     );
 }
 
-/** Mobile header of the three Buku kas pages: "Buku kas", the "+ Catat" action (Catat penjualan) and the tabs. */
 export function BukuKasMobileHeader({ active }: { active: BukuKasPage }) {
     return (
         <AdminMobileModuleHeader

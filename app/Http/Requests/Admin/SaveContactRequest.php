@@ -59,7 +59,6 @@ class SaveContactRequest extends FormRequest
         ];
     }
 
-    /** Normalized number or null. */
     public function normalizedNumber(): ?string
     {
         return PhoneNumber::normalize($this->input('whatsapp'));

@@ -4,9 +4,6 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * A single required reason (void a payment, void a refund, delete an expense).
- */
 class ReasonRequest extends FormRequest
 {
     public function authorize(): bool

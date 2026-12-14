@@ -11,7 +11,6 @@ import { buttonClassName } from '@/components/ui/button-styles';
 import { AdminLayout } from '@/layouts/admin-layout';
 import { articleCreate } from '@/routes/admin';
 
-/** Artikel (route `admin.articles`, `/admin/artikel`), following Admin · Konten · Artikel.png; `articles` and `counts` come from the server. */
 export default function Articles({
     articles,
     counts,

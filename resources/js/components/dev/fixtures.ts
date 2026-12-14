@@ -1,9 +1,5 @@
-/**
- * Development-only fixtures for the component playground. Everything here is
- * placeholder content: no real contact data, customers or photographs.
- */
 
-/** Fictional, non-routable numbers (never real recipients). */
+
 export const devPhoneA = '6200000000001';
 export const devPhoneB = '6200000000002';
 

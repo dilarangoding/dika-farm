@@ -1,8 +1,4 @@
-/**
- * Calendar-date helpers. Dates are local calendar dates (no UTC conversion), so
- * a picked day never shifts across midnight. No serialization format for APIs
- * or databases is defined here.
- */
+
 
 export type DateRangeValue = { from: Date; to: Date };
 
@@ -16,7 +12,6 @@ export function isSameDay(a: Date | undefined, b: Date | undefined): boolean {
     );
 }
 
-/** e.g. "Senin, 7 Desember 2026" (Indonesian by default). */
 export function formatLongDate(date: Date, locale = 'id-ID'): string {
     return new Intl.DateTimeFormat(locale, {
         weekday: 'long',
@@ -26,7 +21,6 @@ export function formatLongDate(date: Date, locale = 'id-ID'): string {
     }).format(date);
 }
 
-/** e.g. "1 Sep – 30 Nov 2026"; the year is repeated on both ends when they differ. */
 export function formatDateRange(
     range: DateRangeValue,
     locale = 'id-ID',

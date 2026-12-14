@@ -15,10 +15,6 @@ import {
     HeaderFixture,
 } from '@/components/dev/showcases/public';
 
-/**
- * Content of the `?only=<id>` iframe previews (real viewport behavior).
- * Not listed in the navigation.
- */
 export function renderEmbed(id: string): ReactNode {
     const floating = floatingEmbeds();
 

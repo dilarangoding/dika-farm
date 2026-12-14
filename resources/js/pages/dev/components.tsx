@@ -23,11 +23,6 @@ const sections = [
     { id: 'verification', title: 'Verification backlog' },
 ];
 
-/**
- * Development-only component playground (route /dev/components, registered
- * only in the local environment). `?only=<id>` renders one embed without the
- * playground chrome; it is used by the iframe viewport previews.
- */
 export default function Components() {
     const { url } = usePage();
     const only = new URLSearchParams(url.split('?')[1] ?? '').get('only');

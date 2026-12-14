@@ -7,32 +7,23 @@ import { cn } from '@/lib/utils';
 
 export type AdminSidebarProps = {
     groups: readonly AdminNavigationGroup[];
-    /** Line under the logo name, e.g. "Panel admin". */
+
     tagline?: string;
-    /** When set, the logo links here. */
+
     homeHref?: string;
-    /** Account card at the bottom; shown when `accountName` is given. */
+
     accountName?: string;
     accountRole?: string;
-    /** Avatar text, e.g. "PS"; the avatar is omitted without it. */
+
     accountInitials?: string;
-    /** Called by the logout icon button; the button is not rendered without it. No request is made here. */
+
     onLogout?: () => void;
     logoutLabel?: string;
-    /** Accessible name of the navigation landmark. */
+
     navigationLabel?: string;
     className?: string;
 };
 
-/**
- * Desktop administrative sidebar (Komponen Admin, Dashboard and other desktop
- * finals): 248px wide with a right Line border, logo block, grouped navigation
- * (section overlines, 48px items, active = Light Leaf fill with Forest
- * semibold text) and an optional account card. The navigation area scrolls when
- * taller than the available height; give the sidebar a height (e.g. `h-screen`)
- * from the layout. Items, groups, account data and the logout callback come
- * from the consumer; there is no collapse, icon-only mode, submenu or counter.
- */
 export function AdminSidebar({
     groups,
     tagline,

@@ -17,12 +17,6 @@ import type {
 } from '@/components/public/content-types';
 import type { ProductCardData } from '@/types/domain';
 
-/**
- * Homepage (route `home`, `/`), desktop first. Sections in the order of
- * Beranda · Desktop.png; each owns its background, spacing and container.
- * Featured products, featured articles and visible testimonials come from the
- * `featuredProducts`, `articles` and `testimonials` props.
- */
 export default function Home({
     featuredProducts,
     articles,

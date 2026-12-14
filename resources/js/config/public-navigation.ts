@@ -1,22 +1,12 @@
 import type { NavigationItem } from '@/components/public/navigation';
 import { about, articles, catalog, contact, gallery, home } from '@/routes';
 
-/**
- * One public navigation entry. `label` is the header/menu label;
- * `footerLabel` is used only where the footer differs ("Galeri" in the header
- * vs "Galeri & Testimoni" in the footer, per the public finals).
- *
- * `href` stays undefined until the page exists: connecting a page means
- * setting its `href` here, in that page's slicing task. Entries without an
- * `href` are not rendered by PublicLayout (no `#` links, no dead routes).
- */
 export type PublicNavigationEntry = {
     label: string;
     footerLabel?: string;
     href?: string;
 };
 
-/** Labels and order as shown in the header of every public desktop final. */
 export const publicNavigation: readonly PublicNavigationEntry[] = [
     { label: 'Beranda', href: home().url },
     { label: 'Katalog Bibit', href: catalog().url },
@@ -32,12 +22,6 @@ function pathOf(url: string): string {
     return path === '' ? '/' : path;
 }
 
-/**
- * An entry is active when the current path equals its path or lies below it
- * (`/katalog` is active on `/katalog/abc`). Unresolved: whether a detail page
- * with a different path prefix belongs to a section (e.g. a product under
- * "Katalog Bibit"); decide when real routes exist.
- */
 function isActivePath(href: string, currentPath: string): boolean {
     const hrefPath = pathOf(href);
     const path = pathOf(currentPath);

@@ -4,7 +4,6 @@ import { productDetailHref } from '@/components/public/product-presentation';
 import { catalog } from '@/routes';
 import type { OrderProductOption } from '@/types/domain';
 
-/** Cream band with a centered 640 px column: breadcrumb, h1 and intro text (Formulir final, 81–243). */
 export function OrderIntro({
     product,
 }: {

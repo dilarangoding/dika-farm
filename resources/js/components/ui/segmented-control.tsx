@@ -15,17 +15,11 @@ export type SegmentedControlProps = Omit<
     options: readonly SegmentedControlOption[];
     value: string;
     onChange: (value: string) => void;
-    /** Radio group name for form submission; generated when omitted. */
+
     name?: string;
     disabled?: boolean;
 };
 
-/**
- * Single-choice value selector (a styled native radio group, not content
- * tabs): arrow keys move the selection, Tab enters/leaves the group. Provide
- * an accessible name with `aria-label` or `aria-labelledby`. Controlled only.
- * Options come from the consumer (Segmen · Periode Laporan).
- */
 export function SegmentedControl({
     options,
     value,

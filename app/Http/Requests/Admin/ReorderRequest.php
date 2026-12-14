@@ -4,9 +4,6 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * Ordered list of record ids (contacts, product images, gallery photos).
- */
 class ReorderRequest extends FormRequest
 {
     public function authorize(): bool

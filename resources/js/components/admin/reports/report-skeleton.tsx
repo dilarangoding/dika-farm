@@ -1,4 +1,4 @@
-/** Pulsing placeholder of the deferred `report` prop: stat cards, the chart with the recap, and the breakdown table. */
+
 export function ReportSkeleton() {
     return (
         <div

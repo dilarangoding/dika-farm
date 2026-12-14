@@ -6,7 +6,6 @@ import { Chip } from '@/components/ui/chip';
 import { Input } from '@/components/ui/input';
 import { home } from '@/routes';
 
-/** Cream band: breadcrumb, h1, line, search field and category chips (Daftar Artikel final, 81–345; same composition as the catalog intro). */
 export function ArticleListingIntro({
     query,
     onQueryChange,

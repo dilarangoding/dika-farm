@@ -7,7 +7,6 @@ import type {
 
 const bodyText = 'text-body text-content-muted lg:text-body-lg';
 
-/** Inline content of a block: text nodes with the bold and italic marks. Nothing is injected as HTML. */
 function Inline({ nodes }: { nodes: readonly ArticleNode[] | undefined }) {
     return (
         <>

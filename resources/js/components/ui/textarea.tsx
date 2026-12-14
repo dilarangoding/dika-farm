@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 
 export type TextareaProps = ComponentProps<'textarea'>;
 
-/** Native textarea sharing the Input field styling. Height follows `rows`. */
 export function Textarea({ className, ...props }: TextareaProps) {
     return (
         <textarea

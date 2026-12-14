@@ -4,11 +4,6 @@ namespace App\Support;
 
 use Illuminate\Validation\ValidationException;
 
-/**
- * Structured article body (ProseMirror-style JSON). Only whitelisted nodes,
- * marks and attributes are accepted; everything else is rejected, never
- * sanitized silently. Image paths must live under articles/.
- */
 final class ArticleDocument
 {
     private const BLOCKS = ['paragraph', 'heading', 'bulletList', 'orderedList', 'blockquote', 'image'];

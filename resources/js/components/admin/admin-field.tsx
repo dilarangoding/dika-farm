@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 
-/** Label, control and muted helper of the administrative forms (label 14 semibold, 8 px to the control, helper caption; a validation `error` replaces the helper in the error colour). */
 export function AdminField({
     id,
     label,
@@ -11,11 +10,11 @@ export function AdminField({
     className,
     children,
 }: {
-    /** `id` of the control the label points at; omit for groups labelled elsewhere. */
+
     id?: string;
     label: string;
     helper?: ReactNode;
-    /** Server validation message; replaces the helper while present. */
+
     error?: string;
     className?: string;
     children: ReactNode;
@@ -41,7 +40,6 @@ export function AdminField({
     );
 }
 
-/** A row with a title, a muted description and a Switch on the right (Tampilan di website, Pengaturan terbit …). */
 export function AdminToggleRow({
     id,
     title,

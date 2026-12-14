@@ -4,28 +4,20 @@ import type { StatusBadgeProps } from '@/components/shared/status-badge';
 import { cn } from '@/lib/utils';
 
 export type ProductCardProps = {
-    /** Destination of the whole card (e.g. the product detail). Without it the card renders as a plain, non-interactive block (destination not available yet). */
+
     href?: string;
     imageSrc: string;
-    /** Describe the photo, or pass "" if it is purely decorative. */
+
     imageAlt: string;
-    /** Overline, e.g. the product category. */
+
     category: string;
     name: string;
-    /** Already formatted for display, e.g. "Rp5.000 / polybag". */
+
     price: string;
     availability: StatusBadgeProps<'availability'>['status'];
     className?: string;
 };
 
-/**
- * Catalog product card (Sistem Visual §04 "Kartu produk", Katalog, Beranda):
- * a single link around a 140px-high cover image and a 12px-padded body with
- * category overline, name, price and availability badge. The same component
- * serves the 2-column mobile grid and the wider desktop columns (the card
- * fills its grid cell; image height stays 140). Presentation only: no price
- * or stock logic, no nested interactive elements.
- */
 export function ProductCard({
     href,
     imageSrc,

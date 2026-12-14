@@ -27,7 +27,6 @@ const statusChips: readonly { value: StatusFilter; label: string }[] = [
     { value: 'draft', label: 'Draf' },
 ];
 
-/** "6 Desember 2026" for a published article, "Belum terbit" for a draft. */
 function publishedText(row: AdminArticleRow): string {
     return row.status === 'published' && row.publishedOn
         ? formatIsoMedium(row.publishedOn)
@@ -37,14 +36,6 @@ function publishedText(row: AdminArticleRow): string {
 const deleteButtonClasses =
     'grid size-10 cursor-pointer place-items-center rounded-full text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error';
 
-/**
- * Toolbar and article table of the Artikel listing (search by title, status
- * chips with counts from the server). Each row has an edit pencil to the editor
- * and a delete button that opens a confirmation Modal. The view counter was
- * never approved, so the "Dibaca" column shows "–". Below `lg` the rows become
- * one card of article rows (Admin Mobile · Artikel.png: photo, title,
- * "category · date", status badge) with the same two actions.
- */
 export function ArticleList({
     articles,
     counts,

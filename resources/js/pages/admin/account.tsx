@@ -13,12 +13,6 @@ import {
 } from '@/actions/App/Http/Controllers/Admin/AccountController';
 import type { AuthUser } from '@/types/domain';
 
-/**
- * Akun (route `admin.account`): profile (name, email) and password change.
- * No design reference exists; it composes the existing admin card, field and
- * input patterns. Changing the email or the password requires the current
- * password; the password change signs out the other sessions.
- */
 export default function Account({ user }: { user: AuthUser }) {
     const profile = useForm({
         name: user.name,

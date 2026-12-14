@@ -1,7 +1,6 @@
 import { Clock } from 'lucide-react';
 import { LinkAction } from '@/components/public/link-action';
 
-/** Cream service-hours panel (88 px high) with the "Lihat lokasi kebun" action. Hours come from the public-site config. */
 export function AboutHours({
     hours,
     locationHref,

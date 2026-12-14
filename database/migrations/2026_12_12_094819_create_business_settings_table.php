@@ -36,7 +36,6 @@ return new class extends Migration
             DB::statement('ALTER TABLE business_settings ADD CONSTRAINT business_settings_quantity_step CHECK (order_quantity_step >= 1)');
         }
 
-        // The single, empty settings row. No presentation fixture data is seeded.
         DB::table('business_settings')->insert(['id' => 1, 'created_at' => now(), 'updated_at' => now()]);
     }
 

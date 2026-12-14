@@ -5,13 +5,13 @@ export type StatCardTone = 'default' | 'highlight';
 
 export type StatCardProps = Omit<ComponentProps<'div'>, 'children'> & {
     label: string;
-    /** Presentation-ready value, e.g. "Rp18.450.000". Nothing is calculated or formatted here. */
+
     value: string;
-    /** Supporting line, e.g. a comparison note. Plain text; there is no trend indicator. */
+
     description?: string;
-    /** Icon element shown in a tile on desktop (hidden on mobile, as in the designs). */
+
     icon?: ReactNode;
-    /** `highlight` is the Forest-filled card used for the key figure. */
+
     tone?: StatCardTone;
 };
 
@@ -33,14 +33,6 @@ const toneClasses: Record<
     },
 };
 
-/**
- * Statistic card (Komponen Admin; Dashboard, Laporan Keuangan and Ringkasan
- * finals). One component for both presentations: from `lg` it is the 20px-
- * padded desktop card (body label, `text-h1` value, 36px icon tile); below it
- * the compact 16px-padded card (caption label, bold value, no icon). The card
- * fills its grid cell; the page controls grid placement. The consumer passes
- * ready-to-show strings; there are no calculations, trend logic or formats.
- */
 export function StatCard({
     label,
     value,

@@ -9,10 +9,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Voids a mistakenly recorded refund. Effective paid rises by the refund
- * amount, so it must still fit within the transaction total.
- */
 class VoidRefund
 {
     /**

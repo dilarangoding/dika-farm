@@ -4,7 +4,6 @@ import type { GalleryFilter } from '@/components/public/gallery/gallery-content'
 import { Chip } from '@/components/ui/chip';
 import { home } from '@/routes';
 
-/** Cream band: breadcrumb, h1, intro line and category chips (Galeri final, 81–277). */
 export function GalleryIntro({
     filter,
     onFilterChange,

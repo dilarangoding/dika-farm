@@ -9,13 +9,9 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // Local development convenience only. No account is ever seeded
-        // elsewhere; production accounts come from `dikafarm:create-admin`.
+
         if (! app()->isLocal()) {
             return;
         }

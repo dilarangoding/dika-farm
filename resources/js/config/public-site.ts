@@ -6,66 +6,52 @@ import { home } from '@/routes';
 import type { SharedSite } from '@/types/domain';
 import { buildWhatsAppUrl, isValidWhatsAppPhone } from '@/lib/whatsapp';
 
-/**
- * Content of the shared public shell that is not navigation. Built from the
- * server-provided `site` shared prop (SharedSite, BusinessSettings) by
- * `toPublicSiteContent`; the layout, header, footer and contact/about pages
- * read it through `useSite()`. Empty brand copy uses the approved design
- * reference; other missing values keep their unavailable state (never a fake link).
- * The development playground passes its own local fixtures (components/dev/fixtures.ts).
- */
 export type PublicSiteContent = {
-    /** Destination of the logo links (the Beranda page), once it exists. */
+
     homeHref?: string;
-    /** Line under the header logo. */
+
     tagline?: string;
-    /** Blurb under the footer logo. */
+
     description?: string;
-    /** Name of the garden/pickup location (e.g. the place pickups happen at). */
+
     locationName?: string;
-    /** Single-line address of that location (contact page, order form). */
+
     address?: string;
-    /** Opening hours as display text (contact page, about page). */
+
     hours?: string;
-    /** Confirmed directions/maps destination; actions that use it stay disabled while it is missing. */
+
     directionsUrl?: string;
-    /** Bottom band text. Required by SiteFooter; empty renders an empty band. */
+
     copyright: string;
-    /** Prefilled WhatsApp message. */
+
     whatsAppMessage?: string;
-    /**
-     * VERIFIED WhatsApp destinations (actionable). The floating button uses all
-     * valid ones (one = direct link, several = chooser); the header button uses
-     * the first valid. Empty until confirmed: the controls then stay visible but
-     * unavailable.
-     */
+
     contacts: readonly FloatingWhatsAppContact[];
-    /** DISPLAY-ONLY contacts of the finals (name, number as text, role). Never used to build a link. */
+
     displayContacts: readonly PublicDisplayContact[];
-    /** Footer social buttons and contact cards; an entry without `href` is shown as a non-interactive element. */
+
     socialLinks: readonly {
         platform: 'instagram' | 'whatsapp';
-        /** Verified destination; leave empty until confirmed. */
+
         href?: string;
-        /** Display text for contact cards, e.g. the account name. */
+
         handle?: string;
-        /** Optional second line for contact cards. */
+
         description?: string;
     }[];
-    /** Footer text columns (contact, address, hours …), lines as plain text. The Menu column comes from the navigation. */
+
     footerColumns: readonly { title: string; lines: readonly string[] }[];
 };
 
 export type PublicDisplayContact = {
     name: string;
-    /** Number exactly as displayed ("0813 2735 7697"); text only. */
+
     phone: string;
     role: string;
 };
 
 const unavailableLine = 'Belum tersedia';
 
-/** Maps shared settings to shell content, retaining reference brand copy when empty. */
 export function toPublicSiteContent(
     site: SharedSite | null | undefined,
 ): PublicSiteContent {

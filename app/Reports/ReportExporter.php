@@ -7,9 +7,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
-/**
- * CSV and PDF renderings of the same report data the page shows.
- */
 final class ReportExporter
 {
     /**
@@ -91,7 +88,6 @@ final class ReportExporter
         ];
     }
 
-    /** Formula-injection guard for text cells; numbers are written raw. */
     private static function guard(string $value): string
     {
         return $value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true) ? "'".$value : $value;

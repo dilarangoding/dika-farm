@@ -3,7 +3,6 @@ import { ArrowDown, ArrowUp, Pencil, Trash2 } from 'lucide-react';
 const iconButtonClasses =
     'grid size-10 cursor-pointer place-items-center rounded-full text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50';
 
-/** Move up / move down / edit / delete buttons of a gallery photo or testimonial (reordering persists through its own route, so it is disabled while a request runs). */
 export function RowActions({
     subject,
     isFirst,
@@ -13,7 +12,7 @@ export function RowActions({
     onEdit,
     onDelete,
 }: {
-    /** Accessible subject of the labels, e.g. `foto "Penyiraman pagi"`. */
+
     subject: string;
     isFirst: boolean;
     isLast: boolean;

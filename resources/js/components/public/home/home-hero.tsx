@@ -9,13 +9,6 @@ const highlightIcons = {
     truck: Truck,
 } as const;
 
-/**
- * Hero (Beranda final: 720 px high band directly under the header). The photo
- * is an optional slot (the page passes the supplied image; without `imageSrc`
- * the band is plain Forest Deep). The
- * scrim keeps the text legible over a photograph (Estimated strength). Content
- * sits at the bottom of the band.
- */
 export function HomeHero({
     imageSrc,
     catalogHref,
@@ -24,7 +17,7 @@ export function HomeHero({
 }: {
     imageSrc?: string;
     catalogHref?: string;
-    /** Contact for "Tanya via WhatsApp"; without a valid one the button is shown disabled. */
+
     whatsAppPhone?: string;
     whatsAppMessage?: string;
 }) {

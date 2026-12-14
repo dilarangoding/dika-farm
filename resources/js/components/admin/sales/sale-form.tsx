@@ -29,7 +29,6 @@ import type {
 import { Callout } from '@/components/ui/callout';
 import { Input } from '@/components/ui/input';
 
-/** Fields that have their own place in the form; any other server message is listed at the top. */
 const knownErrorKeys = new Set([
     'submission_token',
     'transaction_date',
@@ -87,7 +86,6 @@ function initialData(
     };
 }
 
-/** Payload of each mode: the exact fields the Form Requests accept. Totals and statuses are never sent. */
 function payloadOf(
     mode: SaleFormMode,
     data: SaleFormData,
@@ -134,14 +132,6 @@ function payloadOf(
     };
 }
 
-/**
- * One responsive form for "Catat penjualan baru" (`create`), "Ubah transaksi"
- * (`edit`, no active payments: everything editable) and the correction of a
- * transaction with payments (`correct`: reason, date, delivery charge and
- * lines only). The cards and the summary share this state, so a viewport
- * change never resets anything. The server computes every total and status;
- * the summary only previews arithmetic.
- */
 export function SaleForm({
     mode,
     products,

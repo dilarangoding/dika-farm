@@ -3,12 +3,6 @@ import { expenseCategoryTone } from '@/components/admin/expenses/expense-types';
 import type { ExpenseSummary } from '@/components/admin/expenses/expense-types';
 import { formatRupiah } from '@/lib/currency';
 
-/**
- * "Total pengeluaran <bulan>": amount, record count, a proportional stacked bar
- * and the per-category legend, all from the server summary (the same query as
- * the table). On mobile the legend is a full-width list (dot, name, amount at
- * the right).
- */
 export function ExpenseSummaryCard({ summary }: { summary: ExpenseSummary }) {
     return (
         <AdminCard aria-labelledby="expense-total-title">

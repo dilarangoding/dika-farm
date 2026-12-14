@@ -11,14 +11,6 @@ import type { TransactionRow } from '@/components/admin/transactions/transaction
 import { StatusBadge } from '@/components/shared/status-badge';
 import { formatRupiah } from '@/lib/currency';
 
-/**
- * Mobile composition of Riwayat transaksi (Admin Mobile · Riwayat
- * Transaksi.png): a month line with the count, then one card per transaction
- * (buyer and total, items, "date · receiving", payment and order badges).
- * Shown below `lg` instead of the table. The card opens the transaction
- * detail; a separate "Tandai lunas" button (the Tandai lunas sheet) appears
- * while something is outstanding.
- */
 export function HistoryCards({
     transactions,
     total,

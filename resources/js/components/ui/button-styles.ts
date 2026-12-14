@@ -19,10 +19,6 @@ const variantClasses: Record<ButtonVariant, string> = {
     link: 'px-0 text-forest focus-visible:outline-forest',
 };
 
-/**
- * Class names for the Button look. Use it on elements that must keep link
- * semantics (for example an Inertia `<Link>`), so navigation is not a `<button>`.
- */
 export function buttonClassName(
     variant: ButtonVariant = 'primary',
     className?: string,

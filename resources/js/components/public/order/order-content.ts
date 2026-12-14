@@ -2,7 +2,6 @@ import { formatLongDate } from '@/lib/date';
 import { formatRupiah } from '@/lib/currency';
 import type { OrderProductOption, OrderQuantityRules } from '@/types/domain';
 
-/** Receiving methods of the final ("Metode Penerimaan"). */
 export type ReceivingMethod = 'pickup' | 'delivery';
 
 export const receivingMethods: readonly {
@@ -22,7 +21,6 @@ export const receivingMethods: readonly {
     },
 ];
 
-/** Static copy of the final. The "Rp500.000" example of the final is not copied: the estimate is computed from the sample price. */
 export const orderCopy = {
     intro: 'Isi data di bawah, lalu pesan terbuka otomatis di WhatsApp DikaFarm. Tanpa daftar akun, data tidak disimpan di website.',
     nameHelper: 'Nama dipakai di pesan WhatsApp.',
@@ -33,11 +31,6 @@ export const orderCopy = {
     footnote: 'Pembayaran dan ongkos kirim disepakati langsung di WhatsApp.',
 } as const;
 
-/**
- * Recipient cards shown while no WhatsApp contact is configured: the group keeps
- * its place and composition, but the cards are disabled, never selected and
- * carry no number or link (neutral wording, not business data).
- */
 export const unavailableRecipients = [
     { label: 'Kontak WhatsApp', description: 'Belum tersedia' },
     { label: 'Kontak WhatsApp', description: 'Belum tersedia' },
@@ -53,13 +46,11 @@ export type OrderValues = {
     notes: string;
 };
 
-/** Message templates from the business settings; null = the built-in wording. */
 export type OrderMessageTemplates = {
     orderMessageTemplate: string | null;
     openingMessageTemplate: string | null;
 };
 
-/** Display estimate: quantity × unit price (informational, not a price rule). */
 export function estimateTotal(
     product: OrderProductOption,
     quantity: number,
@@ -67,7 +58,6 @@ export function estimateTotal(
     return formatRupiah(product.price * quantity);
 }
 
-/** Inline error of the quantity field, or null when the quantity satisfies the rules. */
 export function validateQuantity(
     quantity: number,
     rules: OrderQuantityRules,

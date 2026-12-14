@@ -6,7 +6,6 @@ import {
 
 const icons = { pickup: Store, delivery: Truck } as const;
 
-/** Cream band "Ambil atau kirim bibit": two white information cards (594 px, 12 px gap). Static; no actions in the final. */
 export function ContactFulfilment() {
     return (
         <div className="bg-surface-alt">

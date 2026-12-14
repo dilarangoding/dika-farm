@@ -12,7 +12,6 @@ import type { TransactionRow } from '@/components/admin/transactions/transaction
 import { StatusBadge } from '@/components/shared/status-badge';
 import { formatRupiah } from '@/lib/currency';
 
-/** Payment badge of a row: the derived status, or "Dibatalkan" for a cancelled transaction. */
 export function RowPaymentBadge({ row }: { row: TransactionRow }) {
     return row.paymentStatus === null || row.orderStatus === 'dibatalkan' ? (
         <StatusBadge domain="payment" status="Dibatalkan" />
@@ -24,11 +23,6 @@ export function RowPaymentBadge({ row }: { row: TransactionRow }) {
     );
 }
 
-/**
- * Transaction table of Riwayat transaksi. A row opens the transaction detail
- * (the buyer name is the real link; clicking elsewhere on the row does the
- * same). "Tandai lunas" appears while something is outstanding.
- */
 export function HistoryTable({
     transactions,
     onMarkPaid,

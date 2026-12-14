@@ -7,12 +7,6 @@ import { ContactLocation } from '@/components/public/contact/contact-location';
 import { useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 
-/**
- * Lokasi & Kontak (route `contact`, `/kontak`; navigation label "Lokasi &
- * Kontak"), desktop first, following Lokasi & Kontak · Desktop.png. All
- * business details come from the shared `site` prop; missing ones keep the layout with
- * neutral, non-interactive states. The final has no contact form.
- */
 export default function Contact() {
     const site = useSite();
 

@@ -3,33 +3,24 @@ import { Logo } from '@/components/shared/logo';
 import { cn } from '@/lib/utils';
 
 export type SiteFooterSocialLink = {
-    /** Accessible name, e.g. "Instagram". */
+
     label: string;
-    /** A link without an href is still drawn (the approved composition keeps both icons) but as a non-interactive element with an "unavailable" accessible name. */
+
     href?: string;
-    /** Icon element, e.g. `<InstagramIcon className="size-5" />`. */
+
     icon: ReactNode;
 };
 
 export type SiteFooterProps = Omit<ComponentProps<'footer'>, 'children'> & {
-    /** Short blurb under the logo. */
+
     description?: string;
     socialLinks?: readonly SiteFooterSocialLink[];
-    /** Text of the bottom band, e.g. "© 2026 DikaFarm · Cilongok, Banyumas". */
+
     copyright: string;
-    /** `SiteFooterColumn`s (contact, address, hours, menu …). */
+
     children?: ReactNode;
 };
 
-/**
- * Public site footer (Komponen Halaman Publik): Cream area with the logo,
- * blurb, social buttons and consumer-supplied columns, then a Forest Deep
- * copyright band. Mobile: brand block, then a 2-column grid of columns;
- * desktop (`lg`): brand in 4 of 12 columns and the columns in 4 × 2. All
- * business content (contact, address, hours, links, social URLs) comes from
- * the consumer. Social buttons without a verified `href` stay visible as inert
- * icons (the approved footer always shows both).
- */
 export function SiteFooter({
     description,
     socialLinks = [],

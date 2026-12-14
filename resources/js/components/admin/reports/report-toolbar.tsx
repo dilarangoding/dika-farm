@@ -26,7 +26,6 @@ import { formatMediumDate } from '@/lib/date';
 import type { DateRangeValue } from '@/lib/date';
 import type { PaymentStatus } from '@/types/domain';
 
-/** A change of the filters; the page turns the merged result into one `router.get`. */
 export type ReportFilterChange = Partial<ReportFilters>;
 
 const allValue = 'all';
@@ -34,7 +33,6 @@ const allValue = 'all';
 const addDays = (date: Date, days: number): Date =>
     new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
-/** Quick ranges of the custom popover, relative to the business "today". */
 function rangePresets(): DateRangePreset[] {
     const today = parseIsoDate(businessToday());
 
@@ -61,14 +59,12 @@ function rangePresets(): DateRangePreset[] {
     ];
 }
 
-/** Options of the month Select: the last 24 months plus the active one. */
 function monthOptions(active: string): { value: string; label: string }[] {
     return monthChoices(businessToday().slice(0, 7), active, 24).map(
         (month) => ({ value: month, label: formatMonthLabel(month) }),
     );
 }
 
-/** Options of the year Select: this year and the five before, plus the active one. */
 function yearOptions(active: string): { value: string; label: string }[] {
     const current = Number(businessToday().slice(0, 4));
     const years = Array.from({ length: 6 }, (_, offset) =>
@@ -92,11 +88,6 @@ function productOptions(
     ];
 }
 
-/**
- * The control that picks the period's date: a DatePicker for daily and weekly
- * (any day of the week), a month Select, a year Select, or the
- * DateRangePopover for "Kustom". It only reports the change.
- */
 export function ReportDateControl({
     filters,
     onChange,
@@ -180,11 +171,6 @@ function parsePayment(value: string): PaymentStatus | null {
     return value === allValue ? null : (value as PaymentStatus);
 }
 
-/**
- * Period segments, the period's date control, and the two filters on the
- * right. Every change is reported to the page, which asks the server for the
- * new report.
- */
 export function ReportToolbar({
     filters,
     products,

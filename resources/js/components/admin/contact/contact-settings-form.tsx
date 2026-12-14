@@ -9,7 +9,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { AdminBusinessSettings, AdminContact } from '@/types/domain';
 
-/** Save payload of the settings form (the field names of `UpdateBusinessSettingsRequest`); quantities are typed as text, `''` max = unlimited. */
 export type ContactSettingsData = {
     tagline: string;
     description: string;
@@ -27,7 +26,6 @@ export type ContactSettingsData = {
     order_quantity_step: string;
 };
 
-/** Inertia form of the page; lives in the page so its header can submit it. */
 export function useContactSettingsForm(settings: AdminBusinessSettings) {
     return useForm<ContactSettingsData>({
         tagline: settings.tagline ?? '',
@@ -56,16 +54,6 @@ export type ContactSettingsFormState = ReturnType<
 
 const digitsOnly = (value: string): string => value.replace(/\D/g, '');
 
-/**
- * Cards of Pengaturan kontak: Nomor WhatsApp (managed contacts + opening
- * message), Alamat dan jam buka, Tentang DikaFarm, Titik lokasi di peta, Media
- * sosial and Pesanan lewat WhatsApp (order message and the public quantity
- * rules). Fields bind to the Inertia `form` (PUT admin.contactSettings.update,
- * submitted from the page header or the mobile button); the contacts save on
- * their own. Below `lg` (Admin Mobile · Pengaturan Kontak.png) the two columns
- * dissolve into one stack in the same card order and a full-width "Simpan
- * perubahan" ends the form.
- */
 export function ContactSettingsForm({
     form,
     contacts,

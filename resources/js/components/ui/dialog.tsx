@@ -3,23 +3,10 @@ import { X } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Shared Radix Dialog parts for Modal and BottomSheet. One `Dialog` root owns
- * the open state (controlled `open`/`onOpenChange`, or uncontrolled), so the
- * same state can later drive either presentation. Radix provides the focus
- * trap, focus restoration, Escape, outside-click dismissal and scroll lock;
- * dismissal is configurable through the content's `onEscapeKeyDown` and
- * `onInteractOutside` (call `event.preventDefault()`). Provide a
- * `DialogTitle` and a `DialogDescription` (or `aria-describedby={undefined}`).
- */
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 
-/**
- * Backdrop. Scrim color is Estimated: Forest Deep at 70% fits the pixels of
- * the final designs exactly, but the design system does not specify it.
- */
 export function DialogOverlay({
     className,
     ...props
@@ -66,7 +53,6 @@ export function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
     );
 }
 
-/** Icon-only close button (the design places an X at the top right of some overlays). */
 export function DialogCloseButton({
     className,
     'aria-label': ariaLabel = 'Tutup',

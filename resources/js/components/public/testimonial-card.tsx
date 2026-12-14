@@ -4,11 +4,11 @@ import { cn } from '@/lib/utils';
 export type TestimonialCardProps = {
     quote: string;
     name: string;
-    /** Supporting line, e.g. "Petani kopi · Purwokerto". */
+
     description?: string;
-    /** Number of filled stars (1–5); no stars are shown when omitted. */
+
     rating?: number;
-    /** Avatar text; defaults to the first letters of the first two words of `name`. */
+
     initials?: string;
     ratingLabel?: string;
     className?: string;
@@ -23,13 +23,6 @@ function getInitials(name: string): string {
         .join('');
 }
 
-/**
- * Customer quote card (Komponen Halaman Publik; Beranda, Galeri & Testimoni):
- * optional stars, quote, avatar with initials, name and supporting line. The
- * default background is Cream (as in the component sheet); pass
- * `className="bg-surface"` where the designs place it on a tinted section.
- * Content is entirely supplied by the consumer.
- */
 export function TestimonialCard({
     quote,
     name,

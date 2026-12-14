@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { triggerClasses } from '@/components/ui/trigger-styles';
 
 export type SelectOption = {
-    /** Must not be an empty string (Radix reserves it for clearing). */
+
     value: string;
     label: string;
     disabled?: boolean;
@@ -13,16 +13,16 @@ export type SelectOption = {
 
 export type SelectProps = {
     options: readonly SelectOption[];
-    /** Controlled value; use `defaultValue` for uncontrolled usage. */
+
     value?: string;
     defaultValue?: string;
     onValueChange?: (value: string) => void;
     placeholder?: string;
-    /** Optional leading icon in the trigger (e.g. a calendar). */
+
     icon?: ReactNode;
-    /** Trailing chevron; defaults to true. Hide it only where a design shows a chevron-less trigger (Katalog "Status" filter). */
+
     showChevron?: boolean;
-    /** Submitted with native forms (Radix renders a hidden native select). */
+
     name?: string;
     required?: boolean;
     disabled?: boolean;
@@ -34,12 +34,6 @@ export type SelectProps = {
     className?: string;
 };
 
-/**
- * Value selector on Radix Select (a listbox, not an action menu). Opens with
- * click/Enter/Space/arrows, typeahead, Escape closes, outside click dismisses,
- * the panel matches the trigger width and flips at viewport edges.
- * Options come from the consumer.
- */
 export function Select({
     options,
     value,

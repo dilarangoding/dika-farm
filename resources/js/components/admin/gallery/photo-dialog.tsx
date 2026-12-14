@@ -28,12 +28,6 @@ type PhotoFormData = {
 
 const acceptedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
-/**
- * "Unggah foto" (`photo` is `null`) and "Ubah foto" dialog (a bottom sheet
- * below `lg`). Uploading sends the image with caption, category and visibility
- * (multipart); editing sends the three text fields only, because the server
- * does not accept a new image for an existing photo. Mount it only while open.
- */
 export function PhotoDialog({
     photo,
     categories,

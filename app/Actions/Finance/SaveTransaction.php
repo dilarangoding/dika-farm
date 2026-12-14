@@ -11,13 +11,8 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Creates and edits transactions. Items, line totals, the total and every
- * status are computed here; nothing financial is read from the client.
- */
 class SaveTransaction
 {
-    /** Fields an ordinary edit may change when the transaction already has payments. */
     private const UNPROTECTED = ['buyer_name', 'buyer_phone', 'receiving_method', 'delivery_address', 'scheduled_date', 'order_status', 'note'];
 
     public function __construct(private readonly RecordPayment $recordPayment) {}

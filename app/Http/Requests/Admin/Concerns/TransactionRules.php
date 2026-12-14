@@ -9,10 +9,6 @@ use App\Support\PhoneNumber;
 use Closure;
 use Illuminate\Validation\Rule;
 
-/**
- * Shared validation pieces for sales, edits and corrections. Totals and
- * statuses are never validated from the client because they are never read.
- */
 trait TransactionRules
 {
     /**

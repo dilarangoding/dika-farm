@@ -2,13 +2,8 @@
 
 namespace App\Support;
 
-/**
- * Normalizes and formats WhatsApp numbers. Stored form: digits only,
- * international, no "+" (e.g. 6281327357697).
- */
 final class PhoneNumber
 {
-    /** Returns the normalized number, or null when the input is not valid. */
     public static function normalize(?string $input): ?string
     {
         if ($input === null) {
@@ -53,7 +48,6 @@ final class PhoneNumber
         return self::normalize($input) !== null;
     }
 
-    /** Human display, e.g. 6281327357697 → 0813 2735 7697. */
     public static function display(?string $normalized): ?string
     {
         if ($normalized === null || $normalized === '') {

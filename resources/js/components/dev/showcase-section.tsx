@@ -3,7 +3,6 @@ import type { ReactNode, SyntheticEvent } from 'react';
 import { Chip } from '@/components/ui/chip';
 import { cn } from '@/lib/utils';
 
-/** One group of the playground (anchor target of the navigation). */
 export function ShowcaseSection({
     id,
     title,
@@ -12,7 +11,7 @@ export function ShowcaseSection({
 }: {
     id: string;
     title: string;
-    /** Source files/docs this group demonstrates. */
+
     reference?: string;
     children: ReactNode;
 }) {
@@ -29,7 +28,6 @@ export function ShowcaseSection({
     );
 }
 
-/** A labelled example: name, notes, live preview and an optional code snippet. */
 export function Example({
     title,
     notes,
@@ -38,7 +36,7 @@ export function Example({
     children,
 }: {
     title: string;
-    /** Specification notes / known limitations to check by hand. */
+
     notes?: string;
     code?: string;
     className?: string;
@@ -74,11 +72,6 @@ export function Example({
 
 export const viewportWidths = [320, 375, 390, 768, 1024, 1440] as const;
 
-/**
- * Real viewport preview: an iframe of this same page in `?only=<embedId>`
- * mode, so viewport-based Tailwind breakpoints react to the iframe width.
- * (A narrow `div` would not trigger media queries.)
- */
 export function ViewportFrame({
     embedId,
     height = 520,

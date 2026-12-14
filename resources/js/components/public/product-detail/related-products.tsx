@@ -2,7 +2,6 @@ import { ProductCard } from '@/components/public/product-card';
 import { toProductCardProps } from '@/components/public/product-presentation';
 import type { ProductCardData } from '@/types/domain';
 
-/** "Bibit lain yang mungkin cocok": 300 px ProductCards with 12 px gaps; the server picks the related products. Nothing is rendered without any. */
 export function RelatedProducts({
     products,
 }: {

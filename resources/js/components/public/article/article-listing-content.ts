@@ -1,10 +1,5 @@
 import type { ArticleCardData } from '@/components/public/content-types';
 
-/**
- * Article listing controls (Daftar Artikel · Desktop.png): "Semua" plus the
- * fixed article categories of the backend (`ArticleCategory`). Filtering is
- * client-side: title contains the query (case-insensitive) and exact category match.
- */
 export const articleCategoryFilters = [
     'Semua',
     'Panduan tanam',

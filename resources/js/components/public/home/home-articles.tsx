@@ -3,7 +3,6 @@ import { toArticleCardProps } from '@/components/public/article/article-presenta
 import type { ArticleCardData } from '@/components/public/content-types';
 import { SectionHeading } from '@/components/public/section-heading';
 
-/** The featured published articles (at most two) as ArticleCards linking to their detail pages; a neutral line while there are none. */
 export function HomeArticles({
     articles,
 }: {

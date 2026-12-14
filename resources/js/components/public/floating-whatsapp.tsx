@@ -8,20 +8,20 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
 
 export type FloatingWhatsAppContact = {
-    /** Name shown in the chooser, e.g. a person or team. */
+
     label: string;
-    /** Number in international format (contract in lib/whatsapp.ts). */
+
     phone: string;
-    /** Optional extra line, e.g. the number as it should be displayed. */
+
     description?: string;
 };
 
 export type FloatingWhatsAppProps = {
-    /** Chat destinations supplied by the app; entries with an invalid number (see lib/whatsapp.ts) are ignored. */
+
     contacts: readonly FloatingWhatsAppContact[];
-    /** Optional prefilled message, URL-encoded for you. */
+
     message?: string;
-    /** Accessible name of the floating button. */
+
     label?: string;
     className?: string;
 };
@@ -29,16 +29,6 @@ export type FloatingWhatsAppProps = {
 const buttonClasses =
     'fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 cursor-pointer place-items-center rounded-full bg-whatsapp text-white shadow-floating focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp lg:right-8';
 
-/**
- * Fixed circular WhatsApp action, 56px, bottom right, 16px from the edges
- * (Sistem Visual §04), always rendered by the consumer's public layout. One
- * valid contact: an anchor straight to the chat. Several: a button opening a
- * small Popover list of chat links, as the design describes ("the visitor
- * chooses the chat destination"). Not hidden on scroll or overlays (no visibility rule is specified).
- * Without a valid contact it stays visible as a disabled button with the same
- * look (the approved composition keeps the control); it opens and navigates
- * nowhere.
- */
 export function FloatingWhatsApp({
     contacts,
     message,

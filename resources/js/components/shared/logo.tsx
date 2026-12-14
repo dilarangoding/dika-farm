@@ -6,11 +6,11 @@ export type LogoSize = 'md' | 'lg';
 export type LogoTone = 'default' | 'inverse';
 
 export type LogoProps = Omit<ComponentProps<'div'>, 'children'> & {
-    /** md: 36px mark (site header); lg: 40px mark (footer, admin sidebar). */
+
     size?: LogoSize;
-    /** Optional line under the name, e.g. "Pembibitan Cilongok sejak 2007" or "Panel admin". */
+
     tagline?: string;
-    /** `inverse` renders a white name for dark/photo backgrounds. */
+
     tone?: LogoTone;
 };
 
@@ -19,12 +19,6 @@ const sizeClasses: Record<LogoSize, { mark: string; name: string }> = {
     lg: { mark: 'size-10', name: 'text-h3' },
 };
 
-/**
- * DikaFarm mark (the original logo image from the design system, cropped to a
- * circle as in the designs) next to the "DikaFarm" name and an optional
- * tagline. The mark is decorative; the visible name is the accessible name.
- * Not a link: wrap it in a link where needed.
- */
 export function Logo({
     size = 'md',
     tagline,

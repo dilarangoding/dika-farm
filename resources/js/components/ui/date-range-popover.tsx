@@ -17,12 +17,12 @@ import { cn } from '@/lib/utils';
 export type DateRangePreset = { label: string; range: DateRangeValue };
 
 export type DateRangePopoverProps = {
-    /** Committed range; changes only when the user applies. */
+
     value?: DateRangeValue;
     onApply: (range: DateRangeValue) => void;
-    /** Quick ranges computed by the consumer (the component has no "today"). */
+
     presets?: readonly DateRangePreset[];
-    /** Optional limits for the date fields. */
+
     min?: Date;
     max?: Date;
     placeholder?: string;
@@ -41,7 +41,6 @@ export type DateRangePopoverProps = {
 
 type Draft = { from?: Date; to?: Date };
 
-/** Day matchers that grey out days outside [earliest, latest]; a missing limit adds none. */
 function limits(earliest?: Date, latest?: Date) {
     return [
         ...(earliest ? [{ before: earliest }] : []),
@@ -49,23 +48,6 @@ function limits(earliest?: Date, latest?: Date) {
     ];
 }
 
-/**
- * Date-range filter (Popover · Rentang Kustom): trigger + panel with optional
- * preset chips, "from"/"to" date fields and Cancel/Apply. Edits go to a draft;
- * `onApply` fires only on Apply and only with a complete range where
- * from <= to (an inverted range is never swapped or corrected: Apply stays
- * disabled). Cancel, Escape and outside click discard the draft. Presets are
- * supplied by the consumer.
- *
- * The two fields are the shared DatePicker (Radix Popover + Calendar with
- * month navigation, Indonesian, Monday first), shown as "1 Sep 2026" by
- * `formatCompactDate`; no native date input or browser calendar is used. Each
- * field opens its own nested popover: choosing a day updates the draft, closes
- * only that calendar and keeps this panel open (nested Radix layers: Escape
- * closes the calendar first, clicks inside it are not outside clicks of this
- * panel). `min`/`max` grey out days (a field cannot go beyond the other one's
- * draft value); they correct nothing. Labels default to Indonesian.
- */
 export function DateRangePopover({
     value,
     onApply,

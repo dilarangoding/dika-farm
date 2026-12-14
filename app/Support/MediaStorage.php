@@ -11,10 +11,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\File;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Stores validated images on the configured disk under generated filenames and
- * removes them only when no record references them (docs: BACKEND_ARCHITECTURE §8).
- */
 class MediaStorage
 {
     private const ALLOWED_TYPES = [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP];
@@ -50,7 +46,6 @@ class MediaStorage
         ];
     }
 
-    /** The client MIME/extension is never trusted: the decoded image header decides. */
     public static function hasValidImageContent(UploadedFile $file): bool
     {
         $info = @getimagesize($file->getRealPath());
@@ -84,7 +79,6 @@ class MediaStorage
         return $path;
     }
 
-    /** Whether any record references the relative path. */
     public function referenced(string $path): bool
     {
         if (DB::table('product_images')->where('path', $path)->exists()
@@ -99,7 +93,6 @@ class MediaStorage
         return DB::table('articles')->whereRaw('CAST(body AS CHAR) LIKE ?', ['%'.basename($path).'%'])->exists();
     }
 
-    /** Delete files that no record references (call after the owning transaction committed). */
     public function deleteIfUnreferenced(string ...$paths): void
     {
         foreach (array_unique($paths) as $path) {
@@ -109,7 +102,6 @@ class MediaStorage
         }
     }
 
-    /** Delete freshly stored files after a failure (they are not yet referenced). */
     public function discard(string ...$paths): void
     {
         $this->deleteIfUnreferenced(...$paths);

@@ -1,6 +1,5 @@
 import type { Availability, CatalogListItem } from '@/types/domain';
 
-/** Visible availability labels (the StatusBadge domain labels) by the backend value. */
 export const availabilityLabels = {
     tersedia: 'Tersedia',
     terbatas: 'Terbatas',
@@ -24,7 +23,6 @@ export const availabilityHelp: Partial<Record<Availability, string>> = {
 export const catalogNote =
     'Status ketersediaan cukup dipilih: Tersedia, Terbatas, Masa Semai, atau Habis. Jumlah stok pasti tidak ditampilkan di website.';
 
-/** Wording of the mobile final. */
 export const catalogNoteMobile =
     'Jumlah stok pasti tidak ditampilkan di website, cukup status ketersediaannya.';
 

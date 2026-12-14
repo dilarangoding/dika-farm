@@ -2,10 +2,8 @@ import { formatIsoMedium } from '@/components/admin/transactions/transaction-for
 import { formatRupiah, formatRupiahCompact } from '@/lib/currency';
 import type { IsoDate, PaymentStatus, Rupiah } from '@/types/domain';
 
-/** Contracts of Laporan keuangan (`ReportController`, `ReportFilterRequest`; `report` is a deferred prop = `ReportQuery::report()`). */
 export type ReportPeriod = 'daily' | 'weekly' | 'monthly' | 'yearly' | 'custom';
 
-/** Active filters as echoed by the server (`ReportFilterRequest::filters()`). `month` is `YYYY-MM`, `year` is `YYYY`. */
 export type ReportFilters = {
     period: ReportPeriod;
     date: IsoDate;
@@ -19,7 +17,6 @@ export type ReportFilters = {
 
 export type ReportProduct = { id: number; name: string };
 
-/** `null` means the active filter does not apply to the figure. */
 export type ReportStats = {
     omzet: Rupiah;
     cashReceived: Rupiah | null;
@@ -61,7 +58,7 @@ export type ReportData = {
     period: ReportPeriod;
     range: { from: IsoDate; to: IsoDate };
     label: string;
-    /** `YYYY-MM-DD HH:mm`, Asia/Jakarta. */
+
     generatedAt: string;
     stats: ReportStats;
     recap: { rows: ReportRecapRow[]; deliveryCharge: Rupiah; total: Rupiah };
@@ -92,10 +89,8 @@ export const paymentFilterOptions: readonly {
     { value: 'belum', label: 'Belum Dibayar' },
 ];
 
-/** Shown under a figure the active filter does not apply to. */
 export const notApplicableNote = 'Tidak berlaku untuk filter yang aktif';
 
-/** "Rp1.350.000", "–" for no value, "–Rp850.000" for a negative balance. */
 export function formatReportAmount(value: number | null): string {
     if (value === null) {
         return '–';

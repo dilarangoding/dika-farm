@@ -4,12 +4,6 @@ import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
 import type { PublicSiteContent } from '@/config/public-site';
 
-/**
- * Map placeholder (592 × 220, Light Leaf with a pin and label: no map is
- * embedded and no coordinates exist) beside the Cream location card. "Petunjuk
- * Arah" is a link only when a confirmed `directionsUrl` exists, otherwise a
- * disabled button.
- */
 export function ContactLocation({ site }: { site: PublicSiteContent }) {
     const name = site.locationName ?? unavailableText.location;
 

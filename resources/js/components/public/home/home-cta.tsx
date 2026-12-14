@@ -1,7 +1,6 @@
 import { LinkAction } from '@/components/public/link-action';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 
-/** Forest Deep call-to-action band (24 px radius, 24 px padding). The WhatsApp button is shown disabled when no valid contact is configured. */
 export function HomeCta({
     orderFormHref,
     whatsAppPhone,

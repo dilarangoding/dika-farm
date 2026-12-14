@@ -16,18 +16,11 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 
-/** Outline button from `lg`, a text action ("Unggah", "+ Tambah") on mobile, as in the final. */
 export const mobileTextAction =
     'max-lg:h-11 max-lg:border-0 max-lg:bg-transparent max-lg:px-2 max-lg:text-forest';
 
 type PhotoDialogState = { photo: AdminGalleryPhoto | null } | null;
 
-/**
- * "Galeri foto" card: 3-column grid of photos with captions. Each photo has a
- * visibility switch (persisted immediately), move up / move down (the order is
- * saved through the reorder route), edit and delete (confirmation Modal).
- * "Unggah foto" opens the upload Modal.
- */
 export function GalleryPhotosCard({
     photos,
     categories,

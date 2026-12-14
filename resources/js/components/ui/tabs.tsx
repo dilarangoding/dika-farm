@@ -2,17 +2,6 @@ import * as TabsPrimitive from '@radix-ui/react-tabs';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Content tabs on Radix Tabs (roving focus, arrow/Home/End keys, aria wiring).
- * Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`);
- * `disabled` on a trigger. Use SegmentedControl for selecting a value without
- * switching content panels (Tab · Buku Kas).
- *
- *   <Tabs defaultValue="a">
- *     <TabsList aria-label="…"><TabsTrigger value="a">A</TabsTrigger>…</TabsList>
- *     <TabsContent value="a">…</TabsContent>
- *   </Tabs>
- */
 export function Tabs(props: ComponentProps<typeof TabsPrimitive.Root>) {
     return <TabsPrimitive.Root {...props} />;
 }

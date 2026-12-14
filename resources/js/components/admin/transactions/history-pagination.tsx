@@ -1,11 +1,5 @@
 import { cn } from '@/lib/utils';
 
-/**
- * "Menampilkan x dari y transaksi" and numbered page buttons (36 px squares,
- * current page Forest). Local presentation only. The mobile final shows the
- * count with "geser ke bawah untuk memuat" (infinite loading); no loading
- * mechanism is approved, so the same numbered pages are kept, centered below.
- */
 export function HistoryPagination({
     shown,
     total,
@@ -20,7 +14,7 @@ export function HistoryPagination({
     page: number;
     pageCount: number;
     onPageChange: (page: number) => void;
-    /** Noun in "Menampilkan x dari y …". */
+
     unit?: string;
     navLabel?: string;
 }) {

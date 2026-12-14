@@ -17,9 +17,6 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
-/**
- * Admin gallery photos and testimonials (one page, two lists).
- */
 class GalleryController extends Controller
 {
     public function index(): Response

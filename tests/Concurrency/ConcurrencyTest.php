@@ -8,11 +8,6 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/*
- * Real row-lock behaviour needs committed data and a second connection, so
- * this suite migrates each test schema (see tests/Pest.php) without a wrapping
- * and only runs on the isolated MySQL test schema.
- */
 beforeEach(function () {
     if (DB::getDriverName() !== 'mysql') {
         $this->markTestSkipped('Concurrency tests need MySQL row locks.');
@@ -29,7 +24,6 @@ test('a second payment waits for the transaction lock and cannot overpay', funct
     $connectionB = DB::connection('mysql_testing_b');
     $connectionB->statement('SET SESSION innodb_lock_wait_timeout = 1');
 
-    // Connection A: first payment holds the row lock (uncommitted).
     $connectionA->beginTransaction();
     $connectionA->table('transactions')->where('id', $transaction->id)->lockForUpdate()->first();
     $connectionA->table('payments')->insert([
@@ -37,7 +31,6 @@ test('a second payment waits for the transaction lock and cannot overpay', funct
         'created_at' => now(), 'updated_at' => now(),
     ]);
 
-    // Connection B: a concurrent submission blocks on the lock instead of reading stale data.
     DB::setDefaultConnection('mysql_testing_b');
     $blocked = false;
     try {
@@ -51,7 +44,6 @@ test('a second payment waits for the transaction lock and cannot overpay', funct
 
     $connectionA->commit();
 
-    // After A commits, B re-evaluates against committed data and is rejected.
     DB::setDefaultConnection('mysql_testing_b');
     try {
         app(RecordPayment::class)->execute($transaction, 700000, '2026-12-10', null, null, $admin);

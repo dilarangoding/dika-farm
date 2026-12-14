@@ -7,7 +7,6 @@ import { Callout } from '@/components/ui/callout';
 import { DatePicker } from '@/components/ui/date-picker';
 import { Textarea } from '@/components/ui/textarea';
 
-/** Cream panel under the receiving-method cards: pickup details and date, or the delivery address. */
 export function PickupPanel({
     pickupDate,
     onPickupDateChange,

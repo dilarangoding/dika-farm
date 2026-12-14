@@ -21,13 +21,6 @@ type ArticleCreateProps = {
     today: string;
 };
 
-/**
- * Tulis artikel (route `admin.articleCreate`, `article` is `null`) and Ubah
- * artikel (route `admin.articles.edit`), following Admin · Konten · Tulis
- * Artikel.png; both are this page. "Simpan draf" and "Terbitkan" save through
- * the editor state. Below `lg` it is the mobile task screen (Admin Mobile ·
- * Tulis Artikel.png); its "Pratinjau" is shown unavailable (no preview design).
- */
 function ArticleWorkspace({
     article,
     categories,
@@ -84,7 +77,6 @@ function ArticleWorkspace({
     );
 }
 
-/** The `key` remounts the editor after a first save redirects from the create page to the edit page. */
 export default function ArticleCreate(props: ArticleCreateProps) {
     return <ArticleWorkspace key={props.article?.id ?? 'new'} {...props} />;
 }

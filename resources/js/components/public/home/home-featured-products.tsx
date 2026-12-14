@@ -4,13 +4,6 @@ import { ProductCard } from '@/components/public/product-card';
 import { toProductCardProps } from '@/components/public/product-presentation';
 import type { ProductCardData } from '@/types/domain';
 
-/**
- * Featured products: up to four ProductCards in a 4-column grid, from the
- * `featuredProducts` page prop. Each card links to its product detail. Without
- * featured products the heading stays and a neutral line replaces the grid.
- * The final shows "Tersedia" in several tones; the documented StatusBadge
- * mapping (label drives tone) is kept (docs/COMPONENTS.md, C-04).
- */
 export function HomeFeaturedProducts({
     products,
     catalogHref,

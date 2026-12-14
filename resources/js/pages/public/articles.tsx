@@ -8,12 +8,6 @@ import { ArticleListingIntro } from '@/components/public/article/article-listing
 import type { ArticleCardData } from '@/components/public/content-types';
 import { PublicLayout } from '@/layouts/public-layout';
 
-/**
- * Daftar Artikel (route `articles`, `/artikel`), desktop first, following
- * Daftar Artikel · Desktop.png. The published articles come from the
- * `articles` prop; search (title) and category chips are local state (not in
- * the URL) and the visible list is derived each render.
- */
 export default function Articles({
     articles,
 }: {

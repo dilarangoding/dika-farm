@@ -5,9 +5,6 @@ namespace App\Reports;
 use App\Support\BusinessDate;
 use Illuminate\Validation\ValidationException;
 
-/**
- * A report period resolved to an inclusive Asia/Jakarta date range.
- */
 final class ReportRange
 {
     public const PERIODS = ['daily', 'weekly', 'monthly', 'yearly', 'custom'];
@@ -63,7 +60,6 @@ final class ReportRange
         return is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) === 1 && checkdate((int) substr($value, 5, 2), (int) substr($value, 8, 2), (int) substr($value, 0, 4)) ? $value : null;
     }
 
-    /** Indonesian label of the range ("5 Des 2026", "30 Nov – 6 Des 2026", "Desember 2026", "2026"). */
     public function label(): string
     {
         $months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];

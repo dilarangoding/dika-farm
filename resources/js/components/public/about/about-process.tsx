@@ -5,7 +5,6 @@ import {
 import { SectionHeading } from '@/components/public/section-heading';
 import { StepItem } from '@/components/public/step-item';
 
-/** Highlight figures and three illustrated nursery steps. */
 export function AboutHighlightsAndProcess() {
     return (
         <>

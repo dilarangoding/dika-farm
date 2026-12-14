@@ -11,12 +11,6 @@ import { StatusBadge } from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
 
-/**
- * "Belum lunas": unpaid and DP transactions (oldest first, as sent by the
- * server) with the outstanding amount and a "Tandai lunas" action that opens
- * the payment dialog. The caption states the server's total receivable and
- * count, which can exceed the listed rows.
- */
 export function UnpaidCard({
     transactions,
     receivable,

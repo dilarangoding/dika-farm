@@ -4,22 +4,8 @@ import type { ReactNode } from 'react';
 import { Logo } from '@/components/shared/logo';
 import { cn } from '@/lib/utils';
 
-/**
- * Mobile page headers of the administrative finals (Admin Mobile · *). They
- * are shown below `lg` only (the desktop uses AdminPageHeader), are white with
- * a Line bottom rule, stick to the top while scrolling and bleed through the
- * layout's 16 px side padding. Three compositions exist in the finals:
- * brand bar (Ringkasan), module header with optional tabs (Buku kas, Konten
- * website) and task header with a back arrow (Catat penjualan, Ubah bibit,
- * Tulis artikel). Presentation only.
- */
 const barClasses = 'sticky top-0 z-20 -mx-4 bg-surface lg:hidden';
 
-/**
- * Text action at the right of a header ("+ Catat", "Hapus", "Pratinjau").
- * With `href` it is a link, with `onClick` a button; with neither it is shown
- * unavailable (not interactive, `aria-disabled`).
- */
 export type AdminMobileAction = {
     label: string;
     href?: string;
@@ -63,7 +49,6 @@ function MobileAction({ action }: { action: AdminMobileAction }) {
     );
 }
 
-/** Ringkasan: logo, "Panel admin" and the account initials (a decorative badge: Akun has no destination). */
 export function AdminMobileBrandBar({
     accountName,
     accountInitials,

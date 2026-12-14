@@ -12,12 +12,6 @@ import { GalleryIntro } from '@/components/public/gallery/gallery-intro';
 import { GalleryTestimonials } from '@/components/public/gallery/gallery-testimonials';
 import { PublicLayout } from '@/layouts/public-layout';
 
-/**
- * Galeri & Testimoni (route `gallery`, `/galeri`; navigation label "Galeri"),
- * desktop first, following Galeri & Testimoni · Desktop.png. Visible photos and
- * testimonials come from the `photos` and `testimonials` props; the category
- * chip is local state (not in the URL).
- */
 export default function Gallery({
     photos,
     testimonials,

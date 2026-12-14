@@ -24,7 +24,6 @@ const breakdownTitles: Record<
     custom: { title: 'Rincian periode', firstColumn: 'Periode' },
 };
 
-/** "Rekap per jenis bibit" (380 px): sold quantity and revenue per seedling, shipping, and the total revenue. Mobile: a list (name, "n terjual" / "Dibayar pembeli", amount) instead of the table. */
 export function ReportRecapCard({ recap }: { recap: ReportData['recap'] }) {
     return (
         <AdminCard
@@ -125,7 +124,6 @@ export function ReportRecapCard({ recap }: { recap: ReportData['recap'] }) {
     );
 }
 
-/** A label column and three right-aligned amount columns; the optional total row is separated by a dark rule and its last amount is Forest. */
 function BreakdownTable({
     firstColumn,
     rows,

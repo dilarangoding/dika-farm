@@ -129,7 +129,6 @@ class Product extends Model
         ];
     }
 
-    /** Unique slug generated once from the name; never changed on rename. */
     public static function uniqueSlug(string $name): string
     {
         $base = Str::slug($name) ?: 'bibit';

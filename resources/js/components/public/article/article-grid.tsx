@@ -2,11 +2,6 @@ import { ArticleCard } from '@/components/public/article-card';
 import { toArticleCardProps } from '@/components/public/article/article-presentation';
 import type { ArticleCardData } from '@/components/public/content-types';
 
-/**
- * Four-column grid of ArticleCards (288 px, 16 px gaps; cards keep their own
- * height, as in the final). The empty result is a provisional one-line message;
- * the final has no pagination.
- */
 export function ArticleGrid({
     articles,
 }: {

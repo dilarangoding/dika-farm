@@ -10,11 +10,6 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Records money received. The transaction row is locked so concurrent
- * submissions serialize and cannot overpay; submission_token blocks an exact
- * resubmission.
- */
 class RecordPayment
 {
     /**

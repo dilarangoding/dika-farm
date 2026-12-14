@@ -17,7 +17,6 @@ import { Switch } from '@/components/ui/switch';
 
 type TestimonialDialogState = { testimonial: AdminTestimonial | null } | null;
 
-/** Avatar initials: the first letters of the first two words of the name. */
 function initialsOf(name: string): string {
     return name
         .split(/\s+/)
@@ -27,12 +26,6 @@ function initialsOf(name: string): string {
         .join('');
 }
 
-/**
- * "Testimoni" card (380 px): avatar initials, name, descriptor, quote and a
- * visibility switch per testimonial (persisted immediately), plus move up /
- * move down (saved through the reorder route), edit and delete (confirmation
- * Modal). "Tambah" opens the add Modal; the count line is derived.
- */
 export function TestimonialsCard({
     testimonials,
 }: {

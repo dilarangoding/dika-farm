@@ -143,7 +143,6 @@ class Transaction extends Model
         };
     }
 
-    /** Effective paid: valid payments minus valid refunds (requires withPaidAmounts()). */
     public function effectivePaid(): int
     {
         return (int) $this->paid_amount - (int) $this->refunded_amount;
@@ -154,17 +153,11 @@ class Transaction extends Model
         return max(0, $this->total_amount - $this->effectivePaid());
     }
 
-    /** Derived payment status; null for cancelled transactions. */
     public function paymentStatus(): ?PaymentStatus
     {
         return $this->isCancelled() ? null : PaymentStatus::derive($this->effectivePaid(), $this->total_amount);
     }
 
-    /**
-     * Effective paid computed from locked rows. Call only inside a database
-     * transaction, after locking this transaction row (order: transactions →
-     * payments → payment_refunds).
-     */
     public function lockedEffectivePaid(): int
     {
         $payments = Payment::query()->where('transaction_id', $this->id)->whereNull('voided_at')->lockForUpdate()->get(['id', 'amount']);

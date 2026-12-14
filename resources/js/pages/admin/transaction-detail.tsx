@@ -75,7 +75,6 @@ function Row({
     );
 }
 
-/** A visible action that stays on screen but is inert when the server does not allow it. */
 function ActionButton({
     allowed,
     onClick,
@@ -103,12 +102,6 @@ function ActionButton({
     );
 }
 
-/**
- * Detail transaksi (route `admin.transactions.show`). No design reference
- * exists: it composes the admin card, table, badge, callout and dialog
- * patterns. Actions follow `transaction.can` (disabled actions stay visible);
- * every figure is computed by the server.
- */
 export default function TransactionDetail({
     transaction,
 }: {

@@ -19,12 +19,6 @@ import { Modal, ModalContent } from '@/components/ui/modal';
 import { useState } from 'react';
 import type { AdminContact } from '@/types/domain';
 
-/**
- * Add / edit dialog of one WhatsApp contact. Mount it only while open (the
- * form starts from `contact`, or blank when adding). The number may be typed as
- * 08… or 628…: the server normalises it. A contact is only activated with a
- * valid number; the server's message is shown on the switch row.
- */
 export function ContactFormModal({
     contact,
     onClose,

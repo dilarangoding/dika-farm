@@ -36,17 +36,6 @@ const methodIcons = {
 } as const;
 const legendClass = 'mb-2 text-label text-content';
 
-/**
- * Formulir Pemesanan (one form, two receiving methods). Everything is local
- * state; values survive switching between pickup and delivery because both
- * panels read the same state. Nothing is submitted or stored: the final action
- * is a WhatsApp link to the chosen recipient (keyed by contact id). The
- * quantity is validated against the business-settings `rules` (public form
- * only); while it is invalid, or no recipient exists, the send button stays
- * unavailable. Products that are `masa_semai` or `habis` turn the action into
- * an availability inquiry without quantity or price. The page reports the
- * selected product upward only for the breadcrumb.
- */
 export function OrderForm({
     products,
     initialProduct,
@@ -59,7 +48,7 @@ export function OrderForm({
     initialProduct: OrderProductOption | undefined;
     rules: OrderQuantityRules;
     templates: OrderMessageTemplates;
-    /** Active contacts of the shared `site` prop, already ordered. */
+
     contacts: readonly PublicContact[];
     onProductChange: (product: OrderProductOption | undefined) => void;
 }) {

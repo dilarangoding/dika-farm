@@ -9,7 +9,6 @@ import { availabilityLabels } from '@/components/public/product-presentation';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { cn } from '@/lib/utils';
 
-/** "Bibit terlaris bulan ini": ranked quantities with horizontal bars (decorative; the numbers carry the data). */
 export function TopSeedlingsCard({
     products,
 }: {

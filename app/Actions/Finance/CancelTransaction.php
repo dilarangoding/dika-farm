@@ -10,11 +10,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Cancels a transaction. Every active payment must be resolved first, either
- * as an incorrect record (void) or as money returned (refund); effective paid
- * must be zero afterwards.
- */
 class CancelTransaction
 {
     public function __construct(private readonly RefundPayment $refunds) {}

@@ -37,11 +37,6 @@ const maxTitle = 80;
 const noProduct = 'none';
 const acceptedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
-/**
- * Image node of the article body. The stored attributes are `path` and `alt`;
- * `src` is the display URL (served on load, ignored by the server on save).
- * `path` travels through HTML as `data-path` so a copied image keeps it.
- */
 const ArticleImage = Image.extend({
     addAttributes() {
         return {
@@ -61,7 +56,6 @@ const ArticleImage = Image.extend({
     },
 });
 
-/** Only the nodes and marks the server whitelists (`App\Support\ArticleDocument`): link, underline, strike, code, code block, rule and line break are off. */
 const extensions = [
     StarterKit.configure({
         heading: { levels: [2] },
@@ -84,19 +78,18 @@ const emptyDocument: JSONContent = {
     content: [{ type: 'paragraph' }],
 };
 
-/** Save payload of the editor page (the field names of `SaveArticleRequest`). */
 type ArticleFormData = {
     title: string;
     category: string;
     summary: string;
-    /** The editor document as a JSON string; filled in when saving. */
+
     body: string;
     cover: File | null;
     remove_cover: boolean;
-    /** `YYYY-MM-DD`; empty until chosen (publishing then uses today). */
+
     published_on: string;
     is_featured: boolean;
-    /** Product id as text; empty when no product is promoted. */
+
     promoted_product_id: string;
     status: ArticleStatusKey;
 };
@@ -124,13 +117,6 @@ const emptyStats: EditorStats = {
     blockquote: false,
 };
 
-/**
- * State of the article page: the Inertia form, the TipTap editor and the body
- * image upload. It lives in the page so the header buttons can save. `article`
- * is `null` when writing a new article (POST, the server redirects to the edit
- * page); otherwise the article is updated. Inertia does not spoof PUT for
- * multipart requests, so the update is a POST with `_method=put` (the cover is a file).
- */
 export function useArticleEditor(
     article: AdminArticle | null,
     categories: readonly string[],
@@ -225,7 +211,6 @@ export function useArticleEditor(
         form.setData((data) => ({ ...data, cover: file, remove_cover: false }));
     };
 
-    /** Discards a newly chosen file, or marks the saved cover for removal. */
     const removeCover = () => {
         if (coverPreview) {
             clearPreview();
@@ -333,7 +318,6 @@ export function useArticleEditor(
 
 export type ArticleEditorState = ReturnType<typeof useArticleEditor>;
 
-/** One toolbar button (40 × 44 px target); `pressed` mirrors the selection's formatting. */
 function ToolButton({
     label,
     pressed,
@@ -365,19 +349,6 @@ function ToolButton({
     );
 }
 
-/**
- * "Tulis artikel" / "Ubah artikel" (Admin · Konten · Tulis Artikel.png): title
- * with counter, the TipTap body editor, the cover card and the publishing
- * settings. The toolbar (tebal, miring, judul bagian H2, daftar poin, daftar
- * bernomor, kutipan, gambar) only offers what the server accepts; body images
- * upload immediately through `useHttp` and are inserted as image nodes. The
- * word count and reading time come from the editor text. Server validation
- * errors (including `body`) appear under their fields.
- * Below `lg` (Admin Mobile · Tulis Artikel.png) the right column dissolves and
- * the order is cover (full-bleed image with a "Ganti sampul" pill), title and
- * editor (no card), then "Pengaturan terbit", with a sticky Simpan draf /
- * Terbitkan bar. The toolbar scrolls horizontally if its buttons do not fit.
- */
 export function ArticleEditor({
     state,
     products,

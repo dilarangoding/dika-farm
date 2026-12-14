@@ -5,7 +5,6 @@ import { formatArticleDate } from '@/components/public/article/article-presentat
 import type { ArticleDetailData } from '@/components/public/content-types';
 import { samplePhoto } from '@/components/public/placeholder-photo';
 
-/** "Tim DikaFarm · 5 menit baca · 2 Desember 2026"; parts that are unknown are left out. */
 function articleMeta(article: ArticleDetailData): string {
     return [
         article.authorName,

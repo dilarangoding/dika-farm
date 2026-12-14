@@ -1,4 +1,4 @@
-/** Photo of the admin gallery (`admin/gallery`), ordered by `position`. */
+
 export type AdminGalleryPhoto = {
     id: number;
     url: string | null;
@@ -8,7 +8,6 @@ export type AdminGalleryPhoto = {
     position: number;
 };
 
-/** Testimonial of the admin gallery page, ordered by `position`. */
 export type AdminTestimonial = {
     id: number;
     name: string;

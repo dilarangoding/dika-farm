@@ -8,17 +8,15 @@ import type {
     Rupiah,
 } from '@/types/domain';
 
-/** Contracts of the sales / transactions pages (docs/requirements/INERTIA_CONTRACTS.md §3; props of `TransactionController` and `SaleController`). */
 export type ReceivingMethod = 'pickup' | 'delivery';
 
-/** Product choice of the sale form (`SaleController::create`, `TransactionController::edit`). */
 export type SaleProductOption = {
     id: number;
     name: string;
     unit: string;
     price: Rupiah;
     availability: Availability;
-    /** Only sent to the edit page: archived products stay selectable for existing lines. */
+
     archived?: boolean;
 };
 
@@ -28,19 +26,18 @@ export type TransactionRowItem = {
     unit: string;
 };
 
-/** One row of Riwayat transaksi (`TransactionController::row()`). */
 export type TransactionRow = {
     id: number;
     date: IsoDate;
     buyer: string;
-    /** Already display-formatted. */
+
     phone: string | null;
     items: TransactionRowItem[];
     receiving: ReceivingMethod;
     total: Rupiah;
     paid: Rupiah;
     outstanding: Rupiah;
-    /** `null` when the transaction is cancelled. */
+
     paymentStatus: PaymentStatus | null;
     orderStatus: OrderStatus;
 };
@@ -105,12 +102,11 @@ export type TransactionCan = {
     cancel: boolean;
 };
 
-/** `TransactionController::detail()`. */
 export type TransactionDetail = {
     id: number;
     date: IsoDate;
     buyer: string;
-    /** Normalized number (digits), editable form value. */
+
     phone: string | null;
     phoneDisplay: string | null;
     receiving: ReceivingMethod;
@@ -133,7 +129,6 @@ export type TransactionDetail = {
 
 export type SaleFormMode = 'create' | 'edit' | 'correct';
 
-/** One editable line; `key` is client-only and never sent. `product_id` is '' until a product is chosen. */
 export type SaleFormItem = {
     key: string;
     product_id: string;
@@ -144,7 +139,6 @@ export type SaleFormItem = {
 export type SalePaymentChoice = 'belum' | 'dp' | 'lunas';
 export type SaleOrderChoice = 'disiapkan' | 'selesai';
 
-/** Every field of the sale form (the names of the Form Requests). Dates are `YYYY-MM-DD`, '' when empty. */
 export type SaleFormData = {
     submission_token: string;
     transaction_date: IsoDate;

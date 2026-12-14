@@ -29,13 +29,6 @@ type PaymentFormData = {
     note: string;
 };
 
-/**
- * "Catat pembayaran" / "Tandai lunas" dialog (Admin · Tandai Lunas (modal).png;
- * a bottom sheet below `lg`). Mount it only while open: the idempotency token
- * is generated once per opening, so a double submit records one payment. The
- * amount starts at the outstanding balance; the server rejects overpayment and
- * its message appears under the amount.
- */
 export function PaymentDialog({
     transactionId,
     buyer,

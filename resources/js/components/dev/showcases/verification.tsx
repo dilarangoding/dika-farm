@@ -1,6 +1,5 @@
 import { Example, ShowcaseSection } from '@/components/dev/showcase-section';
 
-/** Pointer to the single editable checklist; no checklist state is kept here. */
 export function VerificationSection() {
     return (
         <ShowcaseSection

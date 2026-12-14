@@ -10,13 +10,6 @@ import { Button } from '@/components/ui/button';
 import { AdminLayout } from '@/layouts/admin-layout';
 import type { AdminBusinessSettings, AdminContact } from '@/types/domain';
 
-/**
- * Pengaturan kontak (route `admin.contactSettings`, `/admin/pengaturan-kontak`),
- * following Admin · Konten · Pengaturan Kontak.png. Business information,
- * message templates and the public order quantity rules save with the page
- * button; the WhatsApp contacts are managed (add, edit, activate, reorder,
- * delete) in their own card.
- */
 export default function ContactSettings({
     settings,
     contacts,

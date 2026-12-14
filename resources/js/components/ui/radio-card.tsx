@@ -7,21 +7,14 @@ export type RadioCardProps = Omit<
 > & {
     title: ReactNode;
     description?: ReactNode;
-    /** Optional trailing icon (decorative). In `stacked` layout it sits at the top right. */
+
     icon?: ReactNode;
-    /** `inline` (default): radio, text, icon in one row. `stacked`: radio and icon in a top row, title and description below (Formulir Pemesanan "Metode Penerimaan"). */
+
     layout?: 'inline' | 'stacked';
-    /** Class for the outer card (`<label>`); other props go to the radio input. */
+
     className?: string;
 };
 
-/**
- * Card built on a native radio input. Cards sharing a `name` form one group
- * (single selection and arrow-key navigation are native); wrap the group in a
- * `<fieldset>` with a `<legend>` for its accessible name. Works controlled
- * (`checked` + `onChange`) or uncontrolled (`defaultChecked`) and submits with
- * forms. Options, labels and layout come from the consumer (Radio · Cara Terima).
- */
 export function RadioCard({
     title,
     description,

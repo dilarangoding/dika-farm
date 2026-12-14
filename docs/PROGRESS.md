@@ -141,3 +141,8 @@ All components documented in the design-system PDFs and `COMPONENTS.md` are impl
 
 - Replaced the transaction history Detail text link with an Eye icon, retaining an accessible buyer-specific label, hover title and a 48 px target. Desktop rows and mobile cards share the same action component. Tandai lunas remains a text button as explicitly requested; navigation and payment callbacks are unchanged.
 - Verified: scoped lint, TypeScript and production build. Authenticated browser interaction and backend tests were not performed; the attempted unauthenticated browser preview did not render the administrative page.
+
+## Source comment cleanup — 2026-12-14
+
+- Removed narrative comments from tracked application code, stylesheets, scripts and configuration. Retained PHPDoc type annotations required by PHPStan and replaced the Vite triple-slash type directive with an import.
+- Verified with Pint, PHPStan, PHP syntax checks, TypeScript and `git diff --check`. Application tests and production build were not run.

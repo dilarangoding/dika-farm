@@ -6,17 +6,8 @@ import type { ArticleDetailData } from '@/components/public/content-types';
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 
-/** Product block copy of the final ("Siap menanam Kopi Arabika?"); the name comes from the promoted product. */
 const productText = 'Bibit hasil semai sendiri, dirawat sampai siap tanam.';
 
-/**
- * Baca Artikel (route `article`, `/artikel/{slug}`), desktop first, following
- * Baca Artikel · Desktop.png. The published article (body document, cover,
- * reading time, author) and its optional promoted product come from the
- * `article` prop; the product block is omitted when no product is promoted.
- * "Artikel" stays active via the URL prefix. The final shows no related-article
- * list, so none is rendered.
- */
 export default function ArticleDetail({
     article,
 }: {

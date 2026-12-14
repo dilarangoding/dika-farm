@@ -32,7 +32,6 @@ import type {
 const maxShortDescription = 200;
 const noArticle = 'none';
 
-/** Save payload of the product form (the field names of `SaveProductRequest`). */
 export type ProductFormData = {
     name: string;
     category: string;
@@ -50,11 +49,10 @@ export type ProductFormData = {
     is_listed: boolean;
     is_featured: boolean;
     show_bulk_whatsapp: boolean;
-    /** Article id as text; empty when no care article is linked. */
+
     care_article_id: string;
 };
 
-/** Inertia form of the product page; lives in the page so its header can submit it. */
 export function useProductForm(
     product: AdminProduct | null,
     categories: readonly string[],
@@ -86,7 +84,6 @@ export function useProductForm(
 
 export type ProductFormState = ReturnType<typeof useProductForm>;
 
-/** Saves a new product (server redirects to its edit page) or the existing one. */
 export function submitProductForm(
     form: ProductFormState,
     product: AdminProduct | null,
@@ -98,18 +95,6 @@ export function submitProductForm(
     }
 }
 
-/**
- * Left column (Info dasar, Harga dan ketersediaan), right column (Foto bibit,
- * Tampilan di website, delete link) of "Ubah bibit" / "Tambah bibit". Fields
- * bind to the Inertia `form` and show the server validation errors. Below `lg`
- * (Admin Mobile · Ubah Bibit.png) the two columns dissolve (`max-lg:contents`)
- * and the cards are ordered Foto, Info dasar, Harga dan ketersediaan,
- * Tampilan di website; the header's "Hapus" replaces the bottom link, and a
- * sticky Batal / Simpan bar replaces the page header actions. The mobile
- * final omits the "Satuan" field; it is kept in state and shown from `md`.
- * Photos have their own routes and need a saved product (`product` is `null`
- * on the create page, where deleting does not apply either).
- */
 export function ProductForm({
     form,
     product,
@@ -124,9 +109,9 @@ export function ProductForm({
     categories: readonly string[];
     availabilities: readonly AvailabilityOption[];
     articles: readonly ArticleOption[];
-    /** Destination of the mobile "Batal" button. */
+
     cancelHref: string;
-    /** Mobile task header; receives the action that opens the delete confirmation (the header's "Hapus"). */
+
     mobileHeader: (requestDelete: () => void) => ReactNode;
 }) {
     const { data, setData, errors } = form;

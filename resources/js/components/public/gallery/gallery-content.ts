@@ -1,9 +1,5 @@
 import type { PublicGalleryPhoto } from '@/components/public/content-types';
 
-/**
- * Filter chips of Galeri & Testimoni: "Semua" plus the fixed gallery categories
- * of the backend (`GalleryCategory`). Filtering is client-side by exact category.
- */
 export const galleryFilters = [
     'Semua',
     'Semai',

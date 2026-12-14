@@ -25,7 +25,6 @@ import { Switch } from '@/components/ui/switch';
 import { formatRupiah } from '@/lib/currency';
 import type { CatalogListItem } from '@/types/domain';
 
-/** "2 Des 2026" style date of an ISO instant (the server serialises in the application time zone). */
 function formatUpdated(updatedAt: string): string {
     const date = updatedAt.slice(0, 10);
 

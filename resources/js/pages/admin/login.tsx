@@ -8,7 +8,6 @@ import { Callout } from '@/components/ui/callout';
 import { store } from '@/actions/App/Http/Controllers/Admin/Auth/LoginController';
 import { home } from '@/routes';
 
-/** Login presentation follows the approved desktop and mobile references. */
 export default function Login() {
     const form = useForm({ email: '', password: '', remember: true });
     const hasEmailError = Boolean(form.errors.email);

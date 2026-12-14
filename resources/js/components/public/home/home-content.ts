@@ -1,18 +1,5 @@
 import { catalog, order } from '@/routes';
 
-/**
- * TEMPORARY PRESENTATION DATA for the Homepage (Phase 5B).
- *
- * Everything below is copied from the sample content of the approved desktop
- * final (Beranda · Desktop.png) so the page can be inspected against it. It is
- * design-reference content, NOT confirmed business data: product names,
- * prices, availability, articles, testimonials and claims must be replaced by
- * page props (or owner-confirmed copy) when the backend phase supplies them.
- * Photographs: the single supplied image (`samplePhoto`) fills every image
- * slot; see docs/PAGE_INVENTORY.md for the missing-asset list.
- */
-
-/** Destinations that do not exist yet. Set each when its page is implemented; until then the action renders as unavailable. */
 export const homeDestinations: {
     catalog?: string;
     orderForm?: string;

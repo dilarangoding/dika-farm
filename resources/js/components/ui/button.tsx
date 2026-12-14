@@ -6,10 +6,6 @@ export type ButtonProps = ComponentProps<'button'> & {
     variant?: ButtonVariant;
 };
 
-/**
- * Native button. Icons are passed as children (before or after the label);
- * `type` defaults to "button" so it never submits a form by accident.
- */
 export function Button({
     variant = 'primary',
     type = 'button',

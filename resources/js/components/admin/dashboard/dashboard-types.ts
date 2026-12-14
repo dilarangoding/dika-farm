@@ -5,14 +5,13 @@ import type {
     Rupiah,
 } from '@/types/domain';
 
-/** Contracts of the Dashboard (`DashboardController`; `dashboard` is a deferred prop = `ReportQuery::dashboard()`). */
 export type DashboardMetrics = {
     omzet: Rupiah;
     expenses: Rupiah;
-    /** Omzet minus expenses; may be negative. */
+
     surplus: Rupiah;
     transactionCount: number;
-    /** Whole percent against the previous month; `null` when the previous month had none. */
+
     omzetChange: number | null;
     expensesChange: number | null;
     receivable: Rupiah;
@@ -39,7 +38,7 @@ export type DashboardStockItem = {
 };
 
 export type DashboardData = {
-    /** "Desember 2026". */
+
     monthLabel: string;
     metrics: DashboardMetrics;
     unpaid: DashboardUnpaidRow[];
@@ -47,7 +46,6 @@ export type DashboardData = {
     stockAttention: DashboardStockItem[];
 };
 
-/** "Naik 12% dari bulan lalu" / "Turun 5% dari bulan lalu"; `undefined` when there is no comparison. */
 export function formatMonthChange(change: number | null): string | undefined {
     if (change === null) {
         return undefined;

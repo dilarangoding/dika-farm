@@ -4,20 +4,12 @@ import { cn } from '@/lib/utils';
 
 export type AdminTabNavItem = {
     label: string;
-    /** Wording below `lg` where the mobile final uses a shorter label ("Riwayat" for "Riwayat transaksi"). */
+
     shortLabel?: string;
     href?: string;
     active?: boolean;
 };
 
-/**
- * Link tabs of the Buku Kas pages (Tab · Buku Kas) and, on mobile, of the
- * Konten pages: Forest underline and semibold for the current page, muted text
- * otherwise, one Line rule below. Below `lg` the tabs share the width equally
- * and are centered (Admin Mobile finals); from `lg` they sit left with 28 px
- * gaps. These are page links, not content panels (use `Tabs` for panels).
- * Items without `href` are shown unavailable.
- */
 export function AdminTabNav({
     items,
     label,

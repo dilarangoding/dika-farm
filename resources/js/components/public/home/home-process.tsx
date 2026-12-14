@@ -2,7 +2,6 @@ import { nurserySteps } from '@/components/public/home/home-content';
 import { SectionHeading } from '@/components/public/section-heading';
 import { StepItem } from '@/components/public/step-item';
 
-/** Cream band, three steps in equal columns, each under a Line top border. The 16 px circle-to-text gap overrides StepItem's 12 px (Beranda final). */
 export function HomeProcess() {
     return (
         <section

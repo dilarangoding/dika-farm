@@ -2,7 +2,6 @@ import { Breadcrumb } from '@/components/public/breadcrumb';
 import { contactCopy } from '@/components/public/contact/contact-content';
 import { home } from '@/routes';
 
-/** Cream band: breadcrumb, h1 and one line (Lokasi & Kontak final, 81–221). */
 export function ContactIntro() {
     return (
         <section aria-labelledby="contact-title" className="bg-surface-alt">

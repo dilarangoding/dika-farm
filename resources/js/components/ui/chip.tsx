@@ -2,22 +2,12 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 export type ChipProps = Omit<ComponentProps<'button'>, 'aria-pressed'> & {
-    /** Selection is owned by the consumer. */
+
     selected?: boolean;
-    /** `compact` draws a 32px pill instead of 36px (DateRangePopover presets). */
+
     size?: 'default' | 'compact';
 };
 
-/**
- * Pill toggle button. Reports its state through `aria-pressed`.
- *
- * The button itself is the 44px touch target (real layout height, not an
- * extended pseudo-element), so targets can never overlap or sit invisibly on
- * top of neighbors. The visible pill inside is 36px high (32px when
- * `size="compact"`), vertically centered, and carries the border, fill and
- * focus ring. Consequence for layout: a chip row occupies 44px; in wrapping
- * groups use `gap-x-*` only (`gap-y-0` leaves 8px between 36px pills).
- */
 export function Chip({
     selected = false,
     size = 'default',

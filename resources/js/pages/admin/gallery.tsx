@@ -12,15 +12,6 @@ import { buttonClassName } from '@/components/ui/button-styles';
 import { AdminLayout } from '@/layouts/admin-layout';
 import { gallery as publicGallery } from '@/routes';
 
-/**
- * Galeri & testimoni (route `admin.gallery`, `/admin/galeri`), following
- * Admin · Konten · Galeri & Testimoni.png. Photos, testimonials and the fixed
- * photo categories come from the server; upload, add and edit use Modals the
- * finals do not draw (composed from the existing Modal and field components).
- * Below `lg` (Admin Mobile · Galeri & Testimoni.png) the two cards stack under
- * the Konten header; the mobile final draws no "Lihat halaman" link, so the
- * public-page link exists on desktop only.
- */
 export default function Gallery({
     photos,
     testimonials,

@@ -35,7 +35,6 @@ import { formatMediumDate } from '@/lib/date';
 
 const fillSegments = 'flex w-full [&>label]:flex-1';
 
-/** What every card of the sale form receives: the form values, a typed field setter and the server's validation messages. */
 export type SaleFieldsProps = {
     data: SaleFormData;
     setField: <K extends keyof SaleFormData>(
@@ -43,7 +42,7 @@ export type SaleFieldsProps = {
         value: SaleFormData[K],
     ) => void;
     errors: Record<string, string | undefined>;
-    /** Business date of today: the latest date a transaction or payment may carry. */
+
     today: string;
 };
 

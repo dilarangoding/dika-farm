@@ -22,14 +22,6 @@ import type {
 import { Button } from '@/components/ui/button';
 import { AdminLayout } from '@/layouts/admin-layout';
 
-/**
- * Pengeluaran operasional (route `admin.expenses`, `/admin/pengeluaran`),
- * following Admin · Pengeluaran Operasional.png: summary card and expense table
- * on the left, the "Catat pengeluaran" panel on the right. Below `lg` the panel
- * becomes a bottom sheet opened by the "Catat pengeluaran" button; both edit
- * the same form. The month and page are query filters (server pagination);
- * rows can be edited in the panel and deleted with a required reason.
- */
 export default function Expenses({
     summary,
     expenses,

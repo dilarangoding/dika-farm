@@ -1,4 +1,4 @@
-/** Props of `admin/expenses` (ExpenseController::index). Money is integer Rupiah; dates are `YYYY-MM-DD`. */
+
 export type ExpenseRow = {
     id: number;
     date: string;
@@ -10,7 +10,7 @@ export type ExpenseRow = {
 export type ExpenseBreakdownItem = { category: string; amount: number };
 
 export type ExpenseSummary = {
-    /** `YYYY-MM`. */
+
     month: string;
     monthLabel: string;
     total: number;
@@ -37,7 +37,6 @@ export type ExpensesPageProps = {
     today: string;
 };
 
-/** Tailwind background class (tokens only) of each category's dot; unknown categories fall back to `bg-muted`. */
 const categoryTone: Record<string, string> = {
     Benih: 'bg-sky',
     'Media tanam': 'bg-leaf',
@@ -52,14 +51,12 @@ export function expenseCategoryTone(category: string): string {
     return categoryTone[category] ?? 'bg-muted';
 }
 
-/** `YYYY-MM-DD` to a local calendar date (no UTC shift). */
 export function parseIsoDate(iso: string): Date {
     const [year, month, day] = iso.split('-').map(Number);
 
     return new Date(year, month - 1, day);
 }
 
-/** Local calendar date to `YYYY-MM-DD`. */
 export function toIsoDate(date: Date): string {
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');

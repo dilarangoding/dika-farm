@@ -3,27 +3,20 @@ import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export type ArticleCardProps = {
-    /** Without it the card renders as a plain, non-interactive block (destination not available yet). */
+
     href?: string;
     imageSrc: string;
-    /** Describe the cover image, or pass "" if it is purely decorative. */
+
     imageAlt: string;
-    /** Overline, e.g. the article category. */
+
     category: string;
     title: string;
     excerpt: string;
-    /** Text of the trailing action, e.g. "Baca panduan". */
+
     actionLabel: string;
     className?: string;
 };
 
-/**
- * Article teaser (Komponen Halaman Publik, Daftar Artikel, Beranda): a single
- * link around a 160px-high cover image and a body with category overline,
- * title, excerpt and an arrow action label. The card fills its grid cell, so
- * the 1/2/3/4-column arrangements of the pages need no variants. The designs
- * show no date on the card, so none is supported.
- */
 export function ArticleCard({
     href,
     imageSrc,

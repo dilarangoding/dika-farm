@@ -4,13 +4,10 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    /* Typography — family */
     --font-sans:
         'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
-
-    /* Colors — palette (Sistem Visual §01) */
     --color-forest-deep: #0f3523;
     --color-forest: #174d32;
     --color-leaf: #4f7440;
@@ -27,8 +24,6 @@
     --color-clay: #a4452f;
     --color-clay-light: #f6e1da;
     --color-whatsapp: #177e46;
-
-    /* Colors — semantic roles (documented usage only) */
     --color-primary: var(--color-forest);
     --color-surface: #ffffff;
     --color-surface-alt: var(--color-cream);
@@ -39,8 +34,6 @@
     --color-error-soft: var(--color-clay-light);
     --color-info: var(--color-sky);
     --color-info-soft: var(--color-sky-light);
-
-    /* Typography — scale (Sistem Visual §02). Size / line-height / weight / tracking. */
     --text-display-desktop: 3.5rem;
     --text-display-desktop--line-height: 4rem;
     --text-display-desktop--font-weight: 800;
@@ -59,7 +52,6 @@
     --text-h3: 1.125rem;
     --text-h3--line-height: 1.625rem;
     --text-h3--font-weight: 600;
-    /* Public mobile headings measured from the mobile finals (hero ≈ 24 px, page title ≈ 20 px, section heading ≈ 16 px); used below `lg` only. */
     --text-hero-mobile: 1.5rem;
     --text-hero-mobile--line-height: 2rem;
     --text-hero-mobile--font-weight: 800;
@@ -86,33 +78,19 @@
     --text-badge: 0.75rem;
     --text-badge--line-height: 1rem;
     --text-badge--font-weight: 600;
-    /* Overline is uppercase in the design; apply `uppercase` where used. Tracking unit is provisional (1.2px). */
     --text-overline: 0.75rem;
     --text-overline--line-height: 1rem;
     --text-overline--font-weight: 700;
     --text-overline--letter-spacing: 0.1em;
-
-    /* Radius (Sistem Visual §03). Tailwind rounded-lg/xl/2xl/3xl/full already equal 8/12/16/24/full. */
     --radius-thumb: 0.5rem;
     --radius-control: 0.75rem;
     --radius-card: 1rem;
     --radius-hero: 1.5rem;
-
-    /* Shadows (Sistem Visual §03). Shadow color is not specified: provisional black. */
     --shadow-card: 0 4px 16px 0 rgb(0 0 0 / 0.1);
     --shadow-floating: 0 8px 24px 0 rgb(0 0 0 / 0.2);
-
-    /* Containers: max-w-page = 1200px content container, w-sidebar = 260px admin sidebar. */
     --container-page: 75rem;
     --container-sidebar: 15.5rem;
 }
-
-/*
- * Responsive grid conventions (Sistem Visual §03).
- * Mobile 360–767: 4 columns, margin 16, gutter 12.
- * Tablet 768–1023: 8 columns, margin 32, gutter 16.
- * Desktop ≥1024: 12 columns, max 1200, gutter 24; desktop page margin is not specified (provisional: 32).
- */
 :root {
     --grid-columns: 4;
     --grid-margin: 1rem;
@@ -147,7 +125,6 @@
 }
 
 @layer base {
-    /* Icons: 24px (Lucide default) with the documented 1.75px stroke (Sistem Visual §05). */
     .lucide {
         stroke-width: 1.75;
     }

@@ -35,14 +35,6 @@ Route::inertia('/kontak', 'public/contact')->name('contact');
 Route::get('/artikel', [PublicArticleController::class, 'index'])->name('articles');
 Route::get('/artikel/{article:slug}', [PublicArticleController::class, 'show'])->name('article');
 
-/*
- * Development-only component playground. Guarded twice: the route is only
- * registered in the local environment, and the handler re-checks the
- * environment on every request and answers 404 elsewhere. The second check
- * matters when routes were cached while the environment was local: the cached
- * route list is then served in any environment, but never renders the page
- * outside local. See docs/ARCHITECTURE.md (Phase 4 playground).
- */
 if (app()->environment('local')) {
     Route::get('/dev/components', ComponentPlaygroundController::class)->name('dev.components');
 }
@@ -60,7 +52,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/akun', [AccountController::class, 'update'])->name('account.update');
         Route::put('/akun/kata-sandi', [AccountController::class, 'updatePassword'])->name('account.password');
 
-        // Pages below are replaced by real controllers in later batches.
         Route::get('/', DashboardController::class)->name('dashboard');
 
         Route::get('/penjualan/baru', [SaleController::class, 'create'])->name('sales');

@@ -1,11 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Page header of the administrative finals: optional caption/breadcrumb above,
- * Forest h1 (28 px), muted description, actions on the right. Presentation only.
- * Desktop only (hidden below `lg`): every page pairs it with an AdminMobile*Header.
- */
 export function AdminPageHeader({
     eyebrow,
     title,

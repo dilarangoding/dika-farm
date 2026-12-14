@@ -14,10 +14,6 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
-/**
- * The single implementation of every financial figure (FINANCIAL_SPECIFICATION §2).
- * Dashboard, report page, CSV and PDF all read from here. Amounts are integer Rupiah.
- */
 final class ReportQuery
 {
     private const DAYS_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -34,11 +30,6 @@ final class ReportQuery
         private readonly ?PaymentStatus $paymentStatus = null,
     ) {}
 
-    /**
-     * Effective paid of a transaction as of a business date (null = now), per spec §2:
-     * payments with paid_on ≤ D not voided before cut(D), minus refunds on them
-     * with refunded_on ≤ D not voided before cut(D).
-     */
     public static function effectivePaidAsOf(Transaction $transaction, ?string $asOf): int
     {
         $cut = $asOf === null ? null : BusinessDate::cutoff($asOf);
@@ -70,7 +61,6 @@ final class ReportQuery
         return $on <= $asOf && ! ($voidedAt !== null && $voidedAt->lt($cut));
     }
 
-    /** Whether the transaction counts as cancelled as of a date (null = now). */
     public static function cancelledAsOf(Transaction $transaction, ?string $asOf): bool
     {
         if ($transaction->cancelled_at === null) {
@@ -80,7 +70,6 @@ final class ReportQuery
         return $asOf === null || $transaction->cancelled_at->lt(BusinessDate::cutoff($asOf));
     }
 
-    /** Outstanding amount (≥ 0) as of a date; null = now. */
     public static function outstandingAsOf(Transaction $transaction, ?string $asOf): int
     {
         return max(0, $transaction->total_amount - self::effectivePaidAsOf($transaction, $asOf));
@@ -202,7 +191,6 @@ final class ReportQuery
         return Transaction::query()->whereBetween('transaction_date', [$from, $to])->with(['items', 'payments.refunds'])->get();
     }
 
-    /** Whether a transaction passes the payment-status filter (status as of the range end). */
     private function matches(Transaction $transaction): bool
     {
         if ($this->paymentStatus === null) {
@@ -212,7 +200,6 @@ final class ReportQuery
         return self::statusAsOf($transaction, $this->range->to) === $this->paymentStatus;
     }
 
-    /** Amount a transaction adds to omzet under the filters (items of the product only when filtered by product). */
     private function contribution(Transaction $transaction): int
     {
         if ($this->productId === null) {

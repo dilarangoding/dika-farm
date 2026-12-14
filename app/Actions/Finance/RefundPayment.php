@@ -10,9 +10,6 @@ use App\Support\Rupiah;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Records money actually returned to the buyer for a received payment.
- */
 class RefundPayment
 {
     /**
@@ -69,7 +66,6 @@ class RefundPayment
         return $refund;
     }
 
-    /** Remaining refundable balance of a locked payment. */
     public function refundable(Payment $locked): int
     {
         $refunded = (int) PaymentRefund::query()->where('payment_id', $locked->id)->whereNull('voided_at')->lockForUpdate()->get(['id', 'amount'])->sum('amount');

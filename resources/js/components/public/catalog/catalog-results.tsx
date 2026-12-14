@@ -6,11 +6,6 @@ import { toProductCardProps } from '@/components/public/product-presentation';
 import { Select } from '@/components/ui/select';
 import type { ProductCardData } from '@/types/domain';
 
-/**
- * Result count, "Status" filter and the 6-column product grid (190 px cards,
- * 12 px gaps in the 1200 px container). Each card links to its product detail. The empty result is a provisional
- * one-line message (no design exists for it). No pagination: the final has none.
- */
 export function CatalogResults({
     products,
     status,

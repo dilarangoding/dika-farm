@@ -13,16 +13,10 @@ const toneClasses: Record<BadgeTone, string> = {
 
 export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
     tone?: BadgeTone;
-    /** Visible text. A badge never relies on color alone. */
+
     children: string;
 };
 
-/**
- * Colored dot plus text label. Height follows the design sheet: 24px for the
- * filled tones (no border) and 26px for `neutral`, whose 1px Line border adds
- * 2px. Tones are purely visual; mapping domain values
- * (availability, payment, order status) to tones belongs to a StatusBadge.
- */
 export function Badge({
     tone = 'leaf',
     className,

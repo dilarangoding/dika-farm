@@ -25,7 +25,6 @@ type TestimonialFormData = {
     is_visible: boolean;
 };
 
-/** "Tambah testimoni" (`testimonial` is `null`) and "Ubah testimoni" dialog (a bottom sheet below `lg`). Mount it only while open. */
 export function TestimonialDialog({
     testimonial,
     onClose,

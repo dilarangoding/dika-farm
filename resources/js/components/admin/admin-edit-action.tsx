@@ -1,7 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { Pencil } from 'lucide-react';
 
-/** Edit pencil of the table rows (40 px target): a link when `href` exists, otherwise a disabled button (no edit screen is drawn for that row type). */
 export function AdminEditAction({
     label,
     href,

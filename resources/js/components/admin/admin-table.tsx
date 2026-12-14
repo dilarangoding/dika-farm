@@ -1,13 +1,6 @@
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Semantic administrative table (Dashboard "Belum lunas", Riwayat transaksi):
- * a horizontally scrollable wrapper (local overflow only), 14 px text, a Line
- * rule under the header row and between body rows. Header cells are 12 px muted
- * (`AdminTh`), cells carry no background. Use `align="right"` for amounts.
- * No sorting, selection or virtualization.
- */
 export function AdminTable({
     className,
     children,

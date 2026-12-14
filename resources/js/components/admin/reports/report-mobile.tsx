@@ -23,7 +23,6 @@ import { Select } from '@/components/ui/select';
 import { formatCompactDate } from '@/lib/date';
 import type { PaymentStatus } from '@/types/domain';
 
-/** Segment labels of the mobile final ("Hari", "Minggu", "Bulan", "Tahun", "Kustom"). */
 const mobilePeriodOptions: readonly { value: ReportPeriod; label: string }[] = [
     { value: 'daily', label: 'Hari' },
     { value: 'weekly', label: 'Minggu' },
@@ -32,13 +31,11 @@ const mobilePeriodOptions: readonly { value: ReportPeriod; label: string }[] = [
     { value: 'custom', label: 'Kustom' },
 ];
 
-/** Text-only Select look of the final's "Semua bibit" / "Semua status" controls. */
 const textSelectClasses =
     'h-11 w-auto gap-1 border-0 bg-transparent px-0 text-caption font-semibold text-forest';
 
 const allValue = 'all';
 
-/** "3 bulan · 91 hari" (whole calendar months) or "12 hari": display arithmetic for the custom range. */
 function describeRange(fromIso: string, toIso: string): string {
     const from = parseIsoDate(fromIso);
     const to = parseIsoDate(toIso);

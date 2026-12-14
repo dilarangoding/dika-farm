@@ -1,14 +1,12 @@
 import type { PaymentStatus } from '@/types/domain';
 import type { ReceivingMethod } from '@/components/admin/transactions/transaction-types';
 
-/** Parses a `YYYY-MM-DD` business date into a local calendar date (no UTC shift). */
 export function parseIsoDate(value: string): Date {
     const [year, month, day] = value.split('-').map(Number);
 
     return new Date(year, month - 1, day);
 }
 
-/** Serializes a local calendar date as `YYYY-MM-DD`. */
 export function toIsoDate(date: Date): string {
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');

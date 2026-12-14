@@ -2,13 +2,12 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 export type SectionMarkerProps = Omit<ComponentProps<'p'>, 'children'> & {
-    /** Section number, e.g. "01". */
+
     number: string;
-    /** Overline text, e.g. "Kategori bibit" (rendered uppercase). */
+
     children: string;
 };
 
-/** Section overline with a Forest number tile (Komponen Halaman Publik, "01 KATEGORI BIBIT"). */
 export function SectionMarker({
     number,
     children,

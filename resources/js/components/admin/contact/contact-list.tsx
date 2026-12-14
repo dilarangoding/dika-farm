@@ -20,13 +20,6 @@ import type { AdminContact } from '@/types/domain';
 const iconButtonClasses =
     'grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-50';
 
-/**
- * "Nomor WhatsApp" card of Pengaturan kontak: the contacts in display order
- * with an activate switch (persisted at once; inactive contacts show it off),
- * up/down reorder buttons, edit and delete. Adding and editing use a Modal.
- * It saves independently of the settings form, which is why it holds no field
- * of it; the opening message field is passed as `children`.
- */
 export function ContactList({
     contacts,
     children,

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 export type PlaygroundNavItem = { id: string; title: string };
 
-/** Restrained development shell: header, section navigation, main area. Not a design specification. */
 export function PlaygroundLayout({
     items,
     children,

@@ -73,7 +73,6 @@ test('removing a photo deletes its file, compacts positions and keeps still-refe
     Storage::disk('public')->assertMissing($images[0]->path);
     expect($product->images()->pluck('position')->all())->toBe([1, 2]);
 
-    // A file referenced by another record is never deleted.
     $other = Product::factory()->create();
     ProductImage::factory()->create(['product_id' => $other->id, 'path' => $images[1]->path.'.copy']);
     Storage::disk('public')->put($images[1]->path.'.copy', 'x');

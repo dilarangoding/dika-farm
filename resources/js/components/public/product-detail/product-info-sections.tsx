@@ -1,7 +1,6 @@
 import { specificationRows } from '@/components/public/product-detail/product-detail-content';
 import type { ProductDetailData } from '@/types/domain';
 
-/** Cream band: "Spesifikasi" (white card with label/value rows) and "Deskripsi", two 588 px columns. */
 export function ProductInfoSections({
     product,
 }: {

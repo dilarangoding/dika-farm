@@ -20,13 +20,6 @@ import { cn } from '@/lib/utils';
 const iconButtonClassName =
     'grid size-10 cursor-pointer place-items-center rounded-full text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest';
 
-/**
- * Expense rows of the selected month (Tanggal, Kategori with its color dot,
- * Keterangan, Nominal right-aligned, edit and delete icons) with the month
- * select and server pagination. Below `lg` the rows become the "Catatan
- * terbaru" list. `onEdit` starts editing in the entry panel (desktop);
- * `onEditMobile` does the same and opens the entry sheet.
- */
 export function ExpenseTableCard({
     expenses,
     month,

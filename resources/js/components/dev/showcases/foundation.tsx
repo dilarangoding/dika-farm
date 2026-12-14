@@ -95,7 +95,6 @@ const weights: [string, string][] = [
     ['800', 'font-extrabold'],
 ];
 
-/** Writes the computed typography of the sample into the adjacent output element. */
 function TypeRow({
     name,
     className,

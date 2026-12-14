@@ -6,27 +6,19 @@ import type { NavigationItem } from '@/components/public/navigation';
 import { cn } from '@/lib/utils';
 
 export type SiteHeaderProps = {
-    /** Navigation links, supplied by the consumer; also used by the mobile menu. */
+
     items: readonly NavigationItem[];
-    /** Line under the name, e.g. "Pembibitan Cilongok sejak 2007". */
+
     tagline?: string;
-    /** When set, the logo links here. */
+
     homeHref?: string;
-    /** WhatsApp action ("Chat WhatsApp"); shown disabled when the phone is missing or invalid (see lib/whatsapp.ts). */
+
     whatsAppPhone?: string;
     whatsAppMessage?: string;
     whatsAppLabel?: string;
     className?: string;
 };
 
-/**
- * Public site header (Komponen Halaman Publik). Below `lg` it shows the logo
- * and the MobileMenu button (63px high); from `lg` it shows inline navigation
- * and the WhatsApp button (81px high). One `items` array drives both. The
- * active item gets `aria-current="page"` and the Forest color with an
- * underline. Not sticky (unspecified). Tablet (768–1023) uses the mobile
- * presentation: no tablet design exists.
- */
 export function SiteHeader({
     items,
     tagline,

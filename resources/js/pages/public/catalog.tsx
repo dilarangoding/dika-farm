@@ -13,12 +13,6 @@ import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 import type { ProductCardData } from '@/types/domain';
 
-/**
- * Katalog Bibit (route `catalog`, `/katalog-bibit`), desktop first, following
- * Katalog · Desktop.png. Search, category and status are local state (not in
- * the URL); the visible products are derived each render from
- * the `products` page prop.
- */
 export default function Catalog({ products }: { products: ProductCardData[] }) {
     const site = useSite();
     const [query, setQuery] = useState('');

@@ -10,11 +10,6 @@ use App\Support\Rupiah;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Financial correction of a transaction (items, delivery charge, date) with a
- * reason and a snapshot of the previous state. The new total can never be
- * lower than what has already been effectively paid.
- */
 class CorrectTransaction
 {
     /**

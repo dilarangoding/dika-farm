@@ -27,14 +27,6 @@ import type { Paginated } from '@/types/domain';
 
 const searchDelay = 300;
 
-/**
- * Riwayat transaksi (route `admin.transactions`), following Admin · Riwayat
- * Transaksi.png. Search, status chip, month and page are applied by the
- * server through query parameters (`router.get`, state and scroll preserved,
- * history replaced). Rows open the transaction detail; "Tandai lunas" opens
- * the payment dialog prefilled with the outstanding amount. Below `lg` the
- * table becomes transaction cards over the same rows.
- */
 export default function Transactions({
     transactions,
     filters,

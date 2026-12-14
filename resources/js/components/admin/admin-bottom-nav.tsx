@@ -5,20 +5,11 @@ import { cn } from '@/lib/utils';
 
 export type AdminBottomNavProps = {
     items: readonly AdminNavigationItem[];
-    /** Accessible name of the navigation landmark. */
+
     label?: string;
     className?: string;
 };
 
-/**
- * Mobile administrative bottom navigation (Navigasi Bawah · Admin Mobile):
- * white bar with a Line top border, equal-width items with a 24px icon and a
- * 12px label; the active item shows a 56 × 32 Light Leaf pill behind its icon
- * and Forest icon/label. It does not position itself (no `fixed`): the future
- * AdminLayout decides placement and desktop/mobile switching. Bottom padding
- * respects the device safe area. Items come from the consumer (the reference
- * shows four: Ringkasan, Buku kas, Konten, Akun; "Akun" has no page design).
- */
 export function AdminBottomNav({
     items,
     label = 'Navigasi admin',
@@ -70,7 +61,6 @@ export function AdminBottomNav({
     );
 }
 
-/** A link, or a non-interactive element for an item without a destination. */
 function ItemTag({
     href,
     children,

@@ -14,25 +14,17 @@ import { cn } from '@/lib/utils';
 export type MobileMenuProps = {
     items: readonly NavigationItem[];
     tagline?: string;
-    /** WhatsApp action at the bottom of the menu; shown disabled when the phone is missing or invalid (see lib/whatsapp.ts). */
+
     whatsAppPhone?: string;
     whatsAppMessage?: string;
     whatsAppLabel?: string;
     openLabel?: string;
     closeLabel?: string;
-    /** Accessible name of the dialog and its navigation. */
+
     title?: string;
     className?: string;
 };
 
-/**
- * Full-screen navigation overlay (Menu · Website Mobile, Overlay · Menu
- * Mobile) built on the shared Radix Dialog: the menu button opens it, an X in
- * the same header position closes it, Escape closes it, focus is trapped while
- * open and returns to the menu button, and choosing a link closes it. It is
- * modal because it covers the whole page. Items are the same array the
- * SiteHeader receives. No animation or swipe.
- */
 export function MobileMenu({
     items,
     tagline,

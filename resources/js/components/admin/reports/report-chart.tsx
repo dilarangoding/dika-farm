@@ -7,17 +7,6 @@ import {
 import type { ReportSeriesPoint } from '@/components/admin/reports/report-types';
 import { cn } from '@/lib/utils';
 
-/**
- * Clustered bar chart of the Laporan Keuangan finals, drawn with HTML/CSS (no
- * chart library): income (Leaf) and expense (Harvest) bars per group, Y ticks in
- * "jt", Line grid lines, a legend and a dark tooltip for the active group. The
- * active group is the one hovered or focused. Bars are scaled by value / yMax. Each group is focusable and has a
- * text alternative; the table below the chart carries the same numbers.
- * Component state resets when the parent re-keys it on a range change.
- * The bars come from the server's `series` and the Y axis is derived from the
- * data (`chartScale`). Mobile: a 150 px plot, narrower bars and no tooltip
- * (the exact values stay in each group's text alternative).
- */
 export function ReportChart({
     series,
 }: {

@@ -4,7 +4,6 @@ import { formatRupiah } from '@/lib/currency';
 import { product as productRoute } from '@/routes';
 import type { Availability, ProductCardData } from '@/types/domain';
 
-/** Badge label of each availability value (the label drives the StatusBadge tone). */
 export const availabilityLabels: Record<
     Availability,
     ProductCardProps['availability']
@@ -15,7 +14,6 @@ export const availabilityLabels: Record<
     habis: 'Habis',
 };
 
-/** "Rp5.000 / polybag". */
 export function formatUnitPrice(price: number, unit: string): string {
     return `${formatRupiah(price)} / ${unit}`;
 }

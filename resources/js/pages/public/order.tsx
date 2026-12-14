@@ -16,14 +16,6 @@ type OrderProps = {
     openingMessageTemplate: string | null;
 };
 
-/**
- * Formulir Pemesanan (route `order`, `/pemesanan`), desktop first, following
- * both "Formulir Pemesanan" finals (pickup / delivery are one page with a
- * conditional panel). The server resolves `?produk=<slug>` into `selectedSlug`,
- * which preselects the product once, on first render; without one the first
- * product is used, as the finals show one preselected. Nothing is stored or
- * submitted: the form hands off to WhatsApp.
- */
 export default function Order({
     products,
     selectedSlug,
@@ -54,7 +46,6 @@ export default function Order({
     );
 }
 
-/** The finals keep "Katalog Bibit" active and omit the floating button on this page. */
 Order.layout = (page: ReactNode) => (
     <PublicLayout currentPath={catalog().url} showFloatingWhatsApp={false}>
         {page}

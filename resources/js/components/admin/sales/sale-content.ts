@@ -5,11 +5,6 @@ import type {
     ReceivingMethod,
 } from '@/components/admin/transactions/transaction-types';
 
-/**
- * Code-owned option lists and display arithmetic of the sale form. The server
- * computes every total and status; the figures here only preview what the user
- * typed.
- */
 export const paymentOptions: readonly {
     value: SalePaymentChoice;
     label: string;
@@ -44,7 +39,6 @@ export const saleReceivingOptions: readonly {
     },
 ];
 
-/** Line subtotal for display; an emptied quantity counts as 0. */
 export function saleSubtotal(
     item: Pick<SaleFormItem, 'quantity' | 'unit_price'>,
 ): number {

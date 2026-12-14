@@ -3,21 +3,13 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 export type CalloutProps = Omit<ComponentProps<'div'>, 'title'> & {
-    /** Optional bold first line. */
+
     title?: string;
-    /** Show the Info icon before the content (used by the title-less variant in the designs). */
+
     showIcon?: boolean;
     children: ReactNode;
 };
 
-/**
- * Informational callout: Sky Light panel with Sky text, optionally an Info
- * icon and/or a title (Formulir Pemesanan "Ongkos kirim…", Konfirmasi Hapus
- * "Cuma ingin menyembunyikan sementara?", Katalog Bibit admin). Static content:
- * no ARIA role is set. When it appears dynamically and must be announced,
- * pass `role="status"` (polite) or `role="alert"` (urgent) yourself. The
- * designs show only this one (Sky/info) tone.
- */
 export function Callout({
     title,
     showIcon = false,

@@ -8,11 +8,6 @@ import { LinkAction } from '@/components/public/link-action';
 import { AdminLayout } from '@/layouts/admin-layout';
 import type { CatalogListItem } from '@/types/domain';
 
-/**
- * Katalog bibit (route `admin.catalog`, `/admin/katalog-bibit`), following
- * Admin · Katalog Bibit · Daftar.png. Products and per-category counts come
- * from the server; search and category chips filter client-side.
- */
 export default function Catalog({
     products,
     counts,

@@ -1,17 +1,7 @@
 import type { ComponentProps } from 'react';
 
-/**
- * Brand glyphs for the two icons the design system lists but Lucide does not
- * ship. Path data is copied unmodified from the official brand asset packs
- * (provenance and usage restrictions: docs/COMPONENTS.md § Brand icons).
- * They are filled shapes: `currentColor` fill, no stroke, so the Lucide
- * `.lucide` stroke rule does not apply. Default size is 24px; override with
- * `className` (e.g. `size-5`). Decorative by default: put the accessible name
- * on the parent control.
- */
 type BrandIconProps = ComponentProps<'svg'>;
 
-/** WhatsApp "Digital Glyph" (RGB, 2026) — official WhatsApp Brand Resource Center. */
 export function WhatsAppIcon(props: BrandIconProps) {
     return (
         <svg
@@ -30,7 +20,6 @@ export function WhatsAppIcon(props: BrandIconProps) {
     );
 }
 
-/** Instagram static glyph (Black/White variants), official Instagram brand asset pack 2023. */
 export function InstagramIcon(props: BrandIconProps) {
     return (
         <svg

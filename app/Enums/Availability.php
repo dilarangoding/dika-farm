@@ -19,7 +19,6 @@ enum Availability: string
         };
     }
 
-    /** Whether the public order form may proceed with a direct order. */
     public function allowsDirectOrder(): bool
     {
         return $this === self::Tersedia || $this === self::Terbatas;

@@ -9,9 +9,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Marks an incorrectly recorded payment as never received. Not a refund.
- */
 class VoidPayment
 {
     /**

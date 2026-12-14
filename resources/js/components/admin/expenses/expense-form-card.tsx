@@ -34,11 +34,6 @@ type ExpenseFormData = {
     description: string;
 };
 
-/**
- * Inertia form of "Catat pengeluaran". It lives in the page so the desktop
- * panel and the mobile sheet edit the same values (resizing never resets
- * them). `editing` switches it from creating (POST) to updating (PUT) a row.
- */
 export function useExpenseForm({
     categories,
     today,
@@ -92,7 +87,6 @@ export function useExpenseForm({
 
 export type ExpenseFormState = ReturnType<typeof useExpenseForm>;
 
-/** The four fields (category chips, date, amount, description). `idPrefix` keeps ids unique when the panel and the sheet are both mounted. */
 function ExpenseFields({
     state,
     idPrefix,

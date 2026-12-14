@@ -10,11 +10,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
-/**
- * Product photo operations. Every operation locks the product row so the
- * five-photo limit and the contiguous 1..n positions hold under concurrency;
- * files are removed only after commit and only when unreferenced.
- */
 class SyncProductImages
 {
     public function __construct(private readonly MediaStorage $media) {}

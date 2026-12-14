@@ -26,14 +26,6 @@ type Destinations = {
 const unpaidLimit = 4;
 const topLimit = 3;
 
-/**
- * The mobile composition of the Dashboard (Admin Mobile · Ringkasan.png):
- * a 2 × 2 StatCard grid, the two full-width actions and three cards ("Belum
- * lunas", "Stok perlu dicek", "Bibit terlaris"). It differs from the desktop
- * (other fourth stat, list instead of table, different card titles), so it is a
- * separate markup shown below `lg`; the data (the page's `dashboard` prop) and
- * the payment dialog state are the Dashboard page's.
- */
 export function DashboardMobileSections({
     dashboard,
     destinations,

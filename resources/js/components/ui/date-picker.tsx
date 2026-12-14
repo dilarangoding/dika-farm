@@ -12,16 +12,16 @@ import { formatLongDate } from '@/lib/date';
 import { cn } from '@/lib/utils';
 
 export type DatePickerProps = {
-    /** Selected local calendar date; controlled. */
+
     value?: Date;
     onChange: (date: Date) => void;
     placeholder?: string;
-    /** `start` (default): calendar icon first and a trailing chevron. `end`: calendar icon at the right, no chevron (Formulir Pemesanan "Rencana tanggal & jam ambil"). `none`: text only, no icons (the administrative forms and the Tandai lunas modal). */
+
     iconPosition?: 'start' | 'end' | 'none';
     disabled?: boolean;
-    /** Text shown for the selected date; defaults to e.g. "Senin, 7 Desember 2026". */
+
     formatDate?: (date: Date) => string;
-    /** Calendar options: disabled dates, month, locale, navigation, … */
+
     calendarProps?: Omit<
         CalendarProps,
         'mode' | 'selected' | 'onSelect' | 'required'
@@ -33,12 +33,6 @@ export type DatePickerProps = {
     className?: string;
 };
 
-/**
- * Single-date picker: a trigger button plus a Calendar in a Popover. Picking a
- * day calls `onChange` and closes the popover; focus returns to the trigger.
- * A chosen date cannot be cleared from the UI (unspecified). Dates are local
- * calendar dates, with no UTC conversion or serialization.
- */
 export function DatePicker({
     value,
     onChange,

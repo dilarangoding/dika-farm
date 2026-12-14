@@ -8,13 +8,6 @@ import { PublicLayout } from '@/layouts/public-layout';
 import { article, order } from '@/routes';
 import type { ProductCardData, ProductDetailData } from '@/types/domain';
 
-/**
- * Detail Produk (route `product`, `/katalog-bibit/{slug}`), desktop first,
- * following Detail Produk · Desktop.png. `product` and `related` come from
- * ProductController. The Katalog Bibit navigation item stays active because
- * the URL lies below `/katalog-bibit`. The care article page still shows
- * sample content until the article backend exists.
- */
 export default function ProductDetail({
     product,
     related,

@@ -12,11 +12,6 @@ const categoryIcons = {
     plus: Plus,
 } as const;
 
-/**
- * Category tile: tinted 89 px band with a white 48 px icon circle, then name,
- * examples and an arrow. A link only when `href` exists (the catalog is not
- * implemented yet); otherwise a plain block.
- */
 function CategoryCard({
     href,
     tint,

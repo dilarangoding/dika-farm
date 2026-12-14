@@ -8,14 +8,6 @@ import { AdminLayout } from '@/layouts/admin-layout';
 import { transactions } from '@/routes/admin';
 import type { IsoDate } from '@/types/domain';
 
-/**
- * Catat penjualan baru (route `admin.sales`), following Admin · Catat
- * Penjualan Baru.png: four numbered cards (Pembeli, Bibit yang dibeli,
- * Penerimaan, Pembayaran & status pesanan) and the Ringkasan card. Below `lg`
- * it is the mobile task screen (Admin Mobile · Catat Penjualan.png): back
- * header, no bottom navigation, a sticky total / submit bar. The form starts
- * empty; the server validates, computes totals and redirects to the detail.
- */
 export default function SalesCreate({
     products,
     today,
