@@ -274,11 +274,6 @@ export default function TransactionDetail({
                             <Detail label="Penerimaan">
                                 {receivingLabels[transaction.receiving]}
                             </Detail>
-                            {transaction.receiving === 'delivery' ? (
-                                <Detail label="Alamat kirim">
-                                    {transaction.address ?? '-'}
-                                </Detail>
-                            ) : null}
                             <Detail
                                 label={
                                     transaction.receiving === 'delivery'
@@ -290,6 +285,13 @@ export default function TransactionDetail({
                                     ? formatIsoMedium(transaction.scheduledDate)
                                     : '-'}
                             </Detail>
+                            {transaction.receiving === 'delivery' ? (
+                                <Detail label="Alamat kirim">
+                                    {transaction.address ?? '-'}
+                                </Detail>
+                            ) : null}
+                        </dl>
+                        <dl className="mt-4 grid gap-4 md:grid-cols-2">
                             <Detail label="Status pesanan">
                                 {cancelled ? (
                                     <StatusBadge
