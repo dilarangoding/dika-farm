@@ -1,7 +1,11 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { edit } from '@/actions/App/Http/Controllers/Admin/TransactionController';
+import {
+    edit,
+    updateOrderStatus,
+} from '@/actions/App/Http/Controllers/Admin/TransactionController';
+import { orderOptions } from '@/components/admin/sales/sale-content';
 import {
     voidMethod,
     voidRefund,
@@ -26,12 +30,14 @@ import {
 import type {
     PaymentRecord,
     RefundRecord,
+    SaleOrderChoice,
     TransactionDetail as TransactionDetailData,
 } from '@/components/admin/transactions/transaction-types';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { Callout } from '@/components/ui/callout';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { AdminLayout } from '@/layouts/admin-layout';
 import { transactions as transactionsRoute } from '@/routes/admin';
 import { formatRupiah } from '@/lib/currency';
@@ -42,6 +48,62 @@ type DialogState =
     | { type: 'void'; payment: PaymentRecord }
     | { type: 'refund'; payment: PaymentRecord }
     | { type: 'voidRefund'; refund: RefundRecord };
+
+function OrderStatusForm({
+    transaction,
+}: {
+    transaction: TransactionDetailData;
+}) {
+    const form = useForm<{ order_status: SaleOrderChoice }>({
+        order_status:
+            transaction.orderStatus === 'selesai' ? 'selesai' : 'disiapkan',
+    });
+
+    return (
+        <form
+            className="mt-2 flex flex-col items-start gap-2"
+            onSubmit={(event) => {
+                event.preventDefault();
+                form.patch(updateOrderStatus.url(transaction.id), {
+                    preserveScroll: true,
+                });
+            }}
+        >
+            <SegmentedControl
+                aria-label="Status pesanan"
+                aria-invalid={Boolean(form.errors.order_status)}
+                aria-describedby={
+                    form.errors.order_status ? 'order-status-error' : undefined
+                }
+                options={orderOptions}
+                value={form.data.order_status}
+                disabled={form.processing}
+                onChange={(value) =>
+                    form.setData('order_status', value as SaleOrderChoice)
+                }
+            />
+            {form.errors.order_status ? (
+                <p
+                    id="order-status-error"
+                    role="alert"
+                    className="text-caption text-error"
+                >
+                    {form.errors.order_status}
+                </p>
+            ) : null}
+            <Button
+                type="submit"
+                variant="outline"
+                disabled={
+                    form.processing ||
+                    form.data.order_status === transaction.orderStatus
+                }
+            >
+                {form.processing ? 'Menyimpan...' : 'Simpan status pesanan'}
+            </Button>
+        </form>
+    );
+}
 
 function Detail({ label, children }: { label: string; children: ReactNode }) {
     return (
@@ -245,6 +307,12 @@ export default function TransactionDetail({
                                         }
                                     />
                                 )}
+                                {transaction.can.edit ? (
+                                    <OrderStatusForm
+                                        key={`${transaction.id}-${transaction.orderStatus}`}
+                                        transaction={transaction}
+                                    />
+                                ) : null}
                             </Detail>
                             <Detail label="Catatan">
                                 {transaction.note ?? '-'}

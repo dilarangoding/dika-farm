@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\Finance\CancelTransaction;
 use App\Actions\Finance\CorrectTransaction;
 use App\Actions\Finance\SaveTransaction;
+use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CancelTransactionRequest;
 use App\Http\Requests\Admin\CorrectTransactionRequest;
+use App\Http\Requests\Admin\UpdateOrderStatusRequest;
 use App\Http\Requests\Admin\UpdateTransactionRequest;
 use App\Models\Payment;
 use App\Models\Product;
@@ -93,6 +95,13 @@ class TransactionController extends Controller
         $save->update($transaction, $request->payload(), $request->user());
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Transaksi diperbarui.');
+    }
+
+    public function updateOrderStatus(UpdateOrderStatusRequest $request, Transaction $transaction, SaveTransaction $save): RedirectResponse
+    {
+        $save->updateOrderStatus($transaction, OrderStatus::from($request->validated('order_status')), $request->user());
+
+        return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Status pesanan diperbarui.');
     }
 
     public function correct(CorrectTransactionRequest $request, Transaction $transaction, CorrectTransaction $correct): RedirectResponse

@@ -17,6 +17,23 @@ class SaveTransaction
 
     public function __construct(private readonly RecordPayment $recordPayment) {}
 
+    public function updateOrderStatus(Transaction $transaction, OrderStatus $status, User $actor): Transaction
+    {
+        return DB::transaction(function () use ($transaction, $status, $actor): Transaction {
+            $locked = Transaction::query()->whereKey($transaction->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->isCancelled()) {
+                throw ValidationException::withMessages(['order_status' => 'Status pesanan transaksi yang dibatalkan tidak dapat diubah.']);
+            }
+
+            $locked->order_status = $status;
+            $locked->updated_by = $actor->id;
+            $locked->save();
+
+            return $locked;
+        });
+    }
+
     /**
      * @param  array<string, mixed>  $data  validated sale payload (see StoreTransactionRequest)
      *
