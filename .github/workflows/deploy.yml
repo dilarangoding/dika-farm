@@ -1,0 +1,122 @@
+name: Deploy shared hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-hosting-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: dikafarm_testing
+      DB_USERNAME: root
+      DB_PASSWORD: ci-password
+      DB_TEST_DATABASE: dikafarm_testing
+      DB_TEST_USERNAME: root
+      DB_TEST_PASSWORD: ci-password
+      INERTIA_SSR_ENABLED: 'false'
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-password
+          MYSQL_DATABASE: dikafarm_testing
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP matching hosting CLI
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, dom, fileinfo, gd, intl, mbstring, pdo_mysql, pdo_sqlite, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install and verify
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate --no-interaction
+          npm ci
+          npm run build
+          npm run types:check
+          composer types:check
+          php artisan test --compact
+
+      - name: Package production files
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          composer check-platform-reqs --no-dev
+          find bootstrap/cache -type f -name '*.php' -delete
+          tar --exclude=public/hot --exclude=public/storage \
+            --exclude=database/database.sqlite \
+            -czf "$RUNNER_TEMP/application.tar.gz" \
+            app artisan bootstrap config database public resources routes vendor \
+            composer.json composer.lock .env.example
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          test -n "$DEPLOY_SSH_KEY" || { echo 'Missing DEPLOY_SSH_KEY secret'; exit 1; }
+          test -n "$DEPLOY_KNOWN_HOSTS" || { echo 'Missing DEPLOY_KNOWN_HOSTS secret'; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'SSH'
+          Host dikafarm-hosting
+            HostName 36.50.77.32
+            Port 64000
+            User bixitest
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+            ConnectTimeout 20
+          SSH
+          chmod 600 ~/.ssh/config
+
+      - name: Upload and deploy
+        run: |
+          release="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          remote_dir="/home/bixitest/.dikafarm-deploy/$release"
+          ssh dikafarm-hosting "umask 077; mkdir -p '$remote_dir'"
+          rsync -az "$RUNNER_TEMP/application.tar.gz" .github/deploy-shared-hosting.sh \
+            "dikafarm-hosting:$remote_dir/"
+          ssh dikafarm-hosting "bash '$remote_dir/deploy-shared-hosting.sh'"
+
+      - name: Verify public health endpoint
+        run: curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 https://bixitestudio.site/up
+
+      - name: Remove local SSH credentials
+        if: always()
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts ~/.ssh/config
