@@ -32,7 +32,8 @@ ln -s "$app_dir/.env" "$staging_dir/.env"
 ln -s "$app_dir/storage" "$staging_dir/storage"
 
 cd "$staging_dir"
-"$php_bin" -r '
+"$php_bin" <<'PHP'
+<?php
 require "vendor/autoload.php";
 $app = require "bootstrap/app.php";
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
@@ -42,12 +43,19 @@ if (! $app->environment("production") || config("app.debug") || config("inertia.
 }
 try {
     $app->make("encrypter");
-    $app->make("db")->connection()->getPdo();
 } catch (Throwable $exception) {
-    fwrite(STDERR, "Production APP_KEY or database connection is invalid; check the server .env.\n");
+    fwrite(STDERR, "Production APP_KEY is missing or invalid. Check the saved server APP_KEY.\n");
     exit(1);
 }
-'
+try {
+    $app->make("db")->connection()->getPdo();
+} catch (Throwable $exception) {
+    $driverCode = $exception instanceof PDOException ? (int) ($exception->errorInfo[1] ?? 0) : 0;
+    fwrite(STDERR, "Production database connection failed (driver code: {$driverCode}). Check DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD and cPanel database privileges.\n");
+    exit(1);
+}
+fwrite(STDOUT, "Production APP_KEY and database connection are valid.\n");
+PHP
 
 if [[ -e "$app_dir/public/storage" && ! -L "$app_dir/public/storage" ]]; then
     echo 'public/storage is a real directory. Preserve its uploads before replacing it with a symlink.' >&2
