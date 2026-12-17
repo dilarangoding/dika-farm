@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 30
     env:
       DB_HOST: 127.0.0.1
-      DB_DATABASE: dikafarm_testing
+      DB_DATABASE: dikafarm
       DB_USERNAME: root
       DB_PASSWORD: ci-password
       DB_TEST_DATABASE: dikafarm_testing
