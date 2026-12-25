@@ -232,7 +232,7 @@ export function ItemsCard({
                                     aria-invalid={Boolean(productError)}
                                 />
                             </AdminField>
-                            <div className="mt-3 grid gap-3 md:grid-cols-2">
+                            <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
                                 <AdminField
                                     id={`sale-quantity-${item.key}`}
                                     label={`Jumlah (${unit})`}
