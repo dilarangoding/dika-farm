@@ -44,6 +44,9 @@ if (app()->environment(['local', 'testing'])) {
     Route::inertia('/daftar', 'public/register')->name('customer.register');
     Route::inertia('/masuk', 'public/login')->name('customer.login');
     Route::inertia('/akun', 'public/account')->name('customer.account');
+    Route::inertia('/keranjang', 'public/cart')->name('cart');
+    Route::inertia('/checkout', 'public/checkout')->name('checkout');
+    Route::inertia('/contoh/produk', 'public/product-preview')->name('preview.product');
 }
 
 Route::prefix('admin')->name('admin.')->group(function () {

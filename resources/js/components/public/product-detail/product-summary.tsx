@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { ArrowRight, BookOpen, Store, Truck } from 'lucide-react';
 import { Breadcrumb } from '@/components/public/breadcrumb';
-import { LinkAction } from '@/components/public/link-action';
+import { AddToCart } from '@/components/public/product-detail/add-to-cart';
 import { fulfilmentNotes } from '@/components/public/product-detail/product-detail-content';
 import { samplePhoto } from '@/components/public/placeholder-photo';
 import { availabilityLabels } from '@/components/public/product-presentation';
@@ -123,27 +123,29 @@ function ProductGallery({ images }: { images: ProductDetailData['images'] }) {
  * 588 × 300 image and four 64 px thumbnails (missing photos are empty Light
  * Leaf blocks). Right: category, name, availability, price, the actions, the
  * care-guide card (only when the product has a published care article) and
- * fulfilment notes. `masa_semai` and `habis` disable "Pesan Sekarang" and add
- * a WhatsApp availability inquiry; `terbatas` adds a confirmation notice; the
- * bulk-price WhatsApp button follows `showBulkWhatsApp`.
+ * fulfilment notes. `masa_semai`, `habis` and an empty stock disable the cart
+ * button and add a WhatsApp availability inquiry; `terbatas` adds a
+ * confirmation notice; the bulk-price WhatsApp button follows
+ * `showBulkWhatsApp`.
  */
 export function ProductSummary({
     product,
-    orderHref,
+    stock,
     careGuideHref,
     whatsAppPhone,
 }: {
     product: ProductDetailData;
-    /** Order form destination (`?produk=<slug>` preselects this product). */
-    orderHref?: string;
+    /** Recorded stock; absent while the product has none. */
+    stock?: number;
     /** First active contact, for the WhatsApp buttons; they are disabled without it. */
     whatsAppPhone?: string;
     /** Article the care-guide card opens (the product's published care article). */
     careGuideHref?: string;
 }) {
     const canOrder =
-        product.availability === 'tersedia' ||
-        product.availability === 'terbatas';
+        stock !== 0 &&
+        (product.availability === 'tersedia' ||
+            product.availability === 'terbatas');
     const shortName = product.name.replace(/^Bibit /, '');
 
     return (
@@ -196,13 +198,11 @@ export function ProductSummary({
                     </Callout>
                 ) : null}
                 <div className="mt-3.5 flex flex-col gap-3">
-                    <LinkAction
-                        href={canOrder ? orderHref : undefined}
-                        variant="primary"
-                        className="w-full"
-                    >
-                        Pesan Sekarang
-                    </LinkAction>
+                    <AddToCart
+                        key={product.slug}
+                        product={product}
+                        stock={stock}
+                    />
                     {canOrder ? null : (
                         <WhatsAppButton
                             phone={whatsAppPhone}

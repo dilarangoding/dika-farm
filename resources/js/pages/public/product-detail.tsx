@@ -5,7 +5,7 @@ import { ProductSummary } from '@/components/public/product-detail/product-summa
 import { RelatedProducts } from '@/components/public/product-detail/related-products';
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
-import { article, order } from '@/routes';
+import { article } from '@/routes';
 import type { ProductCardData, ProductDetailData } from '@/types/domain';
 
 export default function ProductDetail({
@@ -27,7 +27,6 @@ export default function ProductDetail({
                         ? article({ slug: product.careArticle.slug }).url
                         : undefined
                 }
-                orderHref={order({ query: { produk: product.slug } }).url}
                 whatsAppPhone={primaryWhatsAppPhone(site)}
             />
             <ProductInfoSections product={product} />
