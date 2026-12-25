@@ -24,6 +24,7 @@ use App\Http\Controllers\Public\OrderPageController;
 use App\Http\Controllers\Public\ProductController as PublicProductController;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/katalog-bibit', PublicCatalogController::class)->name('catalog');
@@ -46,6 +47,9 @@ if (app()->environment(['local', 'testing'])) {
     Route::inertia('/akun', 'public/account')->name('customer.account');
     Route::inertia('/keranjang', 'public/cart')->name('cart');
     Route::inertia('/checkout', 'public/checkout')->name('checkout');
+    Route::inertia('/pesanan', 'public/my-orders')->name('customer.orders.index');
+    Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('public/my-order-detail', ['orderCode' => $orderCode]))
+        ->name('customer.orders.show');
     Route::inertia('/contoh/produk', 'public/product-preview')->name('preview.product');
 }
 

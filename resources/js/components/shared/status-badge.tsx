@@ -16,8 +16,14 @@ const statusTones = {
         Dibatalkan: 'neutral',
     },
     order: {
+        'Menunggu Bayar': 'harvest',
+        Dibayar: 'leaf',
         Disiapkan: 'sky',
+        'Siap Diambil': 'leaf',
+        Dikirim: 'sky',
         Selesai: 'neutral',
+        Dibatalkan: 'neutral',
+        Kedaluwarsa: 'clay',
     },
     article: {
         Terbit: 'leaf',

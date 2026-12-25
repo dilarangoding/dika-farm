@@ -56,3 +56,28 @@ export function formatCompactDate(date: Date, locale = 'id-ID'): string {
         year: 'numeric',
     }).format(date);
 }
+
+/** "25 Des 2026" for an ISO instant, in Asia/Jakarta. */
+export function formatInstantDate(value: string, locale = 'id-ID'): string {
+    return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Asia/Jakarta',
+    }).format(new Date(value));
+}
+
+/** "25 Des 2026, 14.05" for an ISO instant, in Asia/Jakarta. */
+export function formatInstantDateTime(
+    value: string,
+    locale = 'id-ID',
+): string {
+    return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Asia/Jakarta',
+    }).format(new Date(value));
+}

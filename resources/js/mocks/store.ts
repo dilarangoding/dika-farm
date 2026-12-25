@@ -8,6 +8,7 @@ import type {
     CourierRate,
     Customer,
     ShippingArea,
+    StoreOrder,
 } from '@/types/store';
 
 export const sampleCustomer: Customer = {
@@ -93,3 +94,89 @@ export const sampleProduct: ProductDetailData = {
         title: 'Panduan merawat setelah dibeli',
     },
 };
+
+const recipient = {
+    name: sampleCustomer.name,
+    phone: sampleCustomer.phone,
+};
+
+const delivery = {
+    method: 'delivery',
+    recipient,
+    address: 'Jl. Melati 12, Purwokerto Timur, Banyumas 53114',
+    courier: { name: 'JNE', service: 'Reguler' },
+} as const;
+
+const pickup = { method: 'pickup', recipient, shippingCost: 0 } as const;
+
+const coffeeAndSugarPalm = [
+    { name: 'Bibit Kopi Arabika', quantity: 50, price: 5000 },
+    { name: 'Bibit Aren', quantity: 20, price: 8000 },
+];
+
+/** One order per status, newest first, so every detail state is reachable. */
+export const sampleOrders: StoreOrder[] = [
+    {
+        ...delivery,
+        code: 'DF-261225-7K3QXZ',
+        status: 'menunggu_bayar',
+        createdAt: '2026-12-25T14:05:00+07:00',
+        expiresAt: '2026-12-26T14:05:00+07:00',
+        items: coffeeAndSugarPalm,
+        shippingCost: 48000,
+    },
+    {
+        ...delivery,
+        code: 'DF-261224-B4NW8T',
+        status: 'dibayar',
+        createdAt: '2026-12-24T09:12:00+07:00',
+        items: coffeeAndSugarPalm,
+        shippingCost: 48000,
+    },
+    {
+        ...pickup,
+        code: 'DF-261223-C9RHM2',
+        status: 'disiapkan',
+        createdAt: '2026-12-23T10:30:00+07:00',
+        items: [{ name: 'Bibit Aren', quantity: 40, price: 8000 }],
+    },
+    {
+        ...pickup,
+        code: 'DF-261222-T6YKD4',
+        status: 'siap_diambil',
+        createdAt: '2026-12-22T08:45:00+07:00',
+        items: coffeeAndSugarPalm,
+    },
+    {
+        ...delivery,
+        code: 'DF-261220-M2PD8A',
+        status: 'dikirim',
+        createdAt: '2026-12-20T16:20:00+07:00',
+        items: [{ name: 'Bibit Mahoni', quantity: 100, price: 3000 }],
+        trackingNumber: 'JNE0012345678901',
+        shippingCost: 52000,
+    },
+    {
+        ...pickup,
+        code: 'DF-261202-QW9RTL',
+        status: 'selesai',
+        createdAt: '2026-12-02T11:00:00+07:00',
+        items: [{ name: 'Bibit Sengon', quantity: 200, price: 2500 }],
+    },
+    {
+        ...delivery,
+        code: 'DF-261118-H3LVS5',
+        status: 'dibatalkan',
+        createdAt: '2026-11-18T13:25:00+07:00',
+        refundedAt: '2026-11-19T09:00:00+07:00',
+        items: coffeeAndSugarPalm,
+        shippingCost: 48000,
+    },
+    {
+        ...pickup,
+        code: 'DF-261115-Z7GFA1',
+        status: 'kedaluwarsa',
+        createdAt: '2026-11-15T19:40:00+07:00',
+        items: [{ name: 'Bibit Kopi Arabika', quantity: 50, price: 5000 }],
+    },
+];

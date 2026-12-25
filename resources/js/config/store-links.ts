@@ -1,5 +1,6 @@
 import { cart, checkout } from '@/routes';
 import { account, login, register } from '@/routes/customer';
+import { index as orders } from '@/routes/customer/orders';
 
 /** Destinations of the store pages. A missing entry renders inert, never as a fake link. */
 export const storeLinks: {
@@ -15,4 +16,5 @@ export const storeLinks: {
     account: account().url,
     cart: cart().url,
     checkout: checkout().url,
+    orders: orders().url,
 };

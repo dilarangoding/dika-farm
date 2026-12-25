@@ -1,4 +1,4 @@
-import type { Rupiah } from '@/types/domain';
+import type { IsoInstant, Rupiah } from '@/types/domain';
 
 export type Customer = {
     name: string;
@@ -25,4 +25,30 @@ export type CourierRate = {
     service: string;
     estimate: string;
     price: Rupiah;
+};
+
+export type StoreOrderStatus =
+    | 'menunggu_bayar'
+    | 'dibayar'
+    | 'disiapkan'
+    | 'siap_diambil'
+    | 'dikirim'
+    | 'selesai'
+    | 'dibatalkan'
+    | 'kedaluwarsa';
+
+export type StoreOrder = {
+    code: string;
+    status: StoreOrderStatus;
+    createdAt: IsoInstant;
+    /** Payment deadline while waiting for payment. */
+    expiresAt?: IsoInstant;
+    refundedAt?: IsoInstant;
+    method: 'pickup' | 'delivery';
+    courier?: { name: string; service: string };
+    trackingNumber?: string;
+    recipient: { name: string; phone: string };
+    address?: string;
+    items: { name: string; quantity: number; price: Rupiah }[];
+    shippingCost: Rupiah;
 };
