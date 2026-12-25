@@ -68,6 +68,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', DashboardController::class)->name('dashboard');
 
+        // Online store UI slicing: sample data only, never registered in production.
+        if (app()->environment(['local', 'testing'])) {
+            Route::inertia('/pesanan', 'admin/orders')->name('orders.index');
+            Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('admin/order-detail', ['orderCode' => $orderCode]))
+                ->name('orders.show');
+        }
+
         Route::get('/penjualan/baru', [SaleController::class, 'create'])->name('sales');
         Route::post('/penjualan', [SaleController::class, 'store'])->name('sales.store');
 

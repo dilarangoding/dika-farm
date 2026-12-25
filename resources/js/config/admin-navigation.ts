@@ -12,6 +12,7 @@ import {
     sales,
     transactions,
 } from '@/routes/admin';
+import { index as onlineOrders } from '@/routes/admin/orders';
 
 export type AdminIconName =
     | 'dashboard'
@@ -23,7 +24,11 @@ export type AdminIconName =
     | 'articles'
     | 'gallery'
     | 'contacts'
-    | 'account';
+    | 'account'
+    | 'orders'
+    | 'stock'
+    | 'customers'
+    | 'shipping';
 
 export type AdminNavigationEntry = {
     label: string;
@@ -41,6 +46,20 @@ export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
         title: 'Ringkasan',
         items: [
             { label: 'Dashboard', href: dashboard().url, icon: 'dashboard' },
+        ],
+    },
+    {
+        // Entries without `href` are not built yet and render inert.
+        title: 'Toko online',
+        items: [
+            {
+                label: 'Pesanan online',
+                href: onlineOrders().url,
+                icon: 'orders',
+            },
+            { label: 'Stok', icon: 'stock' },
+            { label: 'Pelanggan', icon: 'customers' },
+            { label: 'Pengaturan pengiriman', icon: 'shipping' },
         ],
     },
     {
@@ -88,6 +107,12 @@ export const adminSections: readonly AdminSectionEntry[] = [
         href: dashboard().url,
         icon: 'dashboard',
         moduleHrefs: [dashboard().url],
+    },
+    {
+        label: 'Toko',
+        href: onlineOrders().url,
+        icon: 'orders',
+        moduleHrefs: [onlineOrders().url],
     },
     {
         label: 'Buku kas',

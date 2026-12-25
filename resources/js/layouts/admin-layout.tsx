@@ -1,13 +1,17 @@
 import { router, usePage } from '@inertiajs/react';
 import {
     BookOpen,
+    Boxes,
     ChartNoAxesColumn,
     Download,
     ImageIcon,
     LayoutDashboard,
     Plus,
+    ShoppingBag,
     SlidersHorizontal,
+    Truck,
     UserRound,
+    UsersRound,
     Sprout,
     Wallet,
 } from 'lucide-react';
@@ -35,6 +39,10 @@ const icons: Record<AdminIconName, ReactNode> = {
     gallery: <ImageIcon />,
     contacts: <SlidersHorizontal />,
     account: <UserRound />,
+    orders: <ShoppingBag />,
+    stock: <Boxes />,
+    customers: <UsersRound />,
+    shipping: <Truck />,
 };
 
 export function initialsOf(name: string): string {
@@ -67,8 +75,8 @@ function isActive(href: string, currentPath: string): boolean {
  * (or `currentPath`). Pages opt in with
  * `Page.layout = (page) => <AdminLayout>{page}</AdminLayout>`.
  *
- * From `lg` the sidebar is shown; below it the four-section AdminBottomNav
- * (Ringkasan, Buku kas, Konten, Akun) is fixed at the bottom. Its active
+ * From `lg` the sidebar is shown; below it the five-section AdminBottomNav
+ * (Ringkasan, Toko, Buku kas, Konten, Akun) is fixed at the bottom. Its active
  * section derives from the same most-specific module match as the sidebar,
  * through `adminSections` (config). `mobileNavigation={false}` hides the bar
  * on task screens that draw their own fixed action bar (Catat penjualan, Ubah

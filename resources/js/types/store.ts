@@ -52,3 +52,17 @@ export type StoreOrder = {
     items: { name: string; quantity: number; price: Rupiah }[];
     shippingCost: Rupiah;
 };
+
+export type AdminStoreOrder = StoreOrder & {
+    email: string;
+    weightKg?: number;
+    /** `recorded` is false for money that arrived after a cancellation. */
+    payment: {
+        reference: string;
+        paidAt: IsoInstant;
+        recorded: boolean;
+    } | null;
+    /** Set when an admin has to act outside the normal flow. */
+    attentionNote?: string;
+    note?: string;
+};

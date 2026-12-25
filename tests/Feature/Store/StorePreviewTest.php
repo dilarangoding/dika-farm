@@ -21,3 +21,18 @@ it('passes the order code to the sliced order detail', function () {
             ->component('public/my-order-detail')
             ->where('orderCode', 'DF-261225-7K3QXZ'));
 });
+
+it('renders the sliced admin order pages for an administrator only', function () {
+    $list = route('admin.orders.index');
+    $detail = route('admin.orders.show', 'DF-261225-7K3QXZ');
+
+    $this->get($list)->assertRedirect(route('admin.login'));
+    $this->get($detail)->assertRedirect(route('admin.login'));
+
+    actingAsAdmin();
+
+    $this->get($list)->assertOk()->assertInertia(fn ($page) => $page->component('admin/orders'));
+    $this->get($detail)->assertOk()->assertInertia(fn ($page) => $page
+        ->component('admin/order-detail')
+        ->where('orderCode', 'DF-261225-7K3QXZ'));
+});
