@@ -17,11 +17,7 @@ function stockText(
         return 'Stok habis.';
     }
 
-    const amount = `Stok ${stock.toLocaleString('id-ID')} ${product.unit}`;
-
-    return product.availability === 'terbatas'
-        ? `${amount}. Konfirmasi dulu untuk jumlah besar.`
-        : amount;
+    return `Stok ${stock.toLocaleString('id-ID')} ${product.unit}`;
 }
 
 /**
