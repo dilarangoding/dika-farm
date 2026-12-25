@@ -11,8 +11,11 @@ import {
 import type { NavigationItem } from '@/components/public/navigation';
 import { cn } from '@/lib/utils';
 
+export type AccountLink = { label: string; href?: string };
+
 export type MobileMenuProps = {
     items: readonly NavigationItem[];
+    accountLinks?: readonly AccountLink[];
     tagline?: string;
 
     whatsAppPhone?: string;
@@ -27,6 +30,7 @@ export type MobileMenuProps = {
 
 export function MobileMenu({
     items,
+    accountLinks = [],
     tagline,
     whatsAppPhone,
     whatsAppMessage,
@@ -92,6 +96,36 @@ export function MobileMenu({
                             ))}
                         </ul>
                     </nav>
+                    {accountLinks.length > 0 ? (
+                        <nav
+                            aria-label="Akun"
+                            className="layout-container mt-4 w-full"
+                        >
+                            <ul>
+                                {accountLinks.map((link) => (
+                                    <li
+                                        key={link.label}
+                                        className="border-b border-line"
+                                    >
+                                        {link.href ? (
+                                            <DialogClose asChild>
+                                                <Link
+                                                    href={link.href}
+                                                    className="flex h-15 items-center text-body-lg font-semibold text-forest focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest"
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            </DialogClose>
+                                        ) : (
+                                            <span className="flex h-15 items-center text-body-lg font-semibold text-content-muted">
+                                                {link.label}
+                                            </span>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    ) : null}
                     <div className="layout-container w-full py-6">
                         <WhatsAppButton
                             phone={whatsAppPhone}

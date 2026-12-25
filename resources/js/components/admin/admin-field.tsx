@@ -1,44 +1,7 @@
-import type { ReactNode } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 
-export function AdminField({
-    id,
-    label,
-    helper,
-    error,
-    className,
-    children,
-}: {
-
-    id?: string;
-    label: string;
-    helper?: ReactNode;
-
-    error?: string;
-    className?: string;
-    children: ReactNode;
-}) {
-    return (
-        <div className={className}>
-            {id ? (
-                <label htmlFor={id} className="text-label text-content">
-                    {label}
-                </label>
-            ) : (
-                <p className="text-label text-content">{label}</p>
-            )}
-            <div className="mt-2">{children}</div>
-            {error ? (
-                <p role="alert" className="mt-2 text-caption text-error">
-                    {error}
-                </p>
-            ) : helper ? (
-                <p className="mt-2 text-caption text-content-muted">{helper}</p>
-            ) : null}
-        </div>
-    );
-}
+export { FormField as AdminField } from '@/components/ui/form-field';
 
 export function AdminToggleRow({
     id,

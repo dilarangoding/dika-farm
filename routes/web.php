@@ -39,6 +39,13 @@ if (app()->environment('local')) {
     Route::get('/dev/components', ComponentPlaygroundController::class)->name('dev.components');
 }
 
+// Online store UI slicing: the pages show sample data only, so they are never registered in production.
+if (app()->environment(['local', 'testing'])) {
+    Route::inertia('/daftar', 'public/register')->name('customer.register');
+    Route::inertia('/masuk', 'public/login')->name('customer.login');
+    Route::inertia('/akun', 'public/account')->name('customer.account');
+}
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('/masuk', [LoginController::class, 'create'])->name('login');

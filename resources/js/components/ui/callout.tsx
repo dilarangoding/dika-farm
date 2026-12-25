@@ -6,12 +6,15 @@ export type CalloutProps = Omit<ComponentProps<'div'>, 'title'> & {
 
     title?: string;
 
+    tone?: 'info' | 'warning';
+
     showIcon?: boolean;
     children: ReactNode;
 };
 
 export function Callout({
     title,
+    tone = 'info',
     showIcon = false,
     className,
     children,
@@ -20,7 +23,10 @@ export function Callout({
     return (
         <div
             className={cn(
-                'flex gap-3 rounded-control bg-info-soft p-4 text-info',
+                'flex gap-3 rounded-control p-4',
+                tone === 'warning'
+                    ? 'bg-error-soft text-error'
+                    : 'bg-info-soft text-info',
                 className,
             )}
             {...props}

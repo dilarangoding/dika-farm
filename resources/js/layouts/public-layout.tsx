@@ -11,6 +11,7 @@ import {
 import type { PublicNavigationEntry } from '@/config/public-navigation';
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import type { PublicSiteContent } from '@/config/public-site';
+import { storeLinks } from '@/config/store-links';
 
 export type PublicLayoutProps = {
 
@@ -22,6 +23,10 @@ export type PublicLayoutProps = {
     currentPath?: string;
 
     showFloatingWhatsApp?: boolean;
+
+    /** Logged-in buyer; `null` is a guest. */
+    customer?: { name: string } | null;
+    cartCount?: number;
 };
 
 const socialPresentation = {
@@ -41,12 +46,28 @@ export function PublicLayout({
     site: siteOverride,
     currentPath,
     showFloatingWhatsApp = true,
+    customer = null,
+    cartCount = 0,
 }: PublicLayoutProps) {
     const { url } = usePage();
     const sharedSite = useSite();
     const site = siteOverride ?? sharedSite;
     const items = resolvePublicNavigation(navigation, currentPath ?? url);
     const headerPhone = primaryWhatsAppPhone(site);
+    const accountLinks = customer
+        ? [
+              {
+                  label:
+                      cartCount > 0 ? `Keranjang (${cartCount})` : 'Keranjang',
+                  href: storeLinks.cart,
+              },
+              { label: 'Pesanan saya', href: storeLinks.orders },
+              { label: 'Akun saya', href: storeLinks.account },
+          ]
+        : [
+              { label: 'Masuk', href: storeLinks.login },
+              { label: 'Daftar', href: storeLinks.register },
+          ];
 
     return (
         <div className="flex min-h-screen flex-col bg-surface">
@@ -56,6 +77,10 @@ export function PublicLayout({
                 homeHref={site.homeHref}
                 whatsAppPhone={headerPhone}
                 whatsAppMessage={site.whatsAppMessage}
+                cartHref={storeLinks.cart}
+                cartCount={cartCount}
+                accountHref={customer ? storeLinks.account : storeLinks.login}
+                accountLinks={accountLinks}
             />
             <main className="flex-1">{children}</main>
             <SiteFooter
