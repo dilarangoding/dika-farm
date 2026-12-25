@@ -146,12 +146,8 @@ export default function OnlineOrderDetail({
                         aria-label="Kontak pembeli"
                         className="flex flex-col gap-2"
                     >
-                        <WhatsAppButton
-                            phone={`62${order.recipient.phone.replace(/\D/g, '').slice(1)}`}
-                            message={`Halo ${order.recipient.name}, ini DikaFarm soal pesanan ${order.code}.`}
-                        >
-                            Hubungi via WA
-                        </WhatsAppButton>
+                        {/* Sample numbers are never dialled: no phone keeps the button inert. */}
+                        <WhatsAppButton>Hubungi via WA</WhatsAppButton>
                         {cancellable.includes(order.status) ? (
                             <Button
                                 variant="link"
