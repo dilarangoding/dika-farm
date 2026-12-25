@@ -9,6 +9,7 @@ export function AdminToggleRow({
     description,
     checked,
     onCheckedChange,
+    disabled,
     className,
 }: {
     id: string;
@@ -16,6 +17,7 @@ export function AdminToggleRow({
     description?: string;
     checked: boolean;
     onCheckedChange: (checked: boolean) => void;
+    disabled?: boolean;
     className?: string;
 }) {
     return (
@@ -35,6 +37,7 @@ export function AdminToggleRow({
             <Switch
                 id={id}
                 checked={checked}
+                disabled={disabled}
                 onChange={(event) => onCheckedChange(event.target.checked)}
             />
         </div>

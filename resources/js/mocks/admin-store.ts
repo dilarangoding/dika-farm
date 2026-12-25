@@ -2,7 +2,17 @@
  * Design-reference samples for the admin pages of the online store (plan Phase 2).
  * Not business data. Removed when the backend lands.
  */
-import type { AdminStoreOrder, StoreOrder } from '@/types/store';
+import type {
+    SaleProductOption,
+    TransactionRow,
+} from '@/components/admin/transactions/transaction-types';
+import type {
+    AdminStoreOrder,
+    Courier,
+    StockItem,
+    StoreCustomerRow,
+    StoreOrder,
+} from '@/types/store';
 
 const address = 'Jl. Melati 12, Purwokerto Timur, Banyumas 53114';
 const courier = { name: 'JNE', service: 'Reguler' };
@@ -120,5 +130,153 @@ export const adminSampleOrders: AdminStoreOrder[] = [
         email: 'fajar@email.com',
         items: [{ name: 'Bibit Kopi Arabika', quantity: 50, price: 5000 }],
         payment: null,
+    },
+];
+
+export const sampleStock: StockItem[] = [
+    {
+        slug: 'kopi-arabika',
+        name: 'Kopi Arabika',
+        stock: 240,
+        availability: 'tersedia',
+        weightGrams: 200,
+        movements: [
+            {
+                id: 1,
+                label: 'Penyesuaian',
+                at: '2026-12-18T09:00:00+07:00',
+                actor: 'Admin',
+                note: 'Stok awal',
+                delta: 240,
+                balance: 240,
+            },
+        ],
+    },
+    {
+        slug: 'aren',
+        name: 'Aren',
+        stock: 12,
+        availability: 'terbatas',
+        weightGrams: 350,
+        movements: [
+            {
+                id: 3,
+                label: 'Pesanan DF-261224-HX4N2B',
+                at: '2026-12-24T10:15:00+07:00',
+                actor: 'Sistem',
+                delta: -30,
+                balance: 12,
+            },
+            {
+                id: 2,
+                label: 'Dikembalikan (kedaluwarsa)',
+                at: '2026-12-22T10:00:00+07:00',
+                actor: 'Sistem',
+                delta: 5,
+                balance: 42,
+            },
+            {
+                id: 1,
+                label: 'Penyesuaian',
+                at: '2026-12-20T08:30:00+07:00',
+                actor: 'Admin',
+                note: 'Semaian baru',
+                delta: 37,
+                balance: 37,
+            },
+        ],
+    },
+    {
+        slug: 'mahoni',
+        name: 'Mahoni',
+        stock: -5,
+        availability: 'tersedia',
+        weightGrams: 300,
+        movements: [
+            {
+                id: 2,
+                label: 'Penjualan manual',
+                at: '2026-12-21T15:10:00+07:00',
+                actor: 'Admin',
+                delta: -25,
+                balance: -5,
+            },
+            {
+                id: 1,
+                label: 'Penyesuaian',
+                at: '2026-12-15T08:00:00+07:00',
+                actor: 'Admin',
+                note: 'Stok awal',
+                delta: 20,
+                balance: 20,
+            },
+        ],
+    },
+    {
+        slug: 'sengon',
+        name: 'Sengon',
+        stock: 0,
+        availability: 'masa_semai',
+        weightGrams: null,
+        movements: [],
+    },
+];
+
+export const sampleCouriers: Courier[] = [
+    { code: 'jne', name: 'JNE', services: 'Reguler, kargo' },
+    { code: 'jnt', name: 'J&T', services: 'Reguler' },
+    { code: 'sicepat', name: 'SiCepat', services: 'Reguler, kargo' },
+];
+
+export const sampleCustomers: StoreCustomerRow[] = [
+    {
+        name: 'Budi Santoso',
+        email: 'budi@email.com',
+        phone: '0812 3456 7890',
+        paidOrders: 3,
+        registeredAt: '2026-12-25T13:50:00+07:00',
+    },
+    {
+        name: 'Rina Wati',
+        email: 'rina@email.com',
+        phone: '0821 5555 7781',
+        paidOrders: 1,
+        registeredAt: '2026-12-24T09:30:00+07:00',
+    },
+    {
+        name: 'Joko Susilo',
+        email: 'joko@email.com',
+        phone: '0857 2222 3310',
+        paidOrders: 0,
+        registeredAt: '2026-12-20T17:05:00+07:00',
+    },
+];
+
+export const sampleSaleProducts: SaleProductOption[] = [
+    {
+        id: 1,
+        name: 'Bibit Aren',
+        unit: 'polybag',
+        price: 8000,
+        availability: 'terbatas',
+        stock: 12,
+    },
+];
+
+/** Online orders as Riwayat transaksi would list them; each opens its sample detail. */
+export const sampleOnlineRows: TransactionRow[] = [
+    {
+        id: 1,
+        date: '2026-12-25',
+        buyer: 'Budi Santoso',
+        phone: '0812 3456 7890',
+        items: [{ product: 'Kopi Arabika', quantity: 50, unit: 'polybag' }],
+        receiving: 'delivery',
+        total: 458000,
+        paid: 458000,
+        outstanding: 0,
+        paymentStatus: 'lunas',
+        orderStatus: 'disiapkan',
+        online: { orderCode: 'DF-261225-7K3QXZ', status: 'dibayar' },
     },
 ];

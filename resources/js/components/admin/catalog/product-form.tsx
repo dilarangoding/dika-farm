@@ -14,6 +14,10 @@ import { AdminField, AdminToggleRow } from '@/components/admin/admin-field';
 import { availabilityHelp } from '@/components/admin/catalog/catalog-content';
 import { DeleteProductModal } from '@/components/admin/catalog/delete-product-modal';
 import { ProductPhotos } from '@/components/admin/catalog/product-photos';
+import {
+    ProductShippingCard,
+    ProductStockCard,
+} from '@/components/admin/catalog/product-store-cards';
 import { MoneyInput } from '@/components/admin/sales/money-input';
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
@@ -419,6 +423,8 @@ export function ProductForm({
                         ) : null}
                     </div>
                 </AdminCard>
+                <ProductShippingCard />
+                {product ? <ProductStockCard /> : null}
             </div>
             <div className="flex w-full shrink-0 flex-col gap-4 max-lg:contents lg:w-90">
                 <ProductPhotos

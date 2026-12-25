@@ -1,5 +1,9 @@
 import { Link } from '@inertiajs/react';
-import { show } from '@/actions/App/Http/Controllers/Admin/TransactionController';
+import {
+    OnlineMarker,
+    RowOrderBadge,
+} from '@/components/admin/transactions/history-badges';
+import { transactionHref } from '@/components/admin/transactions/history-links';
 import { HistoryRowActions } from '@/components/admin/transactions/history-row-actions';
 import { RowPaymentBadge } from '@/components/admin/transactions/history-table';
 import {
@@ -8,7 +12,6 @@ import {
     receivingLabels,
 } from '@/components/admin/transactions/transaction-format';
 import type { TransactionRow } from '@/components/admin/transactions/transaction-types';
-import { StatusBadge } from '@/components/shared/status-badge';
 import { formatRupiah } from '@/lib/currency';
 
 export function HistoryCards({
@@ -50,7 +53,7 @@ export function HistoryCards({
                                 className="rounded-card border border-line bg-surface p-4"
                             >
                                 <Link
-                                    href={show.url(item.id)}
+                                    href={transactionHref(item)}
                                     className="block rounded-thumb focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
                                 >
                                     <span className="flex items-baseline justify-between gap-3">
@@ -75,16 +78,9 @@ export function HistoryCards({
                                     <span className="mt-2 flex flex-wrap gap-2">
                                         <RowPaymentBadge row={item} />
                                         {item.orderStatus !== 'dibatalkan' ? (
-                                            <StatusBadge
-                                                domain="order"
-                                                status={
-                                                    item.orderStatus ===
-                                                    'selesai'
-                                                        ? 'Selesai'
-                                                        : 'Disiapkan'
-                                                }
-                                            />
+                                            <RowOrderBadge row={item} />
                                         ) : null}
+                                        {item.online ? <OnlineMarker /> : null}
                                     </span>
                                 </Link>
                                 <div className="mt-3">

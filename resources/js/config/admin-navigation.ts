@@ -13,6 +13,11 @@ import {
     transactions,
 } from '@/routes/admin';
 import { index as onlineOrders } from '@/routes/admin/orders';
+import {
+    customers as storeCustomers,
+    shipping as storeShipping,
+    stock as storeStock,
+} from '@/routes/admin/store';
 
 export type AdminIconName =
     | 'dashboard'
@@ -49,7 +54,6 @@ export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
         ],
     },
     {
-        // Entries without `href` are not built yet and render inert.
         title: 'Toko online',
         items: [
             {
@@ -57,9 +61,17 @@ export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
                 href: onlineOrders().url,
                 icon: 'orders',
             },
-            { label: 'Stok', icon: 'stock' },
-            { label: 'Pelanggan', icon: 'customers' },
-            { label: 'Pengaturan pengiriman', icon: 'shipping' },
+            { label: 'Stok', href: storeStock().url, icon: 'stock' },
+            {
+                label: 'Pelanggan',
+                href: storeCustomers().url,
+                icon: 'customers',
+            },
+            {
+                label: 'Pengaturan pengiriman',
+                href: storeShipping().url,
+                icon: 'shipping',
+            },
         ],
     },
     {
@@ -112,7 +124,12 @@ export const adminSections: readonly AdminSectionEntry[] = [
         label: 'Toko',
         href: onlineOrders().url,
         icon: 'orders',
-        moduleHrefs: [onlineOrders().url],
+        moduleHrefs: [
+            onlineOrders().url,
+            storeStock().url,
+            storeCustomers().url,
+            storeShipping().url,
+        ],
     },
     {
         label: 'Buku kas',

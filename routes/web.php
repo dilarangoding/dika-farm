@@ -73,6 +73,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::inertia('/pesanan', 'admin/orders')->name('orders.index');
             Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('admin/order-detail', ['orderCode' => $orderCode]))
                 ->name('orders.show');
+            Route::inertia('/stok', 'admin/stock')->name('store.stock');
+            Route::inertia('/pelanggan', 'admin/customers')->name('store.customers');
+            Route::inertia('/pengiriman', 'admin/shipping')->name('store.shipping');
+            Route::inertia('/contoh/halaman-lama', 'admin/store-changes-preview')->name('store.preview');
         }
 
         Route::get('/penjualan/baru', [SaleController::class, 'create'])->name('sales');

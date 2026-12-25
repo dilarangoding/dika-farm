@@ -36,3 +36,18 @@ it('renders the sliced admin order pages for an administrator only', function ()
         ->component('admin/order-detail')
         ->where('orderCode', 'DF-261225-7K3QXZ'));
 });
+
+it('renders a sliced admin store page for an administrator only', function (string $route, string $component) {
+    $this->get(route($route))->assertRedirect(route('admin.login'));
+
+    actingAsAdmin();
+
+    $this->get(route($route))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->component($component));
+})->with([
+    'stock' => ['admin.store.stock', 'admin/stock'],
+    'customers' => ['admin.store.customers', 'admin/customers'],
+    'shipping' => ['admin.store.shipping', 'admin/shipping'],
+    'old page changes' => ['admin.store.preview', 'admin/store-changes-preview'],
+]);

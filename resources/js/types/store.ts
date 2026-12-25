@@ -1,4 +1,4 @@
-import type { IsoInstant, Rupiah } from '@/types/domain';
+import type { Availability, IsoInstant, Rupiah } from '@/types/domain';
 
 export type Customer = {
     name: string;
@@ -66,3 +66,35 @@ export type AdminStoreOrder = StoreOrder & {
     attentionNote?: string;
     note?: string;
 };
+
+export type StockMovement = {
+    id: number;
+    label: string;
+    at: IsoInstant;
+    actor: string;
+    note?: string;
+    delta: number;
+    /** Stock after this movement. */
+    balance: number;
+};
+
+export type StockItem = {
+    slug: string;
+    name: string;
+    stock: number;
+    availability: Availability;
+    weightGrams: number | null;
+    /** Newest first. */
+    movements: StockMovement[];
+};
+
+export type StoreCustomerRow = {
+    name: string;
+    email: string;
+    phone: string;
+    /** Orders that have been paid. */
+    paidOrders: number;
+    registeredAt: IsoInstant;
+};
+
+export type Courier = { code: string; name: string; services: string };

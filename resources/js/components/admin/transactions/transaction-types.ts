@@ -7,6 +7,7 @@ import type {
     PaymentStatus,
     Rupiah,
 } from '@/types/domain';
+import type { StoreOrderStatus } from '@/types/store';
 
 export type ReceivingMethod = 'pickup' | 'delivery';
 
@@ -18,6 +19,8 @@ export type SaleProductOption = {
     availability: Availability;
 
     archived?: boolean;
+    /** Recorded stock. Absent until products record one; selling is never blocked. */
+    stock?: number;
 };
 
 export type TransactionRowItem = {
@@ -40,6 +43,8 @@ export type TransactionRow = {
 
     paymentStatus: PaymentStatus | null;
     orderStatus: OrderStatus;
+    /** Set for orders placed on the website: they are view-only here. */
+    online?: { orderCode: string; status: StoreOrderStatus };
 };
 
 export type HistoryStatus = 'semua' | PaymentStatus;
