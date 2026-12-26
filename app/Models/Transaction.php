@@ -118,6 +118,17 @@ class Transaction extends Model
     }
 
     /**
+     * Orders placed on the website.
+     *
+     * @param  Builder<Transaction>  $query
+     * @return Builder<Transaction>
+     */
+    public function scopeOnline(Builder $query): Builder
+    {
+        return $query->where('source', TransactionSource::Online->value);
+    }
+
+    /**
      * Rows the reports may read at all. An online order enters them only once it has been
      * paid, so an unpaid or expired order never shows up, not even "as of" an earlier date.
      *

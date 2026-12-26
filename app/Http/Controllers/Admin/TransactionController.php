@@ -18,8 +18,8 @@ use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\TransactionCorrection;
 use App\Support\BusinessDate;
+use App\Support\ListSearch;
 use App\Support\PhoneNumber;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -39,7 +39,7 @@ class TransactionController extends Controller
         $base = Transaction::query()
             ->inHistory()
             ->when($q !== '', function ($query) use ($q): void {
-                $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q).'%';
+                $like = ListSearch::contains($q);
                 $query->where(fn ($inner) => $inner->where('buyer_name', 'like', $like)->orWhere('buyer_phone', 'like', $like));
             })
             ->when($month !== '', fn ($query) => $query->whereBetween('transaction_date', [$month.'-01', BusinessDate::endOfMonth($month.'-01')]));
@@ -61,7 +61,7 @@ class TransactionController extends Controller
             ->withQueryString();
 
         return Inertia::render('admin/transactions', [
-            'transactions' => $this->paginated($paginator, fn (Transaction $t) => $this->row($t)),
+            'transactions' => ListSearch::page($paginator, fn (Transaction $t) => $this->row($t)),
             'filters' => ['q' => $q, 'status' => $paymentStatus->value ?? 'semua', 'month' => $month],
             'counts' => $counts,
             'months' => $this->months(),
@@ -194,6 +194,8 @@ class TransactionController extends Controller
                 'note' => $payment->note,
                 'voided' => $payment->voided_at !== null,
                 'voidReason' => $payment->void_reason,
+                // Money from the gateway is only ever returned by cancelling.
+                'fromGateway' => $payment->isFromGateway(),
                 'refunds' => $payment->refunds->map(fn ($refund) => [
                     'id' => $refund->id,
                     'amount' => $refund->amount,
@@ -236,25 +238,5 @@ class TransactionController extends Controller
         return Transaction::query()->inHistory()->selectRaw("distinct date_format(transaction_date, '%Y-%m') as ym")->orderByDesc('ym')->pluck('ym')
             ->map(fn (string $ym) => ['value' => $ym, 'label' => $names[(int) substr($ym, 5, 2) - 1].' '.substr($ym, 0, 4)])
             ->values()->all();
-    }
-
-    /**
-     * @param  LengthAwarePaginator<int, Transaction>  $paginator
-     * @param  callable(Transaction): array<string, mixed>  $map
-     * @return array{data: list<array<string, mixed>>, page: array<string, int|null>}
-     */
-    private function paginated(LengthAwarePaginator $paginator, callable $map): array
-    {
-        return [
-            'data' => array_values(array_map($map, $paginator->items())),
-            'page' => [
-                'current' => $paginator->currentPage(),
-                'last' => $paginator->lastPage(),
-                'perPage' => $paginator->perPage(),
-                'total' => $paginator->total(),
-                'from' => $paginator->firstItem(),
-                'to' => $paginator->lastItem(),
-            ],
-        ];
     }
 }

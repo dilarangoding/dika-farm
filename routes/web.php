@@ -7,9 +7,11 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContactSettingsController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ReportController;
@@ -33,7 +35,6 @@ use App\Http\Controllers\Public\ProductController as PublicProductController;
 use App\Http\Controllers\ShippingAreaController;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/katalog-bibit', PublicCatalogController::class)->name('catalog');
@@ -96,14 +97,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', DashboardController::class)->name('dashboard');
 
-        // Online store UI slicing: sample data only, never registered in production.
+        // Sample rows only, never registered in production.
         if (app()->environment(['local', 'testing'])) {
-            Route::inertia('/pesanan', 'admin/orders')->name('orders.index');
-            Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('admin/order-detail', ['orderCode' => $orderCode]))
-                ->name('orders.show');
-            Route::inertia('/pelanggan', 'admin/customers')->name('store.customers');
             Route::inertia('/contoh/halaman-lama', 'admin/store-changes-preview')->name('store.preview');
         }
+
+        Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
+        Route::get('/pesanan/{orderCode}', [OrderController::class, 'show'])->name('orders.show');
+        Route::patch('/pesanan/{orderCode}/status', [OrderController::class, 'update'])->name('orders.update');
+        Route::post('/pesanan/{orderCode}/pembatalan', [OrderController::class, 'cancel'])->name('orders.cancel');
+        Route::get('/pelanggan', CustomerController::class)->name('store.customers');
 
         Route::get('/pengiriman', [ShippingSettingsController::class, 'show'])->name('store.shipping');
         Route::put('/pengiriman', [ShippingSettingsController::class, 'update'])->name('store.shipping.update');
