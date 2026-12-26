@@ -4,21 +4,7 @@ use App\Enums\Availability;
 use App\Models\BusinessSettings;
 use App\Models\CartItem;
 use App\Models\Customer;
-use App\Models\Product;
 use Inertia\Testing\AssertableInertia as Assert;
-
-function actingAsBuyer(?Customer $customer = null): Customer
-{
-    $customer ??= Customer::factory()->create();
-    test()->actingAs($customer, 'customer');
-
-    return $customer;
-}
-
-function sellable(int $stock = 100, int $price = 5000, array $attributes = []): Product
-{
-    return Product::factory()->create(['stock' => $stock, 'base_price' => $price, ...$attributes]);
-}
 
 test('a guest adding to the cart is sent to the login and then back to the product', function () {
     $product = sellable();

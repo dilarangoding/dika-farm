@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Customer;
 
 use App\Actions\Orders\ExpireOrder;
 use App\Actions\Orders\PlaceOrder;
+use App\Actions\Orders\StartPayment;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Customer\PlaceOrderRequest;
 use App\Models\BusinessSettings;
@@ -15,6 +16,7 @@ use App\Support\Shipping\ShippingException;
 use App\Support\Shipping\ShippingRate;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -79,7 +81,7 @@ class CheckoutController extends Controller
         ]);
     }
 
-    public function store(PlaceOrderRequest $request, PlaceOrder $place): RedirectResponse
+    public function store(PlaceOrderRequest $request, PlaceOrder $place, StartPayment $start): RedirectResponse
     {
         $order = $place->execute(
             $request->customer(),
@@ -88,6 +90,15 @@ class CheckoutController extends Controller
             $request->deliveryChoice(),
         );
 
-        return redirect()->route('customer.orders.show', $order->order_code)->with('success', 'Pesanan dibuat.');
+        $response = redirect()->route('customer.orders.show', $order->order_code)->with('success', 'Pesanan dibuat.');
+
+        try {
+            $start->execute($order);
+        } catch (ValidationException) {
+            // The order stands; its page offers "Bayar sekarang" to try again.
+            return $response;
+        }
+
+        return $response->with('openPayment', true);
     }
 }

@@ -32,6 +32,15 @@ return [
         'payment_hours' => 24,
     ],
 
+    'midtrans' => [
+        'server_key' => env('MIDTRANS_SERVER_KEY'),
+        'client_key' => env('MIDTRANS_CLIENT_KEY'),
+        'is_production' => (bool) env('MIDTRANS_IS_PRODUCTION', false),
+
+        // Virtual accounts and QRIS only. A channel also has to be active on the account.
+        'enabled_payments' => ['bca_va', 'bni_va', 'bri_va', 'permata_va', 'cimb_va', 'echannel', 'other_va', 'other_qris'],
+    ],
+
     'shipping' => [
         // Province names as the provider returns them. Every other area is dropped.
         'provinces' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur'],

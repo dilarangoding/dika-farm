@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Support\Payments\MidtransGateway;
+use App\Support\Payments\PaymentGateway;
 use App\Support\Shipping\BiteshipShippingRates;
 use App\Support\Shipping\ShippingRates;
 use Carbon\CarbonImmutable;
@@ -17,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(PaymentGateway::class, MidtransGateway::class);
         $this->app->bind(ShippingRates::class, BiteshipShippingRates::class);
     }
 
@@ -27,6 +30,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('exports', fn (Request $request) => Limit::perMinute(
             (int) config('dikafarm.export.throttle_per_minute'),
         )->by((string) $request->user('web')?->id));
+
+        RateLimiter::for('payment', fn (Request $request) => Limit::perMinute(10)->by('payment|'.$request->user('customer')?->getAuthIdentifier()));
+
+        // Loose: the provider retries, and every notification is checked by signature.
+        RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(120)->by('webhooks|'.$request->ip()));
 
         // Area searches cost money per call. Admin and buyer ids are counted apart.
         RateLimiter::for('area-search', function (Request $request): array {

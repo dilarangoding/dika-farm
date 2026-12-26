@@ -60,6 +60,7 @@ Route::middleware(['auth:customer', AuthenticateSession::class])->group(function
     Route::get('/akun/wilayah', ShippingAreaController::class)->middleware('throttle:area-search')->name('customer.areas');
     Route::get('/pesanan', [CustomerOrderController::class, 'index'])->name('customer.orders.index');
     Route::get('/pesanan/{orderCode}', [CustomerOrderController::class, 'show'])->name('customer.orders.show');
+    Route::post('/pesanan/{orderCode}/bayar', [CustomerOrderController::class, 'pay'])->middleware('throttle:payment')->name('customer.orders.pay');
 });
 
 // Buyer accounts. Buyers use the `customer` guard, never the administrators' `web` guard.

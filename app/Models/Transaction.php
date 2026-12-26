@@ -26,6 +26,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $paid_at when an online order was paid; null keeps it out of every report
  * @property string|null $courier_label
  * @property string|null $tracking_number
+ * @property string|null $snap_token opens the payment window of an online order
+ * @property string|null $attention_note something about an online order an admin must look at
  * @property string $transaction_date
  * @property string $buyer_name
  * @property string|null $buyer_phone
@@ -73,6 +75,12 @@ class Transaction extends Model
             'expires_at' => 'datetime',
             'paid_at' => 'datetime',
         ];
+    }
+
+    /** @return BelongsTo<Customer, $this> */
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
     }
 
     /** @return HasMany<TransactionItem, $this> */

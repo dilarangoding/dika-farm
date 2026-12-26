@@ -170,6 +170,7 @@ class TransactionController extends Controller
             'address' => $t->delivery_address,
             'scheduledDate' => $t->scheduled_date,
             'note' => $t->note,
+            'attentionNote' => $t->attention_note,
             'orderStatus' => $t->order_status->value,
             'paymentStatus' => $t->paymentStatus()?->value,
             'total' => $t->total_amount,

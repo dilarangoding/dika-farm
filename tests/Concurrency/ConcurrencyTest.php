@@ -2,13 +2,16 @@
 
 use App\Actions\Finance\RecordPayment;
 use App\Actions\Finance\SaveTransaction;
+use App\Actions\Orders\ApplyPaymentStatus;
 use App\Actions\Orders\PlaceOrder;
 use App\Actions\Stock\AdjustStock;
 use App\Models\Customer;
+use App\Models\Payment;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Support\Payments\GatewayStatus;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -258,4 +261,42 @@ test('two tabs cannot leave a buyer with two unpaid orders', function () {
     expect($errors)->toBe(['unpaid'])
         ->and(Transaction::count())->toBe(1)
         ->and($product->fresh()->stock)->toBe(8);
+});
+
+test('two notifications for one payment cannot record it twice', function () {
+    $product = Product::factory()->create(['stock' => 5, 'base_price' => 5000]);
+    $customer = Customer::factory()->create();
+    $customer->cartItems()->create(['product_id' => $product->id, 'quantity' => 2]);
+    $order = app(PlaceOrder::class)->execute($customer, (string) Str::uuid(), null);
+    secondConnection();
+    $connectionA = DB::connection('mysql_testing');
+    $settle = fn () => app(ApplyPaymentStatus::class)
+        ->execute(Transaction::findOrFail($order->id), new GatewayStatus('trx-1', 'settlement', null, 10000, null));
+
+    $connectionA->beginTransaction();
+    $settle();
+
+    DB::setDefaultConnection('mysql_testing_b');
+    $blockedSql = '';
+    try {
+        $settle();
+    } catch (QueryException $e) {
+        $blockedSql = $e->getSql();
+    }
+    DB::setDefaultConnection('mysql_testing');
+
+    // It waits for the order's row before looking for an existing payment.
+    expect($blockedSql)->toContain('`transactions`')->toContain('for update');
+
+    $connectionA->commit();
+
+    DB::setDefaultConnection('mysql_testing_b');
+    try {
+        $settle();
+    } finally {
+        DB::setDefaultConnection('mysql_testing');
+    }
+
+    expect(Payment::count())->toBe(1)
+        ->and(Transaction::findOrFail($order->id)->attention_note)->toBeNull();
 });
