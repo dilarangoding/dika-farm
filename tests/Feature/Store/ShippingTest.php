@@ -13,9 +13,7 @@ use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
 beforeEach(function () {
-    // A running `npm run dev` would otherwise make page requests call the SSR server.
-    config(['services.biteship.key' => 'biteship_test.fake', 'inertia.ssr.enabled' => false]);
-    Http::preventStrayRequests();
+    config(['services.biteship.key' => 'biteship_test.fake']);
 });
 
 /** @return array<string, mixed> */

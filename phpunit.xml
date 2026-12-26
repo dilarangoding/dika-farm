@@ -34,5 +34,12 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- A running `npm run dev` would otherwise make page requests call the SSR server. -->
+        <env name="INERTIA_SSR_ENABLED" value="false" force="true"/>
+        <!-- Tests never use the real keys from `.env`. -->
+        <env name="BITESHIP_API_KEY" value="" force="true"/>
+        <env name="MIDTRANS_SERVER_KEY" value="" force="true"/>
+        <env name="MIDTRANS_CLIENT_KEY" value="" force="true"/>
+        <env name="MIDTRANS_IS_PRODUCTION" value="false" force="true"/>
     </php>
 </phpunit>

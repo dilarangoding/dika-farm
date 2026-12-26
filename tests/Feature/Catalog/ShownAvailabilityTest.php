@@ -6,7 +6,6 @@ use App\Reports\ReportQuery;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('an orderable product with no stock shows as sold out everywhere, and keeps its setting', function (Availability $set, int $stock, string $shown) {
-    config(['inertia.ssr.enabled' => false]);
     $product = Product::factory()->featured()->availability($set)->create(['stock' => $stock]);
 
     foreach ([route('home') => 'featuredProducts.0', route('catalog') => 'products.0', route('order') => 'products.0', route('product', $product->slug) => 'product'] as $url => $key) {
