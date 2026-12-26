@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SaleController;
+use App\Http\Controllers\Admin\ShippingSettingsController;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\Public\GalleryController as PublicGalleryController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\OrderPageController;
 use App\Http\Controllers\Public\ProductController as PublicProductController;
+use App\Http\Controllers\ShippingAreaController;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -55,6 +57,7 @@ Route::middleware(['auth:customer', AuthenticateSession::class])->group(function
     Route::delete('/keranjang/{product:slug}', [CartController::class, 'destroy'])->name('cart.destroy');
     Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/akun/wilayah', ShippingAreaController::class)->middleware('throttle:area-search')->name('customer.areas');
     Route::get('/pesanan', [CustomerOrderController::class, 'index'])->name('customer.orders.index');
     Route::get('/pesanan/{orderCode}', [CustomerOrderController::class, 'show'])->name('customer.orders.show');
 });
@@ -98,9 +101,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('admin/order-detail', ['orderCode' => $orderCode]))
                 ->name('orders.show');
             Route::inertia('/pelanggan', 'admin/customers')->name('store.customers');
-            Route::inertia('/pengiriman', 'admin/shipping')->name('store.shipping');
             Route::inertia('/contoh/halaman-lama', 'admin/store-changes-preview')->name('store.preview');
         }
+
+        Route::get('/pengiriman', [ShippingSettingsController::class, 'show'])->name('store.shipping');
+        Route::put('/pengiriman', [ShippingSettingsController::class, 'update'])->name('store.shipping.update');
+        Route::get('/pengiriman/wilayah', ShippingAreaController::class)->middleware('throttle:area-search')->name('store.shipping.areas');
 
         Route::get('/stok', [StockController::class, 'index'])->name('store.stock');
         Route::post('/stok/{product}/penyesuaian', [StockController::class, 'adjust'])->name('store.stock.adjust');

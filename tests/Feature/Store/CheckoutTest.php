@@ -105,7 +105,8 @@ test('an empty cart and delivery are refused', function () {
 
     $customer->cartItems()->create(['product_id' => sellable()->id, 'quantity' => 1]);
 
-    $this->post(route('checkout.store'), checkoutPayload(['receiving_method' => 'delivery']))
+    $delivery = ['receiving_method' => 'delivery', 'courier_code' => 'jne', 'courier_service_code' => 'reg', 'shipping_price' => 48000];
+    $this->post(route('checkout.store'), checkoutPayload($delivery))
         ->assertSessionHasErrors(['receiving_method' => 'Pengiriman belum tersedia. Pilih ambil di kebun.']);
     $this->post(route('checkout.store'), checkoutPayload(['submission_token' => 'bukan-uuid']))
         ->assertSessionHasErrors('submission_token');

@@ -25,7 +25,7 @@ test('the account page shows only the logged-in buyer', function () {
 
     $this->get(route('customer.account'))->assertOk()->assertInertia(fn ($page) => $page
         ->component('public/account')
-        ->where('customer', ['name' => 'Budi Santoso', 'email' => 'budi@example.com', 'phone' => '0812 3456 7890', 'address' => ''])
+        ->where('customer', ['name' => 'Budi Santoso', 'email' => 'budi@example.com', 'phone' => '0812 3456 7890', 'address' => '', 'areaId' => null, 'areaLabel' => null])
         ->where('auth.customer.name', 'Budi Santoso')
         ->where('auth.user', null));
 });

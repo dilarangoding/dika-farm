@@ -31,4 +31,31 @@ return [
     'orders' => [
         'payment_hours' => 24,
     ],
+
+    'shipping' => [
+        // Province names as the provider returns them. Every other area is dropped.
+        'provinces' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur'],
+
+        // Couriers the admin can switch on. Instant couriers need map coordinates, so none is listed.
+        'couriers' => [
+            'jne' => ['name' => 'JNE', 'services' => 'Reguler, esok hari, kargo'],
+            'jnt' => ['name' => 'J&T', 'services' => 'Reguler'],
+            'sicepat' => ['name' => 'SiCepat', 'services' => 'Reguler, hemat, kargo'],
+            'anteraja' => ['name' => 'AnterAja', 'services' => 'Reguler, same day'],
+            'tiki' => ['name' => 'TIKI', 'services' => 'Ekonomi, reguler, esok hari'],
+            'ninja' => ['name' => 'Ninja Xpress', 'services' => 'Reguler'],
+            'lion' => ['name' => 'Lion Parcel', 'services' => 'Reguler, paket besar'],
+            'idexpress' => ['name' => 'ID Express', 'services' => 'Reguler, truk'],
+            'pos' => ['name' => 'POS Indonesia', 'services' => 'Reguler, esok hari'],
+            'wahana' => ['name' => 'Wahana', 'services' => 'Reguler'],
+            'sap' => ['name' => 'SAP Express', 'services' => 'Reguler, esok hari, kargo'],
+        ],
+
+        // The provider charges per call, so results are reused and calls are limited.
+        'area_cache_seconds' => 86400,
+        'rate_cache_seconds' => 600,
+        'searches_per_minute' => 20,
+        'searches_per_day' => 200,
+        'quotes_per_hour' => 30,
+    ],
 ];

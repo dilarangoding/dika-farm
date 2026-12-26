@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\OrderStatus;
 use App\Enums\TransactionSource;
+use App\Support\Shipping\AreaDirectory;
+use App\Support\Shipping\ShippingArea;
 use Database\Factories\CustomerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -54,6 +56,21 @@ class Customer extends Authenticatable
     public function unpaidOrder(): ?Transaction
     {
         return $this->orders()->where('order_status', OrderStatus::MenungguBayar->value)->oldest('id')->first();
+    }
+
+    public function areaLabel(): ?string
+    {
+        return $this->area_id === null ? null : ShippingArea::format($this->district, $this->city, $this->province, $this->postal_code);
+    }
+
+    /** The full address as an order stores it; null until both parts are filled in and inside Java. */
+    public function deliveryAddress(): ?string
+    {
+        if (blank($this->address) || $this->area_id === null || ! AreaDirectory::isServed($this->province)) {
+            return null;
+        }
+
+        return $this->address.', '.$this->areaLabel();
     }
 
     /** The one place that sets how strong a buyer password must be. */

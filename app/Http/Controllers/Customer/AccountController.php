@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Customer\UpdateAddressRequest;
 use App\Http\Requests\Customer\UpdatePasswordRequest;
 use App\Http\Requests\Customer\UpdateProfileRequest;
+use App\Models\BusinessSettings;
 use App\Models\Customer;
 use App\Support\PhoneNumber;
+use App\Support\Shipping\AreaDirectory;
+use App\Support\Shipping\ShippingRates;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,7 +20,7 @@ use Inertia\Response;
 /** A buyer only ever reads and changes their own record: no route takes a customer id. */
 class AccountController extends Controller
 {
-    public function show(Request $request): Response
+    public function show(Request $request, ShippingRates $rates): Response
     {
         /** @var Customer $customer */
         $customer = $request->user('customer');
@@ -28,7 +31,10 @@ class AccountController extends Controller
                 'email' => $customer->email,
                 'phone' => PhoneNumber::display($customer->phone),
                 'address' => $customer->address ?? '',
+                'areaId' => $customer->area_id,
+                'areaLabel' => $customer->areaLabel(),
             ],
+            'canSearchArea' => BusinessSettings::current()->deliveryReady() && $rates->isConfigured(),
         ]);
     }
 
@@ -39,9 +45,9 @@ class AccountController extends Controller
         return back()->with('success', 'Profil disimpan.');
     }
 
-    public function updateAddress(UpdateAddressRequest $request): RedirectResponse
+    public function updateAddress(UpdateAddressRequest $request, AreaDirectory $areas): RedirectResponse
     {
-        $request->user('customer')->update($request->validated());
+        $request->customer()->forceFill($request->addressAttributes($areas))->save();
 
         return back()->with('success', 'Alamat disimpan.');
     }
