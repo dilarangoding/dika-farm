@@ -6,18 +6,22 @@ export const contactCopy = {
     fulfilmentTitle: 'Ambil atau kirim bibit',
 } as const;
 
-export const fulfilmentOptions = [
-    {
-        icon: 'pickup',
-        title: 'Ambil di Lokasi',
-        text: 'Buat janji dulu via WhatsApp sebelum datang. Kendaraan atau mobil pengangkut dibawa sendiri.',
-    },
-    {
-        icon: 'delivery',
-        title: 'Kirim ke Alamat',
-        text: 'Melayani pengiriman ke seluruh Pulau Jawa. Ongkos kirim dan biaya tambahan dibicarakan via WhatsApp.',
-    },
-] as const;
+export function fulfilmentOptions(onlineDelivery: boolean) {
+    return [
+        {
+            icon: 'pickup',
+            title: 'Ambil di Lokasi',
+            text: 'Buat janji dulu via WhatsApp sebelum datang. Kendaraan atau mobil pengangkut dibawa sendiri.',
+        },
+        {
+            icon: 'delivery',
+            title: 'Kirim ke Alamat',
+            text: onlineDelivery
+                ? 'Melayani pengiriman ke seluruh Pulau Jawa. Ongkir pesanan di website dihitung saat checkout; pesanan lewat WhatsApp dibicarakan di sana.'
+                : 'Melayani pengiriman ke seluruh Pulau Jawa. Ongkos kirim dan biaya tambahan dibicarakan via WhatsApp.',
+        },
+    ] as const;
+}
 
 export const unavailableText = {
     location: 'Lokasi kebun',

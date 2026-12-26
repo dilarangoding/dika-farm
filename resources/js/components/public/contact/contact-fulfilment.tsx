@@ -6,7 +6,11 @@ import {
 
 const icons = { pickup: Store, delivery: Truck } as const;
 
-export function ContactFulfilment() {
+export function ContactFulfilment({
+    onlineDelivery,
+}: {
+    onlineDelivery: boolean;
+}) {
     return (
         <div className="bg-surface-alt">
             <section
@@ -20,7 +24,7 @@ export function ContactFulfilment() {
                     {contactCopy.fulfilmentTitle}
                 </h2>
                 <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
-                    {fulfilmentOptions.map((option) => {
+                    {fulfilmentOptions(onlineDelivery).map((option) => {
                         const Icon = icons[option.icon];
 
                         return (

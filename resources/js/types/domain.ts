@@ -35,6 +35,8 @@ export type PublicContact = {
 };
 
 export type SharedSite = {
+    /** Checkout can quote shipping by itself. */
+    onlineDelivery: boolean;
     tagline: string | null;
     description: string | null;
     locationName: string | null;

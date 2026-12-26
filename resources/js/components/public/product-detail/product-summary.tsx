@@ -135,6 +135,7 @@ export function ProductSummary({
     product,
     stock,
     orderRules,
+    shipsFromCheckout,
     careGuideHref,
     whatsAppPhone,
 }: {
@@ -142,6 +143,7 @@ export function ProductSummary({
     /** Stock on hand, never negative. */
     stock: number;
     orderRules: OrderQuantityRules;
+    shipsFromCheckout: boolean;
     /** First active contact, for the WhatsApp buttons; they are disabled without it. */
     whatsAppPhone?: string;
     /** Article the care-guide card opens (the product's published care article). */
@@ -233,7 +235,7 @@ export function ProductSummary({
                     />
                 ) : null}
                 <ul className="mt-5 flex flex-col gap-4">
-                    {fulfilmentNotes.map((note) => {
+                    {fulfilmentNotes(shipsFromCheckout).map((note) => {
                         const Icon = noteIcons[note.icon];
 
                         return (

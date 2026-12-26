@@ -415,3 +415,17 @@ test('the estimate shows one number when both ends of the range are the same', f
     ['3 - 6 hours', 'Estimasi 3–6 jam'],
     ['', ''],
 ]);
+
+test('public delivery copy follows what checkout can actually ship', function () {
+    $product = sellable(attributes: ['weight_grams' => 1200]);
+    $unweighed = sellable(attributes: ['weight_grams' => null]);
+    $ships = fn (Product $item) => $this->get(route('product', $item))->assertOk()->viewData('page')['props']['shipsFromCheckout'];
+
+    expect($ships($product))->toBeFalse();
+    $this->get(route('contact'))->assertInertia(fn (Assert $page) => $page->where('site.onlineDelivery', false));
+
+    deliveryOn();
+
+    expect($ships($product))->toBeTrue()->and($ships($unweighed))->toBeFalse();
+    $this->get(route('contact'))->assertInertia(fn (Assert $page) => $page->where('site.onlineDelivery', true));
+});

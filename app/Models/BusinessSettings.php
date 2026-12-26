@@ -99,6 +99,8 @@ class BusinessSettings extends Model
     {
         return [
             'tagline' => $this->tagline,
+            // Public copy about delivery follows what checkout actually offers.
+            'onlineDelivery' => $this->deliveryReady(),
             'description' => $this->description,
             'locationName' => $this->location_name,
             'address' => $this->address,

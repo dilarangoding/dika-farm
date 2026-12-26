@@ -17,11 +17,13 @@ export default function ProductDetail({
     related,
     stock,
     orderRules,
+    shipsFromCheckout,
 }: {
     product: ProductDetailData;
     related: ProductCardData[];
     stock: number;
     orderRules: OrderQuantityRules;
+    shipsFromCheckout: boolean;
 }) {
     const site = useSite();
 
@@ -32,6 +34,7 @@ export default function ProductDetail({
                 product={product}
                 stock={stock}
                 orderRules={orderRules}
+                shipsFromCheckout={shipsFromCheckout}
                 careGuideHref={
                     product.careArticle
                         ? article({ slug: product.careArticle.slug }).url
