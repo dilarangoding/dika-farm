@@ -14,8 +14,13 @@ import type { Customer } from '@/types/store';
 
 export default function Account({
     customer,
+    canSearchArea,
 }: {
-    customer: Pick<Customer, 'name' | 'email' | 'phone' | 'address'>;
+    customer: Pick<
+        Customer,
+        'name' | 'email' | 'phone' | 'address' | 'areaId'
+    > & { areaLabel: string | null };
+    canSearchArea: boolean;
 }) {
     const { flash } = usePage().props;
 
@@ -41,7 +46,19 @@ export default function Account({
                         key={`${customer.name}|${customer.email}|${customer.phone}`}
                         customer={customer}
                     />
-                    <AddressCard address={customer.address} />
+                    <AddressCard
+                        key={`${customer.address}|${customer.areaId}`}
+                        address={customer.address}
+                        area={
+                            customer.areaId && customer.areaLabel
+                                ? {
+                                      value: customer.areaId,
+                                      label: customer.areaLabel,
+                                  }
+                                : null
+                        }
+                        canSearch={canSearchArea}
+                    />
                     <PasswordCard />
                 </div>
                 <AccountMenuCard />

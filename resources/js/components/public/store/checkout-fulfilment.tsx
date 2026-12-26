@@ -5,7 +5,7 @@ import { Callout } from '@/components/ui/callout';
 import { RadioCard } from '@/components/ui/radio-card';
 import { storeLinks } from '@/config/store-links';
 import { formatRupiah } from '@/lib/currency';
-import type { CourierRate, Customer } from '@/types/store';
+import type { DeliveryRecipient, ShippingRates } from '@/types/store';
 
 export function PickupCard() {
     return (
@@ -18,28 +18,33 @@ export function PickupCard() {
 }
 
 export function DeliveryAddressCard({
-    customer,
-    areaLabel,
+    recipient,
 }: {
-    customer: Customer;
-    areaLabel: string;
+    recipient: DeliveryRecipient;
 }) {
     return (
         <StoreCard title="Alamat">
-            <div>
-                <p className="text-label text-content">
-                    {customer.name} · {customer.phone}
-                </p>
-                <p className="mt-1 text-body text-content-muted">
-                    {customer.address}, {areaLabel}
-                </p>
-            </div>
+            {recipient.isComplete ? (
+                <div>
+                    <p className="text-label text-content">
+                        {recipient.name} · {recipient.phone}
+                    </p>
+                    <p className="mt-1 text-body text-content-muted">
+                        {recipient.address}, {recipient.areaLabel}
+                    </p>
+                </div>
+            ) : (
+                <Callout tone="warning" showIcon>
+                    Alamat pengiriman belum lengkap. Isi alamat dan kecamatan di
+                    halaman Akun.
+                </Callout>
+            )}
             <LinkAction
                 href={storeLinks.account}
                 variant="link"
                 className="h-11 self-start"
             >
-                Ubah alamat
+                {recipient.isComplete ? 'Ubah alamat' : 'Isi alamat'}
             </LinkAction>
         </StoreCard>
     );
@@ -47,24 +52,36 @@ export function DeliveryAddressCard({
 
 export function CourierCard({
     rates,
+    isLoading,
     value,
     onChange,
-    hasFailed,
+    onRetry,
 }: {
-    rates: readonly CourierRate[];
-    value: string;
+    /** Undefined until a quote has been asked for and answered. */
+    rates: ShippingRates | undefined;
+    isLoading: boolean;
+    value: string | undefined;
     onChange: (value: string) => void;
-    hasFailed: boolean;
+    onRetry: () => void;
 }) {
     return (
         <StoreCard title="Kurir dan layanan">
-            {hasFailed ? (
+            {isLoading ? (
+                <div
+                    role="status"
+                    className="flex animate-pulse flex-col gap-3"
+                >
+                    <span className="sr-only">Menghitung ongkir...</span>
+                    <span className="h-16 rounded-control bg-surface-alt" />
+                    <span className="h-16 rounded-control bg-surface-alt" />
+                </div>
+            ) : rates === undefined || rates.options.length === 0 ? (
                 <>
                     <Callout tone="warning" showIcon role="alert">
-                        Ongkir belum bisa dihitung. Coba lagi, atau pilih ambil
-                        di kebun.
+                        {rates?.message ??
+                            'Ongkir belum bisa dihitung. Coba lagi, atau pilih ambil di kebun.'}
                     </Callout>
-                    <Button variant="outline" disabled>
+                    <Button type="button" variant="outline" onClick={onRetry}>
                         Coba lagi
                     </Button>
                 </>
@@ -74,7 +91,7 @@ export function CourierCard({
                     aria-label="Kurir dan layanan"
                     className="flex flex-col gap-3"
                 >
-                    {rates.map((rate) => (
+                    {rates.options.map((rate) => (
                         <RadioCard
                             key={rate.value}
                             name="courier"

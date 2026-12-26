@@ -1,9 +1,14 @@
-import { Head, useForm } from '@inertiajs/react';
-import { useState } from 'react';
+import { Head, router, useForm } from '@inertiajs/react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { LinkAction } from '@/components/public/link-action';
 import { receivingMethods } from '@/components/public/order/order-content';
-import { PickupCard } from '@/components/public/store/checkout-fulfilment';
+import type { ReceivingMethod } from '@/components/public/order/order-content';
+import {
+    CourierCard,
+    DeliveryAddressCard,
+    PickupCard,
+} from '@/components/public/store/checkout-fulfilment';
 import { PageIntro } from '@/components/public/store/page-intro';
 import { StoreCard } from '@/components/public/store/store-card';
 import { SummaryCard } from '@/components/public/store/summary-card';
@@ -17,35 +22,84 @@ import { PublicLayout } from '@/layouts/public-layout';
 import { formatRupiah } from '@/lib/currency';
 import { store } from '@/routes/checkout';
 import { show as orderPage } from '@/routes/customer/orders';
-import type { CartItem } from '@/types/store';
+import type { CartItem, DeliveryRecipient, ShippingRates } from '@/types/store';
 
 export default function Checkout({
     items,
     unpaidOrderCode,
+    delivery,
+    recipient,
+    rates,
 }: {
     items: CartItem[];
     unpaidOrderCode: string | null;
+    delivery: { isOn: boolean; problem: string | null };
+    recipient: DeliveryRecipient;
+    /** Loaded only after delivery is picked. */
+    rates?: ShippingRates;
 }) {
     // One token per visit: pressing the button twice makes one order.
     const [token] = useState(() => crypto.randomUUID());
     const form = useForm({
         submission_token: token,
-        receiving_method: 'pickup',
+        receiving_method: 'pickup' as ReceivingMethod,
         note: '',
     });
+    const [pickedRate, setPickedRate] = useState<string>();
+    const [isQuoting, setQuoting] = useState(false);
+
+    const canDeliver = delivery.isOn && delivery.problem === null;
+    const isDelivery = canDeliver && form.data.receiving_method === 'delivery';
+    const needsRates = isDelivery && recipient.isComplete;
+    // The cheapest one comes first and is preselected.
+    const rate = isDelivery
+        ? (rates?.options.find((option) => option.value === pickedRate) ??
+          rates?.options[0])
+        : undefined;
+
+    const quote = () =>
+        router.reload({
+            only: ['rates'],
+            onStart: () => setQuoting(true),
+            onFinish: () => setQuoting(false),
+        });
+    const quoteOnce = useEffectEvent(quote);
+
+    // Also after a refused order: the page comes back without the rates.
+    useEffect(() => {
+        if (needsRates && rates === undefined) {
+            quoteOnce();
+        }
+    }, [needsRates, rates]);
+
     const subtotal = items.reduce(
         (sum, item) => sum + item.price * item.quantity,
         0,
     );
+    const shipping = isDelivery ? (rate?.price ?? null) : 0;
     const errors = form.errors as Record<string, string | undefined>;
     const orderError =
         errors.unpaid ??
         errors.cart ??
         errors.receiving_method ??
+        errors.shipping ??
+        errors.courier_code ??
+        errors.shipping_price ??
         errors.submission_token;
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
+        form.transform((data) => ({
+            ...data,
+            receiving_method: isDelivery ? 'delivery' : 'pickup',
+            ...(rate
+                ? {
+                      courier_code: rate.courierCode,
+                      courier_service_code: rate.serviceCode,
+                      shipping_price: rate.price,
+                  }
+                : {}),
+        }));
         form.post(store().url);
     };
 
@@ -70,8 +124,8 @@ export default function Checkout({
                         </legend>
                         <div className="grid grid-cols-2 gap-3">
                             {receivingMethods.map((option) => {
-                                // Delivery opens once shipping rates exist.
-                                const isOff = option.value === 'delivery';
+                                const isOff =
+                                    option.value === 'delivery' && !canDeliver;
 
                                 return (
                                     <RadioCard
@@ -84,15 +138,43 @@ export default function Checkout({
                                                 ? 'Belum tersedia'
                                                 : option.description
                                         }
-                                        checked={!isOff}
-                                        onChange={() => {}}
+                                        checked={
+                                            (option.value === 'delivery') ===
+                                            isDelivery
+                                        }
+                                        onChange={() =>
+                                            form.setData(
+                                                'receiving_method',
+                                                option.value,
+                                            )
+                                        }
                                         disabled={isOff}
                                     />
                                 );
                             })}
                         </div>
                     </fieldset>
-                    <PickupCard />
+                    {delivery.problem ? (
+                        <Callout tone="warning" showIcon>
+                            {delivery.problem}
+                        </Callout>
+                    ) : null}
+                    {isDelivery ? (
+                        <>
+                            <DeliveryAddressCard recipient={recipient} />
+                            {recipient.isComplete ? (
+                                <CourierCard
+                                    rates={rates}
+                                    isLoading={isQuoting}
+                                    value={rate?.value}
+                                    onChange={setPickedRate}
+                                    onRetry={quote}
+                                />
+                            ) : null}
+                        </>
+                    ) : (
+                        <PickupCard />
+                    )}
                     <StoreCard>
                         <FormField
                             id="checkout-note"
@@ -125,9 +207,15 @@ export default function Checkout({
                             label: `${item.name.replace(/^Bibit /, '')} × ${item.quantity.toLocaleString('id-ID')}`,
                             value: formatRupiah(item.price * item.quantity),
                         })),
-                        { label: 'Ongkos kirim', value: formatRupiah(0) },
+                        {
+                            label: 'Ongkos kirim',
+                            value:
+                                shipping === null
+                                    ? '—'
+                                    : formatRupiah(shipping),
+                        },
                     ]}
-                    total={subtotal}
+                    total={shipping === null ? null : subtotal + shipping}
                 >
                     {unpaidOrderCode ? (
                         <>
@@ -149,7 +237,11 @@ export default function Checkout({
                     ) : null}
                     <Button
                         type="submit"
-                        disabled={form.processing || unpaidOrderCode !== null}
+                        disabled={
+                            form.processing ||
+                            unpaidOrderCode !== null ||
+                            shipping === null
+                        }
                     >
                         {form.processing
                             ? 'Membuat pesanan...'

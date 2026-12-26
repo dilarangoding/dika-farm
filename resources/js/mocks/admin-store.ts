@@ -5,7 +5,6 @@
 import type { TransactionRow } from '@/components/admin/transactions/transaction-types';
 import type {
     AdminStoreOrder,
-    Courier,
     StoreCustomerRow,
     StoreOrder,
 } from '@/types/store';
@@ -127,12 +126,6 @@ export const adminSampleOrders: AdminStoreOrder[] = [
         items: [{ name: 'Bibit Kopi Arabika', quantity: 50, price: 5000 }],
         payment: null,
     },
-];
-
-export const sampleCouriers: Courier[] = [
-    { code: 'jne', name: 'JNE', services: 'Reguler, kargo' },
-    { code: 'jnt', name: 'J&T', services: 'Reguler' },
-    { code: 'sicepat', name: 'SiCepat', services: 'Reguler, kargo' },
 ];
 
 export const sampleCustomers: StoreCustomerRow[] = [

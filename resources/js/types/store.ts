@@ -25,10 +25,27 @@ export type CartItem = {
 
 export type CourierRate = {
     value: string;
+    courierCode: string;
+    serviceCode: string;
     courier: string;
     service: string;
     estimate: string;
     price: Rupiah;
+};
+
+export type ShippingRates = {
+    options: CourierRate[];
+    /** Why there is no option, in words for the buyer. */
+    message: string | null;
+};
+
+export type DeliveryRecipient = {
+    name: string;
+    phone: string;
+    address: string;
+    areaLabel: string | null;
+    /** Both the street address and a district inside Java. */
+    isComplete: boolean;
 };
 
 export type StoreOrderStatus =
