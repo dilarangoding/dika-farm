@@ -81,6 +81,8 @@ export type PaymentRecord = {
     note: string | null;
     voided: boolean;
     voidReason: string | null;
+    /** Money from the payment gateway is only returned by cancelling. */
+    fromGateway: boolean;
     refunds: RefundRecord[];
 };
 

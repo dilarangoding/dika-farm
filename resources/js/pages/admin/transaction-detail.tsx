@@ -506,7 +506,10 @@ export default function TransactionDetail({
                                                 <Button
                                                     variant="outline"
                                                     className="h-10 px-4"
-                                                    disabled={cancelled}
+                                                    disabled={
+                                                        cancelled ||
+                                                        payment.fromGateway
+                                                    }
                                                     aria-haspopup="dialog"
                                                     onClick={() =>
                                                         setDialog({
@@ -520,7 +523,10 @@ export default function TransactionDetail({
                                                 <Button
                                                     variant="outline"
                                                     className="h-10 px-4"
-                                                    disabled={cancelled}
+                                                    disabled={
+                                                        cancelled ||
+                                                        payment.fromGateway
+                                                    }
                                                     aria-haspopup="dialog"
                                                     onClick={() =>
                                                         setDialog({
@@ -538,9 +544,11 @@ export default function TransactionDetail({
                             </ul>
                         )}
                         <p className="mt-3 text-caption text-content-muted">
-                            Batalkan catatan dipakai bila pembayaran salah
-                            dicatat. Kembalikan dana dipakai bila uang
-                            benar-benar dikembalikan ke pembeli.
+                            {transaction.payments.some(
+                                (payment) => payment.fromGateway,
+                            )
+                                ? 'Pembayaran online hanya dikembalikan dengan membatalkan pesanan.'
+                                : 'Batalkan catatan dipakai bila pembayaran salah dicatat. Kembalikan dana dipakai bila uang benar-benar dikembalikan ke pembeli.'}
                         </p>
                     </AdminCard>
 
