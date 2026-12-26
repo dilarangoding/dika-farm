@@ -92,14 +92,14 @@ class TransactionController extends Controller
 
     public function update(UpdateTransactionRequest $request, Transaction $transaction, SaveTransaction $save): RedirectResponse
     {
-        $save->update($transaction, $request->payload(), $request->user());
+        $save->update($transaction, $request->payload(), $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Transaksi diperbarui.');
     }
 
     public function updateOrderStatus(UpdateOrderStatusRequest $request, Transaction $transaction, SaveTransaction $save): RedirectResponse
     {
-        $save->updateOrderStatus($transaction, OrderStatus::from($request->validated('order_status')), $request->user());
+        $save->updateOrderStatus($transaction, OrderStatus::from($request->validated('order_status')), $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Status pesanan diperbarui.');
     }
@@ -107,14 +107,14 @@ class TransactionController extends Controller
     public function correct(CorrectTransactionRequest $request, Transaction $transaction, CorrectTransaction $correct): RedirectResponse
     {
         $data = $request->payload();
-        $correct->execute($transaction, $data, $data['reason'], $request->user());
+        $correct->execute($transaction, $data, $data['reason'], $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Koreksi transaksi disimpan.');
     }
 
     public function cancel(CancelTransactionRequest $request, Transaction $transaction, CancelTransaction $cancel): RedirectResponse
     {
-        $cancel->execute($transaction, $request->string('reason')->toString(), $request->input('resolutions', []), $request->user());
+        $cancel->execute($transaction, $request->string('reason')->toString(), $request->input('resolutions', []), $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Transaksi dibatalkan.');
     }

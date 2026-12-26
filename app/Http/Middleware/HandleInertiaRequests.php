@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\BusinessSettings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -34,10 +35,10 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            // Each guard is named: the default guard follows the route's `auth:*` middleware.
             'auth' => [
-                'user' => $request->user()
-                    ? $request->user()->only(['id', 'name', 'email'])
-                    : null,
+                'user' => fn () => Auth::guard('web')->user()?->only(['id', 'name', 'email']),
+                'customer' => fn () => Auth::guard('customer')->user()?->only(['id', 'name', 'email']),
             ],
             'site' => fn () => $request->is('admin', 'admin/*') || $request->is('dev/*')
                 ? null

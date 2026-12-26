@@ -97,7 +97,7 @@ class CatalogController extends Controller
     {
         if ($product->archived_at === null) {
             $product->archived_at = now();
-            $product->archived_by = $request->user()->id;
+            $product->archived_by = $request->user('web')->id;
             $product->is_featured = false;
             $product->featured_position = null;
             $product->save();

@@ -22,5 +22,9 @@ return [
         'max_attempts_per_hour_per_ip' => 20,
     ],
 
+    'registration' => [
+        'max_attempts_per_hour_per_ip' => 10,
+    ],
+
     'remember_minutes' => 43200,
 ];

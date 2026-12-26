@@ -1,13 +1,14 @@
 <?php
 
+use App\Models\Customer;
+
 it('renders a sliced store page', function (string $route, string $component) {
+    $this->actingAs(Customer::factory()->create(), 'customer');
+
     $this->get(route($route))
         ->assertOk()
         ->assertInertia(fn ($page) => $page->component($component));
 })->with([
-    'register' => ['customer.register', 'public/register'],
-    'login' => ['customer.login', 'public/login'],
-    'account' => ['customer.account', 'public/account'],
     'product preview' => ['preview.product', 'public/product-preview'],
     'cart' => ['cart', 'public/cart'],
     'checkout' => ['checkout', 'public/checkout'],
@@ -15,6 +16,8 @@ it('renders a sliced store page', function (string $route, string $component) {
 ]);
 
 it('passes the order code to the sliced order detail', function () {
+    $this->actingAs(Customer::factory()->create(), 'customer');
+
     $this->get(route('customer.orders.show', 'DF-261225-7K3QXZ'))
         ->assertOk()
         ->assertInertia(fn ($page) => $page

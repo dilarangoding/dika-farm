@@ -15,6 +15,9 @@ use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\TransactionController;
+use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
+use App\Http\Controllers\Customer\LoginController as CustomerLoginController;
+use App\Http\Controllers\Customer\RegisterController;
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
 use App\Http\Controllers\Public\ArticleController as PublicArticleController;
 use App\Http\Controllers\Public\CatalogController as PublicCatalogController;
@@ -42,24 +45,41 @@ if (app()->environment('local')) {
 
 // Online store UI slicing: the pages show sample data only, so they are never registered in production.
 if (app()->environment(['local', 'testing'])) {
-    Route::inertia('/daftar', 'public/register')->name('customer.register');
-    Route::inertia('/masuk', 'public/login')->name('customer.login');
-    Route::inertia('/akun', 'public/account')->name('customer.account');
-    Route::inertia('/keranjang', 'public/cart')->name('cart');
-    Route::inertia('/checkout', 'public/checkout')->name('checkout');
-    Route::inertia('/pesanan', 'public/my-orders')->name('customer.orders.index');
-    Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('public/my-order-detail', ['orderCode' => $orderCode]))
-        ->name('customer.orders.show');
+    Route::middleware(['auth:customer', AuthenticateSession::class])->group(function () {
+        Route::inertia('/keranjang', 'public/cart')->name('cart');
+        Route::inertia('/checkout', 'public/checkout')->name('checkout');
+        Route::inertia('/pesanan', 'public/my-orders')->name('customer.orders.index');
+        Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('public/my-order-detail', ['orderCode' => $orderCode]))
+            ->name('customer.orders.show');
+    });
     Route::inertia('/contoh/produk', 'public/product-preview')->name('preview.product');
 }
 
+// Buyer accounts. Buyers use the `customer` guard, never the administrators' `web` guard.
+Route::name('customer.')->group(function () {
+    Route::middleware('guest:customer')->group(function () {
+        Route::get('/daftar', [RegisterController::class, 'create'])->name('register');
+        Route::post('/daftar', [RegisterController::class, 'store'])->name('register.store');
+        Route::get('/masuk', [CustomerLoginController::class, 'create'])->name('login');
+        Route::post('/masuk', [CustomerLoginController::class, 'store'])->name('login.store');
+    });
+
+    Route::middleware(['auth:customer', AuthenticateSession::class])->group(function () {
+        Route::post('/keluar', [CustomerLoginController::class, 'destroy'])->name('logout');
+        Route::get('/akun', [CustomerAccountController::class, 'show'])->name('account');
+        Route::put('/akun', [CustomerAccountController::class, 'update'])->name('account.update');
+        Route::put('/akun/alamat', [CustomerAccountController::class, 'updateAddress'])->name('account.address');
+        Route::put('/akun/kata-sandi', [CustomerAccountController::class, 'updatePassword'])->name('account.password');
+    });
+});
+
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::middleware('guest')->group(function () {
+    Route::middleware('guest:web')->group(function () {
         Route::get('/masuk', [LoginController::class, 'create'])->name('login');
         Route::post('/masuk', [LoginController::class, 'store'])->name('login.store');
     });
 
-    Route::middleware(['auth', 'active', AuthenticateSession::class])->group(function () {
+    Route::middleware(['auth:web', 'active', AuthenticateSession::class])->group(function () {
         Route::post('/keluar', [LoginController::class, 'destroy'])->name('logout');
 
         Route::get('/akun', [AccountController::class, 'show'])->name('account');

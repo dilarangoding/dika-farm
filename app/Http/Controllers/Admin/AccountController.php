@@ -16,7 +16,7 @@ class AccountController extends Controller
 {
     public function show(): Response
     {
-        $user = Auth::user();
+        $user = Auth::guard('web')->user();
 
         return Inertia::render('admin/account', [
             'user' => ['id' => $user->id, 'name' => $user->name, 'email' => $user->email],
@@ -25,7 +25,7 @@ class AccountController extends Controller
 
     public function update(UpdateAccountRequest $request): RedirectResponse
     {
-        $user = $request->user();
+        $user = $request->user('web');
         $email = $request->string('email')->toString();
 
         if ($email !== $user->email && ! Hash::check($request->string('current_password')->toString(), $user->password)) {
@@ -39,10 +39,10 @@ class AccountController extends Controller
 
     public function updatePassword(UpdatePasswordRequest $request): RedirectResponse
     {
-        $user = $request->user();
+        $user = $request->user('web');
         $user->forceFill(['password' => $request->string('password')->toString()])->save();
 
-        Auth::logoutOtherDevices($request->string('password')->toString());
+        Auth::guard('web')->logoutOtherDevices($request->string('password')->toString());
 
         return back()->with('success', 'Kata sandi diperbarui.');
     }

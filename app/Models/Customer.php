@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\CustomerFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Carbon;
+use Illuminate\Validation\Rules\Password;
+
+/**
+ * A buyer of the online store. Kept apart from `users`, which are administrators.
+ *
+ * @property int $id
+ * @property string $name
+ * @property string $email
+ * @property string $phone Normalized digits, see `PhoneNumber::normalize()`.
+ * @property string $password
+ * @property string|null $remember_token
+ * @property string|null $address
+ * @property string|null $area_id
+ * @property string|null $province
+ * @property string|null $city
+ * @property string|null $district
+ * @property string|null $postal_code
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
+#[Fillable(['name', 'email', 'phone', 'password', 'address'])]
+#[Hidden(['password', 'remember_token'])]
+class Customer extends Authenticatable
+{
+    /** @use HasFactory<CustomerFactory> */
+    use HasFactory;
+
+    /** The one place that sets how strong a buyer password must be. */
+    public static function passwordRule(): Password
+    {
+        return Password::min(8);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'password' => 'hashed',
+        ];
+    }
+}

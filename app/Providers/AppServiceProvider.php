@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('exports', fn (Request $request) => Limit::perMinute(
             (int) config('dikafarm.export.throttle_per_minute'),
-        )->by((string) $request->user()?->id));
+        )->by((string) $request->user('web')?->id));
     }
 
     protected function configureDefaults(): void

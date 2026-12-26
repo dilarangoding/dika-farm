@@ -65,7 +65,7 @@ class ExpenseController extends Controller
     public function store(SaveExpenseRequest $request): RedirectResponse
     {
         $expense = new Expense($request->validated());
-        $expense->created_by = $request->user()->id;
+        $expense->created_by = $request->user('web')->id;
         $expense->save();
 
         return back()->with('success', 'Pengeluaran dicatat.');
@@ -74,7 +74,7 @@ class ExpenseController extends Controller
     public function update(SaveExpenseRequest $request, Expense $expense): RedirectResponse
     {
         $expense->fill($request->validated());
-        $expense->updated_by = $request->user()->id;
+        $expense->updated_by = $request->user('web')->id;
         $expense->save();
 
         return back()->with('success', 'Pengeluaran diperbarui.');
@@ -84,7 +84,7 @@ class ExpenseController extends Controller
     {
         $expense->forceFill([
             'deleted_at' => now(),
-            'deleted_by' => $request->user()->id,
+            'deleted_by' => $request->user('web')->id,
             'deletion_reason' => $request->string('reason')->toString(),
         ])->save();
 
