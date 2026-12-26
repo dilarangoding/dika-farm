@@ -2,6 +2,7 @@
 
 namespace App\Actions\Finance;
 
+use App\Actions\Stock\SyncTransactionStock;
 use App\Enums\OrderStatus;
 use App\Models\Payment;
 use App\Models\PaymentRefund;
@@ -12,7 +13,10 @@ use Illuminate\Validation\ValidationException;
 
 class CancelTransaction
 {
-    public function __construct(private readonly RefundPayment $refunds) {}
+    public function __construct(
+        private readonly RefundPayment $refunds,
+        private readonly SyncTransactionStock $syncStock,
+    ) {}
 
     /**
      * @param  list<array{payment_id: int|string, action: string, refunded_on?: string|null, reason?: string|null}>  $resolutions
@@ -53,6 +57,8 @@ class CancelTransaction
                 'cancellation_reason' => $reason,
                 'updated_by' => $actor->id,
             ])->save();
+
+            $this->syncStock->execute($locked, $actor);
 
             return $locked;
         });

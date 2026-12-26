@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SaleController;
+use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
 use App\Http\Controllers\Customer\LoginController as CustomerLoginController;
@@ -93,11 +94,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::inertia('/pesanan', 'admin/orders')->name('orders.index');
             Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('admin/order-detail', ['orderCode' => $orderCode]))
                 ->name('orders.show');
-            Route::inertia('/stok', 'admin/stock')->name('store.stock');
             Route::inertia('/pelanggan', 'admin/customers')->name('store.customers');
             Route::inertia('/pengiriman', 'admin/shipping')->name('store.shipping');
             Route::inertia('/contoh/halaman-lama', 'admin/store-changes-preview')->name('store.preview');
         }
+
+        Route::get('/stok', [StockController::class, 'index'])->name('store.stock');
+        Route::post('/stok/{product}/penyesuaian', [StockController::class, 'adjust'])->name('store.stock.adjust');
 
         Route::get('/penjualan/baru', [SaleController::class, 'create'])->name('sales');
         Route::post('/penjualan', [SaleController::class, 'store'])->name('sales.store');

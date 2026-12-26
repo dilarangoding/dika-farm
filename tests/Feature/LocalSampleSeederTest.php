@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\PaymentRefund;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Models\StockMovement;
 use App\Models\Testimonial;
 use App\Models\Transaction;
 use App\Models\TransactionCorrection;
@@ -63,6 +64,11 @@ test('local sample seeding populates every business module with consistent recor
         expect($transaction->outstanding())->toBeGreaterThanOrEqual(0);
         expect($transaction->effectivePaid())->toBeLessThanOrEqual($transaction->total_amount);
     }
+    expect(Product::whereNull('weight_grams')->count())->toBe(1);
+    expect(StockMovement::where('reason', 'sale')->count())->toBeGreaterThan(0);
+    foreach (Product::all() as $product) {
+        expect($product->stock)->toBe((int) StockMovement::where('product_id', $product->id)->sum('delta'));
+    }
     foreach (Article::all() as $article) {
         expect(ArticleDocument::normalize($article->body))->toEqual($article->body);
     }
@@ -80,7 +86,7 @@ test('running the local sample seeder again preserves records and does not dupli
     $this->app->instance('env', 'local');
     Storage::fake('public');
     $this->seed(DatabaseSeeder::class);
-    $models = [User::class, Product::class, ProductImage::class, Article::class, Contact::class, GalleryPhoto::class, Testimonial::class, Transaction::class, Payment::class, PaymentRefund::class, TransactionCorrection::class, Expense::class];
+    $models = [User::class, Product::class, ProductImage::class, Article::class, Contact::class, GalleryPhoto::class, Testimonial::class, Transaction::class, Payment::class, PaymentRefund::class, TransactionCorrection::class, Expense::class, StockMovement::class];
     $counts = array_map(fn (string $model) => $model::count(), $models);
     $transaction = Transaction::firstOrFail();
     $transaction->update(['note' => 'Catatan yang telah diubah pemilik']);

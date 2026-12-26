@@ -22,6 +22,7 @@ class SaleController extends Controller
                 'unit' => $product->unit,
                 'price' => $product->base_price,
                 'availability' => $product->availability->value,
+                'stock' => $product->stock,
             ])->all(),
             'today' => BusinessDate::today(),
         ]);

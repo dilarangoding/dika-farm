@@ -122,7 +122,7 @@ class CatalogController extends Controller
                 ...$product->only([
                     'id', 'slug', 'name', 'latin_name', 'age_text', 'height_text', 'polybag_size', 'short_description',
                     'description', 'benefit', 'traits', 'unit', 'base_price', 'is_listed', 'is_featured',
-                    'show_bulk_whatsapp', 'care_article_id',
+                    'show_bulk_whatsapp', 'care_article_id', 'stock', 'weight_grams', 'length_cm', 'width_cm', 'height_cm',
                 ]),
                 'category' => $product->category->value,
                 'availability' => $product->availability->value,

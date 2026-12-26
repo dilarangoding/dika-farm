@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\Finance\CancelTransaction;
 use App\Actions\Finance\CorrectTransaction;
 use App\Actions\Finance\SaveTransaction;
+use App\Actions\Stock\SyncTransactionStock;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
@@ -71,9 +72,12 @@ class TransactionController extends Controller
         return Inertia::render('admin/transaction-detail', ['transaction' => $this->detail($transaction)]);
     }
 
-    public function edit(Transaction $transaction): Response
+    public function edit(Transaction $transaction, SyncTransactionStock $stock): Response
     {
         abort_if($transaction->isCancelled(), 404);
+
+        // What this transaction already holds counts as available to it again while editing.
+        $held = $transaction->stock_applied ? $stock->held($transaction) : [];
 
         return Inertia::render('admin/transaction-edit', [
             'transaction' => $this->detail($transaction),
@@ -84,6 +88,8 @@ class TransactionController extends Controller
                 'price' => $product->base_price,
                 'availability' => $product->availability->value,
                 'archived' => $product->archived_at !== null,
+                // Older transactions never move stock, so they get no warning.
+                ...($transaction->stock_applied ? ['stock' => $product->stock + ($held[$product->id] ?? 0)] : []),
             ])->all(),
             'mode' => $transaction->hasActivePayments() ? 'correct' : 'edit',
             'today' => BusinessDate::today(),

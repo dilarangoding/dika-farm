@@ -28,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property int $delivery_charge
  * @property int $total_amount
  * @property OrderStatus $order_status
+ * @property bool $stock_applied false for transactions recorded before stock existed
  * @property string|null $note
  * @property string|null $submission_token
  * @property Carbon|null $cancelled_at
@@ -55,6 +56,7 @@ class Transaction extends Model
         return [
             'receiving_method' => ReceivingMethod::class,
             'order_status' => OrderStatus::class,
+            'stock_applied' => 'boolean',
             'items_total' => 'integer',
             'delivery_charge' => 'integer',
             'total_amount' => 'integer',
