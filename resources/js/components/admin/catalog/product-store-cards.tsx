@@ -6,13 +6,23 @@ import { Input } from '@/components/ui/input';
 import { stock } from '@/routes/admin/store';
 
 const sizeFields = [
-    { id: 'product-length', label: 'Panjang (cm)' },
-    { id: 'product-width', label: 'Lebar (cm)' },
-    { id: 'product-package-height', label: 'Tinggi (cm)' },
+    { key: 'length_cm', id: 'product-length', label: 'Panjang (cm)' },
+    { key: 'width_cm', id: 'product-width', label: 'Lebar (cm)' },
+    { key: 'height_cm', id: 'product-package-height', label: 'Tinggi (cm)' },
 ] as const;
 
-/** Weight and size for shipping. Disabled until products can store them, so nothing typed gets lost. */
-export function ProductShippingCard() {
+type ShippingField = 'weight_grams' | (typeof sizeFields)[number]['key'];
+
+/** Weight and size of one polybag, used for shipping rates. */
+export function ProductShippingCard({
+    values,
+    errors,
+    onChange,
+}: {
+    values: Record<ShippingField, string>;
+    errors: Partial<Record<ShippingField, string>>;
+    onChange: (field: ShippingField, value: string) => void;
+}) {
     return (
         <AdminCard
             aria-labelledby="product-shipping-title"
@@ -21,16 +31,22 @@ export function ProductShippingCard() {
             <h2 id="product-shipping-title" className="text-h3 text-content">
                 Pengiriman
             </h2>
-            <p className="mt-1 text-caption text-content-muted">
-                Belum bisa diisi. Aktif setelah fitur pengiriman dibuat.
-            </p>
             <AdminField
                 className="mt-4 md:max-w-xs"
                 id="product-weight"
                 label="Berat per polybag (gram)"
                 helper="Wajib supaya bibit bisa dikirim."
+                error={errors.weight_grams}
             >
-                <Input id="product-weight" inputMode="numeric" disabled />
+                <Input
+                    id="product-weight"
+                    inputMode="numeric"
+                    value={values.weight_grams}
+                    onChange={(event) =>
+                        onChange('weight_grams', event.target.value)
+                    }
+                    aria-invalid={Boolean(errors.weight_grams)}
+                />
             </AdminField>
             <div className="mt-4 grid grid-cols-3 gap-3">
                 {sizeFields.map((field) => (
@@ -38,8 +54,17 @@ export function ProductShippingCard() {
                         key={field.id}
                         id={field.id}
                         label={field.label}
+                        error={errors[field.key]}
                     >
-                        <Input id={field.id} inputMode="numeric" disabled />
+                        <Input
+                            id={field.id}
+                            inputMode="numeric"
+                            value={values[field.key]}
+                            onChange={(event) =>
+                                onChange(field.key, event.target.value)
+                            }
+                            aria-invalid={Boolean(errors[field.key])}
+                        />
                     </AdminField>
                 ))}
             </div>
@@ -51,7 +76,13 @@ export function ProductShippingCard() {
 }
 
 /** Stock is read-only here: it only changes on the Stok page or through transactions. */
-export function ProductStockCard() {
+export function ProductStockCard({
+    quantity,
+    unit,
+}: {
+    quantity: number;
+    unit: string;
+}) {
     return (
         <AdminCard
             aria-labelledby="product-stock-title"
@@ -64,7 +95,9 @@ export function ProductStockCard() {
                 <span className="text-body text-content-muted">
                     Stok saat ini
                 </span>
-                <span className="text-label text-content">Belum tercatat</span>
+                <span className="text-label text-content">
+                    {quantity.toLocaleString('id-ID')} {unit}
+                </span>
             </p>
             <LinkAction href={stock().url} variant="link" className="mt-2 h-11">
                 Atur di halaman Stok

@@ -79,8 +79,9 @@ export type StockMovement = {
 };
 
 export type StockItem = {
-    slug: string;
+    id: number;
     name: string;
+    unit: string;
     stock: number;
     availability: Availability;
     weightGrams: number | null;

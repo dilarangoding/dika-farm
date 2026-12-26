@@ -2,14 +2,10 @@
  * Design-reference samples for the admin pages of the online store (plan Phase 2).
  * Not business data. Removed when the backend lands.
  */
-import type {
-    SaleProductOption,
-    TransactionRow,
-} from '@/components/admin/transactions/transaction-types';
+import type { TransactionRow } from '@/components/admin/transactions/transaction-types';
 import type {
     AdminStoreOrder,
     Courier,
-    StockItem,
     StoreCustomerRow,
     StoreOrder,
 } from '@/types/store';
@@ -133,95 +129,6 @@ export const adminSampleOrders: AdminStoreOrder[] = [
     },
 ];
 
-export const sampleStock: StockItem[] = [
-    {
-        slug: 'kopi-arabika',
-        name: 'Kopi Arabika',
-        stock: 240,
-        availability: 'tersedia',
-        weightGrams: 200,
-        movements: [
-            {
-                id: 1,
-                label: 'Penyesuaian',
-                at: '2026-12-18T09:00:00+07:00',
-                actor: 'Admin',
-                note: 'Stok awal',
-                delta: 240,
-                balance: 240,
-            },
-        ],
-    },
-    {
-        slug: 'aren',
-        name: 'Aren',
-        stock: 12,
-        availability: 'terbatas',
-        weightGrams: 350,
-        movements: [
-            {
-                id: 3,
-                label: 'Pesanan DF-261224-HX4N2B',
-                at: '2026-12-24T10:15:00+07:00',
-                actor: 'Sistem',
-                delta: -30,
-                balance: 12,
-            },
-            {
-                id: 2,
-                label: 'Dikembalikan (kedaluwarsa)',
-                at: '2026-12-22T10:00:00+07:00',
-                actor: 'Sistem',
-                delta: 5,
-                balance: 42,
-            },
-            {
-                id: 1,
-                label: 'Penyesuaian',
-                at: '2026-12-20T08:30:00+07:00',
-                actor: 'Admin',
-                note: 'Semaian baru',
-                delta: 37,
-                balance: 37,
-            },
-        ],
-    },
-    {
-        slug: 'mahoni',
-        name: 'Mahoni',
-        stock: -5,
-        availability: 'tersedia',
-        weightGrams: 300,
-        movements: [
-            {
-                id: 2,
-                label: 'Penjualan manual',
-                at: '2026-12-21T15:10:00+07:00',
-                actor: 'Admin',
-                delta: -25,
-                balance: -5,
-            },
-            {
-                id: 1,
-                label: 'Penyesuaian',
-                at: '2026-12-15T08:00:00+07:00',
-                actor: 'Admin',
-                note: 'Stok awal',
-                delta: 20,
-                balance: 20,
-            },
-        ],
-    },
-    {
-        slug: 'sengon',
-        name: 'Sengon',
-        stock: 0,
-        availability: 'masa_semai',
-        weightGrams: null,
-        movements: [],
-    },
-];
-
 export const sampleCouriers: Courier[] = [
     { code: 'jne', name: 'JNE', services: 'Reguler, kargo' },
     { code: 'jnt', name: 'J&T', services: 'Reguler' },
@@ -249,17 +156,6 @@ export const sampleCustomers: StoreCustomerRow[] = [
         phone: '0857 2222 3310',
         paidOrders: 0,
         registeredAt: '2026-12-20T17:05:00+07:00',
-    },
-];
-
-export const sampleSaleProducts: SaleProductOption[] = [
-    {
-        id: 1,
-        name: 'Bibit Aren',
-        unit: 'polybag',
-        price: 8000,
-        availability: 'terbatas',
-        stock: 12,
     },
 ];
 

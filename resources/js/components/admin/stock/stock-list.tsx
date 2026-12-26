@@ -75,7 +75,7 @@ export function StockTable({ items, ...actions }: StockListProps) {
             </thead>
             <tbody>
                 {items.map((item) => (
-                    <tr key={item.slug}>
+                    <tr key={item.id}>
                         <AdminTd className="text-label">{item.name}</AdminTd>
                         <AdminTd align="right">
                             <StockAmount stock={item.stock} />
@@ -104,7 +104,7 @@ export function StockCards({ items, ...actions }: StockListProps) {
         <ul className="flex flex-col gap-3">
             {items.map((item) => (
                 <li
-                    key={item.slug}
+                    key={item.id}
                     className="rounded-card border border-line bg-surface p-4"
                 >
                     <div className="flex items-baseline justify-between gap-3">

@@ -19,7 +19,7 @@ export type SaleProductOption = {
     availability: Availability;
 
     archived?: boolean;
-    /** Recorded stock. Absent until products record one; selling is never blocked. */
+    /** Absent when the transaction being edited never moves stock. Selling is never blocked. */
     stock?: number;
 };
 

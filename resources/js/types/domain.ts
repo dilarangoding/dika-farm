@@ -99,6 +99,12 @@ export type AdminProduct = {
     is_featured: boolean;
     show_bulk_whatsapp: boolean;
     care_article_id: number | null;
+    /** Read-only in the product form: it changes on the Stok page or through transactions. */
+    stock: number;
+    weight_grams: number | null;
+    length_cm: number | null;
+    width_cm: number | null;
+    height_cm: number | null;
     images: ProductImageData[];
 };
 

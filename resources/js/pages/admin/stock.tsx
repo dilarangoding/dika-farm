@@ -13,23 +13,31 @@ import { TokoMobileHeader } from '@/components/admin/toko-tabs';
 import { Callout } from '@/components/ui/callout';
 import { Input } from '@/components/ui/input';
 import { AdminLayout } from '@/layouts/admin-layout';
-import { sampleStock } from '@/mocks/admin-store';
 import type { StockItem } from '@/types/store';
 
-export default function Stock() {
+export default function Stock({
+    items: stockItems,
+    historyLimit,
+}: {
+    items: StockItem[];
+    historyLimit: number;
+}) {
     const [query, setQuery] = useState('');
     const [dialog, setDialog] = useState<{
         type: 'adjust' | 'history';
-        item: StockItem;
+        id: number;
     }>();
+    const selected = stockItems.find((item) => item.id === dialog?.id);
     const needle = query.trim().toLocaleLowerCase('id-ID');
-    const items = sampleStock.filter((item) =>
+    const items = stockItems.filter((item) =>
         item.name.toLocaleLowerCase('id-ID').includes(needle),
     );
-    const negative = sampleStock.filter((item) => item.stock < 0).length;
+    const negative = stockItems.filter((item) => item.stock < 0).length;
     const actions = {
-        onAdjust: (item: StockItem) => setDialog({ type: 'adjust', item }),
-        onHistory: (item: StockItem) => setDialog({ type: 'history', item }),
+        onAdjust: (item: StockItem) =>
+            setDialog({ type: 'adjust', id: item.id }),
+        onHistory: (item: StockItem) =>
+            setDialog({ type: 'history', id: item.id }),
     };
     const close = () => setDialog(undefined);
 
@@ -60,7 +68,9 @@ export default function Stock() {
             </div>
             {items.length === 0 ? (
                 <p className="py-8 text-center text-body text-content-muted">
-                    Tidak ada bibit yang cocok dengan pencarian ini.
+                    {stockItems.length === 0
+                        ? 'Belum ada bibit di katalog.'
+                        : 'Tidak ada bibit yang cocok dengan pencarian ini.'}
                 </p>
             ) : (
                 <>
@@ -75,11 +85,15 @@ export default function Stock() {
                     </AdminCard>
                 </>
             )}
-            {dialog?.type === 'adjust' ? (
-                <AdjustStockDialog item={dialog.item} onClose={close} />
+            {selected && dialog?.type === 'adjust' ? (
+                <AdjustStockDialog item={selected} onClose={close} />
             ) : null}
-            {dialog?.type === 'history' ? (
-                <StockHistoryDialog item={dialog.item} onClose={close} />
+            {selected && dialog?.type === 'history' ? (
+                <StockHistoryDialog
+                    item={selected}
+                    limit={historyLimit}
+                    onClose={close}
+                />
             ) : null}
         </>
     );
