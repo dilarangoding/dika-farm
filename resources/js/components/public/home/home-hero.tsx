@@ -47,7 +47,8 @@ export function HomeHero({
                 </h1>
                 <p className="mt-4 max-w-136 text-body text-white lg:text-body-lg">
                     Bibit Kopi Arabika, Aren, dan tanaman kayu yang kami semai
-                    dan rawat sendiri sejak 2007. Pesan di website atau lewat WhatsApp.
+                    dan rawat sendiri sejak 2007. Pesan di website atau lewat
+                    WhatsApp.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                     <LinkAction href={catalogHref} variant="accent">
