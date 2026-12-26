@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\TransactionSource;
 use Database\Factories\CustomerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rules\Password;
@@ -34,6 +36,18 @@ class Customer extends Authenticatable
 {
     /** @use HasFactory<CustomerFactory> */
     use HasFactory;
+
+    /** @return HasMany<CartItem, $this> */
+    public function cartItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class)->orderBy('id');
+    }
+
+    /** @return HasMany<Transaction, $this> */
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Transaction::class)->where('source', TransactionSource::Online->value);
+    }
 
     /** The one place that sets how strong a buyer password must be. */
     public static function passwordRule(): Password

@@ -4,6 +4,8 @@ namespace Database\Factories;
 
 use App\Enums\OrderStatus;
 use App\Enums\ReceivingMethod;
+use App\Enums\TransactionSource;
+use App\Models\Customer;
 use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
@@ -63,6 +65,27 @@ class TransactionFactory extends Factory
                 ]);
             }
         });
+    }
+
+    /**
+     * An online order, unpaid unless `paid()` is added. Creating it does not move stock.
+     */
+    public function online(?Customer $customer = null): static
+    {
+        return $this->state(fn () => [
+            'source' => TransactionSource::Online,
+            'customer_id' => $customer ?? Customer::factory(),
+            'order_code' => 'DF-'.fake()->unique()->bothify('######-??????'),
+            'order_status' => OrderStatus::MenungguBayar,
+            'expires_at' => now()->addDay(),
+            'created_by' => null,
+        ]);
+    }
+
+    /** A paid online order; add the gateway payment separately. */
+    public function paid(OrderStatus $status = OrderStatus::Dibayar, ?string $at = null): static
+    {
+        return $this->state(fn () => ['order_status' => $status, 'paid_at' => $at ?? now()]);
     }
 
     public function onDate(string $date): static

@@ -92,7 +92,7 @@ final class ReportQuery
         $filtered = $this->productId !== null || $this->paymentStatus !== null;
 
         $transactions = $this->transactionsIn($from, $to);
-        $eligible = $transactions->filter(fn (Transaction $t) => ! $t->isCancelled() && $this->matches($t));
+        $eligible = $transactions->filter(fn (Transaction $t) => $t->order_status->countsAsSale() && $this->matches($t));
 
         $omzet = $eligible->sum(fn (Transaction $t) => $this->contribution($t));
         $count = $eligible->filter(fn (Transaction $t) => $this->contribution($t) > 0)->count();
@@ -145,14 +145,14 @@ final class ReportQuery
         $previous = (new self(new ReportRange('custom', $previousStart, $previousEnd)))->report();
 
         $outstanding = Transaction::query()->withPaidAmounts()->with('items')
-            ->where('order_status', '!=', 'dibatalkan')
+            ->countedAsSale()
             ->whereRaw('('.Transaction::paidAmountSql().' - '.Transaction::refundedAmountSql().') < total_amount')
             ->orderBy('transaction_date')->orderBy('id')->get();
 
         $change = fn (int $now, int $before): ?int => $before === 0 ? null : (int) round(($now - $before) / $before * 100);
 
         $top = Transaction::query()->with('items')->whereBetween('transaction_date', [$monthStart, $today])
-            ->where('order_status', '!=', 'dibatalkan')->get()
+            ->countedAsSale()->get()
             ->flatMap(fn (Transaction $t) => $t->items)->groupBy('product_name')
             ->map(fn (Collection $items, string $name) => ['name' => $name, 'quantity' => (int) $items->sum('quantity')])
             ->sortByDesc('quantity')->take(4)->values()->all();
@@ -188,7 +188,7 @@ final class ReportQuery
     /** @return Collection<int, Transaction> */
     private function transactionsIn(string $from, string $to): Collection
     {
-        return Transaction::query()->whereBetween('transaction_date', [$from, $to])->with(['items', 'payments.refunds'])->get();
+        return Transaction::query()->inBooks()->whereBetween('transaction_date', [$from, $to])->with(['items', 'payments.refunds'])->get();
     }
 
     private function matches(Transaction $transaction): bool
@@ -239,7 +239,7 @@ final class ReportQuery
     /** @return list<int> */
     private function matchingTransactionIds(): array
     {
-        return array_values(Transaction::query()->with('payments.refunds')->get()
+        return array_values(Transaction::query()->inBooks()->with('payments.refunds')->get()
             ->filter(fn (Transaction $t) => $this->matches($t))->map(fn (Transaction $t) => $t->id)->all());
     }
 
@@ -275,7 +275,7 @@ final class ReportQuery
         $spanTo = $buckets[array_key_last($buckets)]['to'];
 
         $income = $this->transactionsIn($spanFrom, $spanTo)
-            ->filter(fn (Transaction $t) => ! $t->isCancelled() && $this->matches($t))
+            ->filter(fn (Transaction $t) => $t->order_status->countsAsSale() && $this->matches($t))
             ->groupBy('transaction_date')->map(fn (Collection $group) => (int) $group->sum(fn (Transaction $t) => $this->contribution($t)));
 
         $expense = $this->productId !== null || $this->paymentStatus !== null

@@ -1,30 +1,5 @@
 <?php
 
-use App\Models\Customer;
-
-it('renders a sliced store page', function (string $route, string $component) {
-    $this->actingAs(Customer::factory()->create(), 'customer');
-
-    $this->get(route($route))
-        ->assertOk()
-        ->assertInertia(fn ($page) => $page->component($component));
-})->with([
-    'product preview' => ['preview.product', 'public/product-preview'],
-    'cart' => ['cart', 'public/cart'],
-    'checkout' => ['checkout', 'public/checkout'],
-    'orders' => ['customer.orders.index', 'public/my-orders'],
-]);
-
-it('passes the order code to the sliced order detail', function () {
-    $this->actingAs(Customer::factory()->create(), 'customer');
-
-    $this->get(route('customer.orders.show', 'DF-261225-7K3QXZ'))
-        ->assertOk()
-        ->assertInertia(fn ($page) => $page
-            ->component('public/my-order-detail')
-            ->where('orderCode', 'DF-261225-7K3QXZ'));
-});
-
 it('renders the sliced admin order pages for an administrator only', function () {
     $list = route('admin.orders.index');
     $detail = route('admin.orders.show', 'DF-261225-7K3QXZ');

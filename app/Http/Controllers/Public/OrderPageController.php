@@ -27,11 +27,7 @@ class OrderPageController extends Controller
                 'availability' => $product->availability->value,
             ])->all(),
             'selectedSlug' => is_string($selected) && $products->contains('slug', $selected) ? $selected : null,
-            'rules' => [
-                'min' => $settings->order_min_quantity,
-                'max' => $settings->order_max_quantity,
-                'step' => $settings->order_quantity_step,
-            ],
+            'rules' => $settings->orderQuantityRules(),
             'orderMessageTemplate' => $settings->order_message_template,
             'openingMessageTemplate' => $settings->opening_message_template,
         ]);

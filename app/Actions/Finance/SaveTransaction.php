@@ -32,6 +32,10 @@ class SaveTransaction
                 throw ValidationException::withMessages(['order_status' => 'Status pesanan transaksi yang dibatalkan tidak dapat diubah.']);
             }
 
+            if ($locked->isOnline()) {
+                throw ValidationException::withMessages(['order_status' => 'Status pesanan online tidak diubah dari sini.']);
+            }
+
             $locked->order_status = $status;
             $locked->updated_by = $actor->id;
             $locked->save();
@@ -119,6 +123,10 @@ class SaveTransaction
 
             if ($locked->isCancelled()) {
                 throw ValidationException::withMessages(['buyer_name' => 'Transaksi yang dibatalkan tidak dapat diubah.']);
+            }
+
+            if ($locked->isOnline()) {
+                throw ValidationException::withMessages(['buyer_name' => 'Pesanan online tidak dapat diubah.']);
             }
 
             $protected = Payment::query()->where('transaction_id', $locked->id)->whereNull('voided_at')->lockForUpdate()->exists();

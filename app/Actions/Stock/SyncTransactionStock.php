@@ -2,6 +2,7 @@
 
 namespace App\Actions\Stock;
 
+use App\Enums\OrderStatus;
 use App\Enums\StockReason;
 use App\Models\StockMovement;
 use App\Models\Transaction;
@@ -25,7 +26,7 @@ class SyncTransactionStock
 
         DB::transaction(function () use ($transaction, $actor): void {
             $held = $this->held($transaction);
-            $wanted = $transaction->isCancelled() ? [] : TransactionItem::query()
+            $wanted = $transaction->order_status->releasesStock() ? [] : TransactionItem::query()
                 ->where('transaction_id', $transaction->id)
                 ->groupBy('product_id')
                 ->selectRaw('product_id, sum(quantity) as quantity')
@@ -47,7 +48,11 @@ class SyncTransactionStock
 
             $this->stock->lock(array_keys($sold + $released));
             $this->stock->execute($sold, StockReason::Sale, $actor, $transaction);
-            $this->stock->execute($released, StockReason::Release, $actor, $transaction, $transaction->isCancelled() ? 'dibatalkan' : 'transaksi diubah');
+            $this->stock->execute($released, StockReason::Release, $actor, $transaction, match ($transaction->order_status) {
+                OrderStatus::Dibatalkan => 'dibatalkan',
+                OrderStatus::Kedaluwarsa => 'kedaluwarsa',
+                default => 'transaksi diubah',
+            });
         });
     }
 

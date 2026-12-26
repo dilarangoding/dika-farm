@@ -35,6 +35,12 @@ class StockMovement extends Model
         return ['reason' => StockReason::class, 'delta' => 'integer', 'balance_after' => 'integer'];
     }
 
+    /** @return BelongsTo<Transaction, $this> */
+    public function transaction(): BelongsTo
+    {
+        return $this->belongsTo(Transaction::class);
+    }
+
     /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {

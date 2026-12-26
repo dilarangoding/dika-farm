@@ -109,6 +109,12 @@ class Product extends Model
         return $query->where('is_featured', true)->orderBy('featured_position')->orderBy('id');
     }
 
+    /** Buyers may order it online; stock and quantity rules are checked per order. */
+    public function isSoldOnline(): bool
+    {
+        return $this->archived_at === null && $this->is_listed && $this->availability->allowsDirectOrder() && $this->base_price > 0;
+    }
+
     /**
      * Newest first.
      *

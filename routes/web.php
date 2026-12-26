@@ -17,7 +17,10 @@ use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Customer\AccountController as CustomerAccountController;
+use App\Http\Controllers\Customer\CartController;
+use App\Http\Controllers\Customer\CheckoutController;
 use App\Http\Controllers\Customer\LoginController as CustomerLoginController;
+use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\RegisterController;
 use App\Http\Controllers\Dev\ComponentPlaygroundController;
 use App\Http\Controllers\Public\ArticleController as PublicArticleController;
@@ -44,17 +47,17 @@ if (app()->environment('local')) {
     Route::get('/dev/components', ComponentPlaygroundController::class)->name('dev.components');
 }
 
-// Online store UI slicing: the pages show sample data only, so they are never registered in production.
-if (app()->environment(['local', 'testing'])) {
-    Route::middleware(['auth:customer', AuthenticateSession::class])->group(function () {
-        Route::inertia('/keranjang', 'public/cart')->name('cart');
-        Route::inertia('/checkout', 'public/checkout')->name('checkout');
-        Route::inertia('/pesanan', 'public/my-orders')->name('customer.orders.index');
-        Route::get('/pesanan/{orderCode}', fn (string $orderCode) => Inertia::render('public/my-order-detail', ['orderCode' => $orderCode]))
-            ->name('customer.orders.show');
-    });
-    Route::inertia('/contoh/produk', 'public/product-preview')->name('preview.product');
-}
+// Cart, checkout and orders of the logged-in buyer.
+Route::middleware(['auth:customer', AuthenticateSession::class])->group(function () {
+    Route::get('/keranjang', [CartController::class, 'show'])->name('cart');
+    Route::post('/keranjang', [CartController::class, 'store'])->name('cart.store');
+    Route::put('/keranjang', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/keranjang/{product:slug}', [CartController::class, 'destroy'])->name('cart.destroy');
+    Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/pesanan', [CustomerOrderController::class, 'index'])->name('customer.orders.index');
+    Route::get('/pesanan/{orderCode}', [CustomerOrderController::class, 'show'])->name('customer.orders.show');
+});
 
 // Buyer accounts. Buyers use the `customer` guard, never the administrators' `web` guard.
 Route::name('customer.')->group(function () {

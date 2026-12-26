@@ -34,6 +34,10 @@ class CorrectTransaction
                 throw ValidationException::withMessages(['reason' => 'Transaksi yang dibatalkan tidak dapat dikoreksi.']);
             }
 
+            if ($locked->isOnline()) {
+                throw ValidationException::withMessages(['reason' => 'Pesanan online tidak dapat dikoreksi.']);
+            }
+
             $existing = TransactionItem::query()->where('transaction_id', $locked->id)->orderBy('position')->get();
             $this->applyStock->lock(array_map(intval(...), [...$existing->pluck('product_id')->all(), ...array_column($data['items'], 'product_id')]));
 

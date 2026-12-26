@@ -19,7 +19,7 @@ class StockController extends Controller
     public function index(): Response
     {
         $products = Product::query()->active()
-            ->with(['stockMovements' => fn ($query) => $query->limit(self::HISTORY_LIMIT)->with('user')])
+            ->with(['stockMovements' => fn ($query) => $query->limit(self::HISTORY_LIMIT)->with(['user', 'transaction'])])
             ->orderBy('name')
             ->get();
 
@@ -58,7 +58,7 @@ class StockController extends Controller
             'id' => $movement->id,
             'label' => match ($movement->reason) {
                 StockReason::Adjustment => 'Penyesuaian',
-                StockReason::Sale => 'Penjualan manual',
+                StockReason::Sale => $movement->transaction?->isOnline() ? 'Pesanan '.$movement->transaction->order_code : 'Penjualan manual',
                 StockReason::Release => 'Dikembalikan ('.$movement->note.')',
             },
             'at' => $movement->created_at->toIso8601String(),

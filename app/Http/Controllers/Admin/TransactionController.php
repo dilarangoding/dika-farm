@@ -37,6 +37,7 @@ class TransactionController extends Controller
         $status = (string) $request->query('status', 'semua');
 
         $base = Transaction::query()
+            ->inHistory()
             ->when($q !== '', function ($query) use ($q): void {
                 $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q).'%';
                 $query->where(fn ($inner) => $inner->where('buyer_name', 'like', $like)->orWhere('buyer_phone', 'like', $like));
@@ -69,12 +70,15 @@ class TransactionController extends Controller
 
     public function show(Transaction $transaction): Response
     {
+        // Unpaid and expired orders are not part of the books yet.
+        abort_unless(Transaction::query()->whereKey($transaction->id)->inHistory()->exists(), 404);
+
         return Inertia::render('admin/transaction-detail', ['transaction' => $this->detail($transaction)]);
     }
 
     public function edit(Transaction $transaction, SyncTransactionStock $stock): Response
     {
-        abort_if($transaction->isCancelled(), 404);
+        abort_if($transaction->isCancelled() || $transaction->isOnline(), 404);
 
         // What this transaction already holds counts as available to it again while editing.
         $held = $transaction->stock_applied ? $stock->held($transaction) : [];
@@ -139,9 +143,10 @@ class TransactionController extends Controller
             'receiving' => $t->receiving_method->value,
             'total' => $t->total_amount,
             'paid' => $t->effectivePaid(),
-            'outstanding' => $t->isCancelled() ? 0 : $t->outstanding(),
+            'outstanding' => $t->outstanding(),
             'paymentStatus' => $t->paymentStatus()?->value,
             'orderStatus' => $t->order_status->value,
+            ...($t->isOnline() ? ['online' => ['orderCode' => $t->order_code, 'status' => $t->order_status->value]] : []),
         ];
     }
 
@@ -152,6 +157,8 @@ class TransactionController extends Controller
     {
         $t = Transaction::query()->withPaidAmounts()->with(['items', 'payments.refunds', 'corrections.corrector', 'canceller'])->findOrFail($transaction->id);
         $hasActivePayments = $t->payments->contains(fn (Payment $payment) => $payment->voided_at === null);
+        // Online orders keep their items, price and date, and are paid through the gateway only.
+        $editable = ! $t->isCancelled() && ! $t->isOnline();
 
         return [
             'id' => $t->id,
@@ -169,7 +176,7 @@ class TransactionController extends Controller
             'itemsTotal' => $t->items_total,
             'deliveryCharge' => $t->delivery_charge,
             'effectivePaid' => $t->effectivePaid(),
-            'outstanding' => $t->isCancelled() ? 0 : $t->outstanding(),
+            'outstanding' => $t->outstanding(),
             'items' => $t->items->map(fn ($item) => [
                 'id' => $item->id,
                 'productId' => $item->product_id,
@@ -208,10 +215,12 @@ class TransactionController extends Controller
                 'reason' => $t->cancellation_reason,
             ] : null,
             'can' => [
-                'edit' => ! $t->isCancelled(),
-                'correct' => ! $t->isCancelled() && $hasActivePayments,
-                'recordPayment' => ! $t->isCancelled() && $t->outstanding() > 0,
-                'cancel' => ! $t->isCancelled(),
+                'edit' => $editable,
+                'correct' => $editable && $hasActivePayments,
+                'recordPayment' => $editable && $t->outstanding() > 0,
+                'cancel' => $t->isOnline()
+                    ? $t->order_status->canBecome(OrderStatus::Dibatalkan, $t->receiving_method)
+                    : ! $t->isCancelled(),
             ],
         ];
     }
@@ -223,7 +232,7 @@ class TransactionController extends Controller
     {
         $names = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-        return Transaction::query()->selectRaw("distinct date_format(transaction_date, '%Y-%m') as ym")->orderByDesc('ym')->pluck('ym')
+        return Transaction::query()->inHistory()->selectRaw("distinct date_format(transaction_date, '%Y-%m') as ym")->orderByDesc('ym')->pluck('ym')
             ->map(fn (string $ym) => ['value' => $ym, 'label' => $names[(int) substr($ym, 5, 2) - 1].' '.substr($ym, 0, 4)])
             ->values()->all();
     }

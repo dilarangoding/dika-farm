@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\BusinessSettings;
+use App\Models\Customer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
@@ -40,6 +41,13 @@ class HandleInertiaRequests extends Middleware
                 'user' => fn () => Auth::guard('web')->user()?->only(['id', 'name', 'email']),
                 'customer' => fn () => Auth::guard('customer')->user()?->only(['id', 'name', 'email']),
             ],
+            // Number of different products in the buyer's cart, for the header badge.
+            'cartCount' => function (): int {
+                /** @var Customer|null $customer */
+                $customer = Auth::guard('customer')->user();
+
+                return $customer?->cartItems()->count() ?? 0;
+            },
             'site' => fn () => $request->is('admin', 'admin/*') || $request->is('dev/*')
                 ? null
                 : BusinessSettings::current()->toSharedSite(),

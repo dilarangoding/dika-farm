@@ -27,4 +27,8 @@ return [
     ],
 
     'remember_minutes' => 43200,
+
+    'orders' => [
+        'payment_hours' => 24,
+    ],
 ];

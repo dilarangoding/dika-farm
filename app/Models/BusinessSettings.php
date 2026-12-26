@@ -61,6 +61,12 @@ class BusinessSettings extends Model
         return self::query()->firstOrCreate(['id' => 1]);
     }
 
+    /** @return array{min: int, max: int|null, step: int} */
+    public function orderQuantityRules(): array
+    {
+        return ['min' => $this->order_min_quantity, 'max' => $this->order_max_quantity, 'step' => $this->order_quantity_step];
+    }
+
     /**
      * Shape of the shared `site` prop (SharedSite): settings plus active contacts.
      *

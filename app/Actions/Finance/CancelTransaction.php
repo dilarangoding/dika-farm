@@ -33,6 +33,10 @@ class CancelTransaction
                 throw ValidationException::withMessages(['reason' => 'Transaksi sudah dibatalkan.']);
             }
 
+            if ($locked->isOnline() && ! $locked->order_status->canBecome(OrderStatus::Dibatalkan, $locked->receiving_method)) {
+                throw ValidationException::withMessages(['reason' => 'Pesanan dengan status ini tidak dapat dibatalkan.']);
+            }
+
             $payments = Payment::query()->where('transaction_id', $locked->id)->whereNull('voided_at')->lockForUpdate()->get();
             $byPayment = collect($resolutions)->keyBy(fn (array $resolution) => (int) $resolution['payment_id']);
 
@@ -89,6 +93,10 @@ class CancelTransaction
             }
 
             return;
+        }
+
+        if ($payment->isFromGateway()) {
+            throw ValidationException::withMessages(['resolutions' => 'Pembayaran online harus dicatat sebagai pengembalian.']);
         }
 
         $hasRefunds = PaymentRefund::query()->where('payment_id', $payment->id)->whereNull('voided_at')->exists();

@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Tests\Support\CanonicalDataset;
 
-test('the only public write endpoints are the buyer account ones, each behind the customer guard', function () {
+test('the only public write endpoints are the buyer ones, each behind the customer guard', function () {
     $writes = collect(Route::getRoutes()->getRoutes())
         ->filter(fn ($route) => array_intersect($route->methods(), ['POST', 'PUT', 'PATCH', 'DELETE']) !== [])
         ->reject(fn ($route) => str_starts_with($route->uri(), 'admin/') || in_array($route->uri(), ['up', 'storage/{path}'], true));
@@ -13,6 +13,10 @@ test('the only public write endpoints are the buyer account ones, each behind th
     ])->all();
 
     expect($guards)->toBe([
+        'cart.store' => ['auth:customer'],
+        'cart.update' => ['auth:customer'],
+        'cart.destroy' => ['auth:customer'],
+        'checkout.store' => ['auth:customer'],
         'customer.register.store' => ['guest:customer'],
         'customer.login.store' => ['guest:customer'],
         'customer.logout' => ['auth:customer'],

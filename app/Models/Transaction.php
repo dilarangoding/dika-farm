@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\ReceivingMethod;
+use App\Enums\TransactionSource;
 use Database\Factories\TransactionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -18,6 +19,13 @@ use Illuminate\Support\Carbon;
  * Dates (transaction_date, scheduled_date) are Asia/Jakarta calendar dates kept as "Y-m-d" strings.
  *
  * @property int $id
+ * @property TransactionSource $source
+ * @property int|null $customer_id
+ * @property string|null $order_code online orders only
+ * @property Carbon|null $expires_at payment deadline of an online order
+ * @property Carbon|null $paid_at when an online order was paid; null keeps it out of every report
+ * @property string|null $courier_label
+ * @property string|null $tracking_number
  * @property string $transaction_date
  * @property string $buyer_name
  * @property string|null $buyer_phone
@@ -34,7 +42,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $cancelled_at
  * @property int|null $cancelled_by
  * @property string|null $cancellation_reason
- * @property int $created_by
+ * @property int|null $created_by null for online orders
  * @property int|null $updated_by
  * @property int|string|null $paid_amount present with withPaidAmounts()
  * @property int|string|null $refunded_amount present with withPaidAmounts()
@@ -54,6 +62,7 @@ class Transaction extends Model
     protected function casts(): array
     {
         return [
+            'source' => TransactionSource::class,
             'receiving_method' => ReceivingMethod::class,
             'order_status' => OrderStatus::class,
             'stock_applied' => 'boolean',
@@ -61,6 +70,8 @@ class Transaction extends Model
             'delivery_charge' => 'integer',
             'total_amount' => 'integer',
             'cancelled_at' => 'datetime',
+            'expires_at' => 'datetime',
+            'paid_at' => 'datetime',
         ];
     }
 
@@ -91,6 +102,48 @@ class Transaction extends Model
     public function isCancelled(): bool
     {
         return $this->order_status === OrderStatus::Dibatalkan;
+    }
+
+    public function isOnline(): bool
+    {
+        return $this->source === TransactionSource::Online;
+    }
+
+    /**
+     * Rows the reports may read at all. An online order enters them only once it has been
+     * paid, so an unpaid or expired order never shows up, not even "as of" an earlier date.
+     *
+     * @param  Builder<Transaction>  $query
+     * @return Builder<Transaction>
+     */
+    public function scopeInBooks(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $inner) => $inner
+            ->where('source', TransactionSource::Manual->value)
+            ->orWhereNotNull('paid_at'));
+    }
+
+    /**
+     * Sales: see `OrderStatus::countsAsSale()`.
+     *
+     * @param  Builder<Transaction>  $query
+     * @return Builder<Transaction>
+     */
+    public function scopeCountedAsSale(Builder $query): Builder
+    {
+        return $query->whereNotIn('order_status', array_column(OrderStatus::notSales(), 'value'));
+    }
+
+    /**
+     * Rows of the transaction history: sales and cancellations. Orders that are still unpaid
+     * or have expired belong to the online order pages only.
+     *
+     * @param  Builder<Transaction>  $query
+     * @return Builder<Transaction>
+     */
+    public function scopeInHistory(Builder $query): Builder
+    {
+        return $query->whereNotIn('order_status', [OrderStatus::MenungguBayar->value, OrderStatus::Kedaluwarsa->value]);
     }
 
     /**
@@ -128,7 +181,7 @@ class Transaction extends Model
     }
 
     /**
-     * Restrict to a derived payment status. Cancelled transactions never match.
+     * Restrict to a derived payment status. Rows that are not sales never match.
      *
      * @param  Builder<Transaction>  $query
      * @return Builder<Transaction>
@@ -136,7 +189,7 @@ class Transaction extends Model
     public function scopeWherePaymentStatus(Builder $query, PaymentStatus $status): Builder
     {
         $effective = '('.self::paidAmountSql().' - '.self::refundedAmountSql().')';
-        $query->where('order_status', '!=', OrderStatus::Dibatalkan->value);
+        $query->countedAsSale();
 
         return match ($status) {
             PaymentStatus::Belum => $query->whereRaw("$effective <= 0"),
@@ -150,14 +203,15 @@ class Transaction extends Model
         return (int) $this->paid_amount - (int) $this->refunded_amount;
     }
 
+    /** What is still owed; nothing for a row that is not a sale. */
     public function outstanding(): int
     {
-        return max(0, $this->total_amount - $this->effectivePaid());
+        return $this->order_status->countsAsSale() ? max(0, $this->total_amount - $this->effectivePaid()) : 0;
     }
 
     public function paymentStatus(): ?PaymentStatus
     {
-        return $this->isCancelled() ? null : PaymentStatus::derive($this->effectivePaid(), $this->total_amount);
+        return $this->order_status->countsAsSale() ? PaymentStatus::derive($this->effectivePaid(), $this->total_amount) : null;
     }
 
     public function lockedEffectivePaid(): int
