@@ -97,11 +97,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', DashboardController::class)->name('dashboard');
 
-        // Sample rows only, never registered in production.
-        if (app()->environment(['local', 'testing'])) {
-            Route::inertia('/contoh/halaman-lama', 'admin/store-changes-preview')->name('store.preview');
-        }
-
         Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
         Route::get('/pesanan/{orderCode}', [OrderController::class, 'show'])->name('orders.show');
         Route::patch('/pesanan/{orderCode}/status', [OrderController::class, 'update'])->name('orders.update');

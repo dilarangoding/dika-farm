@@ -32,5 +32,4 @@ it('renders a sliced admin store page for an administrator only', function (stri
         ->assertInertia(fn ($page) => $page->component($component));
 })->with([
     'customers' => ['admin.store.customers', 'admin/customers'],
-    'old page changes' => ['admin.store.preview', 'admin/store-changes-preview'],
 ]);
