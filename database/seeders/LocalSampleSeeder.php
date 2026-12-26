@@ -16,6 +16,7 @@ use App\Enums\StockReason;
 use App\Models\Article;
 use App\Models\BusinessSettings;
 use App\Models\Contact;
+use App\Models\Customer;
 use App\Models\Expense;
 use App\Models\GalleryPhoto;
 use App\Models\Product;
@@ -50,7 +51,21 @@ class LocalSampleSeeder extends Seeder
             $products = $this->products($admin);
             $this->content($products);
             $this->finances($products, $admin);
+            $this->customer();
         });
+    }
+
+    /** A buyer to sign in with at /masuk; this seeder only ever runs locally. */
+    private function customer(): void
+    {
+        if (Customer::query()->where('email', 'pembeli@dikafarm.test')->doesntExist()) {
+            Customer::factory()->create([
+                'name' => 'Pembeli Lokal',
+                'email' => 'pembeli@dikafarm.test',
+                'phone' => '6281200000001',
+                'password' => 'password',
+            ]);
+        }
     }
 
     private function settings(User $admin): void

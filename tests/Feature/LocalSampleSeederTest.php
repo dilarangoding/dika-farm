@@ -4,6 +4,7 @@ use App\Enums\PaymentStatus;
 use App\Models\Article;
 use App\Models\BusinessSettings;
 use App\Models\Contact;
+use App\Models\Customer;
 use App\Models\Expense;
 use App\Models\GalleryPhoto;
 use App\Models\Payment;
@@ -21,6 +22,7 @@ use App\Support\ArticleDocument;
 use Carbon\CarbonImmutable;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\LocalSampleSeeder;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 test('local sample seeding populates every business module with consistent records and real image files', function () {
@@ -36,6 +38,7 @@ test('local sample seeding populates every business module with consistent recor
 
     expect(User::count())->toBe(1);
     expect($admin->fresh()->password)->toBe($password);
+    expect(Auth::guard('customer')->validate(['email' => 'pembeli@dikafarm.test', 'password' => 'password']))->toBeTrue();
     expect(BusinessSettings::current()->address)->toBe('Alamat asli pemilik');
     $this->assertModelExists($expense);
     $this->assertDatabaseCount('products', 12);
@@ -86,7 +89,7 @@ test('running the local sample seeder again preserves records and does not dupli
     $this->app->instance('env', 'local');
     Storage::fake('public');
     $this->seed(DatabaseSeeder::class);
-    $models = [User::class, Product::class, ProductImage::class, Article::class, Contact::class, GalleryPhoto::class, Testimonial::class, Transaction::class, Payment::class, PaymentRefund::class, TransactionCorrection::class, Expense::class, StockMovement::class];
+    $models = [Customer::class, User::class, Product::class, ProductImage::class, Article::class, Contact::class, GalleryPhoto::class, Testimonial::class, Transaction::class, Payment::class, PaymentRefund::class, TransactionCorrection::class, Expense::class, StockMovement::class];
     $counts = array_map(fn (string $model) => $model::count(), $models);
     $transaction = Transaction::firstOrFail();
     $transaction->update(['note' => 'Catatan yang telah diubah pemilik']);
@@ -108,6 +111,7 @@ test('sample seeding leaves non-local environments untouched', function (string 
     $this->seed($seeder);
 
     $this->assertDatabaseCount('users', 0);
+    $this->assertDatabaseCount('customers', 0);
     $this->assertDatabaseCount('products', 0);
     $this->assertDatabaseCount('transactions', 0);
     expect(BusinessSettings::current()->tagline)->toBeNull();
