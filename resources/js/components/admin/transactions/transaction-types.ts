@@ -108,6 +108,8 @@ export type TransactionCan = {
 
 export type TransactionDetail = {
     id: number;
+    /** Something about an online order's payment that needs action. */
+    attentionNote: string | null;
     date: IsoDate;
     buyer: string;
 

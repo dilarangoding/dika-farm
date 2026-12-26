@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { LinkAction } from '@/components/public/link-action';
 import { orderTotal } from '@/components/public/store/order-presentation';
+import { PayButton } from '@/components/public/store/pay-button';
+import type { PaymentWindow } from '@/components/public/store/pay-button';
 import { StoreCard } from '@/components/public/store/store-card';
 import { Button } from '@/components/ui/button';
 import { Callout } from '@/components/ui/callout';
@@ -44,7 +46,15 @@ function TrackingCard({
 }
 
 /** The part of Detail Pesanan that changes with the order status. */
-export function OrderStatusPanel({ order }: { order: StoreOrder }) {
+export function OrderStatusPanel({
+    order,
+    payment,
+    openPayment,
+}: {
+    order: StoreOrder;
+    payment: PaymentWindow | null;
+    openPayment: boolean;
+}) {
     const tracking =
         order.courier && order.trackingNumber ? (
             <TrackingCard
@@ -62,7 +72,11 @@ export function OrderStatusPanel({ order }: { order: StoreOrder }) {
                             ? `Bayar sebelum ${formatInstantDateTime(order.expiresAt)} WIB. Lewat dari itu pesanan kedaluwarsa.`
                             : 'Pesanan menunggu pembayaran.'}
                     </Callout>
-                    <Button disabled>Bayar sekarang</Button>
+                    <PayButton
+                        orderCode={order.code}
+                        payment={payment}
+                        openNow={openPayment}
+                    />
                 </StoreCard>
             );
         case 'dibayar':

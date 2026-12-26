@@ -234,6 +234,18 @@ export default function TransactionDetail({
             />
             <div className="mt-4 flex flex-wrap gap-2 lg:mt-6">{actions}</div>
 
+            {transaction.attentionNote ? (
+                <Callout
+                    tone="warning"
+                    role="alert"
+                    showIcon
+                    title="Perlu perhatian"
+                    className="mt-4"
+                >
+                    {transaction.attentionNote}
+                </Callout>
+            ) : null}
+
             {cancelled ? (
                 <Callout
                     role="status"

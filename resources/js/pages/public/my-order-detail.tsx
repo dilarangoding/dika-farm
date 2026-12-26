@@ -7,6 +7,7 @@ import {
 } from '@/components/public/store/order-presentation';
 import { OrderStatusPanel } from '@/components/public/store/order-status-panel';
 import { PageIntro } from '@/components/public/store/page-intro';
+import type { PaymentWindow } from '@/components/public/store/pay-button';
 import { StoreCard } from '@/components/public/store/store-card';
 import { SummaryCard } from '@/components/public/store/summary-card';
 import { StatusBadge } from '@/components/shared/status-badge';
@@ -46,7 +47,15 @@ function receivingRows(order: StoreOrder) {
           ];
 }
 
-export default function MyOrderDetail({ order }: { order: StoreOrder }) {
+export default function MyOrderDetail({
+    order,
+    payment,
+    openPayment,
+}: {
+    order: StoreOrder;
+    payment: PaymentWindow | null;
+    openPayment: boolean;
+}) {
     const site = useSite();
     const { flash } = usePage().props;
     const breadcrumb = [
@@ -75,7 +84,12 @@ export default function MyOrderDetail({ order }: { order: StoreOrder }) {
                             {flash.success}
                         </Callout>
                     ) : null}
-                    <OrderStatusPanel key={order.code} order={order} />
+                    <OrderStatusPanel
+                        key={order.code}
+                        order={order}
+                        payment={payment}
+                        openPayment={openPayment}
+                    />
                     <StoreCard title="Penerimaan">
                         <dl className="flex flex-col gap-2 text-body">
                             {receivingRows(order).map((row) => (
