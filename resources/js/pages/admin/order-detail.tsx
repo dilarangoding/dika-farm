@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { AdminCard } from '@/components/admin/admin-card';
@@ -13,21 +13,52 @@ import {
     CancelOrderDialog,
     ShipOrderDialog,
 } from '@/components/admin/online-orders/online-order-dialogs';
-import {
-    orderStatusLabels,
-    orderTotal,
-} from '@/components/public/store/order-presentation';
+import { formatInstant } from '@/components/admin/transactions/transaction-format';
+import { orderStatusLabels } from '@/components/public/store/order-presentation';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { Button } from '@/components/ui/button';
 import { Callout } from '@/components/ui/callout';
 import { AdminLayout } from '@/layouts/admin-layout';
 import { formatInstantDateTime } from '@/lib/date';
-import { adminSampleOrders } from '@/mocks/admin-store';
-import { index as onlineOrders } from '@/routes/admin/orders';
-import type { AdminStoreOrder } from '@/types/store';
+import { index as onlineOrders, update } from '@/routes/admin/orders';
+import type { AdminStoreOrder, StoreOrderStatus } from '@/types/store';
 
-/** The next step of each status. Only shipping opens a form; the rest wait for the backend. */
+/** A step that needs nothing but a click. */
+function StepButton({
+    code,
+    status,
+    children,
+}: {
+    code: string;
+    status: StoreOrderStatus;
+    children: ReactNode;
+}) {
+    const form = useForm({ status });
+    const error = (form.errors as Record<string, string | undefined>).status;
+
+    return (
+        <div className="flex flex-col items-start gap-2">
+            <Button
+                disabled={form.processing}
+                onClick={() =>
+                    form.patch(update({ orderCode: code }).url, {
+                        preserveScroll: true,
+                    })
+                }
+            >
+                {children}
+            </Button>
+            {error ? (
+                <p role="alert" className="text-caption text-error">
+                    {error}
+                </p>
+            ) : null}
+        </div>
+    );
+}
+
+/** The next step of each status; paying and expiring are the system's. */
 function NextAction({
     order,
     onShip,
@@ -37,40 +68,46 @@ function NextAction({
 }) {
     switch (order.status) {
         case 'dibayar':
-            return <Button disabled>Konfirmasi pesanan</Button>;
+            return (
+                <StepButton code={order.code} status="disiapkan">
+                    Konfirmasi pesanan
+                </StepButton>
+            );
         case 'disiapkan':
             return order.method === 'delivery' ? (
                 <Button aria-haspopup="dialog" onClick={onShip}>
                     Isi resi &amp; kirim
                 </Button>
             ) : (
-                <Button disabled>Tandai siap diambil</Button>
+                <StepButton code={order.code} status="siap_diambil">
+                    Tandai siap diambil
+                </StepButton>
             );
         case 'siap_diambil':
         case 'dikirim':
-            return <Button disabled>Tandai selesai</Button>;
+            return (
+                <StepButton code={order.code} status="selesai">
+                    Tandai selesai
+                </StepButton>
+            );
         default:
             return null;
     }
 }
 
-const cancellable: AdminStoreOrder['status'][] = [
-    'menunggu_bayar',
-    'dibayar',
-    'disiapkan',
-];
-
 export default function OnlineOrderDetail({
-    orderCode,
+    order,
 }: {
-    orderCode: string;
+    order: AdminStoreOrder;
 }) {
     const [dialog, setDialog] = useState<'ship' | 'cancel'>();
-    const order = adminSampleOrders.find((entry) => entry.code === orderCode);
     const backHref = onlineOrders().url;
     const close = () => setDialog(undefined);
-    const header = (title: string, description?: ReactNode) => (
+    const cancellation = order.cancellation;
+
+    return (
         <>
+            <Head title={`Pesanan ${order.code}`} />
             <AdminMobileTaskHeader
                 title="Detail pesanan"
                 backHref={backHref}
@@ -88,31 +125,9 @@ export default function OnlineOrderDetail({
                         </Link>
                     </nav>
                 }
-                title={title}
-                description={description}
+                title={order.code}
+                description={`Dibuat ${formatInstantDateTime(order.createdAt)}`}
             />
-        </>
-    );
-
-    if (order === undefined) {
-        return (
-            <>
-                <Head title="Pesanan tidak ditemukan" />
-                {header('Pesanan tidak ditemukan')}
-                <p className="mt-4 text-body text-content-muted">
-                    Kode pesanan ini tidak ada.
-                </p>
-            </>
-        );
-    }
-
-    return (
-        <>
-            <Head title={`Pesanan ${order.code}`} />
-            {header(
-                order.code,
-                `Dibuat ${formatInstantDateTime(order.createdAt)}`,
-            )}
             <p className="mt-4 flex flex-wrap items-center gap-3 lg:mt-3">
                 <span className="text-h3 text-content lg:hidden">
                     {order.code}
@@ -123,7 +138,11 @@ export default function OnlineOrderDetail({
                 />
             </p>
             <div className="mt-4 flex flex-wrap gap-2 empty:hidden">
-                <NextAction order={order} onShip={() => setDialog('ship')} />
+                <NextAction
+                    key={order.status}
+                    order={order}
+                    onShip={() => setDialog('ship')}
+                />
             </div>
             {order.attentionNote ? (
                 <Callout
@@ -133,6 +152,19 @@ export default function OnlineOrderDetail({
                     className="mt-4"
                 >
                     {order.attentionNote}
+                </Callout>
+            ) : null}
+            {cancellation ? (
+                <Callout showIcon title="Pesanan dibatalkan" className="mt-4">
+                    {[
+                        cancellation.reason,
+                        cancellation.at
+                            ? `Dibatalkan ${formatInstant(cancellation.at)}`
+                            : null,
+                        cancellation.by ? `oleh ${cancellation.by}` : null,
+                    ]
+                        .filter(Boolean)
+                        .join(' · ')}
                 </Callout>
             ) : null}
             <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
@@ -146,9 +178,13 @@ export default function OnlineOrderDetail({
                         aria-label="Kontak pembeli"
                         className="flex flex-col gap-2"
                     >
-                        {/* Sample numbers are never dialled: no phone keeps the button inert. */}
-                        <WhatsAppButton>Hubungi via WA</WhatsAppButton>
-                        {cancellable.includes(order.status) ? (
+                        <WhatsAppButton
+                            phone={order.whatsappPhone ?? undefined}
+                            message={`Halo ${order.recipient.name}, kami dari DikaFarm mengenai pesanan ${order.code}.`}
+                        >
+                            Hubungi via WA
+                        </WhatsAppButton>
+                        {order.canCancel ? (
                             <Button
                                 variant="link"
                                 className="text-error"
@@ -167,9 +203,7 @@ export default function OnlineOrderDetail({
             {dialog === 'cancel' ? (
                 <CancelOrderDialog
                     code={order.code}
-                    refundAmount={
-                        order.payment === null ? null : orderTotal(order)
-                    }
+                    refundAmount={order.refundAmount}
                     onClose={close}
                 />
             ) : null}

@@ -5,7 +5,7 @@ import {
     orderTotal,
 } from '@/components/public/store/order-presentation';
 import { formatRupiah } from '@/lib/currency';
-import { formatInstantDateTime } from '@/lib/date';
+import { formatInstantDate, formatInstantDateTime } from '@/lib/date';
 import type { AdminStoreOrder } from '@/types/store';
 
 function Card({
@@ -53,7 +53,7 @@ export function ShippingCard({ order }: { order: AdminStoreOrder }) {
                       [
                           order.courier?.name,
                           order.courier?.service,
-                          order.weightKg === undefined
+                          order.weightKg === null
                               ? undefined
                               : `${order.weightKg.toLocaleString('id-ID')} kg`,
                       ]
@@ -76,7 +76,7 @@ export function ShippingCard({ order }: { order: AdminStoreOrder }) {
                 rows={[
                     ['Pembeli', order.recipient.name],
                     ['Nomor WhatsApp', order.recipient.phone],
-                    ['Email', order.email],
+                    ['Email', order.email ?? '-'],
                     ...receiving,
                     ['Catatan pembeli', order.note ?? '-'],
                 ]}
@@ -122,14 +122,31 @@ export function PaymentCard({ order }: { order: AdminStoreOrder }) {
         payment === null
             ? [['Status', 'Belum dibayar']]
             : [
-                  ['Referensi', payment.reference],
-                  ['Dibayar', formatInstantDateTime(payment.paidAt)],
+                  ...(payment.reference
+                      ? ([['Referensi', payment.reference]] as [
+                            string,
+                            string,
+                        ][])
+                      : []),
+                  ...(payment.paidAt
+                      ? ([
+                            ['Dibayar', formatInstantDateTime(payment.paidAt)],
+                        ] as [string, string][])
+                      : []),
                   ...(payment.recorded
                       ? []
                       : ([['Tercatat di pembukuan', 'Tidak']] as [
                             string,
                             string,
                         ][])),
+                  ...(order.refundedAt
+                      ? ([
+                            [
+                                'Dana dikembalikan',
+                                formatInstantDate(order.refundedAt),
+                            ],
+                        ] as [string, string][])
+                      : []),
               ];
 
     return (

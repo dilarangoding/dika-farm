@@ -1,4 +1,4 @@
-import type { AdminStoreOrder } from '@/types/store';
+import type { StoreOrder } from '@/types/store';
 
 /** "25 Des" for an ISO instant, in Asia/Jakarta. */
 export function formatOrderDay(value: string): string {
@@ -16,7 +16,7 @@ export function maskPhone(phone: string): string {
     return `${digits.slice(0, 4)} •••• ${digits.slice(-4)}`;
 }
 
-export const shortReceivingLabels: Record<AdminStoreOrder['method'], string> = {
+export const shortReceivingLabels: Record<StoreOrder['method'], string> = {
     pickup: 'Ambil',
     delivery: 'Kirim',
 };

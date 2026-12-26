@@ -74,18 +74,48 @@ export type StoreOrder = {
     shippingCost: Rupiah;
 };
 
+export type AdminOrderRow = {
+    code: string;
+    status: StoreOrderStatus;
+    createdAt: IsoInstant;
+    method: StoreOrder['method'];
+    buyer: string;
+    phone: string | null;
+    items: StoreOrder['items'];
+    total: Rupiah;
+    /** Set when an admin has to act outside the normal flow. */
+    attentionNote: string | null;
+};
+
+export type AdminOrderFilter =
+    | 'semua'
+    | 'dibayar'
+    | 'disiapkan'
+    | 'menunggu'
+    | 'perhatian';
+
 export type AdminStoreOrder = StoreOrder & {
-    email: string;
-    weightKg?: number;
+    id: number;
+    email: string | null;
+    /** As stored, for the WhatsApp link. */
+    whatsappPhone: string | null;
+    weightKg: number | null;
+    note: string | null;
+    attentionNote: string | null;
     /** `recorded` is false for money that arrived after a cancellation. */
     payment: {
-        reference: string;
-        paidAt: IsoInstant;
+        reference: string | null;
+        paidAt: IsoInstant | null;
         recorded: boolean;
     } | null;
-    /** Set when an admin has to act outside the normal flow. */
-    attentionNote?: string;
-    note?: string;
+    /** What a cancellation has to return to the buyer. */
+    refundAmount: Rupiah;
+    canCancel: boolean;
+    cancellation: {
+        at: IsoInstant | null;
+        by: string | null;
+        reason: string | null;
+    } | null;
 };
 
 export type StockMovement = {
@@ -113,7 +143,9 @@ export type StockItem = {
 export type StoreCustomerRow = {
     name: string;
     email: string;
-    phone: string;
+    phone: string | null;
+    /** As stored, for the WhatsApp link. */
+    whatsappPhone: string;
     /** Orders that have been paid. */
     paidOrders: number;
     registeredAt: IsoInstant;

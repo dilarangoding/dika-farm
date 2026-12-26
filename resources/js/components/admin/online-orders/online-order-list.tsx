@@ -8,21 +8,20 @@ import {
 import {
     orderLineLabel,
     orderStatusLabels,
-    orderTotal,
 } from '@/components/public/store/order-presentation';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { formatRupiah } from '@/lib/currency';
 import { show } from '@/routes/admin/orders';
-import type { AdminStoreOrder } from '@/types/store';
+import type { AdminOrderRow } from '@/types/store';
 
-function itemSummary(order: AdminStoreOrder): string {
+function itemSummary(order: AdminOrderRow): string {
     return order.items.map(orderLineLabel).join(', ');
 }
 
 export function OnlineOrderTable({
     orders,
 }: {
-    orders: readonly AdminStoreOrder[];
+    orders: readonly AdminOrderRow[];
 }) {
     return (
         <AdminTable aria-label="Pesanan online">
@@ -65,11 +64,9 @@ export function OnlineOrderTable({
                                 ) : null}
                             </AdminTd>
                             <AdminTd>
-                                <p className="text-content">
-                                    {order.recipient.name}
-                                </p>
+                                <p className="text-content">{order.buyer}</p>
                                 <p className="text-caption whitespace-nowrap text-content-muted">
-                                    {maskPhone(order.recipient.phone)}
+                                    {order.phone ? maskPhone(order.phone) : '-'}
                                 </p>
                             </AdminTd>
                             <AdminTd className="max-w-52">
@@ -82,7 +79,7 @@ export function OnlineOrderTable({
                                 align="right"
                                 className="text-label whitespace-nowrap"
                             >
-                                {formatRupiah(orderTotal(order))}
+                                {formatRupiah(order.total)}
                             </AdminTd>
                             <AdminTd className="pr-0">
                                 <StatusBadge
@@ -101,7 +98,7 @@ export function OnlineOrderTable({
 export function OnlineOrderCards({
     orders,
 }: {
-    orders: readonly AdminStoreOrder[];
+    orders: readonly AdminOrderRow[];
 }) {
     return (
         <ul className="flex flex-col gap-3">
@@ -116,10 +113,10 @@ export function OnlineOrderCards({
                     >
                         <span className="flex items-baseline justify-between gap-3">
                             <span className="text-label text-content">
-                                {order.recipient.name}
+                                {order.buyer}
                             </span>
                             <span className="text-label whitespace-nowrap text-content">
-                                {formatRupiah(orderTotal(order))}
+                                {formatRupiah(order.total)}
                             </span>
                         </span>
                         <span className="mt-1 block text-caption text-content-muted">

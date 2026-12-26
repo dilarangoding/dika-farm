@@ -1,46 +1,44 @@
 import { Head } from '@inertiajs/react';
 import { Search } from 'lucide-react';
-import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { AdminCard } from '@/components/admin/admin-card';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
 import { TokoMobileHeader } from '@/components/admin/toko-tabs';
+import { HistoryPagination } from '@/components/admin/transactions/history-pagination';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { Input } from '@/components/ui/input';
 import { AdminLayout } from '@/layouts/admin-layout';
 import { formatInstantDate } from '@/lib/date';
-import { sampleCustomers } from '@/mocks/admin-store';
+import { useListSearch } from '@/lib/use-list-search';
+import { customers as customersRoute } from '@/routes/admin/store';
+import type { Paginated } from '@/types/domain';
 import type { StoreCustomerRow } from '@/types/store';
 
-function matchesQuery(customer: StoreCustomerRow, query: string): boolean {
-    const needle = query.trim().toLocaleLowerCase('id-ID');
-
+function ContactAction({ customer }: { customer: StoreCustomerRow }) {
     return (
-        needle === '' ||
-        customer.name.toLocaleLowerCase('id-ID').includes(needle) ||
-        customer.email.toLocaleLowerCase('id-ID').includes(needle) ||
-        (/^[\d\s]+$/.test(needle) &&
-            customer.phone
-                .replace(/\D/g, '')
-                .includes(needle.replace(/\D/g, '')))
-    );
-}
-
-/** Sample numbers are never dialled: without a phone the button stays inert. */
-function ContactAction({ name }: { name: string }) {
-    return (
-        <WhatsAppButton variant="link" className="h-11">
-            WA<span className="sr-only"> {name}</span>
+        <WhatsAppButton
+            variant="link"
+            className="h-11"
+            phone={customer.whatsappPhone}
+        >
+            WA<span className="sr-only"> {customer.name}</span>
         </WhatsAppButton>
     );
 }
 
-export default function Customers() {
-    const [query, setQuery] = useState('');
-    const customers = sampleCustomers.filter((customer) =>
-        matchesQuery(customer, query),
+export default function Customers({
+    customers,
+    filters,
+}: {
+    customers: Paginated<StoreCustomerRow>;
+    filters: { q: string };
+}) {
+    const { query, setQuery, visit } = useListSearch(
+        customersRoute().url,
+        filters,
     );
+    const { page } = customers;
 
     return (
         <>
@@ -61,14 +59,16 @@ export default function Customers() {
                     onChange={(event) => setQuery(event.target.value)}
                 />
             </div>
-            {customers.length === 0 ? (
+            {customers.data.length === 0 ? (
                 <p className="py-8 text-center text-body text-content-muted">
-                    Tidak ada pelanggan yang cocok dengan pencarian ini.
+                    {filters.q === ''
+                        ? 'Belum ada pelanggan.'
+                        : 'Tidak ada pelanggan yang cocok dengan pencarian ini.'}
                 </p>
             ) : (
                 <>
                     <ul className="mt-4 flex flex-col gap-3 lg:hidden">
-                        {customers.map((customer) => (
+                        {customers.data.map((customer) => (
                             <li
                                 key={customer.email}
                                 className="rounded-card border border-line bg-surface p-4"
@@ -91,7 +91,7 @@ export default function Customers() {
                                     Terdaftar{' '}
                                     {formatInstantDate(customer.registeredAt)}
                                 </p>
-                                <ContactAction name={customer.name} />
+                                <ContactAction customer={customer} />
                             </li>
                         ))}
                     </ul>
@@ -113,7 +113,7 @@ export default function Customers() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {customers.map((customer) => (
+                                {customers.data.map((customer) => (
                                     <tr key={customer.email}>
                                         <AdminTd className="text-label">
                                             {customer.name}
@@ -132,7 +132,7 @@ export default function Customers() {
                                         </AdminTd>
                                         <AdminTd align="right" className="pr-0">
                                             <ContactAction
-                                                name={customer.name}
+                                                customer={customer}
                                             />
                                         </AdminTd>
                                     </tr>
@@ -142,6 +142,15 @@ export default function Customers() {
                     </AdminCard>
                 </>
             )}
+            <HistoryPagination
+                shown={customers.data.length}
+                total={page.total}
+                page={page.current}
+                pageCount={page.last}
+                onPageChange={(next) => visit({ page: next })}
+                unit="pelanggan"
+                navLabel="Halaman pelanggan"
+            />
         </>
     );
 }
