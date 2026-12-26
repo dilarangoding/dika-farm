@@ -17,14 +17,14 @@ export const availabilityFilterOptions = [
 
 export const availabilityHelp: Partial<Record<Availability, string>> = {
     terbatas:
-        'Terbatas: pengunjung diminta konfirmasi jumlah lewat WhatsApp sebelum memesan.',
+        'Terbatas: pengunjung diberi tahu ketersediaan dikonfirmasi sebelum pesanan diproses.',
 };
 
 export const catalogNote =
-    'Status ketersediaan cukup dipilih: Tersedia, Terbatas, Masa Semai, atau Habis. Jumlah stok pasti tidak ditampilkan di website.';
+    'Status ketersediaan dipilih di sini, jumlah stok diatur di Toko > Stok. Jumlah stok tampil di Detail Produk, dan stok 0 tampil sebagai Habis.';
 
 export const catalogNoteMobile =
-    'Jumlah stok pasti tidak ditampilkan di website, cukup status ketersediaannya.';
+    'Jumlah stok diatur di Toko > Stok; stok 0 tampil sebagai Habis.';
 
 export function filterCatalog(
     products: readonly CatalogListItem[],

@@ -30,6 +30,11 @@ use Illuminate\Support\Str;
  * @property string|null $traits
  * @property string $unit
  * @property int $base_price
+ * @property int $stock changed only by ApplyStock; may be negative after manual sales
+ * @property int|null $weight_grams
+ * @property int|null $length_cm
+ * @property int|null $width_cm
+ * @property int|null $height_cm
  * @property Availability $availability
  * @property bool $is_listed
  * @property bool $is_featured
@@ -44,6 +49,7 @@ use Illuminate\Support\Str;
     'name', 'category', 'latin_name', 'age_text', 'height_text', 'polybag_size', 'short_description',
     'description', 'benefit', 'traits', 'unit', 'base_price', 'availability', 'is_listed',
     'is_featured', 'featured_position', 'show_bulk_whatsapp', 'care_article_id',
+    'weight_grams', 'length_cm', 'width_cm', 'height_cm',
 ])]
 class Product extends Model
 {
@@ -59,6 +65,11 @@ class Product extends Model
             'category' => ProductCategory::class,
             'availability' => Availability::class,
             'base_price' => 'integer',
+            'stock' => 'integer',
+            'weight_grams' => 'integer',
+            'length_cm' => 'integer',
+            'width_cm' => 'integer',
+            'height_cm' => 'integer',
             'is_listed' => 'boolean',
             'is_featured' => 'boolean',
             'show_bulk_whatsapp' => 'boolean',
@@ -98,6 +109,28 @@ class Product extends Model
         return $query->where('is_featured', true)->orderBy('featured_position')->orderBy('id');
     }
 
+    /** Buyers may order it online; stock and quantity rules are checked per order. */
+    public function isSoldOnline(): bool
+    {
+        return $this->archived_at === null && $this->is_listed && $this->availability->allowsDirectOrder() && $this->base_price > 0;
+    }
+
+    /** What visitors see: an orderable product with no stock left reads "Habis". */
+    public function shownAvailability(): Availability
+    {
+        return $this->stock <= 0 && $this->availability->allowsDirectOrder() ? Availability::Habis : $this->availability;
+    }
+
+    /**
+     * Newest first.
+     *
+     * @return HasMany<StockMovement, $this>
+     */
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class)->orderByDesc('id');
+    }
+
     /** @return HasMany<ProductImage, $this> */
     public function images(): HasMany
     {
@@ -124,7 +157,7 @@ class Product extends Model
             'category' => $this->category->value,
             'unit' => $this->unit,
             'price' => $this->base_price,
-            'availability' => $this->availability->value,
+            'availability' => $this->shownAvailability()->value,
             'imageUrl' => MediaStorage::url($this->images->first()?->path),
         ];
     }

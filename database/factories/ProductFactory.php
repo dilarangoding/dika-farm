@@ -34,6 +34,8 @@ class ProductFactory extends Factory
             'traits' => fake()->sentence(),
             'unit' => 'polybag',
             'base_price' => fake()->numberBetween(2, 20) * 1000,
+            'stock' => 0,
+            'weight_grams' => 300,
             'availability' => Availability::Tersedia,
             'is_listed' => true,
             'is_featured' => false,

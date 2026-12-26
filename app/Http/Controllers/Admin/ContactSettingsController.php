@@ -39,7 +39,7 @@ class ContactSettingsController extends Controller
     {
         $settings = BusinessSettings::current();
         $settings->fill($request->validated());
-        $settings->updated_by = $request->user()->id;
+        $settings->updated_by = $request->user('web')->id;
         $settings->save();
 
         return back()->with('success', 'Pengaturan disimpan.');

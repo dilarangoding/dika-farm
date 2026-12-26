@@ -12,7 +12,7 @@ test('every admin route except login requires authentication and an active accou
     expect($routes)->not->toBeEmpty();
 
     foreach ($routes as $route) {
-        expect(Route::gatherRouteMiddleware($route))->toContain('auth', 'active');
+        expect(Route::gatherRouteMiddleware($route))->toContain('auth:web', 'active');
     }
 });
 

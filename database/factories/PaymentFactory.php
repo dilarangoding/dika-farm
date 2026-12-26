@@ -25,6 +25,16 @@ class PaymentFactory extends Factory
         ];
     }
 
+    /** Money received through the payment gateway. */
+    public function gateway(): static
+    {
+        return $this->state(fn () => [
+            'gateway' => 'midtrans',
+            'gateway_reference' => fake()->unique()->uuid(),
+            'created_by' => null,
+        ]);
+    }
+
     public function voided(?string $at = null): static
     {
         return $this->state(fn () => [

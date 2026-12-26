@@ -3,13 +3,30 @@
 use Illuminate\Support\Facades\Route;
 use Tests\Support\CanonicalDataset;
 
-test('every non-GET route is an admin route (no public write endpoints)', function () {
+test('the only public write endpoints are the buyer ones and the signed payment notification', function () {
     $writes = collect(Route::getRoutes()->getRoutes())
         ->filter(fn ($route) => array_intersect($route->methods(), ['POST', 'PUT', 'PATCH', 'DELETE']) !== [])
-        ->reject(fn ($route) => str_starts_with($route->uri(), 'admin/') || in_array($route->uri(), ['up', 'storage/{path}'], true))
-        ->map(fn ($route) => $route->uri())->values()->all();
+        ->reject(fn ($route) => str_starts_with($route->uri(), 'admin/') || in_array($route->uri(), ['up', 'storage/{path}'], true));
 
-    expect($writes)->toBe([]);
+    $guards = $writes->mapWithKeys(fn ($route) => [
+        $route->getName() => array_values(array_intersect(Route::gatherRouteMiddleware($route), ['guest:customer', 'auth:customer'])),
+    ])->all();
+
+    expect($guards)->toBe([
+        'cart.store' => ['auth:customer'],
+        'cart.update' => ['auth:customer'],
+        'cart.destroy' => ['auth:customer'],
+        'checkout.store' => ['auth:customer'],
+        'customer.orders.pay' => ['auth:customer'],
+        'customer.register.store' => ['guest:customer'],
+        'customer.login.store' => ['guest:customer'],
+        'customer.logout' => ['auth:customer'],
+        'customer.account.update' => ['auth:customer'],
+        'customer.account.address' => ['auth:customer'],
+        'customer.account.password' => ['auth:customer'],
+        // Proves itself with a signature instead of a login; see PaymentTest.
+        'webhooks.midtrans' => [],
+    ]);
 });
 
 test('every admin write route sits behind auth and active', function () {
@@ -18,7 +35,7 @@ test('every admin write route sits behind auth and active', function () {
         ->reject(fn ($route) => $route->getName() === 'admin.login.store');
 
     foreach ($writes as $route) {
-        expect(Route::gatherRouteMiddleware($route))->toContain('auth', 'active');
+        expect(Route::gatherRouteMiddleware($route))->toContain('auth:web', 'active');
     }
 });
 

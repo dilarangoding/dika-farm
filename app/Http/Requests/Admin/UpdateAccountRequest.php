@@ -19,7 +19,7 @@ class UpdateAccountRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->user()->id)],
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->user('web')->id)],
             'current_password' => ['required_with:email_changed', 'nullable', 'string'],
         ];
     }
@@ -29,7 +29,7 @@ class UpdateAccountRequest extends FormRequest
         $email = mb_strtolower(trim((string) $this->input('email')));
         $this->merge([
             'email' => $email,
-            'email_changed' => $email !== $this->user()->email ? '1' : null,
+            'email_changed' => $email !== $this->user('web')->email ? '1' : null,
         ]);
     }
 

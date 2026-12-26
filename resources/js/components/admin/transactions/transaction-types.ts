@@ -2,11 +2,11 @@ import type {
     Availability,
     IsoDate,
     IsoInstant,
-    OrderStatus,
     Paginated,
     PaymentStatus,
     Rupiah,
 } from '@/types/domain';
+import type { StoreOrderStatus } from '@/types/store';
 
 export type ReceivingMethod = 'pickup' | 'delivery';
 
@@ -18,6 +18,8 @@ export type SaleProductOption = {
     availability: Availability;
 
     archived?: boolean;
+    /** Absent when the transaction being edited never moves stock. Selling is never blocked. */
+    stock?: number;
 };
 
 export type TransactionRowItem = {
@@ -39,7 +41,9 @@ export type TransactionRow = {
     outstanding: Rupiah;
 
     paymentStatus: PaymentStatus | null;
-    orderStatus: OrderStatus;
+    orderStatus: StoreOrderStatus;
+    /** Set for orders placed on the website: they are view-only here. */
+    online?: { orderCode: string; status: StoreOrderStatus };
 };
 
 export type HistoryStatus = 'semua' | PaymentStatus;
@@ -77,6 +81,8 @@ export type PaymentRecord = {
     note: string | null;
     voided: boolean;
     voidReason: string | null;
+    /** Money from the payment gateway is only returned by cancelling. */
+    fromGateway: boolean;
     refunds: RefundRecord[];
 };
 
@@ -104,6 +110,8 @@ export type TransactionCan = {
 
 export type TransactionDetail = {
     id: number;
+    /** Something about an online order's payment that needs action. */
+    attentionNote: string | null;
     date: IsoDate;
     buyer: string;
 
@@ -113,7 +121,7 @@ export type TransactionDetail = {
     address: string | null;
     scheduledDate: IsoDate | null;
     note: string | null;
-    orderStatus: OrderStatus;
+    orderStatus: StoreOrderStatus;
     paymentStatus: PaymentStatus | null;
     total: Rupiah;
     itemsTotal: Rupiah;

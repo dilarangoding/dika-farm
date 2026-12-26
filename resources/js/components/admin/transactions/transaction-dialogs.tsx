@@ -235,7 +235,8 @@ export function CancelTransactionDialog({
         reason: '',
         resolutions: activePayments.map((payment) => ({
             payment_id: payment.id,
-            action: 'void',
+            // Money from the gateway did arrive, so it can only be returned.
+            action: payment.fromGateway ? 'refund' : 'void',
             refunded_on: today,
             reason: '',
         })),
@@ -313,6 +314,12 @@ export function CancelTransactionDialog({
                             aria-invalid={Boolean(errors.reason)}
                         />
                     </AdminField>
+                    {activePayments.some((payment) => payment.fromGateway) ? (
+                        <Callout tone="warning" showIcon>
+                            Uang tidak dikembalikan otomatis. Transfer manual ke
+                            pembeli, lalu catat di sini.
+                        </Callout>
+                    ) : null}
                     {activePayments.length > 0 ? (
                         <>
                             <Callout
@@ -363,6 +370,9 @@ export function CancelTransactionDialog({
                                                         value="void"
                                                         title="Batalkan catatan (void)"
                                                         description="Salah dicatat, uang tidak pernah diterima"
+                                                        disabled={
+                                                            payment.fromGateway
+                                                        }
                                                         checked={
                                                             resolution.action ===
                                                             'void'

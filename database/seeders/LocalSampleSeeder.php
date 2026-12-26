@@ -5,12 +5,14 @@ namespace Database\Seeders;
 use App\Actions\Finance\CancelTransaction;
 use App\Actions\Finance\CorrectTransaction;
 use App\Actions\Finance\SaveTransaction;
+use App\Actions\Stock\ApplyStock;
 use App\Enums\ArticleCategory;
 use App\Enums\ArticleStatus;
 use App\Enums\Availability;
 use App\Enums\ExpenseCategory;
 use App\Enums\GalleryCategory;
 use App\Enums\ProductCategory;
+use App\Enums\StockReason;
 use App\Models\Article;
 use App\Models\BusinessSettings;
 use App\Models\Contact;
@@ -131,10 +133,32 @@ class LocalSampleSeeder extends Seeder
                 'alt_text' => 'Area kebun bibit '.$name,
                 'position' => 1,
             ]);
+            $this->stock($product, $index, $admin);
             $products[] = $product;
         }
 
         return $products;
+    }
+
+    /** Fills only a blank weight and only stock that was never recorded. */
+    private function stock(Product $product, int $index, User $admin): void
+    {
+        // One product stays without a weight so the pickup-only case can be tried.
+        if ($product->weight_grams === null && $index !== 8) {
+            $product->update(['weight_grams' => 300]);
+        }
+
+        if ($product->archived_at !== null || $product->stockMovements()->exists()) {
+            return;
+        }
+
+        $quantity = match ($product->availability) {
+            Availability::Tersedia => 500,
+            Availability::Terbatas => 150,
+            default => 0,
+        };
+
+        app(ApplyStock::class)->execute([$product->id => $quantity], StockReason::Adjustment, $admin, note: 'Stok awal');
     }
 
     /** @param list<Product> $products */

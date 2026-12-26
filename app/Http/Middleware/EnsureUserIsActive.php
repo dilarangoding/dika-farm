@@ -11,7 +11,7 @@ class EnsureUserIsActive
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $user = $request->user();
+        $user = $request->user('web');
 
         if ($user === null || $user->deleted_at !== null) {
             Auth::guard('web')->logout();

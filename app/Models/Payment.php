@@ -22,7 +22,9 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $voided_at
  * @property int|null $voided_by
  * @property string|null $void_reason
- * @property int $created_by
+ * @property string|null $gateway set when a payment gateway received the money
+ * @property string|null $gateway_reference
+ * @property int|null $created_by null for gateway payments
  */
 #[Fillable(['transaction_id', 'amount', 'paid_on', 'note', 'submission_token'])]
 class Payment extends Model
@@ -53,5 +55,10 @@ class Payment extends Model
     public function isVoided(): bool
     {
         return $this->voided_at !== null;
+    }
+
+    public function isFromGateway(): bool
+    {
+        return $this->gateway !== null;
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\BusinessSettings;
 use App\Models\Product;
 use App\Support\MediaStorage;
 use Inertia\Inertia;
@@ -20,8 +21,14 @@ class ProductController extends Controller
             ->orderByRaw('category = ? desc', [$product->category->value])->orderBy('name')->limit(2)->get();
 
         $care = $product->careArticle;
+        $settings = BusinessSettings::current();
 
         return Inertia::render('public/product-detail', [
+            // Shown to everyone; manual sales can leave the recorded number below zero.
+            'stock' => max(0, $product->stock),
+            'orderRules' => $settings->orderQuantityRules(),
+            // Checkout quotes shipping only for a weighed product while delivery is on.
+            'shipsFromCheckout' => $settings->deliveryReady() && $product->weight_grams > 0,
             'product' => [
                 ...$product->toCard(),
                 'latinName' => $product->latin_name,

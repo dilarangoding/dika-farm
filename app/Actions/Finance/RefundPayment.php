@@ -27,6 +27,10 @@ class RefundPayment
             /** @var Payment $locked */
             $locked = Payment::query()->whereKey($payment->id)->lockForUpdate()->firstOrFail();
 
+            if ($locked->isFromGateway()) {
+                throw ValidationException::withMessages(['amount' => 'Pembayaran online hanya dikembalikan lewat pembatalan pesanan.']);
+            }
+
             return $this->apply($locked, $amount, $refundedOn, $reason, $actor);
         });
     }

@@ -1,15 +1,19 @@
 import type { ProductDetailData } from '@/types/domain';
 
-export const fulfilmentNotes = [
-    {
-        icon: 'pickup',
-        text: 'Ambil di kebun Cilongok (janjian dulu via WhatsApp)',
-    },
-    {
-        icon: 'delivery',
-        text: 'Kirim se-Pulau Jawa, ongkir disepakati via WhatsApp',
-    },
-] as const;
+export function fulfilmentNotes(shipsFromCheckout: boolean) {
+    return [
+        {
+            icon: 'pickup',
+            text: 'Ambil di kebun Cilongok (janjian dulu via WhatsApp)',
+        },
+        {
+            icon: 'delivery',
+            text: shipsFromCheckout
+                ? 'Kirim se-Pulau Jawa, ongkir dihitung saat checkout'
+                : 'Kirim se-Pulau Jawa lewat pesanan WhatsApp, ongkir disepakati di sana',
+        },
+    ] as const;
+}
 
 export function specificationRows(
     product: ProductDetailData,

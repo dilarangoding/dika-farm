@@ -3,6 +3,7 @@ import { AdminCard } from '@/components/admin/admin-card';
 import { AdminField } from '@/components/admin/admin-field';
 import { ResponsiveText } from '@/components/admin/responsive-text';
 import { MoneyInput } from '@/components/admin/sales/money-input';
+import { StockWarning } from '@/components/admin/sales/stock-warning';
 import {
     orderOptions,
     paymentOptions,
@@ -206,10 +207,13 @@ export function ItemsCard({
                     const productError = errors[`items.${index}.product_id`];
                     const quantityError = errors[`items.${index}.quantity`];
                     const priceError = errors[`items.${index}.unit_price`];
-                    const unit =
-                        products.find(
-                            (product) => String(product.id) === item.product_id,
-                        )?.unit ?? 'polybag';
+                    const chosen = products.find(
+                        (product) => String(product.id) === item.product_id,
+                    );
+                    const unit = chosen?.unit ?? 'polybag';
+                    const totalQuantity = items
+                        .filter((row) => row.product_id === item.product_id)
+                        .reduce((sum, row) => sum + (row.quantity || 0), 0);
 
                     return (
                         <li
@@ -232,7 +236,7 @@ export function ItemsCard({
                                     aria-invalid={Boolean(productError)}
                                 />
                             </AdminField>
-                            <div className="mt-3 grid gap-3 md:grid-cols-2">
+                            <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
                                 <AdminField
                                     id={`sale-quantity-${item.key}`}
                                     label={`Jumlah (${unit})`}
@@ -267,6 +271,13 @@ export function ItemsCard({
                                     />
                                 </AdminField>
                             </div>
+                            {chosen?.stock === undefined ? null : (
+                                <StockWarning
+                                    name={chosen.name}
+                                    stock={chosen.stock}
+                                    quantity={totalQuantity}
+                                />
+                            )}
                             <div className="mt-3 flex items-center justify-between gap-3">
                                 <p className="text-body text-content-muted">
                                     {Number.isFinite(item.quantity)

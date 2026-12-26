@@ -22,6 +22,7 @@ class SaleController extends Controller
                 'unit' => $product->unit,
                 'price' => $product->base_price,
                 'availability' => $product->availability->value,
+                'stock' => $product->stock,
             ])->all(),
             'today' => BusinessDate::today(),
         ]);
@@ -29,7 +30,7 @@ class SaleController extends Controller
 
     public function store(StoreTransactionRequest $request, SaveTransaction $save): RedirectResponse
     {
-        $transaction = $save->create($request->payload(), $request->user());
+        $transaction = $save->create($request->payload(), $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Penjualan dicatat.');
     }

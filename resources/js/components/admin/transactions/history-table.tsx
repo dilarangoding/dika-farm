@@ -1,6 +1,10 @@
 import { Link, router } from '@inertiajs/react';
-import { show } from '@/actions/App/Http/Controllers/Admin/TransactionController';
 import { AdminTable, AdminTd, AdminTh } from '@/components/admin/admin-table';
+import {
+    OnlineMarker,
+    RowOrderBadge,
+} from '@/components/admin/transactions/history-badges';
+import { transactionHref } from '@/components/admin/transactions/history-links';
 import { HistoryRowActions } from '@/components/admin/transactions/history-row-actions';
 import {
     formatIsoShortDate,
@@ -51,19 +55,24 @@ export function HistoryTable({
                     <tr
                         key={item.id}
                         className="cursor-pointer hover:bg-surface-alt"
-                        onClick={() => router.visit(show.url(item.id))}
+                        onClick={() => router.visit(transactionHref(item))}
                     >
                         <AdminTd className="whitespace-nowrap">
                             {formatIsoShortDate(item.date)}
                         </AdminTd>
                         <AdminTd>
                             <Link
-                                href={show.url(item.id)}
+                                href={transactionHref(item)}
                                 onClick={(event) => event.stopPropagation()}
                                 className="rounded-thumb text-label text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
                             >
                                 {item.buyer}
                             </Link>
+                            {item.online ? (
+                                <span className="ml-2">
+                                    <OnlineMarker />
+                                </span>
+                            ) : null}
                             {item.phone ? (
                                 <p className="text-caption text-content-muted">
                                     {item.phone}
@@ -100,14 +109,7 @@ export function HistoryTable({
                             {item.orderStatus === 'dibatalkan' ? (
                                 <span aria-hidden="true">-</span>
                             ) : (
-                                <StatusBadge
-                                    domain="order"
-                                    status={
-                                        item.orderStatus === 'selesai'
-                                            ? 'Selesai'
-                                            : 'Disiapkan'
-                                    }
-                                />
+                                <RowOrderBadge row={item} />
                             )}
                         </AdminTd>
                         <AdminTd className="pr-0">

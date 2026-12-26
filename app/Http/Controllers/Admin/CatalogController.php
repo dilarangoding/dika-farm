@@ -31,7 +31,7 @@ class CatalogController extends Controller
                 'price' => $product->base_price,
                 'unit' => $product->unit,
                 'imageUrl' => MediaStorage::url($product->images->first()?->path),
-                'availability' => $product->availability->value,
+                'availability' => $product->shownAvailability()->value,
                 'isListed' => $product->is_listed,
                 'isFeatured' => $product->is_featured,
                 'updatedAt' => $product->updated_at?->toIso8601String(),
@@ -97,7 +97,7 @@ class CatalogController extends Controller
     {
         if ($product->archived_at === null) {
             $product->archived_at = now();
-            $product->archived_by = $request->user()->id;
+            $product->archived_by = $request->user('web')->id;
             $product->is_featured = false;
             $product->featured_position = null;
             $product->save();
@@ -122,7 +122,7 @@ class CatalogController extends Controller
                 ...$product->only([
                     'id', 'slug', 'name', 'latin_name', 'age_text', 'height_text', 'polybag_size', 'short_description',
                     'description', 'benefit', 'traits', 'unit', 'base_price', 'is_listed', 'is_featured',
-                    'show_bulk_whatsapp', 'care_article_id',
+                    'show_bulk_whatsapp', 'care_article_id', 'stock', 'weight_grams', 'length_cm', 'width_cm', 'height_cm',
                 ]),
                 'category' => $product->category->value,
                 'availability' => $product->availability->value,

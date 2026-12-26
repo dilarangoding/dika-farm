@@ -33,6 +33,7 @@ import type {
     SaleOrderChoice,
     TransactionDetail as TransactionDetailData,
 } from '@/components/admin/transactions/transaction-types';
+import { orderStatusLabels } from '@/components/public/store/order-presentation';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
@@ -233,6 +234,18 @@ export default function TransactionDetail({
             />
             <div className="mt-4 flex flex-wrap gap-2 lg:mt-6">{actions}</div>
 
+            {transaction.attentionNote ? (
+                <Callout
+                    tone="warning"
+                    role="alert"
+                    showIcon
+                    title="Perlu perhatian"
+                    className="mt-4"
+                >
+                    {transaction.attentionNote}
+                </Callout>
+            ) : null}
+
             {cancelled ? (
                 <Callout
                     role="status"
@@ -302,10 +315,9 @@ export default function TransactionDetail({
                                     <StatusBadge
                                         domain="order"
                                         status={
-                                            transaction.orderStatus ===
-                                            'selesai'
-                                                ? 'Selesai'
-                                                : 'Disiapkan'
+                                            orderStatusLabels[
+                                                transaction.orderStatus
+                                            ]
                                         }
                                     />
                                 )}
@@ -494,7 +506,10 @@ export default function TransactionDetail({
                                                 <Button
                                                     variant="outline"
                                                     className="h-10 px-4"
-                                                    disabled={cancelled}
+                                                    disabled={
+                                                        cancelled ||
+                                                        payment.fromGateway
+                                                    }
                                                     aria-haspopup="dialog"
                                                     onClick={() =>
                                                         setDialog({
@@ -508,7 +523,10 @@ export default function TransactionDetail({
                                                 <Button
                                                     variant="outline"
                                                     className="h-10 px-4"
-                                                    disabled={cancelled}
+                                                    disabled={
+                                                        cancelled ||
+                                                        payment.fromGateway
+                                                    }
                                                     aria-haspopup="dialog"
                                                     onClick={() =>
                                                         setDialog({
@@ -526,9 +544,11 @@ export default function TransactionDetail({
                             </ul>
                         )}
                         <p className="mt-3 text-caption text-content-muted">
-                            Batalkan catatan dipakai bila pembayaran salah
-                            dicatat. Kembalikan dana dipakai bila uang
-                            benar-benar dikembalikan ke pembeli.
+                            {transaction.payments.some(
+                                (payment) => payment.fromGateway,
+                            )
+                                ? 'Pembayaran online hanya dikembalikan dengan membatalkan pesanan.'
+                                : 'Batalkan catatan dipakai bila pembayaran salah dicatat. Kembalikan dana dipakai bila uang benar-benar dikembalikan ke pembeli.'}
                         </p>
                     </AdminCard>
 

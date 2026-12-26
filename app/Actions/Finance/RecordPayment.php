@@ -30,6 +30,10 @@ class RecordPayment
                     throw ValidationException::withMessages(['amount' => 'Transaksi sudah dibatalkan dan tidak menerima pembayaran.']);
                 }
 
+                if ($locked->isOnline()) {
+                    throw ValidationException::withMessages(['amount' => 'Pembayaran pesanan online tidak dicatat manual.']);
+                }
+
                 if ($amount < 1) {
                     throw ValidationException::withMessages(['amount' => 'Nominal pembayaran harus lebih dari nol.']);
                 }

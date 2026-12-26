@@ -37,6 +37,10 @@ class SaveProductRequest extends FormRequest
             'is_featured' => ['required', 'boolean'],
             'show_bulk_whatsapp' => ['required', 'boolean'],
             'care_article_id' => ['nullable', 'integer', Rule::exists('articles', 'id')],
+            'weight_grams' => ['nullable', 'integer', 'min:1', 'max:100000'],
+            'length_cm' => ['nullable', 'integer', 'min:1', 'max:1000'],
+            'width_cm' => ['nullable', 'integer', 'min:1', 'max:1000'],
+            'height_cm' => ['nullable', 'integer', 'min:1', 'max:1000'],
         ];
     }
 
@@ -52,6 +56,10 @@ class SaveProductRequest extends FormRequest
             'unit' => 'Satuan',
             'short_description' => 'Deskripsi singkat',
             'care_article_id' => 'Artikel panduan',
+            'weight_grams' => 'Berat',
+            'length_cm' => 'Panjang',
+            'width_cm' => 'Lebar',
+            'height_cm' => 'Tinggi',
         ];
     }
 }

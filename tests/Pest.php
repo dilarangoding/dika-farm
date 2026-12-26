@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Customer;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -26,4 +28,17 @@ function actingAsAdmin(?User $user = null): User
     test()->actingAs($user);
 
     return $user;
+}
+
+function actingAsBuyer(?Customer $customer = null): Customer
+{
+    $customer ??= Customer::factory()->create();
+    test()->actingAs($customer, 'customer');
+
+    return $customer;
+}
+
+function sellable(int $stock = 100, int $price = 5000, array $attributes = []): Product
+{
+    return Product::factory()->create(['stock' => $stock, 'base_price' => $price, ...$attributes]);
 }

@@ -2,17 +2,26 @@
 
 namespace App\Actions\Finance;
 
+use App\Actions\Orders\CheckPayment;
+use App\Actions\Stock\SyncTransactionStock;
 use App\Enums\OrderStatus;
 use App\Models\Payment;
 use App\Models\PaymentRefund;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Support\Payments\GatewayException;
+use App\Support\Payments\PaymentGateway;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class CancelTransaction
 {
-    public function __construct(private readonly RefundPayment $refunds) {}
+    public function __construct(
+        private readonly RefundPayment $refunds,
+        private readonly SyncTransactionStock $syncStock,
+        private readonly PaymentGateway $gateway,
+        private readonly CheckPayment $checkPayment,
+    ) {}
 
     /**
      * @param  list<array{payment_id: int|string, action: string, refunded_on?: string|null, reason?: string|null}>  $resolutions
@@ -21,13 +30,21 @@ class CancelTransaction
      */
     public function execute(Transaction $transaction, string $reason, array $resolutions, User $actor): Transaction
     {
-        return DB::transaction(function () use ($transaction, $reason, $resolutions, $actor): Transaction {
+        $wasUnpaid = false;
+
+        $cancelled = DB::transaction(function () use ($transaction, $reason, $resolutions, $actor, &$wasUnpaid): Transaction {
             /** @var Transaction $locked */
             $locked = Transaction::query()->whereKey($transaction->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->isCancelled()) {
                 throw ValidationException::withMessages(['reason' => 'Transaksi sudah dibatalkan.']);
             }
+
+            if ($locked->isOnline() && ! $locked->order_status->canBecome(OrderStatus::Dibatalkan, $locked->receiving_method)) {
+                throw ValidationException::withMessages(['reason' => 'Pesanan dengan status ini tidak dapat dibatalkan.']);
+            }
+
+            $wasUnpaid = $locked->order_status === OrderStatus::MenungguBayar;
 
             $payments = Payment::query()->where('transaction_id', $locked->id)->whereNull('voided_at')->lockForUpdate()->get();
             $byPayment = collect($resolutions)->keyBy(fn (array $resolution) => (int) $resolution['payment_id']);
@@ -54,8 +71,34 @@ class CancelTransaction
                 'updated_by' => $actor->id,
             ])->save();
 
+            $this->syncStock->execute($locked, $actor);
+
             return $locked;
         });
+
+        // After the commit, so a slow provider holds no locks.
+        if ($wasUnpaid) {
+            $this->closePayment($cancelled);
+        }
+
+        return $cancelled;
+    }
+
+    private function closePayment(Transaction $order): void
+    {
+        if (! $order->isOnline() || $order->snap_token === null) {
+            return;
+        }
+
+        try {
+            $this->gateway->close((string) $order->order_code);
+        } catch (GatewayException) {
+            // Already logged. A payment that still arrives is flagged for a manual refund.
+            return;
+        }
+
+        // Paid in the meantime: this flags it.
+        $this->checkPayment->executeIfStarted($order);
     }
 
     /**
@@ -83,6 +126,10 @@ class CancelTransaction
             }
 
             return;
+        }
+
+        if ($payment->isFromGateway()) {
+            throw ValidationException::withMessages(['resolutions' => 'Pembayaran online harus dicatat sebagai pengembalian.']);
         }
 
         $hasRefunds = PaymentRefund::query()->where('payment_id', $payment->id)->whereNull('voided_at')->exists();

@@ -25,6 +25,10 @@ class VoidPayment
                 throw ValidationException::withMessages(['reason' => 'Transaksi sudah dibatalkan.']);
             }
 
+            if ($locked->isFromGateway()) {
+                throw ValidationException::withMessages(['reason' => 'Pembayaran dari sistem pembayaran tidak dapat dibatalkan.']);
+            }
+
             if ($locked->isVoided()) {
                 throw ValidationException::withMessages(['reason' => 'Pembayaran ini sudah dibatalkan.']);
             }

@@ -49,7 +49,7 @@ class LoginRequest extends FormRequest
 
         $credentials = ['email' => Str::lower($this->string('email')->toString()), 'password' => $this->string('password')->toString()];
 
-        if (! Auth::attempt($credentials, $this->boolean('remember'))) {
+        if (! Auth::guard('web')->attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->minuteKey(), 60);
             RateLimiter::hit($this->hourKey(), 3600);
             Log::warning('Admin login failed.', ['ip' => $this->ip()]);

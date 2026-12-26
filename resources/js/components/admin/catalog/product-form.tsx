@@ -14,6 +14,10 @@ import { AdminField, AdminToggleRow } from '@/components/admin/admin-field';
 import { availabilityHelp } from '@/components/admin/catalog/catalog-content';
 import { DeleteProductModal } from '@/components/admin/catalog/delete-product-modal';
 import { ProductPhotos } from '@/components/admin/catalog/product-photos';
+import {
+    ProductShippingCard,
+    ProductStockCard,
+} from '@/components/admin/catalog/product-store-cards';
 import { MoneyInput } from '@/components/admin/sales/money-input';
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
@@ -51,6 +55,10 @@ export type ProductFormData = {
     show_bulk_whatsapp: boolean;
 
     care_article_id: string;
+    weight_grams: string;
+    length_cm: string;
+    width_cm: string;
+    height_cm: string;
 };
 
 export function useProductForm(
@@ -79,6 +87,10 @@ export function useProductForm(
             product?.care_article_id === undefined
                 ? ''
                 : String(product.care_article_id),
+        weight_grams: String(product?.weight_grams ?? ''),
+        length_cm: String(product?.length_cm ?? ''),
+        width_cm: String(product?.width_cm ?? ''),
+        height_cm: String(product?.height_cm ?? ''),
     });
 }
 
@@ -419,6 +431,17 @@ export function ProductForm({
                         ) : null}
                     </div>
                 </AdminCard>
+                <ProductShippingCard
+                    values={data}
+                    errors={errors}
+                    onChange={(field, value) => setData(field, value)}
+                />
+                {product ? (
+                    <ProductStockCard
+                        quantity={product.stock}
+                        unit={product.unit}
+                    />
+                ) : null}
             </div>
             <div className="flex w-full shrink-0 flex-col gap-4 max-lg:contents lg:w-90">
                 <ProductPhotos

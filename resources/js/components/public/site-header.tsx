@@ -1,7 +1,10 @@
 import { Link } from '@inertiajs/react';
+import { ShoppingCart, UserRound } from 'lucide-react';
+import { HeaderIconLink } from '@/components/public/header-icon-link';
 import { Logo } from '@/components/shared/logo';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { MobileMenu } from '@/components/public/mobile-menu';
+import type { AccountLink } from '@/components/public/mobile-menu';
 import type { NavigationItem } from '@/components/public/navigation';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +19,12 @@ export type SiteHeaderProps = {
     whatsAppPhone?: string;
     whatsAppMessage?: string;
     whatsAppLabel?: string;
+
+    /** Cart and account entries of the store; each icon is inert without a destination. */
+    cartHref?: string;
+    cartCount?: number;
+    accountHref?: string;
+    accountLinks?: readonly AccountLink[];
     className?: string;
 };
 
@@ -26,6 +35,10 @@ export function SiteHeader({
     whatsAppPhone,
     whatsAppMessage,
     whatsAppLabel = 'Chat WhatsApp',
+    cartHref,
+    cartCount = 0,
+    accountHref,
+    accountLinks,
     className,
 }: SiteHeaderProps) {
     const logo = <Logo tagline={tagline} />;
@@ -43,17 +56,20 @@ export function SiteHeader({
                 ) : (
                     logo
                 )}
-                <MobileMenu
-                    className="lg:hidden"
-                    items={items}
-                    tagline={tagline}
-                    whatsAppPhone={whatsAppPhone}
-                    whatsAppMessage={whatsAppMessage}
-                    whatsAppLabel={whatsAppLabel}
-                />
-                <div className="hidden items-center gap-8 lg:flex">
+                <div className="flex items-center gap-1 lg:hidden">
+                    <CartLink href={cartHref} count={cartCount} />
+                    <MobileMenu
+                        items={items}
+                        accountLinks={accountLinks}
+                        tagline={tagline}
+                        whatsAppPhone={whatsAppPhone}
+                        whatsAppMessage={whatsAppMessage}
+                        whatsAppLabel={whatsAppLabel}
+                    />
+                </div>
+                <div className="hidden items-center gap-4 lg:flex xl:gap-8">
                     <nav aria-label="Navigasi utama">
-                        <ul className="flex items-center gap-7">
+                        <ul className="flex items-center gap-4 xl:gap-7">
                             {items.map((item) => (
                                 <li key={item.href}>
                                     <Link
@@ -74,14 +90,35 @@ export function SiteHeader({
                             ))}
                         </ul>
                     </nav>
+                    <div className="flex items-center gap-1">
+                        <CartLink href={cartHref} count={cartCount} />
+                        <HeaderIconLink href={accountHref} label="Akun">
+                            <UserRound aria-hidden="true" />
+                        </HeaderIconLink>
+                    </div>
                     <WhatsAppButton
                         phone={whatsAppPhone}
                         message={whatsAppMessage}
+                        className="lg:max-xl:w-12 lg:max-xl:px-0"
                     >
-                        {whatsAppLabel}
+                        <span className="lg:max-xl:sr-only">
+                            {whatsAppLabel}
+                        </span>
                     </WhatsAppButton>
                 </div>
             </div>
         </header>
+    );
+}
+
+function CartLink({ href, count }: { href?: string; count: number }) {
+    return (
+        <HeaderIconLink
+            href={href}
+            label={count > 0 ? `Keranjang, ${count} barang` : 'Keranjang'}
+            badge={count}
+        >
+            <ShoppingCart aria-hidden="true" />
+        </HeaderIconLink>
     );
 }

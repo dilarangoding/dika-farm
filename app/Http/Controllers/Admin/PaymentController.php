@@ -25,7 +25,7 @@ class PaymentController extends Controller
             $request->string('paid_on')->toString(),
             $request->input('note'),
             $request->string('submission_token')->toString(),
-            $request->user(),
+            $request->user('web'),
         );
 
         return back()->with('success', 'Pembayaran dicatat.');
@@ -33,7 +33,7 @@ class PaymentController extends Controller
 
     public function void(ReasonRequest $request, Payment $payment, VoidPayment $void): RedirectResponse
     {
-        $void->execute($payment, $request->string('reason')->toString(), $request->user());
+        $void->execute($payment, $request->string('reason')->toString(), $request->user('web'));
 
         return back()->with('success', 'Catatan pembayaran dibatalkan.');
     }
@@ -45,7 +45,7 @@ class PaymentController extends Controller
             (int) $request->integer('amount'),
             $request->string('refunded_on')->toString(),
             $request->string('reason')->toString(),
-            $request->user(),
+            $request->user('web'),
         );
 
         return back()->with('success', 'Pengembalian dana dicatat.');
@@ -53,7 +53,7 @@ class PaymentController extends Controller
 
     public function voidRefund(ReasonRequest $request, PaymentRefund $refund, VoidRefund $void): RedirectResponse
     {
-        $void->execute($refund, $request->string('reason')->toString(), $request->user());
+        $void->execute($refund, $request->string('reason')->toString(), $request->user('web'));
 
         return back()->with('success', 'Catatan pengembalian dibatalkan.');
     }

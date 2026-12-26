@@ -13,6 +13,8 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             flash: Flash;
+            /** Different products in the buyer's cart; 0 for guests. */
+            cartCount: number;
             site?: SharedSite | null;
             [key: string]: unknown;
         };

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\Finance\CancelTransaction;
 use App\Actions\Finance\CorrectTransaction;
 use App\Actions\Finance\SaveTransaction;
+use App\Actions\Stock\SyncTransactionStock;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
@@ -17,8 +18,8 @@ use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\TransactionCorrection;
 use App\Support\BusinessDate;
+use App\Support\ListSearch;
 use App\Support\PhoneNumber;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -36,8 +37,9 @@ class TransactionController extends Controller
         $status = (string) $request->query('status', 'semua');
 
         $base = Transaction::query()
+            ->inHistory()
             ->when($q !== '', function ($query) use ($q): void {
-                $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q).'%';
+                $like = ListSearch::contains($q);
                 $query->where(fn ($inner) => $inner->where('buyer_name', 'like', $like)->orWhere('buyer_phone', 'like', $like));
             })
             ->when($month !== '', fn ($query) => $query->whereBetween('transaction_date', [$month.'-01', BusinessDate::endOfMonth($month.'-01')]));
@@ -59,7 +61,7 @@ class TransactionController extends Controller
             ->withQueryString();
 
         return Inertia::render('admin/transactions', [
-            'transactions' => $this->paginated($paginator, fn (Transaction $t) => $this->row($t)),
+            'transactions' => ListSearch::page($paginator, fn (Transaction $t) => $this->row($t)),
             'filters' => ['q' => $q, 'status' => $paymentStatus->value ?? 'semua', 'month' => $month],
             'counts' => $counts,
             'months' => $this->months(),
@@ -68,12 +70,18 @@ class TransactionController extends Controller
 
     public function show(Transaction $transaction): Response
     {
+        // Unpaid and expired orders are not part of the books yet.
+        abort_unless(Transaction::query()->whereKey($transaction->id)->inHistory()->exists(), 404);
+
         return Inertia::render('admin/transaction-detail', ['transaction' => $this->detail($transaction)]);
     }
 
-    public function edit(Transaction $transaction): Response
+    public function edit(Transaction $transaction, SyncTransactionStock $stock): Response
     {
-        abort_if($transaction->isCancelled(), 404);
+        abort_if($transaction->isCancelled() || $transaction->isOnline(), 404);
+
+        // What this transaction already holds counts as available to it again while editing.
+        $held = $transaction->stock_applied ? $stock->held($transaction) : [];
 
         return Inertia::render('admin/transaction-edit', [
             'transaction' => $this->detail($transaction),
@@ -84,6 +92,8 @@ class TransactionController extends Controller
                 'price' => $product->base_price,
                 'availability' => $product->availability->value,
                 'archived' => $product->archived_at !== null,
+                // Older transactions never move stock, so they get no warning.
+                ...($transaction->stock_applied ? ['stock' => $product->stock + ($held[$product->id] ?? 0)] : []),
             ])->all(),
             'mode' => $transaction->hasActivePayments() ? 'correct' : 'edit',
             'today' => BusinessDate::today(),
@@ -92,14 +102,14 @@ class TransactionController extends Controller
 
     public function update(UpdateTransactionRequest $request, Transaction $transaction, SaveTransaction $save): RedirectResponse
     {
-        $save->update($transaction, $request->payload(), $request->user());
+        $save->update($transaction, $request->payload(), $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Transaksi diperbarui.');
     }
 
     public function updateOrderStatus(UpdateOrderStatusRequest $request, Transaction $transaction, SaveTransaction $save): RedirectResponse
     {
-        $save->updateOrderStatus($transaction, OrderStatus::from($request->validated('order_status')), $request->user());
+        $save->updateOrderStatus($transaction, OrderStatus::from($request->validated('order_status')), $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Status pesanan diperbarui.');
     }
@@ -107,14 +117,14 @@ class TransactionController extends Controller
     public function correct(CorrectTransactionRequest $request, Transaction $transaction, CorrectTransaction $correct): RedirectResponse
     {
         $data = $request->payload();
-        $correct->execute($transaction, $data, $data['reason'], $request->user());
+        $correct->execute($transaction, $data, $data['reason'], $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Koreksi transaksi disimpan.');
     }
 
     public function cancel(CancelTransactionRequest $request, Transaction $transaction, CancelTransaction $cancel): RedirectResponse
     {
-        $cancel->execute($transaction, $request->string('reason')->toString(), $request->input('resolutions', []), $request->user());
+        $cancel->execute($transaction, $request->string('reason')->toString(), $request->input('resolutions', []), $request->user('web'));
 
         return redirect()->route('admin.transactions.show', $transaction)->with('success', 'Transaksi dibatalkan.');
     }
@@ -133,9 +143,10 @@ class TransactionController extends Controller
             'receiving' => $t->receiving_method->value,
             'total' => $t->total_amount,
             'paid' => $t->effectivePaid(),
-            'outstanding' => $t->isCancelled() ? 0 : $t->outstanding(),
+            'outstanding' => $t->outstanding(),
             'paymentStatus' => $t->paymentStatus()?->value,
             'orderStatus' => $t->order_status->value,
+            ...($t->isOnline() ? ['online' => ['orderCode' => $t->order_code, 'status' => $t->order_status->value]] : []),
         ];
     }
 
@@ -146,6 +157,8 @@ class TransactionController extends Controller
     {
         $t = Transaction::query()->withPaidAmounts()->with(['items', 'payments.refunds', 'corrections.corrector', 'canceller'])->findOrFail($transaction->id);
         $hasActivePayments = $t->payments->contains(fn (Payment $payment) => $payment->voided_at === null);
+        // Online orders keep their items, price and date, and are paid through the gateway only.
+        $editable = ! $t->isCancelled() && ! $t->isOnline();
 
         return [
             'id' => $t->id,
@@ -157,13 +170,14 @@ class TransactionController extends Controller
             'address' => $t->delivery_address,
             'scheduledDate' => $t->scheduled_date,
             'note' => $t->note,
+            'attentionNote' => $t->attention_note,
             'orderStatus' => $t->order_status->value,
             'paymentStatus' => $t->paymentStatus()?->value,
             'total' => $t->total_amount,
             'itemsTotal' => $t->items_total,
             'deliveryCharge' => $t->delivery_charge,
             'effectivePaid' => $t->effectivePaid(),
-            'outstanding' => $t->isCancelled() ? 0 : $t->outstanding(),
+            'outstanding' => $t->outstanding(),
             'items' => $t->items->map(fn ($item) => [
                 'id' => $item->id,
                 'productId' => $item->product_id,
@@ -180,6 +194,8 @@ class TransactionController extends Controller
                 'note' => $payment->note,
                 'voided' => $payment->voided_at !== null,
                 'voidReason' => $payment->void_reason,
+                // Money from the gateway is only ever returned by cancelling.
+                'fromGateway' => $payment->isFromGateway(),
                 'refunds' => $payment->refunds->map(fn ($refund) => [
                     'id' => $refund->id,
                     'amount' => $refund->amount,
@@ -202,10 +218,12 @@ class TransactionController extends Controller
                 'reason' => $t->cancellation_reason,
             ] : null,
             'can' => [
-                'edit' => ! $t->isCancelled(),
-                'correct' => ! $t->isCancelled() && $hasActivePayments,
-                'recordPayment' => ! $t->isCancelled() && $t->outstanding() > 0,
-                'cancel' => ! $t->isCancelled(),
+                'edit' => $editable,
+                'correct' => $editable && $hasActivePayments,
+                'recordPayment' => $editable && $t->outstanding() > 0,
+                'cancel' => $t->isOnline()
+                    ? $t->order_status->canBecome(OrderStatus::Dibatalkan, $t->receiving_method)
+                    : ! $t->isCancelled(),
             ],
         ];
     }
@@ -217,28 +235,8 @@ class TransactionController extends Controller
     {
         $names = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-        return Transaction::query()->selectRaw("distinct date_format(transaction_date, '%Y-%m') as ym")->orderByDesc('ym')->pluck('ym')
+        return Transaction::query()->inHistory()->selectRaw("distinct date_format(transaction_date, '%Y-%m') as ym")->orderByDesc('ym')->pluck('ym')
             ->map(fn (string $ym) => ['value' => $ym, 'label' => $names[(int) substr($ym, 5, 2) - 1].' '.substr($ym, 0, 4)])
             ->values()->all();
-    }
-
-    /**
-     * @param  LengthAwarePaginator<int, Transaction>  $paginator
-     * @param  callable(Transaction): array<string, mixed>  $map
-     * @return array{data: list<array<string, mixed>>, page: array<string, int|null>}
-     */
-    private function paginated(LengthAwarePaginator $paginator, callable $map): array
-    {
-        return [
-            'data' => array_values(array_map($map, $paginator->items())),
-            'page' => [
-                'current' => $paginator->currentPage(),
-                'last' => $paginator->lastPage(),
-                'perPage' => $paginator->perPage(),
-                'total' => $paginator->total(),
-                'from' => $paginator->firstItem(),
-                'to' => $paginator->lastItem(),
-            ],
-        ];
     }
 }

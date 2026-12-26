@@ -26,6 +26,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $order_min_quantity
  * @property int|null $order_max_quantity
  * @property int $order_quantity_step
+ * @property bool $delivery_enabled
+ * @property string|null $origin_area_id
+ * @property string|null $origin_label
+ * @property string|null $origin_postal_code
+ * @property list<string>|null $courier_codes
  */
 #[Fillable([
     'tagline', 'description', 'location_name', 'address', 'hours_text', 'directions_url',
@@ -42,7 +47,7 @@ class BusinessSettings extends Model
     public $incrementing = false;
 
     /** @var array<string, mixed> */
-    protected $attributes = ['id' => 1, 'order_min_quantity' => 1, 'order_quantity_step' => 1];
+    protected $attributes = ['id' => 1, 'order_min_quantity' => 1, 'order_quantity_step' => 1, 'delivery_enabled' => false];
 
     /**
      * @return array<string, string>
@@ -53,12 +58,36 @@ class BusinessSettings extends Model
             'order_min_quantity' => 'integer',
             'order_max_quantity' => 'integer',
             'order_quantity_step' => 'integer',
+            'delivery_enabled' => 'boolean',
+            'courier_codes' => 'array',
         ];
     }
 
     public static function current(): self
     {
         return self::query()->firstOrCreate(['id' => 1]);
+    }
+
+    /** @return array{min: int, max: int|null, step: int} */
+    public function orderQuantityRules(): array
+    {
+        return ['min' => $this->order_min_quantity, 'max' => $this->order_max_quantity, 'step' => $this->order_quantity_step];
+    }
+
+    /**
+     * Switched-on couriers that the application still offers.
+     *
+     * @return list<string>
+     */
+    public function enabledCourierCodes(): array
+    {
+        return array_values(array_intersect(array_keys((array) config('dikafarm.shipping.couriers')), $this->courier_codes ?? []));
+    }
+
+    /** Delivery is on, and there is somewhere to ship from and someone to ship with. */
+    public function deliveryReady(): bool
+    {
+        return $this->delivery_enabled && $this->origin_area_id !== null && $this->enabledCourierCodes() !== [];
     }
 
     /**
@@ -70,6 +99,8 @@ class BusinessSettings extends Model
     {
         return [
             'tagline' => $this->tagline,
+            // Public copy about delivery follows what checkout actually offers.
+            'onlineDelivery' => $this->deliveryReady(),
             'description' => $this->description,
             'locationName' => $this->location_name,
             'address' => $this->address,

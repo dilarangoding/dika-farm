@@ -12,6 +12,12 @@ import {
     sales,
     transactions,
 } from '@/routes/admin';
+import { index as onlineOrders } from '@/routes/admin/orders';
+import {
+    customers as storeCustomers,
+    shipping as storeShipping,
+    stock as storeStock,
+} from '@/routes/admin/store';
 
 export type AdminIconName =
     | 'dashboard'
@@ -23,7 +29,11 @@ export type AdminIconName =
     | 'articles'
     | 'gallery'
     | 'contacts'
-    | 'account';
+    | 'account'
+    | 'orders'
+    | 'stock'
+    | 'customers'
+    | 'shipping';
 
 export type AdminNavigationEntry = {
     label: string;
@@ -41,6 +51,27 @@ export const adminNavigation: readonly AdminNavigationGroupEntry[] = [
         title: 'Ringkasan',
         items: [
             { label: 'Dashboard', href: dashboard().url, icon: 'dashboard' },
+        ],
+    },
+    {
+        title: 'Toko online',
+        items: [
+            {
+                label: 'Pesanan online',
+                href: onlineOrders().url,
+                icon: 'orders',
+            },
+            { label: 'Stok', href: storeStock().url, icon: 'stock' },
+            {
+                label: 'Pelanggan',
+                href: storeCustomers().url,
+                icon: 'customers',
+            },
+            {
+                label: 'Pengaturan pengiriman',
+                href: storeShipping().url,
+                icon: 'shipping',
+            },
         ],
     },
     {
@@ -88,6 +119,17 @@ export const adminSections: readonly AdminSectionEntry[] = [
         href: dashboard().url,
         icon: 'dashboard',
         moduleHrefs: [dashboard().url],
+    },
+    {
+        label: 'Toko',
+        href: onlineOrders().url,
+        icon: 'orders',
+        moduleHrefs: [
+            onlineOrders().url,
+            storeStock().url,
+            storeCustomers().url,
+            storeShipping().url,
+        ],
     },
     {
         label: 'Buku kas',

@@ -7,8 +7,6 @@ export type IsoDate = string;
 export type IsoInstant = string;
 
 export type Availability = 'tersedia' | 'terbatas' | 'masa_semai' | 'habis';
-export type OrderStatus = 'disiapkan' | 'selesai' | 'dibatalkan';
-
 export type PaymentStatus = 'belum' | 'sebagian' | 'lunas';
 
 export type Paginated<T> = {
@@ -37,6 +35,8 @@ export type PublicContact = {
 };
 
 export type SharedSite = {
+    /** Checkout can quote shipping by itself. */
+    onlineDelivery: boolean;
     tagline: string | null;
     description: string | null;
     locationName: string | null;
@@ -99,6 +99,12 @@ export type AdminProduct = {
     is_featured: boolean;
     show_bulk_whatsapp: boolean;
     care_article_id: number | null;
+    /** Read-only in the product form: it changes on the Stok page or through transactions. */
+    stock: number;
+    weight_grams: number | null;
+    length_cm: number | null;
+    width_cm: number | null;
+    height_cm: number | null;
     images: ProductImageData[];
 };
 
