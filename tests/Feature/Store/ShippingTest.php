@@ -5,6 +5,7 @@ use App\Models\Customer;
 use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Support\Shipping\ShippingRate;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -404,3 +405,13 @@ test('price requests are limited per buyer', function () {
 
     Http::assertSentCount(1);
 });
+
+test('the estimate shows one number when both ends of the range are the same', function (string $duration, string $shown) {
+    expect((new ShippingRate('jne', 'reg', 'JNE', 'Reguler', $duration, 1000))->estimate())->toBe($shown);
+})->with([
+    ['2 - 3 days', 'Estimasi 2–3 hari'],
+    ['1 - 1 days', 'Estimasi 1 hari'],
+    ['1 - 10 days', 'Estimasi 1–10 hari'],
+    ['3 - 6 hours', 'Estimasi 3–6 jam'],
+    ['', ''],
+]);

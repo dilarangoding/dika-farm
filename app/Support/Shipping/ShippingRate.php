@@ -27,7 +27,10 @@ final readonly class ShippingRate
             return '';
         }
 
-        return 'Estimasi '.str_ireplace([' - ', 'days', 'day', 'hours', 'hour'], ['–', 'hari', 'hari', 'jam', 'jam'], $this->duration);
+        // A range with the same ends ("1 - 1 days") is a single number.
+        $duration = preg_replace('/^(\d+) - \1(?=\D|$)/', '$1', $this->duration);
+
+        return 'Estimasi '.str_ireplace([' - ', 'days', 'day', 'hours', 'hour'], ['–', 'hari', 'hari', 'jam', 'jam'], $duration);
     }
 
     /** @return array{courierCode: string, serviceCode: string, courierName: string, serviceName: string, duration: string, price: int} */
