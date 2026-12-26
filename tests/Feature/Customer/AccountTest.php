@@ -111,3 +111,13 @@ test('the command refuses an unknown buyer and a short password', function () {
 
     expect($customer->fresh()->password)->toBe($customer->password);
 });
+
+test('profile and password changes are limited per buyer', function (string $route) {
+    loginAsCustomer();
+
+    foreach (range(1, 10) as $attempt) {
+        $this->put(route($route), [])->assertRedirect();
+    }
+
+    $this->put(route($route), [])->assertTooManyRequests();
+})->with(['customer.account.update', 'customer.account.password']);

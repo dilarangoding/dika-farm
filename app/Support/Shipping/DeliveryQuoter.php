@@ -47,11 +47,7 @@ class DeliveryQuoter
         $rows = Cache::get($key);
 
         if ($rows === null) {
-            $limiter = 'shipping-quote:'.$customer->id;
-
-            if (! RateLimiter::attempt($limiter, (int) config('dikafarm.shipping.quotes_per_hour'), fn () => true, 3600)) {
-                throw ShippingException::tooManyRequests();
-            }
+            $this->countPaidCall($customer);
 
             $rows = array_map(fn (ShippingRate $rate) => $rate->toArray(), $this->provider->rates(
                 (string) $settings->origin_area_id,
@@ -68,6 +64,30 @@ class DeliveryQuoter
             $signature,
             (int) $cart->sum(fn (CartItem $item) => (int) $item->product->weight_grams * $item->quantity),
         );
+    }
+
+    /**
+     * Every limit is checked before any is counted, so a refused buyer uses up nothing.
+     *
+     * @throws ShippingException
+     */
+    private function countPaidCall(Customer $customer): void
+    {
+        $limits = [
+            'shipping-quote:'.$customer->id => [(int) config('dikafarm.shipping.quotes_per_hour'), 3600],
+            'shipping-quote-ip:'.request()->ip() => [(int) config('dikafarm.shipping.quotes_per_day_per_ip'), 86400],
+            'shipping-quote-all' => [(int) config('dikafarm.shipping.quotes_per_day_all_buyers'), 86400],
+        ];
+
+        foreach ($limits as $key => [$max]) {
+            if (RateLimiter::tooManyAttempts($key, $max)) {
+                throw ShippingException::tooManyRequests();
+            }
+        }
+
+        foreach ($limits as $key => [, $seconds]) {
+            RateLimiter::hit($key, $seconds);
+        }
     }
 
     /** @param  Collection<int, CartItem>  $cart */

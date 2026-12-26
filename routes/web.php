@@ -76,9 +76,9 @@ Route::name('customer.')->group(function () {
     Route::middleware(['auth:customer', AuthenticateSession::class])->group(function () {
         Route::post('/keluar', [CustomerLoginController::class, 'destroy'])->name('logout');
         Route::get('/akun', [CustomerAccountController::class, 'show'])->name('account');
-        Route::put('/akun', [CustomerAccountController::class, 'update'])->name('account.update');
+        Route::put('/akun', [CustomerAccountController::class, 'update'])->middleware('throttle:account')->name('account.update');
         Route::put('/akun/alamat', [CustomerAccountController::class, 'updateAddress'])->name('account.address');
-        Route::put('/akun/kata-sandi', [CustomerAccountController::class, 'updatePassword'])->name('account.password');
+        Route::put('/akun/kata-sandi', [CustomerAccountController::class, 'updatePassword'])->middleware('throttle:account')->name('account.password');
     });
 });
 

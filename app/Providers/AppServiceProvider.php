@@ -40,11 +40,21 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('area-search', function (Request $request): array {
             $key = $request->route()?->getName().'|'.$request->user()?->getAuthIdentifier();
 
-            return [
+            $limits = [
                 Limit::perMinute((int) config('dikafarm.shipping.searches_per_minute'))->by('minute|'.$key),
                 Limit::perDay((int) config('dikafarm.shipping.searches_per_day'))->by('day|'.$key),
             ];
+
+            if ($request->routeIs('customer.*')) {
+                $limits[] = Limit::perDay((int) config('dikafarm.shipping.searches_per_day_per_ip'))->by('ip|'.$request->ip());
+                $limits[] = Limit::perDay((int) config('dikafarm.shipping.searches_per_day_all_buyers'))->by('all-buyers');
+            }
+
+            return $limits;
         });
+
+        // Profile and password changes say whether an email or number is taken, and check a password.
+        RateLimiter::for('account', fn (Request $request) => Limit::perMinute(10)->by('account|'.$request->user('customer')?->getAuthIdentifier()));
     }
 
     protected function configureDefaults(): void

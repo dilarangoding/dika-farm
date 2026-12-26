@@ -66,5 +66,11 @@ return [
         'searches_per_minute' => 20,
         'searches_per_day' => 200,
         'quotes_per_hour' => 30,
+        // The limits above are per account, and accounts are free. These bound the bill per day:
+        // for one network address, and for every buyer together.
+        'searches_per_day_per_ip' => 300,
+        'searches_per_day_all_buyers' => 2000,
+        'quotes_per_day_per_ip' => 100,
+        'quotes_per_day_all_buyers' => 1000,
     ],
 ];

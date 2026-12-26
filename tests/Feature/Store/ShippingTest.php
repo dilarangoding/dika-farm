@@ -429,3 +429,31 @@ test('public delivery copy follows what checkout can actually ship', function ()
     expect($ships($product))->toBeTrue()->and($ships($unweighed))->toBeFalse();
     $this->get(route('contact'))->assertInertia(fn (Assert $page) => $page->where('site.onlineDelivery', true));
 });
+
+test('free accounts cannot add up to an unlimited bill for area searches', function (string $limit) {
+    deliveryOn();
+    config(["dikafarm.shipping.{$limit}" => 1]);
+    Http::fake(['api.biteship.com/*' => Http::response(['success' => true, 'areas' => []])]);
+
+    actingAsBuyer();
+    $this->getJson(route('customer.areas', ['q' => 'satu']))->assertOk();
+    actingAsBuyer();
+    $this->getJson(route('customer.areas', ['q' => 'dua']))->assertTooManyRequests();
+
+    Http::assertSentCount(1);
+})->with(['searches_per_day_per_ip', 'searches_per_day_all_buyers']);
+
+test('free accounts cannot add up to an unlimited bill for prices', function (string $limit) {
+    deliveryOn();
+    fakeRates();
+    config(["dikafarm.shipping.{$limit}" => 1]);
+    $product = sellable(stock: 100);
+
+    deliveryBuyer($product);
+    assertRates(fn (Assert $reload) => $reload->where('rates.message', null));
+    // Another account with another cart, so the cached price cannot answer.
+    deliveryBuyer($product, 11);
+    assertRates(fn (Assert $reload) => $reload->where('rates.message', 'Terlalu sering menghitung ongkir. Coba lagi nanti, atau pilih ambil di kebun.'));
+
+    Http::assertSentCount(1);
+})->with(['quotes_per_day_per_ip', 'quotes_per_day_all_buyers']);
