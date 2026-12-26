@@ -17,7 +17,7 @@ import { storeLinks } from '@/config/store-links';
 import { PublicLayout } from '@/layouts/public-layout';
 import { formatRupiah } from '@/lib/currency';
 import { formatInstantDateTime } from '@/lib/date';
-import { sampleCustomer, sampleOrders } from '@/mocks/store';
+import { sampleOrders } from '@/mocks/store';
 import type { StoreOrder } from '@/types/store';
 
 function receivingRows(order: StoreOrder) {
@@ -140,7 +140,5 @@ export default function MyOrderDetail({ orderCode }: { orderCode: string }) {
 }
 
 MyOrderDetail.layout = (page: ReactNode) => (
-    <PublicLayout customer={sampleCustomer} showFloatingWhatsApp={false}>
-        {page}
-    </PublicLayout>
+    <PublicLayout showFloatingWhatsApp={false}>{page}</PublicLayout>
 );

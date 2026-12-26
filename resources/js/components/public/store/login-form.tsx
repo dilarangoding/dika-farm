@@ -1,3 +1,5 @@
+import { useForm } from '@inertiajs/react';
+import { store } from '@/actions/App/Http/Controllers/Customer/LoginController';
 import { LinkAction } from '@/components/public/link-action';
 import { StoreCard } from '@/components/public/store/store-card';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
@@ -8,13 +10,11 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { storeLinks } from '@/config/store-links';
 
-export function LoginForm({
-    error,
-    whatsAppPhone,
-}: {
-    error?: string;
-    whatsAppPhone?: string;
-}) {
+export function LoginForm({ whatsAppPhone }: { whatsAppPhone?: string }) {
+    const form = useForm({ email: '', password: '', remember: false });
+    // Wrong credentials and the attempt limit are both reported on the email.
+    const error = form.errors.email;
+
     return (
         <>
             {error ? (
@@ -23,10 +23,15 @@ export function LoginForm({
                 </Callout>
             ) : null}
             <StoreCard>
-                {/* No submission until buyer accounts exist: the button is disabled. */}
                 <form
                     noValidate
-                    onSubmit={(event) => event.preventDefault()}
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        form.post(store().url, {
+                            preserveScroll: true,
+                            onFinish: () => form.reset('password'),
+                        });
+                    }}
                     className="flex flex-col gap-4"
                 >
                     <FormField id="login-email" label="Email">
@@ -36,14 +41,34 @@ export function LoginForm({
                             type="email"
                             autoComplete="username"
                             placeholder="nama@email.com"
+                            value={form.data.email}
+                            onChange={(event) =>
+                                form.setData('email', event.target.value)
+                            }
+                            aria-invalid={Boolean(error)}
+                            aria-describedby={error ? 'login-error' : undefined}
                         />
                     </FormField>
-                    <FormField id="login-password" label="Kata sandi">
+                    <FormField
+                        id="login-password"
+                        label="Kata sandi"
+                        error={form.errors.password}
+                    >
                         <Input
                             id="login-password"
                             name="password"
                             type="password"
                             autoComplete="current-password"
+                            value={form.data.password}
+                            onChange={(event) =>
+                                form.setData('password', event.target.value)
+                            }
+                            aria-invalid={Boolean(form.errors.password)}
+                            aria-describedby={
+                                form.errors.password
+                                    ? 'login-password-error'
+                                    : undefined
+                            }
                         />
                     </FormField>
                     <div className="flex min-h-11 items-center justify-between gap-4">
@@ -58,9 +83,16 @@ export function LoginForm({
                                 Tetap masuk di perangkat ini
                             </p>
                         </div>
-                        <Switch id="login-remember" name="remember" />
+                        <Switch
+                            id="login-remember"
+                            name="remember"
+                            checked={form.data.remember}
+                            onChange={(event) =>
+                                form.setData('remember', event.target.checked)
+                            }
+                        />
                     </div>
-                    <Button type="submit" disabled>
+                    <Button type="submit" disabled={form.processing}>
                         Masuk
                     </Button>
                 </form>

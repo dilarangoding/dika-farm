@@ -148,7 +148,6 @@ export default function Checkout() {
 
 Checkout.layout = (page: ReactNode) => (
     <PublicLayout
-        customer={sampleCustomer}
         cartCount={sampleCartItems.length}
         showFloatingWhatsApp={false}
     >

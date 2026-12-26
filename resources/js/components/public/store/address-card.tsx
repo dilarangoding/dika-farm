@@ -1,58 +1,66 @@
-import { useState } from 'react';
+import { useForm } from '@inertiajs/react';
+import { updateAddress } from '@/actions/App/Http/Controllers/Customer/AccountController';
 import { StoreCard } from '@/components/public/store/store-card';
 import { Button } from '@/components/ui/button';
 import { FormField } from '@/components/ui/form-field';
 import { SearchSelect } from '@/components/ui/search-select';
 import { Textarea } from '@/components/ui/textarea';
-import type { Customer, ShippingArea } from '@/types/store';
 
-export function AddressCard({
-    customer,
-    areas,
-}: {
-    customer: Customer;
-    areas: readonly ShippingArea[];
-}) {
-    const initial = areas.find((area) => area.value === customer.areaId);
-    const [areaId, setAreaId] = useState(initial?.value);
-    const [query, setQuery] = useState(initial?.label ?? '');
-    const selected = areas.find((area) => area.value === areaId);
-    const needle =
-        query === selected?.label
-            ? ''
-            : query.trim().toLocaleLowerCase('id-ID');
+export function AddressCard({ address }: { address: string }) {
+    const form = useForm({ address });
 
     return (
         <StoreCard title="Alamat pengiriman">
-            <FormField id="account-address" label="Alamat lengkap">
-                <Textarea
-                    id="account-address"
-                    rows={3}
-                    autoComplete="street-address"
-                    defaultValue={customer.address}
-                />
-            </FormField>
-            <FormField
-                id="account-area"
-                label="Cari kecamatan atau kode pos"
-                helper="Hanya alamat di Pulau Jawa."
+            <form
+                noValidate
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    form.put(updateAddress().url, { preserveScroll: true });
+                }}
+                className="flex flex-col gap-4"
             >
-                <SearchSelect
+                <FormField
+                    id="account-address"
+                    label="Alamat lengkap"
+                    error={form.errors.address}
+                >
+                    <Textarea
+                        id="account-address"
+                        rows={3}
+                        maxLength={500}
+                        autoComplete="street-address"
+                        value={form.data.address}
+                        onChange={(event) =>
+                            form.setData('address', event.target.value)
+                        }
+                        aria-invalid={Boolean(form.errors.address)}
+                        aria-describedby={
+                            form.errors.address
+                                ? 'account-address-error'
+                                : undefined
+                        }
+                    />
+                </FormField>
+                {/* The area search arrives with the shipping work; until then it stays unavailable. */}
+                <FormField
                     id="account-area"
-                    query={query}
-                    onQueryChange={setQuery}
-                    options={areas.filter((area) =>
-                        area.label.toLocaleLowerCase('id-ID').includes(needle),
-                    )}
-                    value={areaId}
-                    onSelect={(area) => {
-                        setAreaId(area.value);
-                        setQuery(area.label);
-                    }}
-                    placeholder="Ketik nama kecamatan"
-                />
-            </FormField>
-            <Button disabled>Simpan alamat</Button>
+                    label="Cari kecamatan atau kode pos"
+                    helper="Belum bisa dipakai. Aktif setelah fitur pengiriman dibuat."
+                >
+                    <SearchSelect
+                        id="account-area"
+                        query=""
+                        onQueryChange={() => {}}
+                        options={[]}
+                        onSelect={() => {}}
+                        placeholder="Ketik nama kecamatan"
+                        disabled
+                    />
+                </FormField>
+                <Button type="submit" disabled={form.processing}>
+                    Simpan alamat
+                </Button>
+            </form>
         </StoreCard>
     );
 }

@@ -6,7 +6,7 @@ import { PageIntro } from '@/components/public/store/page-intro';
 import { StoreCard } from '@/components/public/store/store-card';
 import { storeLinks } from '@/config/store-links';
 import { PublicLayout } from '@/layouts/public-layout';
-import { sampleCustomer, sampleOrders } from '@/mocks/store';
+import { sampleOrders } from '@/mocks/store';
 import { useSampleState } from '@/mocks/use-sample-state';
 import { catalog } from '@/routes';
 
@@ -50,7 +50,5 @@ export default function MyOrders() {
 }
 
 MyOrders.layout = (page: ReactNode) => (
-    <PublicLayout customer={sampleCustomer} showFloatingWhatsApp={false}>
-        {page}
-    </PublicLayout>
+    <PublicLayout showFloatingWhatsApp={false}>{page}</PublicLayout>
 );

@@ -14,7 +14,6 @@ import type { PublicSiteContent } from '@/config/public-site';
 import { storeLinks } from '@/config/store-links';
 
 export type PublicLayoutProps = {
-
     children: ReactNode;
 
     navigation?: readonly PublicNavigationEntry[];
@@ -24,7 +23,7 @@ export type PublicLayoutProps = {
 
     showFloatingWhatsApp?: boolean;
 
-    /** Logged-in buyer; `null` is a guest. */
+    /** Overrides the logged-in buyer from the shared props; `null` is a guest. */
     customer?: { name: string } | null;
     cartCount?: number;
 };
@@ -46,10 +45,12 @@ export function PublicLayout({
     site: siteOverride,
     currentPath,
     showFloatingWhatsApp = true,
-    customer = null,
+    customer: customerOverride,
     cartCount = 0,
 }: PublicLayoutProps) {
-    const { url } = usePage();
+    const { url, props } = usePage();
+    const customer =
+        customerOverride === undefined ? props.auth.customer : customerOverride;
     const sharedSite = useSite();
     const site = siteOverride ?? sharedSite;
     const items = resolvePublicNavigation(navigation, currentPath ?? url);
