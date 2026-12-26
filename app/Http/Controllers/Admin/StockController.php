@@ -29,7 +29,7 @@ class StockController extends Controller
                 'name' => $product->name,
                 'unit' => $product->unit,
                 'stock' => $product->stock,
-                'availability' => $product->availability->value,
+                'availability' => $product->shownAvailability()->value,
                 'weightGrams' => $product->weight_grams,
                 'movements' => $product->stockMovements->map(fn (StockMovement $movement) => $this->movement($movement))->all(),
             ])->all(),

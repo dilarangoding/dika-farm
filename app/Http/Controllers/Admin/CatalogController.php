@@ -31,7 +31,7 @@ class CatalogController extends Controller
                 'price' => $product->base_price,
                 'unit' => $product->unit,
                 'imageUrl' => MediaStorage::url($product->images->first()?->path),
-                'availability' => $product->availability->value,
+                'availability' => $product->shownAvailability()->value,
                 'isListed' => $product->is_listed,
                 'isFeatured' => $product->is_featured,
                 'updatedAt' => $product->updated_at?->toIso8601String(),

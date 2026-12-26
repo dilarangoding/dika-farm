@@ -73,7 +73,7 @@ test('the public catalog shows only listed, non-archived products', function () 
 });
 
 test('unlisted and archived product pages are 404, visible ones render with availability', function () {
-    $visible = Product::factory()->availability(Availability::Terbatas)->create();
+    $visible = Product::factory()->availability(Availability::Terbatas)->create(['stock' => 5]);
     $hidden = Product::factory()->unlisted()->create();
 
     $this->get(route('product', $visible->slug))

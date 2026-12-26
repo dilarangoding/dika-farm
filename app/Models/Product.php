@@ -115,6 +115,12 @@ class Product extends Model
         return $this->archived_at === null && $this->is_listed && $this->availability->allowsDirectOrder() && $this->base_price > 0;
     }
 
+    /** What visitors see: an orderable product with no stock left reads "Habis". */
+    public function shownAvailability(): Availability
+    {
+        return $this->stock <= 0 && $this->availability->allowsDirectOrder() ? Availability::Habis : $this->availability;
+    }
+
     /**
      * Newest first.
      *
@@ -151,7 +157,7 @@ class Product extends Model
             'category' => $this->category->value,
             'unit' => $this->unit,
             'price' => $this->base_price,
-            'availability' => $this->availability->value,
+            'availability' => $this->shownAvailability()->value,
             'imageUrl' => MediaStorage::url($this->images->first()?->path),
         ];
     }

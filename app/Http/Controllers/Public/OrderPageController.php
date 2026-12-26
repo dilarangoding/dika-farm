@@ -24,7 +24,7 @@ class OrderPageController extends Controller
                 'name' => $product->name,
                 'unit' => $product->unit,
                 'price' => $product->base_price,
-                'availability' => $product->availability->value,
+                'availability' => $product->shownAvailability()->value,
             ])->all(),
             'selectedSlug' => is_string($selected) && $products->contains('slug', $selected) ? $selected : null,
             'rules' => $settings->orderQuantityRules(),

@@ -180,8 +180,9 @@ final class ReportQuery
                 'paymentStatus' => $t->paymentStatus()?->value,
             ])->values()->all(),
             'topProducts' => $top,
-            'stockAttention' => Product::query()->active()->whereIn('availability', [Availability::Terbatas->value, Availability::Habis->value])
-                ->orderBy('name')->get()->map(fn (Product $p) => ['id' => $p->id, 'name' => $p->name, 'availability' => $p->availability->value])->all(),
+            'stockAttention' => Product::query()->active()->orderBy('name')->get()
+                ->filter(fn (Product $p) => in_array($p->shownAvailability(), [Availability::Terbatas, Availability::Habis], true))
+                ->map(fn (Product $p) => ['id' => $p->id, 'name' => $p->name, 'availability' => $p->shownAvailability()->value])->values()->all(),
         ];
     }
 
