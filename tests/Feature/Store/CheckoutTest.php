@@ -112,3 +112,54 @@ test('an empty cart and delivery are refused', function () {
 
     expect(Transaction::count())->toBe(0);
 });
+
+test('a buyer with an unpaid order cannot make a second one', function () {
+    $product = sellable(stock: 10);
+    $customer = buyerWithCart([[$product, 4]]);
+    $this->post(route('checkout.store'), checkoutPayload())->assertSessionHasNoErrors();
+    $first = Transaction::sole();
+    $customer->cartItems()->create(['product_id' => $product->id, 'quantity' => 2]);
+
+    $this->get(route('checkout'))->assertInertia(fn ($page) => $page->where('unpaidOrderCode', $first->order_code));
+    $this->post(route('checkout.store'), checkoutPayload())->assertSessionHasErrors([
+        'unpaid' => 'Masih ada pesanan '.$first->order_code.' yang belum dibayar. Selesaikan pesanan itu dulu.',
+    ]);
+
+    expect(Transaction::count())->toBe(1)
+        ->and($product->fresh()->stock)->toBe(6)
+        ->and($customer->cartItems()->count())->toBe(1);
+
+    // Somebody else is not held back by it.
+    buyerWithCart([[$product, 1]]);
+    $this->post(route('checkout.store'), checkoutPayload())->assertSessionHasNoErrors();
+});
+
+test('a paid order no longer counts as unpaid', function () {
+    $product = sellable(stock: 10);
+    $customer = buyerWithCart([[$product, 1]]);
+    $this->post(route('checkout.store'), checkoutPayload());
+    Transaction::sole()->forceFill(['order_status' => OrderStatus::Dibayar])->save();
+    $customer->cartItems()->create(['product_id' => $product->id, 'quantity' => 1]);
+
+    $this->get(route('checkout'))->assertInertia(fn ($page) => $page->where('unpaidOrderCode', null));
+    $this->post(route('checkout.store'), checkoutPayload())->assertSessionHasNoErrors();
+
+    expect(Transaction::count())->toBe(2);
+});
+
+test('an order past its deadline does not block the next one, even before the scheduler runs', function () {
+    $product = sellable(stock: 5);
+    $customer = buyerWithCart([[$product, 5]]);
+    $this->post(route('checkout.store'), checkoutPayload());
+    $first = Transaction::sole();
+    CarbonImmutable::setTestNow(now()->addHours(25));
+    $customer->cartItems()->create(['product_id' => $product->id, 'quantity' => 5]);
+
+    // Its stock comes back first, so the same units can be ordered again.
+    $this->get(route('checkout'))->assertOk()->assertInertia(fn ($page) => $page->where('unpaidOrderCode', null));
+    $this->post(route('checkout.store'), checkoutPayload())->assertSessionHasNoErrors();
+
+    expect($first->fresh()->order_status)->toBe(OrderStatus::Kedaluwarsa)
+        ->and(Transaction::count())->toBe(2)
+        ->and($product->fresh()->stock)->toBe(0);
+});

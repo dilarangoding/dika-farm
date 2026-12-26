@@ -29,6 +29,7 @@ class PlaceOrder
     public function __construct(
         private readonly ApplyStock $applyStock,
         private readonly SyncTransactionStock $syncStock,
+        private readonly ExpireOrder $expireOrder,
     ) {}
 
     /**
@@ -38,12 +39,21 @@ class PlaceOrder
      */
     public function execute(Customer $customer, string $token, ?string $note): Transaction
     {
+        // Before the transaction below, so each expiry locks its rows on its own.
+        $this->expireOrder->overdueFor($customer);
+
         return DB::transaction(function () use ($customer, $token, $note): Transaction {
             // Makes a double click wait here; it then finds the first order by its token.
-            Customer::query()->whereKey($customer->id)->lockForUpdate()->firstOrFail();
+            $buyer = Customer::query()->whereKey($customer->id)->lockForUpdate()->firstOrFail();
 
             if (($existing = $customer->orders()->where('submission_token', $token)->first()) !== null) {
                 return $existing;
+            }
+
+            if (($unpaid = $buyer->unpaidOrder()) !== null) {
+                throw ValidationException::withMessages([
+                    'unpaid' => 'Masih ada pesanan '.$unpaid->order_code.' yang belum dibayar. Selesaikan pesanan itu dulu.',
+                ]);
             }
 
             $cart = $customer->cartItems()->get();

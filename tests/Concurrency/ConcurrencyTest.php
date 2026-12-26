@@ -219,3 +219,43 @@ test('a double click waits for the first checkout instead of making a second ord
         ->and(Transaction::count())->toBe(1)
         ->and($product->fresh()->stock)->toBe(3);
 });
+
+test('two tabs cannot leave a buyer with two unpaid orders', function () {
+    $product = Product::factory()->create(['stock' => 10]);
+    $customer = Customer::factory()->create();
+    $customer->cartItems()->create(['product_id' => $product->id, 'quantity' => 2]);
+    secondConnection();
+    $connectionA = DB::connection('mysql_testing');
+    // A new token every time, as two checkout tabs have.
+    $checkout = fn () => app(PlaceOrder::class)->execute(Customer::findOrFail($customer->id), (string) Str::uuid(), null);
+
+    $connectionA->beginTransaction();
+    $checkout();
+
+    DB::setDefaultConnection('mysql_testing_b');
+    $blockedSql = '';
+    try {
+        $checkout();
+    } catch (QueryException $e) {
+        $blockedSql = $e->getSql();
+    }
+    DB::setDefaultConnection('mysql_testing');
+
+    expect($blockedSql)->toContain('`customers`')->toContain('for update');
+
+    $connectionA->commit();
+
+    DB::setDefaultConnection('mysql_testing_b');
+    $errors = [];
+    try {
+        $checkout();
+    } catch (ValidationException $e) {
+        $errors = array_keys($e->errors());
+    } finally {
+        DB::setDefaultConnection('mysql_testing');
+    }
+
+    expect($errors)->toBe(['unpaid'])
+        ->and(Transaction::count())->toBe(1)
+        ->and($product->fresh()->stock)->toBe(8);
+});

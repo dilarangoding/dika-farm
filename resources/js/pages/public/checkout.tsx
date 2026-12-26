@@ -1,6 +1,7 @@
 import { Head, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
+import { LinkAction } from '@/components/public/link-action';
 import { receivingMethods } from '@/components/public/order/order-content';
 import { PickupCard } from '@/components/public/store/checkout-fulfilment';
 import { PageIntro } from '@/components/public/store/page-intro';
@@ -15,9 +16,16 @@ import { storeLinks } from '@/config/store-links';
 import { PublicLayout } from '@/layouts/public-layout';
 import { formatRupiah } from '@/lib/currency';
 import { store } from '@/routes/checkout';
+import { show as orderPage } from '@/routes/customer/orders';
 import type { CartItem } from '@/types/store';
 
-export default function Checkout({ items }: { items: CartItem[] }) {
+export default function Checkout({
+    items,
+    unpaidOrderCode,
+}: {
+    items: CartItem[];
+    unpaidOrderCode: string | null;
+}) {
     // One token per visit: pressing the button twice makes one order.
     const [token] = useState(() => crypto.randomUUID());
     const form = useForm({
@@ -31,7 +39,10 @@ export default function Checkout({ items }: { items: CartItem[] }) {
     );
     const errors = form.errors as Record<string, string | undefined>;
     const orderError =
-        errors.cart ?? errors.receiving_method ?? errors.submission_token;
+        errors.unpaid ??
+        errors.cart ??
+        errors.receiving_method ??
+        errors.submission_token;
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
@@ -118,12 +129,28 @@ export default function Checkout({ items }: { items: CartItem[] }) {
                     ]}
                     total={subtotal}
                 >
-                    {orderError ? (
+                    {unpaidOrderCode ? (
+                        <>
+                            <Callout tone="warning" showIcon role="alert">
+                                Masih ada pesanan {unpaidOrderCode} yang belum
+                                dibayar. Selesaikan pesanan itu dulu.
+                            </Callout>
+                            <LinkAction
+                                href={orderPage(unpaidOrderCode).url}
+                                variant="outline"
+                            >
+                                Lihat pesanan
+                            </LinkAction>
+                        </>
+                    ) : orderError ? (
                         <Callout tone="warning" showIcon role="alert">
                             {orderError}
                         </Callout>
                     ) : null}
-                    <Button type="submit" disabled={form.processing}>
+                    <Button
+                        type="submit"
+                        disabled={form.processing || unpaidOrderCode !== null}
+                    >
                         {form.processing
                             ? 'Membuat pesanan...'
                             : 'Buat pesanan & bayar'}

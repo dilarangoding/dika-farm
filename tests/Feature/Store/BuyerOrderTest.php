@@ -26,6 +26,8 @@ test('a buyer sees only their own orders, newest first', function () {
     $product = sellable(stock: 100);
     $customer = Customer::factory()->create();
     $first = placedOrder($customer, $product);
+    // Only one order may wait for payment, so the first is paid before the next.
+    $first->forceFill(['order_status' => OrderStatus::Dibayar])->save();
     $second = placedOrder($customer, $product);
     placedOrder(Customer::factory()->create(), $product);
     actingAsBuyer($customer);

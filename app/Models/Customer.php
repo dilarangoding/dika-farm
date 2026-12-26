@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\OrderStatus;
 use App\Enums\TransactionSource;
 use Database\Factories\CustomerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -47,6 +48,12 @@ class Customer extends Authenticatable
     public function orders(): HasMany
     {
         return $this->hasMany(Transaction::class)->where('source', TransactionSource::Online->value);
+    }
+
+    /** The oldest order still waiting for payment; a buyer may have only one. */
+    public function unpaidOrder(): ?Transaction
+    {
+        return $this->orders()->where('order_status', OrderStatus::MenungguBayar->value)->oldest('id')->first();
     }
 
     /** The one place that sets how strong a buyer password must be. */
