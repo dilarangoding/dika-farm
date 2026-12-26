@@ -2,7 +2,6 @@ import type {
     Availability,
     IsoDate,
     IsoInstant,
-    OrderStatus,
     Paginated,
     PaymentStatus,
     Rupiah,
@@ -42,7 +41,7 @@ export type TransactionRow = {
     outstanding: Rupiah;
 
     paymentStatus: PaymentStatus | null;
-    orderStatus: OrderStatus;
+    orderStatus: StoreOrderStatus;
     /** Set for orders placed on the website: they are view-only here. */
     online?: { orderCode: string; status: StoreOrderStatus };
 };
@@ -118,7 +117,7 @@ export type TransactionDetail = {
     address: string | null;
     scheduledDate: IsoDate | null;
     note: string | null;
-    orderStatus: OrderStatus;
+    orderStatus: StoreOrderStatus;
     paymentStatus: PaymentStatus | null;
     total: Rupiah;
     itemsTotal: Rupiah;

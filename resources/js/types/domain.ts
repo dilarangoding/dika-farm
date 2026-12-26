@@ -7,8 +7,6 @@ export type IsoDate = string;
 export type IsoInstant = string;
 
 export type Availability = 'tersedia' | 'terbatas' | 'masa_semai' | 'habis';
-export type OrderStatus = 'disiapkan' | 'selesai' | 'dibatalkan';
-
 export type PaymentStatus = 'belum' | 'sebagian' | 'lunas';
 
 export type Paginated<T> = {

@@ -22,10 +22,6 @@ export type PublicLayoutProps = {
     currentPath?: string;
 
     showFloatingWhatsApp?: boolean;
-
-    /** Overrides the logged-in buyer from the shared props; `null` is a guest. */
-    customer?: { name: string } | null;
-    cartCount?: number;
 };
 
 const socialPresentation = {
@@ -45,12 +41,10 @@ export function PublicLayout({
     site: siteOverride,
     currentPath,
     showFloatingWhatsApp = true,
-    customer: customerOverride,
-    cartCount = 0,
 }: PublicLayoutProps) {
     const { url, props } = usePage();
-    const customer =
-        customerOverride === undefined ? props.auth.customer : customerOverride;
+    const customer = props.auth.customer;
+    const cartCount = props.cartCount;
     const sharedSite = useSite();
     const site = siteOverride ?? sharedSite;
     const items = resolvePublicNavigation(navigation, currentPath ?? url);

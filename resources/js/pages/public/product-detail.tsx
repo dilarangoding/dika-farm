@@ -6,14 +6,22 @@ import { RelatedProducts } from '@/components/public/product-detail/related-prod
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { PublicLayout } from '@/layouts/public-layout';
 import { article } from '@/routes';
-import type { ProductCardData, ProductDetailData } from '@/types/domain';
+import type {
+    OrderQuantityRules,
+    ProductCardData,
+    ProductDetailData,
+} from '@/types/domain';
 
 export default function ProductDetail({
     product,
     related,
+    stock,
+    orderRules,
 }: {
     product: ProductDetailData;
     related: ProductCardData[];
+    stock: number;
+    orderRules: OrderQuantityRules;
 }) {
     const site = useSite();
 
@@ -22,6 +30,8 @@ export default function ProductDetail({
             <Head title={product.name} />
             <ProductSummary
                 product={product}
+                stock={stock}
+                orderRules={orderRules}
                 careGuideHref={
                     product.careArticle
                         ? article({ slug: product.careArticle.slug }).url

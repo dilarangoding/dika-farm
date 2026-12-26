@@ -6,13 +6,10 @@ import { PageIntro } from '@/components/public/store/page-intro';
 import { StoreCard } from '@/components/public/store/store-card';
 import { storeLinks } from '@/config/store-links';
 import { PublicLayout } from '@/layouts/public-layout';
-import { sampleOrders } from '@/mocks/store';
-import { useSampleState } from '@/mocks/use-sample-state';
 import { catalog } from '@/routes';
+import type { StoreOrder } from '@/types/store';
 
-export default function MyOrders() {
-    const orders = useSampleState() === 'kosong' ? [] : sampleOrders;
-
+export default function MyOrders({ orders }: { orders: StoreOrder[] }) {
     return (
         <>
             <Head title="Pesanan saya" />

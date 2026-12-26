@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { LinkAction } from '@/components/public/link-action';
@@ -6,38 +6,46 @@ import { CartItemRow } from '@/components/public/store/cart-item-row';
 import { PageIntro } from '@/components/public/store/page-intro';
 import { StoreCard } from '@/components/public/store/store-card';
 import { SummaryCard } from '@/components/public/store/summary-card';
+import { useCartQuantities } from '@/components/public/store/use-cart-quantities';
 import { Callout } from '@/components/ui/callout';
 import { storeLinks } from '@/config/store-links';
 import { PublicLayout } from '@/layouts/public-layout';
 import { formatRupiah } from '@/lib/currency';
-import { sampleCartItems, sampleCustomer } from '@/mocks/store';
-import { useSampleState } from '@/mocks/use-sample-state';
 import { catalog } from '@/routes';
+import { destroy } from '@/routes/cart';
+import type { OrderQuantityRules } from '@/types/domain';
 import type { CartItem } from '@/types/store';
 
-function initialItems(state: string | null): CartItem[] {
-    if (state === 'kosong') {
-        return [];
-    }
+export default function Cart({
+    items,
+    rules,
+    hasProblem,
+}: {
+    items: CartItem[];
+    rules: OrderQuantityRules;
+    hasProblem: boolean;
+}) {
+    const { quantityOf, pending, error, change, restoreInvalid } =
+        useCartQuantities(items);
+    const [removing, setRemoving] = useState<string>();
 
-    return state === 'stok-kurang'
-        ? sampleCartItems.map((item) =>
-              item.slug === 'bibit-aren' ? { ...item, stock: 12 } : item,
-          )
-        : sampleCartItems;
-}
-
-export default function Cart() {
-    const state = useSampleState();
-    const [items, setItems] = useState(() => initialItems(state));
-    const count = items.reduce((sum, item) => sum + (item.quantity || 0), 0);
+    const count = items.reduce((sum, item) => sum + (quantityOf(item) || 0), 0);
     const subtotal = items.reduce(
-        (sum, item) => sum + item.price * (item.quantity || 0),
+        (sum, item) => sum + item.price * (quantityOf(item) || 0),
         0,
     );
-    const hasShortage = items.some((item) => item.quantity > item.stock);
-    const canCheckout =
-        !hasShortage && items.every((item) => item.quantity >= 1);
+    const units = new Set(items.map((item) => item.unit));
+    const counted =
+        units.size === 1
+            ? ` (${count.toLocaleString('id-ID')} ${items[0].unit})`
+            : '';
+
+    const remove = (slug: string) =>
+        router.delete(destroy(slug).url, {
+            preserveScroll: true,
+            onStart: () => setRemoving(slug),
+            onFinish: () => setRemoving(undefined),
+        });
 
     return (
         <>
@@ -66,10 +74,15 @@ export default function Cart() {
             ) : (
                 <div className="layout-container grid items-start gap-6 pt-6 pb-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
                     <div className="flex min-w-0 flex-col gap-4">
-                        {hasShortage ? (
+                        {hasProblem ? (
                             <Callout tone="warning" showIcon role="alert">
                                 Ada barang yang perlu diperbaiki sebelum
                                 checkout.
+                            </Callout>
+                        ) : null}
+                        {error ? (
+                            <Callout tone="warning" showIcon role="alert">
+                                {error}
                             </Callout>
                         ) : null}
                         <StoreCard>
@@ -78,15 +91,16 @@ export default function Cart() {
                                     <CartItemRow
                                         key={item.slug}
                                         item={item}
+                                        quantity={quantityOf(item)}
+                                        rules={rules}
+                                        removing={removing === item.slug}
                                         onQuantityChange={(quantity) =>
-                                            setItems((current) =>
-                                                current.map((entry) =>
-                                                    entry.slug === item.slug
-                                                        ? { ...entry, quantity }
-                                                        : entry,
-                                                ),
-                                            )
+                                            change(item.slug, quantity)
                                         }
+                                        onQuantityBlur={() =>
+                                            restoreInvalid(item.slug)
+                                        }
+                                        onRemove={() => remove(item.slug)}
                                     />
                                 ))}
                             </ul>
@@ -96,7 +110,7 @@ export default function Cart() {
                         title="Ringkasan"
                         rows={[
                             {
-                                label: `Subtotal (${count.toLocaleString('id-ID')} polybag)`,
+                                label: `Subtotal${counted}`,
                                 value: formatRupiah(subtotal),
                             },
                             {
@@ -106,7 +120,11 @@ export default function Cart() {
                         ]}
                     >
                         <LinkAction
-                            href={canCheckout ? storeLinks.checkout : undefined}
+                            href={
+                                hasProblem || pending
+                                    ? undefined
+                                    : storeLinks.checkout
+                            }
                             variant="primary"
                         >
                             Lanjut ke checkout
@@ -118,18 +136,6 @@ export default function Cart() {
     );
 }
 
-function CartLayout({ children }: { children: ReactNode }) {
-    const isEmpty = useSampleState() === 'kosong';
-
-    return (
-        <PublicLayout
-            customer={sampleCustomer}
-            cartCount={isEmpty ? 0 : sampleCartItems.length}
-            showFloatingWhatsApp={false}
-        >
-            {children}
-        </PublicLayout>
-    );
-}
-
-Cart.layout = (page: ReactNode) => <CartLayout>{page}</CartLayout>;
+Cart.layout = (page: ReactNode) => (
+    <PublicLayout showFloatingWhatsApp={false}>{page}</PublicLayout>
+);

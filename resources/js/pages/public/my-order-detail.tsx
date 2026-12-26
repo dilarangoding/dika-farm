@@ -1,6 +1,5 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
-import { LinkAction } from '@/components/public/link-action';
 import {
     orderLineLabel,
     orderStatusLabels,
@@ -12,12 +11,12 @@ import { StoreCard } from '@/components/public/store/store-card';
 import { SummaryCard } from '@/components/public/store/summary-card';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { WhatsAppButton } from '@/components/shared/whatsapp-button';
+import { Callout } from '@/components/ui/callout';
 import { primaryWhatsAppPhone, useSite } from '@/config/public-site';
 import { storeLinks } from '@/config/store-links';
 import { PublicLayout } from '@/layouts/public-layout';
 import { formatRupiah } from '@/lib/currency';
 import { formatInstantDateTime } from '@/lib/date';
-import { sampleOrders } from '@/mocks/store';
 import type { StoreOrder } from '@/types/store';
 
 function receivingRows(order: StoreOrder) {
@@ -33,7 +32,9 @@ function receivingRows(order: StoreOrder) {
               {
                   label: 'Kurir',
                   value: order.courier
-                      ? `${order.courier.name} · ${order.courier.service}`
+                      ? [order.courier.name, order.courier.service]
+                            .filter(Boolean)
+                            .join(' · ')
                       : '—',
               },
               { label: 'Alamat', value: order.address ?? '—' },
@@ -45,32 +46,13 @@ function receivingRows(order: StoreOrder) {
           ];
 }
 
-export default function MyOrderDetail({ orderCode }: { orderCode: string }) {
+export default function MyOrderDetail({ order }: { order: StoreOrder }) {
     const site = useSite();
-    const order = sampleOrders.find((entry) => entry.code === orderCode);
+    const { flash } = usePage().props;
     const breadcrumb = [
         { label: 'Pesanan saya', href: storeLinks.orders },
-        { label: order?.code ?? 'Tidak ditemukan' },
+        { label: order.code },
     ];
-
-    if (order === undefined) {
-        return (
-            <>
-                <Head title="Pesanan tidak ditemukan" />
-                <PageIntro
-                    breadcrumb={breadcrumb}
-                    title="Pesanan tidak ditemukan"
-                />
-                <div className="layout-container pt-6 pb-10">
-                    {storeLinks.orders ? (
-                        <LinkAction href={storeLinks.orders} variant="primary">
-                            Lihat pesanan saya
-                        </LinkAction>
-                    ) : null}
-                </div>
-            </>
-        );
-    }
 
     return (
         <>
@@ -88,6 +70,11 @@ export default function MyOrderDetail({ orderCode }: { orderCode: string }) {
             </PageIntro>
             <div className="layout-container grid items-start gap-6 pt-6 pb-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
                 <div className="flex min-w-0 flex-col gap-4">
+                    {flash.success ? (
+                        <Callout role="status" showIcon>
+                            {flash.success}
+                        </Callout>
+                    ) : null}
                     <OrderStatusPanel key={order.code} order={order} />
                     <StoreCard title="Penerimaan">
                         <dl className="flex flex-col gap-2 text-body">

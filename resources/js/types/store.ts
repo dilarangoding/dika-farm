@@ -16,7 +16,11 @@ export type CartItem = {
     unit: string;
     price: Rupiah;
     quantity: number;
+    /** Never negative here. */
     stock: number;
+    imageUrl: string | null;
+    /** Why it cannot be checked out as it is; shown to the buyer unchanged. */
+    problem: string | null;
 };
 
 export type CourierRate = {
@@ -42,13 +46,13 @@ export type StoreOrder = {
     status: StoreOrderStatus;
     createdAt: IsoInstant;
     /** Payment deadline while waiting for payment. */
-    expiresAt?: IsoInstant;
-    refundedAt?: IsoInstant;
+    expiresAt?: IsoInstant | null;
+    refundedAt?: IsoInstant | null;
     method: 'pickup' | 'delivery';
-    courier?: { name: string; service: string };
-    trackingNumber?: string;
+    courier?: { name: string; service?: string } | null;
+    trackingNumber?: string | null;
     recipient: { name: string; phone: string };
-    address?: string;
+    address?: string | null;
     items: { name: string; quantity: number; price: Rupiah }[];
     shippingCost: Rupiah;
 };

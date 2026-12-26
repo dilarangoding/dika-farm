@@ -1,53 +1,42 @@
-import { Head } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import { receivingMethods } from '@/components/public/order/order-content';
-import type { ReceivingMethod } from '@/components/public/order/order-content';
-import {
-    CourierCard,
-    DeliveryAddressCard,
-    PickupCard,
-} from '@/components/public/store/checkout-fulfilment';
+import { PickupCard } from '@/components/public/store/checkout-fulfilment';
 import { PageIntro } from '@/components/public/store/page-intro';
 import { StoreCard } from '@/components/public/store/store-card';
 import { SummaryCard } from '@/components/public/store/summary-card';
 import { Button } from '@/components/ui/button';
+import { Callout } from '@/components/ui/callout';
 import { FormField } from '@/components/ui/form-field';
 import { RadioCard } from '@/components/ui/radio-card';
 import { Textarea } from '@/components/ui/textarea';
 import { storeLinks } from '@/config/store-links';
 import { PublicLayout } from '@/layouts/public-layout';
 import { formatRupiah } from '@/lib/currency';
-import {
-    sampleAreas,
-    sampleCartItems,
-    sampleCourierRates,
-    sampleCustomer,
-} from '@/mocks/store';
-import { useSampleState } from '@/mocks/use-sample-state';
+import { store } from '@/routes/checkout';
+import type { CartItem } from '@/types/store';
 
-export default function Checkout() {
-    const state = useSampleState();
-    const isDeliveryOff = state === 'tanpa-kirim';
-    const hasRateFailed = state === 'ongkir-gagal';
-    const [method, setMethod] = useState<ReceivingMethod>(
-        state === 'kirim' || hasRateFailed ? 'delivery' : 'pickup',
-    );
-    const [courier, setCourier] = useState(sampleCourierRates[0].value);
-    const rate = sampleCourierRates.find((entry) => entry.value === courier);
-    const shipping =
-        method === 'pickup'
-            ? 0
-            : hasRateFailed || rate === undefined
-              ? null
-              : rate.price;
-    const subtotal = sampleCartItems.reduce(
+export default function Checkout({ items }: { items: CartItem[] }) {
+    // One token per visit: pressing the button twice makes one order.
+    const [token] = useState(() => crypto.randomUUID());
+    const form = useForm({
+        submission_token: token,
+        receiving_method: 'pickup',
+        note: '',
+    });
+    const subtotal = items.reduce(
         (sum, item) => sum + item.price * item.quantity,
         0,
     );
-    const areaLabel =
-        sampleAreas.find((area) => area.value === sampleCustomer.areaId)
-            ?.label ?? '';
+    const errors = form.errors as Record<string, string | undefined>;
+    const orderError =
+        errors.cart ?? errors.receiving_method ?? errors.submission_token;
+
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+        form.post(store().url);
+    };
 
     return (
         <>
@@ -59,7 +48,10 @@ export default function Checkout() {
                 ]}
                 title="Checkout"
             />
-            <div className="layout-container grid items-start gap-6 pt-6 pb-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+            <form
+                onSubmit={submit}
+                className="layout-container grid items-start gap-6 pt-6 pb-10 lg:grid-cols-[minmax(0,1fr)_22rem]"
+            >
                 <div className="flex min-w-0 flex-col gap-4">
                     <fieldset>
                         <legend className="mb-2 text-label text-content">
@@ -67,14 +59,13 @@ export default function Checkout() {
                         </legend>
                         <div className="grid grid-cols-2 gap-3">
                             {receivingMethods.map((option) => {
-                                const isOff =
-                                    option.value === 'delivery' &&
-                                    isDeliveryOff;
+                                // Delivery opens once shipping rates exist.
+                                const isOff = option.value === 'delivery';
 
                                 return (
                                     <RadioCard
                                         key={option.value}
-                                        name="receiving-method"
+                                        name="receiving_method"
                                         value={option.value}
                                         title={option.title}
                                         description={
@@ -82,39 +73,36 @@ export default function Checkout() {
                                                 ? 'Belum tersedia'
                                                 : option.description
                                         }
-                                        checked={method === option.value}
-                                        onChange={() => setMethod(option.value)}
+                                        checked={!isOff}
+                                        onChange={() => {}}
                                         disabled={isOff}
                                     />
                                 );
                             })}
                         </div>
                     </fieldset>
-                    {method === 'pickup' ? (
-                        <PickupCard />
-                    ) : (
-                        <>
-                            <DeliveryAddressCard
-                                customer={sampleCustomer}
-                                areaLabel={areaLabel}
-                            />
-                            <CourierCard
-                                rates={sampleCourierRates}
-                                value={courier}
-                                onChange={setCourier}
-                                hasFailed={hasRateFailed}
-                            />
-                        </>
-                    )}
+                    <PickupCard />
                     <StoreCard>
                         <FormField
                             id="checkout-note"
                             label="Catatan (opsional)"
+                            error={errors.note}
                         >
                             <Textarea
                                 id="checkout-note"
                                 rows={3}
+                                maxLength={500}
                                 placeholder="Mis. ukuran bibit yang diinginkan"
+                                value={form.data.note}
+                                onChange={(event) =>
+                                    form.setData('note', event.target.value)
+                                }
+                                aria-invalid={Boolean(errors.note)}
+                                aria-describedby={
+                                    errors.note
+                                        ? 'checkout-note-error'
+                                        : undefined
+                                }
                             />
                         </FormField>
                     </StoreCard>
@@ -122,35 +110,33 @@ export default function Checkout() {
                 <SummaryCard
                     title="Ringkasan"
                     rows={[
-                        ...sampleCartItems.map((item) => ({
-                            label: `${item.name.replace(/^Bibit /, '')} × ${item.quantity}`,
+                        ...items.map((item) => ({
+                            label: `${item.name.replace(/^Bibit /, '')} × ${item.quantity.toLocaleString('id-ID')}`,
                             value: formatRupiah(item.price * item.quantity),
                         })),
-                        {
-                            label: 'Ongkos kirim',
-                            value:
-                                shipping === null
-                                    ? '—'
-                                    : formatRupiah(shipping),
-                        },
+                        { label: 'Ongkos kirim', value: formatRupiah(0) },
                     ]}
-                    total={shipping === null ? null : subtotal + shipping}
+                    total={subtotal}
                 >
-                    <Button disabled>Buat pesanan &amp; bayar</Button>
+                    {orderError ? (
+                        <Callout tone="warning" showIcon role="alert">
+                            {orderError}
+                        </Callout>
+                    ) : null}
+                    <Button type="submit" disabled={form.processing}>
+                        {form.processing
+                            ? 'Membuat pesanan...'
+                            : 'Buat pesanan & bayar'}
+                    </Button>
                     <p className="text-center text-caption text-content-muted">
                         Bayar lewat virtual account atau QRIS, maksimal 24 jam.
                     </p>
                 </SummaryCard>
-            </div>
+            </form>
         </>
     );
 }
 
 Checkout.layout = (page: ReactNode) => (
-    <PublicLayout
-        cartCount={sampleCartItems.length}
-        showFloatingWhatsApp={false}
-    >
-        {page}
-    </PublicLayout>
+    <PublicLayout showFloatingWhatsApp={false}>{page}</PublicLayout>
 );

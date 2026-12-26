@@ -33,6 +33,7 @@ import type {
     SaleOrderChoice,
     TransactionDetail as TransactionDetailData,
 } from '@/components/admin/transactions/transaction-types';
+import { orderStatusLabels } from '@/components/public/store/order-presentation';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { buttonClassName } from '@/components/ui/button-styles';
@@ -302,10 +303,9 @@ export default function TransactionDetail({
                                     <StatusBadge
                                         domain="order"
                                         status={
-                                            transaction.orderStatus ===
-                                            'selesai'
-                                                ? 'Selesai'
-                                                : 'Disiapkan'
+                                            orderStatusLabels[
+                                                transaction.orderStatus
+                                            ]
                                         }
                                     />
                                 )}
